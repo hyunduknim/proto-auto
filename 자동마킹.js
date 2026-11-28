@@ -5642,8 +5642,9 @@ const best=new Map();for(const ms of groupMarkets((state.markets||[]).filter(m=>
 for(const m of ms){if(!R732.fams.includes(m.marketFamily)||m.r616Wild)continue;const seed=String(m.gmTs)+'|'+gameSeed(m);
 for(const c of validChoices(m)){const pick=String(c.label),o=Number(c.odds);if(pick==='무'||!(o>1.31&&o>=lv.oMin&&o<=lv.oMax))continue;if(r695Blocked(m,pick)||(r642Euro(m)&&m.marketFamily==='MONEYLINE'))continue;
 const pin=Number(m.r507Overseas?.probs?.[pick]),hasPin=pin>0&&pin<1;const cp=cl.get(String(m.gmTs)+':'+Number(m.no)+':'+pick)??anaP(m,pick),hasCl=cp>0&&cp<1;
-if(needBoth?!(hasPin&&hasCl):!(hasPin||hasCl))continue;const p=hasPin&&hasCl?.6*pin+.4*cp:hasPin?pin:cp;if(p<lv.minP)continue;
-const votes=[];if(hasPin)votes.push('피나클 '+Math.round(pin*100)+'%');if(hasCl)votes.push('클로드 '+Math.round(cp*100)+'%');
+/* R1045 (owner 11/29 03:38 "축구뿐만 아니라 다른종목도 조합해줘 NBA 이나 국내경기 단 하키는 제외"): the site's own marked pick (new calculation R1038) counts as a third voice — domestic games have no Pinnacle */const sp0=m.marked&&m.representativeSelected&&String(m.finalPick)===pick?Number(m.r771&&m.r771.p):NaN,hasSite=sp0>0&&sp0<1;const nSrc=(hasPin?1:0)+(hasCl?1:0)+(hasSite?1:0);
+if(needBoth?nSrc<2:nSrc<1)continue;const oth=hasCl&&hasSite?(cp+sp0)/2:hasCl?cp:hasSite?sp0:null;const p=hasPin?(oth!=null?.6*pin+.4*oth:pin):oth;if(!(p>=lv.minP))continue;
+const votes=[];if(hasPin)votes.push('피나클 '+Math.round(pin*100)+'%');if(hasCl)votes.push('클로드 '+Math.round(cp*100)+'%');if(hasSite)votes.push('사이트 '+Math.round(sp0*100)+'%');
 const k=seed+'|'+m.marketFamily;if(!best.has(k)||best.get(k).sc<p)best.set(k,{m,pick,o,p,sc:p,votes,seed,fam:m.marketFamily});}}}
 return [...best.values()];}
 function r960Build(state,now,to,ty,loose){const lv=R960[ty+(loose?'L':'')];const C=r960Cands(state,now,to,lv,!loose);
@@ -5658,6 +5659,7 @@ const score=ty==='high'?(x=>x.p*x.o):(x=>x.p);const out=[],seen=new Set();for(co
 /* R1035 (owner 11/28 "이번에는 제대로"): legs need a 62%+ chance (60% 피나클 + 40% 클로드, both present); fallback 58%+ with one of them */const R961={lv:{minP:.62,oMin:1.32,oMax:2.0},lvL:{minP:.58,oMin:1.32,oMax:2.1}};
 function r961Slots(now){const k=new Date(now+9*3600e3),day=k.toISOString().slice(0,10),dow=k.getUTCDay(),min=k.getUTCHours()*60+k.getUTCMinutes(),T=(h,m,d=0)=>Date.parse(day+'T00:00:00+09:00')+((d*24+h)*60+m)*60000,out=[];
 /* R989 (owner 11/23 22:43 NBA추천 07:00 → 08:00): the morning combos wait for the 08:00 post *//* R989b (owner 11/23 22:46 "경기시작 한시간전에 추천픽"): the NBA post now lands 60–100 min before the day's first tip (05:52–08:52) — combos are made as soon as it is up *//* R1035: every day (weekends after the 07:00 board reset) */if((dow>=1&&dow<=5?min>=6*60:min>=7*60)&&min<18*60+30)out.push({key:day+'|am7',day,label:'아침',types:['nba','am3']/* R1035: no hockey, no 고배당 */,from:Math.max(T(6,30),now+10*60000),to:T(18,30),post:/a-morning/,wait:T(8,40)});
+/* R1045: weekend daytime domestic games (13:00–18:00) get their own combo */if((dow===0||dow===6)&&min>=12*60+30&&min<17*60+30)out.push({key:day+'|d12',day,label:'주말 낮',types:['dom','dom3'],from:T(12,55),to:T(17,59),post:/k-domestic|b-day/,wait:T(12,50)});
 if(min>=18*60&&min<23*60+50)out.push({key:day+'|pm6',day,label:'저녁',types:['dom','dom3'],from:T(18,15),to:T(23,59),post:/k-domestic|b-day/,wait:T(18,20)});
 /* R962 (owner 11/21 15:43 "주말 (토요일,일요일) 밤 8시 한조합만 넣어줘"): one 해외축구 3폴더 for the weekend evening European games */if((dow===0||dow===6)&&min>=20*60&&min<23*60+50)out.push({key:day+'|w20',day,label:'주말 밤',types:['wkSoc'],from:T(20,15),to:T(7,0,1),post:/n-soccer/,wait:T(20,0)});
 if(min>=60&&min<23*60)out.push({key:day+'|n1',day,label:'새벽',types:['socSafe','socMix','soc3'],from:T(1,10),to:T(0,59,1),post:/n-soccer/,wait:T(1,40)});return out;}
