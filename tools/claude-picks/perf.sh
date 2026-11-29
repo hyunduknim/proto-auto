@@ -2,7 +2,7 @@
 # R1049 (owner 11/29 16:30 "경기력분석에 전경기를 클로드가 경기력 데이터분석을 철저하게 디테일하게 다시 만들어줘")
 # usage: perf.sh <perf.json>
 # Merges Claude's written 경기력 분석 into picks.json "perf" on the claude-picks branch. perf.json =
-# {"<gmTs>|<home>|<away>": {"d":"YYYY-MM-DD","rows":[["📈 최근 흐름","..."],["🏟 홈·원정","..."],...],"sum":"결론 한 줄","edge":"홈|원정|비슷","fit":"맞는 픽 한 줄"}}
+# {"<gmTs>|<home>|<away>": {"d":"YYYY-MM-DD","rows":[["📈 최근 흐름","한 줄"],...5-7],"sum":"자세한 결론 (여러 문장, 줄바꿈 \n 가능)","how":[["일반승","..."],["핸디","..."],["언오버","..."]],"edge":"홈|원정|비슷","fit":"최종 추천 한 줄"}}
 # home/away exactly as the slate shows them. Entries older than yesterday are dropped.
 set -euo pipefail
 P=$(readlink -f "$1"); H=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d)

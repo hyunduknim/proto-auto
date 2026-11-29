@@ -233,3 +233,10 @@ Every Betman game gets a Claude-written 경기력 분석 that replaces the autom
 - Rows to cover when the data exists (skip a row only when there is truly nothing): 📈 최근 흐름 (last 5–6 results with scores, goals/points for-against), 🏟 홈·원정 (split records), 📊 시즌 지표 (soccer: xG for/against, shots, possession; basketball: ORtg/DRtg/pace/net; volleyball: set record, attack/receive; baseball: starter ERA/WHIP, bullpen), 🚑 결장·선발 (named players and their role; confirmed lineups when out), 🗓 일정·체력 (rest days, back-to-back, travel, midweek cups), 🤝 상대 전적 (last meetings with scores), 🎯 동기 (table position, title/relegation/playoff race, derby, rotation risk), ⚔️ 매치업 (style vs style, the key matchup), ⏱ 흐름 (first-half/second-half pattern, late goals/points), 💹 배당 (Pinnacle chance and how Betman compares — one line, never the main reason).
 - Korean, plain everyday words, specific numbers and names; no "피나클이…" as a reason. No pick ⭐/grade — this is analysis; the `fit` line says what the data supports.
 - Publish with `tools/claude-picks/perf.sh perf.json` (merges; entries older than yesterday dropped).
+
+### R1049b (owner 11/29 21:22 "경기력에 모든종목에 다 해주고 데이터분석 추가 글을 조금간단하게 하되 결론은 아주 자세하게")
+- Every sport Betman lists (축구·농구·배구·야구·하키·미식축구…).
+- `rows`: 5–7 rows, each ONE short line (about 60 Korean characters max) — the key number or name only.
+- `sum`: a DETAILED conclusion, 5–8 sentences (use \n between paragraphs): who is better and by how much, the 3 deciding factors with numbers/names, how the game is likely to go (expected score or margin, tempo, when goals/points come), the main risk that would break the call, and how confident you are.
+- `how`: 3 items `[["일반승","…"],["핸디","…"],["언오버","…"]]` — one stance line per market with the Betman line (e.g. "베트맨 -1.5 패 쪽, 원정이 한 골 차로 버틸 확률 높음").
+- `fit`: the final one-line recommendation (or "패스 — 이유").
