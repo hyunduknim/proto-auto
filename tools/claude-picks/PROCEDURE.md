@@ -225,3 +225,11 @@ by sport (농구/배구/축구) and type (일반승 · 핸디 · 언더 · 오�
 5%p BELOW the average 확률 Claude claimed, require 5%p more own/combined chance for that type in this run (and say so in one line of the
 post's cautions, e.g. "농구 언더는 최근 25% 적중이라 기준 +5%p"). The site shows the same table under 🔥 배당 급변 · 경기 전 점검.
 Also look at `pub.r1000.steam` (🔥 Pinnacle moved, Betman did not): such a side is a strong candidate — mention "🔥 피나클 급변" in its why.
+
+## 🤖 클로드 경기력 분석 (R1049, owner 11/29 16:30 "경기력분석에 전경기를 클로드가 경기력 데이터분석을 철저하게 디테일하게 다시 만들어줘")
+Every Betman game gets a Claude-written 경기력 분석 that replaces the automatic one on the site card (📝 경기력 분석 → 🤖 클로드 경기력 분석).
+- Key: `"<gmTs>|<home>|<away>"` with home/away exactly as the slate shows them (one entry per game, not per market).
+- Fields: `d` (game date), `rows` (6–10 rows `[label, text]`), `sum` (one-line verdict), `edge` (홈 / 원정 / 비슷), `fit` (which market fits the data, one line — 일반승 / 핸디 / 언오버 with the line, or "패스").
+- Rows to cover when the data exists (skip a row only when there is truly nothing): 📈 최근 흐름 (last 5–6 results with scores, goals/points for-against), 🏟 홈·원정 (split records), 📊 시즌 지표 (soccer: xG for/against, shots, possession; basketball: ORtg/DRtg/pace/net; volleyball: set record, attack/receive; baseball: starter ERA/WHIP, bullpen), 🚑 결장·선발 (named players and their role; confirmed lineups when out), 🗓 일정·체력 (rest days, back-to-back, travel, midweek cups), 🤝 상대 전적 (last meetings with scores), 🎯 동기 (table position, title/relegation/playoff race, derby, rotation risk), ⚔️ 매치업 (style vs style, the key matchup), ⏱ 흐름 (first-half/second-half pattern, late goals/points), 💹 배당 (Pinnacle chance and how Betman compares — one line, never the main reason).
+- Korean, plain everyday words, specific numbers and names; no "피나클이…" as a reason. No pick ⭐/grade — this is analysis; the `fit` line says what the data supports.
+- Publish with `tools/claude-picks/perf.sh perf.json` (merges; entries older than yesterday dropped).
