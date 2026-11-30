@@ -12640,7 +12640,7 @@ h+='</article>';}
 el.innerHTML=h;}
 /* R953 (owner 11/21 00:37 "경기분석에 왜 경기력분석 글이 없지? 자세히 만들어줘"): a written 경기력 분석 on every card — form, home/away, rest, absences, attack/defence, conclusion — built from the team data already on the card */
 function r1049Html(m){try{const P=(state&&state.r1049)||{};const k=String(m.gmTs)+'|'+m.home+'|'+m.away;const v=P[k];if(!v)return '';return '<div class="r953 r1049"><div class="r953H">🤖 클로드 경기력 분석</div>'+v.rows.map(x=>'<div class="r953R"><em>'+e(x[0])+'</em><p>'+e(x[1])+'</p></div>').join('')+(v.sum?'<div class="r1049C"><div class="r1049T">✅ 클로드 결론</div><p>'+e(v.sum).split(String.fromCharCode(10)).join('<br>')+'</p>'+((v.how||[]).length?'<div class="r1049M">'+v.how.map(x=>'<div><em>'+e(x[0])+'</em><span>'+e(x[1])+'</span></div>').join('')+'</div>':'')+(v.fit?'<div class="r1049F">🎯 '+e(v.fit)+'</div>':'')+'</div>':'')+'</div>';}catch(_){return '';}}
-function r953Story(m,cx,P){/* R1051 (owner 11/30 17:29 "경기력에 왜 데이터분석이 빠졌는지? 데이터분석 추가"): Claude's conclusion AND the data analysis are both shown */return r1049Html(m)+r953Story0(m,cx,P);}
+function r953Story(m,cx,P){/* R1051 (owner 11/30 17:29 "경기력에 왜 데이터분석이 빠졌는지? 데이터분석 추가"): Claude's conclusion AND the data analysis are both shown *//* R1051b (owner 12/1 01:04 "데이터분석은 빼자 경기력분석이랑 비슷하네"): only one — Claude's when it exists, otherwise the automatic one */return r1049Html(m)||r953Story0(m,cx,P);}
 function r953Story0(m,cx,P){try{
 const H=r560N(m.home),A=r560N(m.away),soc=m.sport==='축구',bb=m.sport==='농구',vb=m.sport==='배구',u=soc?'골':bb?'점':'세트';
 const td=m.teamData||{},mh=((td.home&&td.home.matches)||[]).slice(),ma=((td.away&&td.away.matches)||[]).slice();
@@ -12672,7 +12672,7 @@ let c='';const sc=cx&&cx.score;if(sc){const s=Number(sc[0]);if(s>=62)c=e(H)+' �
 const pin=m.r758Pin&&m.r758Pin.ml;if(pin&&pin['승']&&pin['패']){const iv=[1/pin['승'],pin['무']?1/pin['무']:0,1/pin['패']],sm=iv[0]+iv[1]+iv[2],ph=iv[0]/sm,pa=iv[2]/sm;const fav=ph>pa?H:A,fp=Math.round(Math.max(ph,pa)*100);const same=(s>=54&&ph>pa)||(s<=46&&pa>ph);const opp=(s>=54&&pa>ph)||(s<=46&&ph>pa);c+=' · 해외 배당은 '+e(fav)+' '+fp+'%'+(same?' → 같은 방향':opp?' → 반대 방향이라 조심':'');}}
 if(c)out.push(['✅ 결론',c]);
 if(!out.length)return '';
-return '<div class="r953"><div class="r953H">📊 경기력 데이터 분석</div>'+out.map(x=>'<div class="r953R"><em>'+x[0]+'</em><p>'+x[1]+'</p></div>').join('')+'</div>';
+return '<div class="r953"><div class="r953H">📝 경기력 분석</div>'+out.map(x=>'<div class="r953R"><em>'+x[0]+'</em><p>'+x[1]+'</p></div>').join('')+'</div>';
 }catch(_){return '';}}
 /* R976 (owner 11/23 10:06 "다 해줘" — 💰 내 배팅 장부): picks and combos the owner actually bought are kept on this phone
    (browser storage) with the amount; results come from the site's own grading, so profit is counted automatically —
