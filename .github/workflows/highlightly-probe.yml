@@ -6,6 +6,10 @@ on:
         description: "comma list e.g. football,volleyball,hockey (empty = none)"
         required: false
         default: "football,volleyball,hockey"
+      team:
+        description: "team names (comma) → match look-up instead of the probe"
+        required: false
+        default: ""
       extra:
         description: "1 = also list Korean/Japanese football leagues"
         required: false
@@ -23,4 +27,5 @@ jobs:
           K: ${{ secrets.HIGHLIGHTLY_KEY }}
           SPORTS: ${{ github.event.inputs.sports }}
           EXTRA: ${{ github.event.inputs.extra }}
-        run: python3 tools/highlightly/probe.py
+          TEAM: ${{ github.event.inputs.team }}
+        run: if [ -n "$TEAM" ]; then python3 tools/highlightly/match.py; else python3 tools/highlightly/probe.py; fi
