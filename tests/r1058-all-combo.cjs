@@ -25,3 +25,7 @@ assert.equal(a2.label,'전종목 아침');
 // evening slot
 c.NOW=Date.parse('2026-12-02T18:25:00+09:00');run('r732Step(ST,NOW)');assert.ok(c.ST.r732Combos.list.some(k=>k.slot==='2026-12-02|all18'),'저녁 6시 전종목');
 console.log('r1058 ok');
+// R1060: an NBA slot of two 일반승 favourites still makes its 2폴더 (the 일반승 cap is soccer only)
+{const mk2=[];let n2=1;for(let i=0;i<2;i++){const g={gmTs:'260143',sport:'농구',league:'NBA',date:'2026-12-02',time:'1'+(2+i)+':00',home:'N'+i,away:'M'+i};mk2.push({...g,no:n2++,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.42},{label:'패',odds:2.6}],r507Overseas:{probs:{승:.64,패:.36}},marked:true,representativeSelected:true,finalPick:'승',r771:{p:.63}});}
+c.ST3={r732Combos:{list:[],tally:{hit:0,miss:0,void:0},slots:{},r995:1,r995b:1,r995Slots:[],r746:true},gmTs:'260143',markets:mk2,r662Posts:[]};c.NOW=Date.parse('2026-12-02T11:50:00+09:00');run('r732Step(ST3,NOW)');
+const nb=c.ST3.r732Combos.list.find(k=>k.type==='nba');assert.ok(nb&&nb.legs.every(l=>l.marketFamily==='MONEYLINE'),'NBA 일반승 2개 조합');console.log('r1060 ok');}
