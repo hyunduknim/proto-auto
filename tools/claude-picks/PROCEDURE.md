@@ -240,3 +240,9 @@ Every Betman game gets a Claude-written 경기력 분석 that replaces the autom
 - `sum`: a DETAILED conclusion, 5–8 sentences (use \n between paragraphs): who is better and by how much, the 3 deciding factors with numbers/names, how the game is likely to go (expected score or margin, tempo, when goals/points come), the main risk that would break the call, and how confident you are.
 - `how`: 3 items `[["일반승","…"],["핸디","…"],["언오버","…"]]` — one stance line per market with the Betman line (e.g. "베트맨 -1.5 패 쪽, 원정이 한 골 차로 버틸 확률 높음").
 - `fit`: the final one-line recommendation (or "패스 — 이유").
+
+## R1056 검증 (12/2, owner "깃허브 인기소스 … 진행")
+football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games with Pinnacle closing odds:
+- Margin removal: power method stays best (log-loss 1X2 .98530 vs Shin .98540 vs proportional .98581; Bet365 .99030 / .99048 / .99123; a Betman-like 15.7% margin .99026 / .99052 / .99239). Keep the power method (R1011); never the plain proportional one.
+- Pinnacle closing chance → real hit rate: 일반승 favourite ≥58% 71.0% · ≥60% 73.3% · ≥65% 77.2% · ≥70% 80.8%; 오버 2.5 ≥58% 65.8% · ≥60% 67.7% · ≥65% 72.0%; 언더 2.5 ≥60% 63.2% · ≥65% 66.9% · ≥70% 68.1% (an 언더 rarely hits 70% however strong — prefer 일반승/오버 when close); 2-way half-goal handicaps ≈52% (coin flip).
+- Draws: Pinnacle 27.1% vs actual 26.4%.
