@@ -2,8 +2,9 @@
 // (football-data.co.uk results + Pinnacle closing odds, published for free download) and fits the Dixon-Coles
 // low-score correction (rho) used by fill_ana.cjs. Prints a JSON report; writes nothing.
 // usage: node soccer_backtest.cjs
-const LEAGUES = ['E0', 'E1', 'SP1', 'I1', 'D1', 'F1', 'N1', 'P1'];
-const SEASONS = ['2324', '2425', '2526'];
+// R1056 (owner 12/2 "진행"): more leagues and seasons (same free football-data.co.uk files the MIT Club-Football-Match-Data set is built from)
+const LEAGUES = ['E0', 'E1', 'E2', 'SP1', 'SP2', 'I1', 'I2', 'D1', 'D2', 'F1', 'F2', 'N1', 'P1', 'B1', 'T1', 'G1', 'SC0'];
+const SEASONS = ['2122', '2223', '2324', '2425', '2526'];
 const fact = [1]; for (let i = 1; i < 15; i++) fact[i] = fact[i - 1] * i;
 const pois = (l, k) => Math.exp(-l) * Math.pow(l, k) / fact[k];
 function csv(t) { const L = t.replace(/\r/g, '').split('\n').filter(Boolean); const h = L[0].split(','); return L.slice(1).map(r => { const c = r.split(','); const o = {}; h.forEach((k, i) => o[k] = c[i]); return o; }); }
@@ -67,17 +68,20 @@ function fitLam(pH, pO) { // find (lh, la) whose plain-Poisson grid matches Pinn
     for (let i = 0; i < 60; i++) { const z = (lo + hi) / 2, s = P(z).reduce((a, b) => a + b, 0); if (s > 1) lo = z; else hi = z; } const p = P((lo + hi) / 2), S = p.reduce((a, b) => a + b, 0); return p.map(x => x / S); };
   const pow = o => { const q = o.map(x => 1 / x); let lo = 1, hi = 4; for (let i = 0; i < 60; i++) { const k = (lo + hi) / 2, s = q.reduce((a, x) => a + Math.pow(x, k), 0); if (s > 1) lo = k; else hi = k; } const k = (lo + hi) / 2, p = q.map(x => Math.pow(x, k)), S = p.reduce((a, b) => a + b, 0); return p.map(x => x / S); };
   const prop = o => { const q = o.map(x => 1 / x), S = q.reduce((a, b) => a + b, 0); return q.map(x => x / S); };
-  const LL = { ml: { prop: 0, pow: 0, shin: 0, n: 0 }, ou: { prop: 0, pow: 0, shin: 0, n: 0 }, fav: { prop: [0, 0], pow: [0, 0], shin: [0, 0], hit: 0, n: 0 } };
+  const LL = { ml: { prop: 0, pow: 0, shin: 0, n: 0 }, ou: { prop: 0, pow: 0, shin: 0, n: 0 }, fav: { prop: [0, 0], pow: [0, 0], shin: [0, 0], hit: 0, n: 0 }, b365: { prop: 0, pow: 0, shin: 0, n: 0, mg: 0 }, wide: { prop: 0, pow: 0, shin: 0, n: 0, mg: 0 } };
   for (const x of rows) {
     const H = +x.PSCH || +x.PSH, D = +x.PSCD || +x.PSD, A = +x.PSCA || +x.PSA, O = +x['PC>2.5'] || +x['P>2.5'], U = +x['PC<2.5'] || +x['P<2.5'];
     const hg = +x.FTHG, ag = +x.FTAG; if (!Number.isFinite(hg)) continue;
     if (H > 1 && D > 1 && A > 1) { const r = hg > ag ? 0 : hg === ag ? 1 : 2; for (const [k, f] of [['prop', prop], ['pow', pow], ['shin', shin]]) LL.ml[k] -= Math.log(Math.max(1e-6, f([H, D, A])[r])); LL.ml.n++;
       const lng = Math.max(H, A) >= 4 ? (H > A ? 0 : 2) : -1; if (lng >= 0) { for (const [k, f] of [['prop', prop], ['pow', pow], ['shin', shin]]) LL.fav[k][0] += f([H, D, A])[lng]; LL.fav.hit += r === lng ? 1 : 0; LL.fav.n++; } }
+    { const bH = +x.B365H, bD = +x.B365D, bA = +x.B365A; if (bH > 1 && bD > 1 && bA > 1) { const r = hg > ag ? 0 : hg === ag ? 1 : 2; const o = [bH, bD, bA]; LL.b365.mg += o.reduce((a, b) => a + 1 / b, 0) - 1; for (const [k, f] of [['prop', prop], ['pow', pow], ['shin', shin]]) LL.b365[k] -= Math.log(Math.max(1e-6, f(o)[r])); LL.b365.n++;
+      /* a Betman-like wide margin (~12%): every price cut by the same factor, as Betman does */ const w = o.map(v => 1 + (v - 1) * 0.86); LL.wide.mg += w.reduce((a, b) => a + 1 / b, 0) - 1; for (const [k, f] of [['prop', prop], ['pow', pow], ['shin', shin]]) LL.wide[k] -= Math.log(Math.max(1e-6, f(w)[r])); LL.wide.n++; } }
     if (O > 1 && U > 1) { const r = hg + ag > 2.5 ? 0 : 1; for (const [k, f] of [['prop', prop], ['pow', pow], ['shin', shin]]) LL.ou[k] -= Math.log(Math.max(1e-6, f([O, U])[r])); LL.ou.n++; }
   }
   const devig = { ml: {}, ou: {}, longshot: {} };
   for (const k of ['prop', 'pow', 'shin']) { devig.ml[k] = +(LL.ml[k] / LL.ml.n).toFixed(5); devig.ou[k] = +(LL.ou[k] / LL.ou.n).toFixed(5); devig.longshot[k] = +(LL.fav[k][0] / LL.fav.n * 100).toFixed(2); }
   devig.longshot.actual = +(LL.fav.hit / LL.fav.n * 100).toFixed(2); devig.n = { ml: LL.ml.n, ou: LL.ou.n, longshot: LL.fav.n };
+  for (const w of ['b365', 'wide']) { devig[w] = { n: LL[w].n, margin: +(LL[w].mg / LL[w].n * 100).toFixed(1) }; for (const k of ['prop', 'pow', 'shin']) devig[w][k] = +(LL[w][k] / LL[w].n).toFixed(5); }
   const out = { devig, matches: M.length, rho: bestRho, llTab, draw: { poisson: +(dP / n).toFixed(3), dixonColes: +(dDC / n).toFixed(3), pinnacle: +(dPin / n).toFixed(3), actual: +(dAct / n).toFixed(3) }, hit: {} };
   for (const [k, v] of Object.entries(tab)) out.hit[k] = { n: v[1], rate: +(v[0] / v[1] * 100).toFixed(1) };
   console.log('REPORT ' + JSON.stringify(out));
