@@ -1,0 +1,15 @@
+name: highlightly-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check what Highlightly's free plan returns for our leagues
+        env:
+          K: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: python3 tools/highlightly/probe.py
