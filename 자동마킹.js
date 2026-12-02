@@ -6307,7 +6307,7 @@ for(const row of Object.values(state.r554ManualLog||{}))for(const side of ["auto
 if(n){state.r570Audit={at,fixed:n+(state.r570Audit?.fixed||0)};state.updatedAt=at;MEM.publicCacheKey=null;MEM.publicCache=null;}return n;}
 /* R561: owner says proto #8959 (round 260123) does not exist on Betman — drop it everywhere, every pass. */
 const R561_REMOVED=[["260123",8959],["260124",9425],["260124",9427],["260124",9428]]; /* R608: owner asked to drop the 서울SK vs 안양정관장 game (9425·9427·9428, no pick after R598B) from 배당 정밀분석 */
-/* R1059 (owner 12/2 11:18 "농구월드컵은 인제 모두 다 삭제"): FIBA World Cup qualifiers (남농월예·여농월예) are taken off the site — no marking, no combos, not in any record or list. The data itself is kept (hidden, not deleted). */const R1059_WC=/^(남농월예|여농월예)$/;function r1059Wc(m){return !!m&&R1059_WC.test(String(m.league||m.lg||''));}
+/* R1059 (owner 12/2 11:18 "농구월드컵은 인제 모두 다 삭제"): FIBA World Cup qualifiers (남농월예·여농월예) are taken off the site — no marking, no combos, not in any record or list. The data itself is kept (hidden, not deleted). (redeploy) */const R1059_WC=/^(남농월예|여농월예)$/;function r1059Wc(m){return !!m&&R1059_WC.test(String(m.league||m.lg||''));}
 function r561Gone(m){return !!m&&R561_REMOVED.some(([g,n])=>String(m.gmTs||"")===g&&Number(m.no)===n);}
 /* R620: owner asked to delete five pick-less UCL game cards of 10-22 04:00 (whole games, every market). */
 const R620_GAMES=[["260125",9677],["260125",9685],["260125",9693],["260125",9702],["260125",9726],["260126",567],["260126",753]]; /* R723: owner ("그냥 빼는게 나을 듯"): postponed 10/25 삼성–KIA and 10/26 PSG–리옹 removed instead of waiting */
