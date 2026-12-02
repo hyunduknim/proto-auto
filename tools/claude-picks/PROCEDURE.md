@@ -246,3 +246,9 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
 - Margin removal: power method stays best (log-loss 1X2 .98530 vs Shin .98540 vs proportional .98581; Bet365 .99030 / .99048 / .99123; a Betman-like 15.7% margin .99026 / .99052 / .99239). Keep the power method (R1011); never the plain proportional one.
 - Pinnacle closing chance → real hit rate: 일반승 favourite ≥58% 71.0% · ≥60% 73.3% · ≥65% 77.2% · ≥70% 80.8%; 오버 2.5 ≥58% 65.8% · ≥60% 67.7% · ≥65% 72.0%; 언더 2.5 ≥60% 63.2% · ≥65% 66.9% · ≥70% 68.1% (an 언더 rarely hits 70% however strong — prefer 일반승/오버 when close); 2-way half-goal handicaps ≈52% (coin flip).
 - Draws: Pinnacle 27.1% vs actual 26.4%.
+
+## R1057 농구 메인 픽 (owner 12/2 10:38 "농구 종목 확률60이상으로 만드는게 목표임 · 진행")
+- Record so far: site basketball 일반승 61% (NBA 105 picks), 핸디 44%, 언오버 56%; Claude 일반승 64%, 핸디 47%, 언오버 51%.
+- Every basketball post (NBA "a-morning", 국내·월드컵 "q-nba") gives each game exactly ONE 메인 픽 = that game's highest combined chance (a 핸디 counts 5 points lower in this comparison only). Groups: "⭐ 추천" (메인 픽 that clear the ⭐ bar), "🎯 경기별 메인" (the other 메인 픽), "참고 (반반)" (the rest). The site stores the group kind (⭐ 1, 참고 2, 메인 3) and the 🏀 농구 tab headlines the 메인 픽 record (⭐ + 🎯), goal 60%+.
+- NBA runs also read the official NBA injury report PDF once (ak-static.cms.nba.com/referee/injury/Injury-Report_YYYY-MM-DD_HH_MMPM.pdf, US Eastern time, newest one); it wins over ESPN when they differ.
+- Site auto-marking (자동마킹.js R1057): basketball never swaps a 일반승 for a 핸디/언오버, a 핸디 counts 6%p lower against the same game's 일반승, and the day balance never pushes 일반승 out.
