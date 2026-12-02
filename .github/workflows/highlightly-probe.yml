@@ -1,6 +1,15 @@
 name: highlightly-probe
 on:
   workflow_dispatch:
+    inputs:
+      sports:
+        description: "comma list e.g. football,volleyball,hockey (empty = none)"
+        required: false
+        default: "football,volleyball,hockey"
+      extra:
+        description: "1 = also list Korean/Japanese football leagues"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -12,4 +21,6 @@ jobs:
       - name: Check what Highlightly's free plan returns for our leagues
         env:
           K: ${{ secrets.HIGHLIGHTLY_KEY }}
+          SPORTS: ${{ github.event.inputs.sports }}
+          EXTRA: ${{ github.event.inputs.extra }}
         run: python3 tools/highlightly/probe.py

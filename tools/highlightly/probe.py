@@ -93,4 +93,9 @@ print('\n== 4. football bookmakers list')
 base, p = sp('football', '/bookmakers')
 st, j = get(base, p, {'limit': 100})
 print(' ', st, sorted(str(b.get('name')) for b in items(j))[:80] if st == 200 else str(j)[:200])
+if os.environ.get('EXTRA'):
+    print('\n== 5. Korean / Japanese football leagues')
+    for cc in ('KR', 'JP'):
+        st, j = get(S, '/football/leagues', {'countryCode': cc, 'limit': 100})
+        print(' ', cc, st, [str((x.get('name') if isinstance(x, dict) else x)) for x in items(j)][:30] if st == 200 else str(j)[:200])
 print('\ncalls used', calls)
