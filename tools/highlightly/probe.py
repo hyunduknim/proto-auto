@@ -28,16 +28,17 @@ def items(j):
             if isinstance(j.get(k), list): return j[k]
     return j if isinstance(j, list) else []
 def lg(m):
+    if not isinstance(m, dict): return str(m)[:40]
     L = m.get('league') or {}
-    c = m.get('country') or L.get('country') or {}
+    c = m.get('country') or (L.get('country') if isinstance(L, dict) else None) or {}
     return (c.get('name') if isinstance(c, dict) else str(c or '')) + ' / ' + str(L.get('name') if isinstance(L, dict) else L)
 kst = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
-days = [kst.strftime('%Y-%m-%d'), (kst + datetime.timedelta(days=1)).strftime('%Y-%m-%d')]
+days = [kst.strftime('%Y-%m-%d')]
 S = 'https://sports.highlightly.net'
 F = 'https://soccer.highlightly.net'
 print('\n== 1. which host works')
 st1, j1 = get(S, '/football/matches', {'date': days[0], 'timezone': 'Asia/Seoul', 'limit': 100})
-st2, j2 = get(F, '/matches', {'date': days[0], 'timezone': 'Asia/Seoul', 'limit': 100})
+st2, j2 = (0, 'skipped')
 print('sports host', st1, (str(j1)[:200] if st1 != 200 else 'ok'))
 print('soccer host', st2, (str(j2)[:200] if st2 != 200 else 'ok'))
 for j in (j1, j2):
@@ -49,12 +50,12 @@ def sp(sport, path):  # host + path for a sport
     return (S, '/' + sport + path) if SB else (F if sport == 'football' else S, path if sport == 'football' else '/' + sport + path)
 WANT = ['Korea', 'Japan', 'England', 'Spain', 'Italy', 'Germany', 'France', 'Netherlands', 'Portugal', 'Europe', 'Asia', 'World', 'USA', 'Australia', 'Saudi']
 first_match = None
-for sport in ['football', 'basketball', 'nba', 'volleyball', 'hockey', 'nhl']:
+for sport in [x for x in os.environ.get('SPORTS', 'football,volleyball,hockey').split(',') if x]:
     print('\n== 2.', sport, 'matches', days)
     C = collections.Counter(); n = 0; st = None
     for d in days:
         off = 0
-        for page in range(3 if sport == 'football' else 1):
+        for page in range(1):
             base, path = sp(sport, '/matches')
             st, j = get(base, path, {'date': d, 'timezone': 'Asia/Seoul', 'limit': 100, 'offset': off})
             if st != 200: print('  status', st, str(j)[:200]); break
