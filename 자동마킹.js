@@ -12615,7 +12615,7 @@ rows.map(r=>{const w=r[4]===0?0:(r[2]-r[3])*r[4];return '<tr><td class="'+(w>0?'
 /* R897 (owner 11/14 "배당정밀분석 과 경기력을 합쳐서 간단하고 보기좋게 고퀄리티있고 정갈하게 만들어줘"): one 🔎 경기분석 menu.
    Each upcoming game is one clean card: teams with season record and last 5, the pick (or 패스) with its % and odds,
    the 경기력 balance bar and the key comparisons; the rest folds under 자세히, and the old full analysis is one tap away. */
-let r897Sport='all',r897Only='pick',r897Q='',r897Lim=30,r897Sig='',r897Open={};
+/* R1067 (owner 12/3 22:20 "내일 NBA 3경기인데 경기력은 한경기 밖에 없네? 다 분석해줘"): 🔎 경기분석 opens on 전체 경기 — games the site passes still have Claude's analysis */let r897Sport='all',r897Only='all',r897Q='',r897Lim=30,r897Sig='',r897Open={};
 function r897Set(k,v){if(k==='sport')r897Sport=v;if(k==='only')r897Only=v;if(k==='more')r897Lim+=30;if(k!=='more')r897Lim=30;r897Sig='';r897Render(state);}
 function r897Exp(k){expSelectedKey=k;expQuery='';try{const s=$('expSearch');if(s)s.value='';}catch(_){}expLastFingerprint='';setView('experiment');setTimeout(()=>{try{const b=document.querySelector('button.expHead[data-expkey="'+CSS.escape(k)+'"]');if(b)b.scrollIntoView({block:'start'});}catch(_){}},80);}
 function r897Pick(m){const e=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
