@@ -3,7 +3,7 @@
 # Called by the apifootball loop every 15 min; it calls the API at most every 30 min per sport (≈50 calls a day per sport,
 # under the 100 a day free limit), and once an hour from 00:00 to 03:00 KST it also re-reads yesterday for late finishes.
 # usage: python3 aps_kr.py <cache.json> <out.json>     env AF_KEY
-import json, os, sys, time, urllib.request, datetime
+import json, os, sys, time, urllib.request, urllib.parse, datetime
 
 KEY = (os.environ.get('AF_KEY') or '').strip().strip('"').strip("'")
 cache_p, out_p = sys.argv[1], sys.argv[2]
@@ -80,6 +80,53 @@ if KEY:
                 except Exception as e:
                     print(sp, 'fail', str(e)[:120])
                 C['last'][sp + ':y:' + yday] = now
+# R1065 (owner 12/3 16:15 "진행" — Highlightly paid plan): KBL, WKBL and V-League (men/women) results from Highlightly too,
+# every loop (15 min) for today, and for yesterday until 03:00 KST. Same record shape, src 'hl'; the site prefers these.
+HL = (os.environ.get('HL_KEY') or '').strip().strip('"').strip("'")
+def hl_call(sp, day):
+    path = {'bb': 'basketball', 'vb': 'volleyball'}[sp]
+    q = urllib.parse.urlencode({'date': day, 'timezone': 'Asia/Seoul', 'limit': 100, 'countryName': 'South Korea'})
+    req = urllib.request.Request('https://sports.highlightly.net/' + path + '/matches?' + q, headers={'x-rapidapi-key': HL, 'Accept': 'application/json', 'User-Agent': 'proto-auto/1'})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        d = json.load(r)
+    n = 0
+    for g in (d.get('data') if isinstance(d, dict) else d) or []:
+        lg = str((g.get('league') or {}).get('name') or '')
+        st = g.get('state') or {}
+        sc = st.get('score') or {}
+        desc = str(st.get('description') or '')
+        hs = as_ = None
+        cur = sc.get('current')
+        if isinstance(cur, str) and '-' in cur:
+            try:
+                hs, as_ = [int(x.strip()) for x in cur.split('-', 1)]
+            except Exception:
+                hs = as_ = None
+        per = None
+        if sp == 'vb':
+            per = []
+            for k in ('firstSet', 'secondSet', 'thirdSet', 'fourthSet', 'fifthSet'):
+                v = sc.get(k)
+                if isinstance(v, str) and '-' in v:
+                    try:
+                        per.append([int(x.strip()) for x in v.split('-', 1)])
+                    except Exception:
+                        pass
+        low = desc.lower()
+        code = 'FT' if low == 'finished' else ('AOT' if 'finished' in low and ('over' in low or 'ot' in low or 'extra' in low) else ('FT' if 'finished' in low else desc or 'NS'))
+        C['games']['hl' + sp + ':' + str(g.get('id'))] = {
+            'sp': sp, 'src': 'hl', 'id': g.get('id'), 'lg': lg, 'co': (g.get('country') or {}).get('name'),
+            't': g.get('date'), 'h': (g.get('homeTeam') or {}).get('name'), 'a': (g.get('awayTeam') or {}).get('name'),
+            'st': code, 'hs': hs, 'as': as_, 'per': per, 'u': int(now)}
+        n += 1
+    return n
+if HL:
+    for sp in ('bb', 'vb'):
+        for day in ([today, yday] if kst.hour < 3 else [today]):
+            try:
+                print('hl', sp, day, hl_call(sp, day))
+            except Exception as e:
+                print('hl', sp, 'fail', str(e)[:120])
 # keep four days
 cut = now - 4 * 86400
 C['games'] = {k: v for k, v in C['games'].items() if v.get('u', 0) >= cut}

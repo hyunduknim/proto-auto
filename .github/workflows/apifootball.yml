@@ -23,6 +23,7 @@ jobs:
       - name: Build and publish every 15 min (fixtures + injuries for 2 days, lineups 75 min before kick-off)
         env:
           AF_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          HL_KEY: ${{ secrets.HIGHLIGHTLY_KEY }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
