@@ -12539,7 +12539,7 @@ x.rules.map(r=>{const d=r.hit+r.miss;return '<tr><td>'+e(r.rule)+'</td><td>'+e(r
 function r650Render(st){const el=document.getElementById('r650Box');if(!el)return;const x=st&&st.r650Causes;if(!x||(!x.rec.n&&!x.all.n)){el.innerHTML='';return}
 const tb=t=>t.list.length?'<table class="r614T"><tr><th>원인</th><th>낙첨</th><th>비율</th></tr>'+t.list.map(r=>'<tr><td>'+e(r.cause)+'</td><td>'+e(r.n)+'</td><td>'+e(Math.round(r.pct))+'%</td></tr>').join('')+'</table>':'<div class="pastEmpty">아직 없음</div>';
 r559SetHtml(el,'<details class="r614D"><summary>🔍 낙첨 원인 <small>'+e(x.from)+'부터 · 추천↑ 낙첨 '+e(x.rec.n)+'경기 · 전체 낙첨 '+e(x.all.n)+'경기 · 한 경기에 원인 여러 개 가능</small></summary><div class="r650G"><div><b>추천·가장추천</b>'+tb(x.rec)+'</div><div><b>전체 (일반 포함)</b>'+tb(x.all)+'</div></div></details>')}
-let r655Sub='perf',r655Day='all',r655Sport='all',r655Only='all',r655Lim=40;function r704Of(st,g){const G=st&&st.r704&&st.r704.games;return G?G[String(g.gmTs)+'|'+g.home+'|'+g.away]||null:null}function r655Set(k,v){if(k==='sub')r655Sub=v;if(k==='day')r655Day=v;if(k==='sport')r655Sport=v;if(k==='only')r655Only=v;if(k==='more'){r655Lim+=40;r737Lim+=10;}else{r655Lim=40;r737Lim=10;}r737Sig='';if(activeView==='perf2')r737Render(state);else r655Render(state)}
+let r655Sub='perf',r655Day='all',r655Sport='all',r655Only='all',r655Lim=9999;function r704Of(st,g){const G=st&&st.r704&&st.r704.games;return G?G[String(g.gmTs)+'|'+g.home+'|'+g.away]||null:null}function r655Set(k,v){if(k==='sub')r655Sub=v;if(k==='day')r655Day=v;if(k==='sport')r655Sport=v;if(k==='only')r655Only=v;if(k==='more'){r655Lim+=40;r737Lim+=10;}else{r655Lim=9999;r737Lim=9999;}r737Sig='';if(activeView==='perf2')r737Render(state);else r655Render(state)}
 function r655Btn(k,v,cur,label){return '<button type="button" class="'+(cur===v?'on':'')+'" onclick="r655Set(&quot;'+k+'&quot;,&quot;'+v+'&quot;)">'+label+'</button>'}
 function r704Lbl(g,fam,line,l){const H=r560N(g.home),A=r560N(g.away),sg=x=>(x>0?'+':'')+x;if(fam==='MONEYLINE')return l==='승'?H+' 승':l==='패'?A+' 승':'무승부';if(fam==='HANDICAP')return l==='승'?H+' '+sg(line):l==='패'?A+' '+sg(-line):'핸디 무 ('+H+' '+sg(line)+')';return l+' '+line}
 function r704Fam(f){return f==='MONEYLINE'?'일반승':f==='HANDICAP'?'핸디':'언오버'}
@@ -12615,8 +12615,8 @@ rows.map(r=>{const w=r[4]===0?0:(r[2]-r[3])*r[4];return '<tr><td class="'+(w>0?'
 /* R897 (owner 11/14 "배당정밀분석 과 경기력을 합쳐서 간단하고 보기좋게 고퀄리티있고 정갈하게 만들어줘"): one 🔎 경기분석 menu.
    Each upcoming game is one clean card: teams with season record and last 5, the pick (or 패스) with its % and odds,
    the 경기력 balance bar and the key comparisons; the rest folds under 자세히, and the old full analysis is one tap away. */
-/* R1067 (owner 12/3 22:20 "내일 NBA 3경기인데 경기력은 한경기 밖에 없네? 다 분석해줘"): 🔎 경기분석 opens on 전체 경기 — games the site passes still have Claude's analysis */let r897Sport='all',r897Only='all',r897Q='',r897Lim=30,r897Sig='',r897Open={};
-function r897Set(k,v){if(k==='sport')r897Sport=v;if(k==='only')r897Only=v;if(k==='more')r897Lim+=30;if(k!=='more')r897Lim=30;r897Sig='';r897Render(state);}
+/* R1067 (owner 12/3 22:20 "내일 NBA 3경기인데 경기력은 한경기 밖에 없네? 다 분석해줘"): 🔎 경기분석 opens on 전체 경기 — games the site passes still have Claude's analysis */let r897Sport='all',r897Only='all',r897Q='',r897Lim=9999,r897Sig='',r897Open={};
+function r897Set(k,v){if(k==='sport')r897Sport=v;if(k==='only')r897Only=v;if(k==='more')r897Lim+=30;if(k!=='more')r897Lim=9999;r897Sig='';r897Render(state);}
 function r897Exp(k){expSelectedKey=k;expQuery='';try{const s=$('expSearch');if(s)s.value='';}catch(_){}expLastFingerprint='';setView('experiment');setTimeout(()=>{try{const b=document.querySelector('button.expHead[data-expkey="'+CSS.escape(k)+'"]');if(b)b.scrollIntoView({block:'start'});}catch(_){}},80);}
 function r897Pick(m){const e=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 try{if(r622Hidden(m))return {cls:'wait',tag:'대기',txt:r622At(m)+' 공개',sub:'라인업 분석 후 공개'};}catch(_){}
@@ -12750,7 +12750,7 @@ el.innerHTML=h;}
 function r983Games(){const out=[],seen=new Set();for(const m of orderCurrentRows((state&&state.markingGames)||[])){if(m.gameStarted||m.resultFinal)continue;const k=liveGameStartMs(m);if(isFinite(k)&&Date.now()>=k)continue;const id=m.gmTs+'|'+m.date+'|'+m.home+'|'+m.away;if(seen.has(id))continue;seen.add(id);out.push(m);}return out;}
 function r983Esc(v){return String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function r983Head(m){return '<div class="r983GH"><span>'+r983Esc(String(m.date||'').slice(5))+' '+r983Esc(String(m.time||'').slice(0,5))+' · '+r983Esc(m.league||m.sport||'')+'</span><b>'+r983Esc(m.home)+' <i>vs</i> '+r983Esc(m.away)+'</b></div>';}
-let r983Q='',r983Lim=30;
+let r983Q='',r983Lim=9999;
 /* R985 (owner 11/23 17:54 "피나클배당흐름이랑 국내배당흐름 같이 나오는걸로 · 정밀분석안 배당흐름 가져와서 배당흐름 메뉴안에"): per game 피나클 chart + 국내배당 흐름 */
 function r985Dom(m,fam){const rows=m.marketRows||[];const r=fam?(rows.find(x=>x.marketFamily===fam&&String(x.no)===String(m.no))||rows.find(x=>x.marketFamily===fam)):(rows.find(x=>String(x.no)===String(m.no)&&m.pick)||rows.find(x=>x.marketFamily==='MONEYLINE')||rows[0]);if(!r)return null;let d=null;try{d=r485FlowData(r,m);}catch(_){}if(!d)return null;
 const famL={MONEYLINE:'일반승',HANDICAP:'핸디캡',TOTAL:'언더오버'}[r.marketFamily]||'배당';const sel=String(m.pick&&String(r.no)===String(m.no)?m.pick:'');const c=d.choices.find(x=>x.label===sel)||null;
@@ -12767,7 +12767,7 @@ function r983FlowRender(){const el=$('r983Flow');if(!el)return;if(!state){el.inn
 for(const m of G){if(!(m.marketRows||[]).some(r=>r.marketFamily===F))continue;const c=r1028Pin(m,F);const d=r985Dom(m,F);if(!c&&!(d&&d.n))continue;n++;h+='<div class="r983G">'+r983Head(m)+(c||'<div class="r985None">🌍 피나클 · 이 종류는 아직 기록 없음</div>')+(d?d.html.replace('<details class="r985D"','<details class="r985D" open'):'')+'</div>';if(n>=40)break;}
 const tabs='<div class="r1028T">'+[['MONEYLINE','일반승'],['HANDICAP','핸디캡'],['TOTAL','언오버']].map(([k,v])=>'<button type="button" class="'+(k===F?'on':'')+'" onclick="r1028Set(\\''+k+'\\')">'+v+'</button>').join('')+'</div>';
 el.innerHTML='<div class="r617Hd"><b>📈 배당흐름</b><small>숫자 옆 화살표: <b style="color:#ff5d5d">↓ 빨강 = 배당 내려감</b> · <b style="color:#3fd07a">↑ 초록 = 배당 올라감</b> · ★ 우리 픽 배당이 내려가면 좋은 신호 (돈이 우리 쪽으로 몰림) · 맨 아래 줄이 지금 배당</small></div>'+tabs+(n?h:'<div class="pastEmpty">'+({MONEYLINE:'일반승',HANDICAP:'핸디캡',TOTAL:'언오버'}[F])+' 배당이 움직인 경기가 아직 없습니다 · 경기 시간이 가까워지면 하나씩 생깁니다</div>');}
-function r983PatSet(q,more){if(more)r983Lim+=30;else{r983Q=q;r983Lim=30;}r983PatRender(true);}
+function r983PatSet(q,more){if(more)r983Lim+=30;else{r983Q=q;r983Lim=9999;}r983PatRender(true);}
 function r983PatRender(keep){const el=$('r983Pat');if(!el)return;if(!state){el.innerHTML='<div class="pastEmpty">자료를 불러오는 중입니다</div>';return;}const q=r983Q.toLowerCase().trim();const G=r983Games().filter(m=>!q||[m.home,m.away,m.league,m.sport].join(' ').toLowerCase().includes(q));let h='',n=0;
 for(const m of G){if(n>=r983Lim)break;const c=r764Pat(m);if(!c)continue;n++;h+='<div class="r983G">'+r983Head(m)+c+'</div>';}
 const box=el.querySelector('.r983Body');const body=(h||'<div class="pastEmpty">맞는 경기가 없습니다</div>')+(G.length>n&&n>=r983Lim?'<button type="button" class="r983More" onclick="r983PatSet(0,1)">더 보기</button>':'');
@@ -12845,10 +12845,10 @@ h+='<div class="a97Ctl"><div class="a97Seg">'+chip('only','pick','픽 있는 경
 let last='';const body=[];for(const m of L.slice(0,r897Lim)){if(m.date!==last){last=m.date;body.push('<div class="a97Day">'+String(m.date).slice(5).replace('-','/')+' ('+'일월화수목금토'.charAt(new Date(Date.parse(m.date+'T12:00:00Z')).getUTCDay())+')</div>');}body.push(m._nhl?r1068Card(m):r897Card(st,m));}
 h+=body.length?body.join(''):'<div class="pastEmpty">'+(r897Only==='pick'?'지금 픽이 있는 경기가 없습니다. ‘전체 경기’를 눌러 보세요.':'조건에 맞는 경기가 없습니다.')+'</div>';
 if(L.length>r897Lim)h+='<button type="button" class="r662More" onclick="r897Set(\\'more\\')">더 보기 ('+(L.length-r897Lim)+')</button>';
-el.innerHTML=h;const inp=$('a97Q');if(inp){inp.addEventListener('input',ev=>{r897Q=ev.target.value||'';r897Lim=30;r897Sig='';r897Render(state);});if(hadFocus){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}}}
+el.innerHTML=h;const inp=$('a97Q');if(inp){inp.addEventListener('input',ev=>{r897Q=ev.target.value||'';r897Lim=9999;r897Sig='';r897Render(state);});if(hadFocus){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}}}
 el.querySelectorAll('details.a97D').forEach(d=>d.addEventListener('toggle',()=>{r897Open[d.dataset.k]=d.open;}));if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:'instant'});}
 function r737Render0(){}
-let r737Lim=10,r737Sig='',r743Lim=12,r743Sig='';
+/* R1070 (owner 12/3 22:57 "분석하는거는 제한없이 다 나오게 해줘"): every analysis list shows all its games at once — no 10/20/30 cut and no 더 보기 */let r737Lim=9999,r737Sig='',r743Lim=9999,r743Sig='';
 let r737Lite=false,r737Hooked=false;function r737Render(st){const el=$('r737Panel');if(!el)return;r655Day='all';r655Sport='all';r655Only='all';/* R771 ④ 전체만 */{const G=(st&&st.r704&&st.r704.games)||{},sg=((st&&st.r755&&st.r755.at)||'')+Object.keys(G).length+'|'+((st&&st.markingGames)||[]).length+'|'+r655Day+r655Sport+r737Lim+'|'+JSON.stringify((st&&st.r704&&st.r704.sum)||'').length+'|'+((st&&st.markingGames)||[]).filter(g=>g.gameStarted||g.resultFinal).length;if(sg===r737Sig&&el.innerHTML)return;r737Sig=sg;}if(!r737Hooked){r737Hooked=true;el.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.k)r706Open[d.dataset.k]=d.open},true)}const y=window.scrollY;r737Lite=true;try{el.innerHTML='<div class="r617Hd"><b>📊 팀 경기력 비교</b><small>경기력 점수와 승·무·패 확률만 간단히 · 자세히를 누르면 항목별 비교</small></div>'+r655Perf(st);}finally{r737Lite=false;}try{el.querySelectorAll('details[data-k]').forEach(d=>{const k=d.dataset.k;if(k in r706Open)d.open=r706Open[k]});if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:'instant'})}catch(_){}}
 function r655Perf(st){const today0=r697Today(),seen0=new Set(),src0=[...((st&&st.markingGames)||[]),...((st&&st.pastGames)||[])].filter(g=>{const k=String(g.gmTs)+'|'+g.home+'|'+g.away;if(seen0.has(k))return false;seen0.add(k);return true;});
 const rows=orderCurrentRows(src0).filter(g=>{const k=liveGameStartMs(g),stt=g.gameStarted||g.resultFinal||(isFinite(k)&&Date.now()>=k);return stt?String(g.date)===today0&&(!r737Lite||!!r704Of(st,g)):true;});if(r737Lite){const stt=g=>{const k=liveGameStartMs(g);return g.gameStarted||g.resultFinal||(isFinite(k)&&Date.now()>=k)?1:0};rows.sort((a,b)=>stt(a)-stt(b));}
@@ -12967,7 +12967,7 @@ el.innerHTML='<div class="r617Hd"><b>🌊 배당흐름</b><small>배당이 어�
 if(Math.abs(window.scrollY-y0)>2)window.scrollTo({top:y0,behavior:'instant'})}
 /* R743 (owner: "배당패턴 다시 살려줘 기록 더 추가해서 난 그게 보기 더 편함"): the 동일배당 list is back as its own tab; the popup now
    also shows 비슷한 배당 games (젠토토 유사배당) so there are more records, with exact and similar counted separately. */
-let r750Lim=10,r750Hooked=false;function r743Render(st){const el=$('r743Panel');if(!el)return;if(!r750Hooked){r750Hooked=true;el.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.k)r706Open[d.dataset.k]=d.open},true)}const y0=window.scrollY;const L=Array.isArray(st&&st.r750)?st.r750:[],today=r697Today();
+let r750Lim=9999,r750Hooked=false;function r743Render(st){const el=$('r743Panel');if(!el)return;if(!r750Hooked){r750Hooked=true;el.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.k)r706Open[d.dataset.k]=d.open},true)}const y0=window.scrollY;const L=Array.isArray(st&&st.r750)?st.r750:[],today=r697Today();
 {const sg=JSON.stringify(L).length+'|'+r750Lim;if(sg===r743Sig&&el.innerHTML)return;r743Sig=sg;}
 const f=v=>v?Number(v).toFixed(2):'-';
 const card=g=>{const three=g.ml.some(r=>r[2]);const cols=three?['승','무','패']:['승','패'];const idx={승:1,무:2,패:3};
@@ -13076,7 +13076,7 @@ el.innerHTML='<button type="button" id="r804Btn" class="r804R'+(r804Busy?' spin'
 (cur.length?cur.map(r804Card).join(''):'<div class="pastEmpty">'+(r822T==='pre'?'1시간 안에 시작하는 경기가 없습니다.':r822T==='fin'?'끝난 경기가 없습니다.':'지금 진행 중인 경기가 없습니다.')+'</div>')+
 '<div class="ccNote">국내 농구·배구·야구 중계 문장은 점수 변화를 보고 자동으로 씁니다 (장면 설명 자료 없음). 해외축구는 골·카드·교체·VAR, NBA는 득점 장면이 실제 기록 그대로 나옵니다.</div>';}
 /* R815 client: 💱 배당비교 tab */
-let r815Sp='all',r815Day='all',r815Only='all',r815Lim=20;
+let r815Sp='all',r815Day='all',r815Only='all',r815Lim=9999;
 function r815Pc(v){return v==null?'-':Math.round(v*100)+'%'}
 function r815Lb(g,r){try{return r704Lbl(g,r.fam,r.line,r.pick)}catch(_){return r.label||r.pick}}
 /* R817 (owner: "아니 더 어렵게 만들었네"): plain side-by-side — 베트맨 배당 next to 피나클 배당 for 일반승 and the 언오버 line Pinnacle also
@@ -13132,13 +13132,13 @@ function r815Render(st){const el=$('r815Panel');if(!el)return;const X=st&&st.r81
 const kd=d=>{const x=new Date(Date.now()+9*3600000+d*86400000);return x.toISOString().slice(0,10)};let L=X.games.slice();
 if(r815Sp!=='all')L=L.filter(g=>g.sport===r815Sp);if(r815Day==='today')L=L.filter(g=>g.date===kd(0));else if(r815Day==='tom')L=L.filter(g=>g.date===kd(1));
 const has=g=>g.rows.some(r=>r.pinO>1&&(r.fam==='MONEYLINE'||r.fam==='TOTAL')&&r.odds>r.pinO&&r.odds>=1.31);if(r815Only==='val')L=L.filter(has);
-const B=(k,v,cur,t)=>'<button type="button" class="'+(cur===v?'on':'')+'" onclick="'+k+'=\\''+v+'\\';r815Lim=20;r815Render(state)">'+t+'</button>';
+const B=(k,v,cur,t)=>'<button type="button" class="'+(cur===v?'on':'')+'" onclick="'+k+'=\\''+v+'\\';r815Lim=9999;r815Render(state)">'+t+'</button>';
 el.innerHTML='<div class="r617Hd"><b>💱 배당비교</b><small>같은 선택에 베트맨과 피나클(해외 대표 업체)이 주는 배당을 나란히 비교</small></div>'+
 '<div class="r804Fl">'+B('r815Day','all',r815Day,'전체')+B('r815Day','today',r815Day,'오늘')+B('r815Day','tom',r815Day,'내일')+B('r815Sp','all',r815Sp,'전 종목')+B('r815Sp','축구',r815Sp,'⚽ 축구')+B('r815Sp','농구',r815Sp,'🏀 농구')+B('r815Only','all',r815Only,'모든 경기')+B('r815Only','val',r815Only,'👍 베트맨이 더 주는 경기')+'</div>'+
 '<div class="r617T">'+L.length+'경기</div>'+(L.length?L.slice(0,r815Lim).map(r815Card).join('')+(L.length>r815Lim?'<button type="button" class="r662More" onclick="r815Lim+=20;r815Render(state)">더 보기 ('+(L.length-r815Lim)+')</button>':''):'<div class="pastEmpty">조건에 맞는 경기가 없습니다.</div>')+
 '<div class="ccNote">베트맨 배당이 피나클보다 높으면 같은 선택에 돈을 더 받는다는 뜻입니다. 보통은 피나클이 더 줍니다.</div>'}
 function r772Render(st){const el=$('r734Panel');if(!el)return;el.innerHTML=r772Html(st)}
-let r772Lim=80,r772Fam='all',r772Sp='all',r772Src='all';function r772Set(k,v){if(k==='fam')r772Fam=v;else if(k==='src')r772Src=v;else r772Sp=v;r772Lim=80;r772Render(state)}
+let r772Lim=9999,r772Fam='all',r772Sp='all',r772Src='all';function r772Set(k,v){if(k==='fam')r772Fam=v;else if(k==='src')r772Src=v;else r772Sp=v;r772Lim=9999;r772Render(state)}
 function r772Html(st){const A=[...((st&&st.r772)||[]).map(x=>({...x,src:'bm'})),...((st&&st.r850)||[])].filter(x=>r772Src==='all'||x.src===r772Src).sort((a,b)=>Date.parse(b.t)-Date.parse(a.t)),spOf=x=>x.sp||(/NBA|KBL|WKBL|EASL|농/.test(String(x.lg||''))?'농구':/KBO|MLB|NPB/.test(String(x.lg||''))?'야구':/KOVO|V리그/.test(String(x.lg||''))?'배구':'축구'),L=A.filter(x=>(r772Fam==='all'||x.fam===r772Fam)&&(r772Sp==='all'||spOf(x)===r772Sp)),fm={MONEYLINE:'일반승',HANDICAP:'핸디',TOTAL:'언오버'};const kt=t=>{const d=new Date(Date.parse(t)+9*3600000);return String(d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
 const row=x=>{const prev=new Map((x.from||[]).map(c=>[c[0],c[1]]));const tag=x.fam==='HANDICAP'&&x.line!=null?' H'+(Number(x.line)>0?'+':'')+x.line:x.fam==='TOTAL'&&x.line!=null?' '+x.line:'';
 const cs=(x.to||[]).map(c=>{const o=prev.get(c[0]),d=o!=null?Math.round((c[1]-o)*100)/100:0;return '<span class="r772c">'+e(c[0])+' '+(o!=null&&d?'<s>'+Number(o).toFixed(2)+'</s> → ':'')+'<b class="'+(d<0?'r772d':d>0?'r772u':'')+'">'+Number(c[1]).toFixed(2)+(d?(d<0?' ▼ 하락':' ▲ 상승'):'')+'</b></span>'}).join('');
