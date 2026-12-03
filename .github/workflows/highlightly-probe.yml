@@ -28,4 +28,4 @@ jobs:
           SPORTS: ${{ github.event.inputs.sports }}
           EXTRA: ${{ github.event.inputs.extra }}
           TEAM: ${{ github.event.inputs.team }}
-        run: if [ -n "$TEAM" ]; then python3 tools/highlightly/match.py; else python3 tools/highlightly/probe.py; fi
+        run: if [ "$TEAM" = "dump" ]; then python3 tools/highlightly/dump.py; elif [ -n "$TEAM" ]; then python3 tools/highlightly/match.py; else python3 tools/highlightly/probe.py; fi
