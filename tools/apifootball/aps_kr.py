@@ -155,8 +155,8 @@ def hl_odds(sp, day):
     seen = 0
     for lgn in HL_LG[sp]:
         off = 0
-        for _ in range(3):
-            d = hl_get('/' + path + '/odds', {'date': day, 'timezone': 'Asia/Seoul', 'leagueName': lgn, 'limit': 100, 'offset': off})
+        for _ in range(4):
+            d = hl_get('/' + path + '/odds', {'date': day, 'timezone': 'Asia/Seoul', 'leagueName': lgn, 'limit': 5, 'offset': off})
             D = (d.get('data') if isinstance(d, dict) else d) or []
             for row in D:
                 mid = row.get('matchId')
@@ -198,9 +198,9 @@ def hl_odds(sp, day):
                     'ml': av(ml) if ml else None, 'pin': round(pin, 4) if pin is not None else None, 'books': len(books),
                     'tot': {k: av(v) for k, v in tot.items()}, 'spr': {k: av(v) for k, v in spr.items()}, 'u': int(now)}
                 seen += 1
-            if len(D) < 100:
+            if len(D) < 5:
                 break
-            off += 100
+            off += 5
     return seen
 
 
