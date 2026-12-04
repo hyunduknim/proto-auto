@@ -3,7 +3,7 @@
 # Called by the apifootball loop every 15 min; it calls the API at most every 30 min per sport (≈50 calls a day per sport,
 # under the 100 a day free limit), and once an hour from 00:00 to 03:00 KST it also re-reads yesterday for late finishes.
 # usage: python3 aps_kr.py <cache.json> <out.json>     env AF_KEY
-import json, os, sys, time, urllib.request, urllib.parse, datetime
+import json, os, sys, time, urllib.request, urllib.parse, urllib.error, datetime
 
 KEY = (os.environ.get('AF_KEY') or '').strip().strip('"').strip("'")
 cache_p, out_p = sys.argv[1], sys.argv[2]
@@ -126,8 +126,11 @@ C.setdefault('odds', {})
 
 def hl_get(path, params):
     req = urllib.request.Request('https://sports.highlightly.net' + path + '?' + urllib.parse.urlencode(params), headers={'x-rapidapi-key': HL, 'Accept': 'application/json', 'User-Agent': 'proto-auto/1'})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise Exception('HTTP %s %s' % (e.code, e.read().decode('utf-8', 'replace')[:160]))
 
 
 # R1074 (owner 12/5 00:31 "진행해보고 전체적으로 검토"): Highlightly prematch odds for KBL, WKBL and V-League (men/women).
