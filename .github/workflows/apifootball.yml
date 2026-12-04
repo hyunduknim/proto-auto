@@ -48,3 +48,6 @@ jobs:
             [ $(( $(date +%s) + 15*60 )) -lt $end ] || break
             sleep 900
           done
+          # R1074b (12/5 review): GitHub fired this cron only about once a day since 12/1, so for ~18 h a day there were no
+          # API-Football lineups, no Korean results/odds and no relay watchdog. Each run now starts the next one when it ends.
+          gh workflow run apifootball.yml -R "$REPO" --ref main && echo "next loop started" || true
