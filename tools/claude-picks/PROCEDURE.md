@@ -252,3 +252,12 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
 - Every basketball post (NBA "a-morning", 국내·월드컵 "q-nba") gives each game exactly ONE 메인 픽 = that game's highest combined chance, but a 핸디 is the 메인 픽 only when there is no pickable 일반승 or 언오버 (back-calculated 메인 픽: 일반승 23/33 = 70%, 언오버 24/50 = 48%, 핸디 8/22 = 36%). Owner 12/2: the 1.31 minimum stays, so a game whose favourite is 1.31 or less takes the better 언오버. Groups: "⭐ 추천" (메인 픽 that clear the ⭐ bar), "🎯 경기별 메인" (the other 메인 픽), "참고 (반반)" (the rest). The site stores the group kind (⭐ 1, 참고 2, 메인 3) and the 🏀 농구 tab headlines the 메인 픽 record (⭐ + 🎯), goal 60%+.
 - NBA runs also read the official NBA injury report PDF once (ak-static.cms.nba.com/referee/injury/Injury-Report_YYYY-MM-DD_HH_MMPM.pdf, US Eastern time, newest one); it wins over ESPN when they differ.
 - Site auto-marking (자동마킹.js R1057): basketball never swaps a 일반승 for a 핸디/언오버, a 핸디 counts 6%p lower against the same game's 일반승, and the day balance never pushes 일반승 out.
+
+## R1074 — 국내 농구·배구 해외 배당 평균 (Highlightly, 12/5)
+- KBL, WKBL and V-League (men/women) have no Pinnacle line. tools/apifootball/aps_kr.py now also stores Highlightly's prematch
+  odds (up to ~40 bookmakers, margin removed per bookmaker, then averaged) in aps_kr.json "odds"; the site attaches them as the
+  overseas chance (weight .6). In the slate, `mk[...][4]` then holds that average and `mk[...][6]` says "HL평균NN곳"
+  (Pinnacle lines have no such mark). Odds usually appear on game day.
+- Use it like the Pinnacle view in the KBL/WKBL and domestic runs, but remember it is a soft-book average, not Pinnacle.
+- One voice per game: KBL/WKBL are picked only by the 🏀 국내농구 run (q-nba); the 국내경기 runs skip them, and no Claude post
+  (역배후보 included) may contradict a Claude pick already posted that day for the same game.
