@@ -120,17 +120,108 @@ def hl_call(sp, day):
             'st': code, 'hs': hs, 'as': as_, 'per': per, 'u': int(now)}
         n += 1
     return n
+tmr = (kst + datetime.timedelta(days=1)).strftime('%Y-%m-%d')
+C.setdefault('odds', {})
+
+
+def hl_get(path, params):
+    req = urllib.request.Request('https://sports.highlightly.net' + path + '?' + urllib.parse.urlencode(params), headers={'x-rapidapi-key': HL, 'Accept': 'application/json', 'User-Agent': 'proto-auto/1'})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.load(r)
+
+
+# R1074 (owner 12/5 00:31 "진행해보고 전체적으로 검토"): Highlightly prematch odds for KBL, WKBL and V-League (men/women).
+# Korean games have no Pinnacle line in our feeds, so the site uses the average of these bookmakers (margin removed per
+# bookmaker) as the market chance. Every 30 min for today and tomorrow; ~8 calls a run.
+HL_LG = {'bb': ['KBL', 'WKBL Women'], 'vb': ['Volleyball League', 'Volleyball League Women']}
+
+
+def pair(vals, a, b):
+    d = {str(v.get('value')): v.get('odd') for v in vals or [] if isinstance(v, dict)}
+    try:
+        x, y = float(d.get(a)), float(d.get(b))
+    except Exception:
+        return None
+    if not (x > 1 and y > 1):
+        return None
+    return (1 / x) / (1 / x + 1 / y)
+
+
+def hl_odds(sp, day):
+    path = {'bb': 'basketball', 'vb': 'volleyball'}[sp]
+    seen = 0
+    for lgn in HL_LG[sp]:
+        off = 0
+        for _ in range(3):
+            d = hl_get('/' + path + '/odds', {'date': day, 'timezone': 'Asia/Seoul', 'leagueName': lgn, 'limit': 100, 'offset': off})
+            D = (d.get('data') if isinstance(d, dict) else d) or []
+            for row in D:
+                mid = row.get('matchId')
+                if mid is None:
+                    continue
+                ml, pin, tot, spr, books = [], None, {}, {}, set()
+                for o in row.get('odds') or []:
+                    if str(o.get('type') or 'prematch') != 'prematch':
+                        continue
+                    mk = str(o.get('market') or '')
+                    bk = str(o.get('bookmakerName') or o.get('bookmakerId') or '')
+                    vals = o.get('values') or []
+                    if mk in ('Moneyline', 'Match Winner', 'Home/Away', 'Winner'):
+                        p = pair(vals, 'Home', 'Away')
+                        if p is not None:
+                            ml.append(p); books.add(bk)
+                            if 'pinnacle' in bk.lower():
+                                pin = p
+                    elif mk.startswith('Total Points ') or mk.startswith('Over/Under '):
+                        try:
+                            ln = float(mk.split()[-1])
+                        except Exception:
+                            continue
+                        p = pair(vals, 'Over', 'Under')
+                        if p is not None:
+                            tot.setdefault(str(ln), []).append(p)
+                    elif mk.startswith('Spread ') or mk.startswith('Handicap '):
+                        try:
+                            ln = float(mk.split()[1].split('/')[0])
+                        except Exception:
+                            continue
+                        p = pair(vals, 'Home', 'Away')
+                        if p is not None:
+                            spr.setdefault(str(ln), []).append(p)
+                g = C['games'].get('hl' + sp + ':' + str(mid)) or {}
+                av = lambda L: [round(sum(L) / len(L), 4), len(L)]
+                C['odds'][sp + ':' + str(mid)] = {
+                    'sp': sp, 'id': mid, 'lg': g.get('lg') or lgn, 't': g.get('t'), 'h': g.get('h'), 'a': g.get('a'),
+                    'ml': av(ml) if ml else None, 'pin': round(pin, 4) if pin is not None else None, 'books': len(books),
+                    'tot': {k: av(v) for k, v in tot.items()}, 'spr': {k: av(v) for k, v in spr.items()}, 'u': int(now)}
+                seen += 1
+            if len(D) < 100:
+                break
+            off += 100
+    return seen
+
+
 if HL:
     for sp in ('bb', 'vb'):
-        for day in ([today, yday] if kst.hour < 3 else [today]):
+        for day in ([today, yday, tmr] if kst.hour < 3 else [today, tmr]):
             try:
                 print('hl', sp, day, hl_call(sp, day))
             except Exception as e:
                 print('hl', sp, 'fail', str(e)[:120])
+    for sp in ('bb', 'vb'):
+        for day in (today, tmr):
+            k = 'odds:' + sp + ':' + day
+            if now - C['last'].get(k, 0) >= 29 * 60:
+                try:
+                    print('hl odds', sp, day, hl_odds(sp, day))
+                except Exception as e:
+                    print('hl odds', sp, 'fail', str(e)[:120])
+                C['last'][k] = now
 # keep four days
 cut = now - 4 * 86400
 C['games'] = {k: v for k, v in C['games'].items() if v.get('u', 0) >= cut}
 C['last'] = {k: v for k, v in C['last'].items() if v >= cut}
+C['odds'] = {k: v for k, v in C['odds'].items() if v.get('u', 0) >= cut}
 json.dump(C, open(cache_p, 'w'))
-json.dump({'at': datetime.datetime.utcfromtimestamp(now).isoformat() + 'Z', 'games': sorted(C['games'].values(), key=lambda g: str(g.get('t')))}, open(out_p, 'w'), ensure_ascii=False)
+json.dump({'at': datetime.datetime.utcfromtimestamp(now).isoformat() + 'Z', 'games': sorted(C['games'].values(), key=lambda g: str(g.get('t'))), 'odds': sorted(C['odds'].values(), key=lambda g: str(g.get('t')))}, open(out_p, 'w'), ensure_ascii=False)
 print('aps games', len(C['games']))

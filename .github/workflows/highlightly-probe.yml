@@ -28,4 +28,4 @@ jobs:
           SPORTS: ${{ github.event.inputs.sports }}
           EXTRA: ${{ github.event.inputs.extra }}
           TEAM: ${{ github.event.inputs.team }}
-        run: if [ "$TEAM" = "odds" ]; then python3 tools/highlightly/odds.py; elif [ "$TEAM" = "dump" ]; then python3 tools/highlightly/dump.py; elif [ -n "$TEAM" ]; then python3 tools/highlightly/match.py; else python3 tools/highlightly/probe.py; fi
+        run: if [ "$TEAM" = "aps" ]; then HL_KEY="$K" python3 tools/apifootball/aps_kr.py /tmp/c.json /tmp/o.json && python3 -c "import json;d=json.load(open('/tmp/o.json'));[print(json.dumps(x,ensure_ascii=False)) for x in d['odds']];print(len(d['games']))"; elif [ "$TEAM" = "odds" ]; then python3 tools/highlightly/odds.py; elif [ "$TEAM" = "dump" ]; then python3 tools/highlightly/dump.py; elif [ -n "$TEAM" ]; then python3 tools/highlightly/match.py; else python3 tools/highlightly/probe.py; fi
