@@ -13389,7 +13389,7 @@ let r1037Open=false;function r1081Html(st){try{const X=st&&st.r1081;if(!X||X.err
 const row=(lab,t,note)=>'<div class="r1081R"><span>'+e(lab)+'</span><b>'+pc(t)+'</b><i>'+(t&&t.n?t.hit+'/'+t.n:'0')+' · 수익 '+roi(t)+'</i>'+(note?'<small>'+e(note)+'</small>':'')+'</div>';
 const sec=(title,body,verdict)=>'<div class="r1081S"><div class="r1081H">'+title+'</div>'+body+(verdict?'<div class="r1081V">'+verdict+'</div>':'')+'</div>';
 const N=X.newCalc||{},A=X.ana||{},R=X.anaRemoved,S=X.site||{};let h='<div class="r1081"><div class="r617Hd"><b>🧪 모의 검증</b><small>규칙을 지난 경기에 돌려본 결과 · 적중률 · 적중/전체 · 수익</small></div>';
-const better=(a,b)=>a&&b&&a.n&&b.n?(a.hit/a.n>b.hit/b.n?'✅ 규칙이 맞습니다':'⚠️ 규칙 효과가 아직 안 보입니다 (표본 더 필요)'):'표본이 아직 적습니다';
+const better=(a,b)=>{if(!(a&&b&&a.n&&b.n))return '표본이 아직 적습니다';const d=a.hit/a.n-b.hit/b.n;return d>=.05?'✅ 규칙이 맞습니다 ('+Math.round(d*100)+'%p 차이)':d<=-.05?'⚠️ 반대로 나옵니다 — 규칙 재검토 필요':'➖ 아직 차이가 거의 없습니다 (표본 더 필요)';};
 h+=sec('① 해외 배당 있는 픽 vs 베트맨 배당만',row('해외 배당 있음',N.pin)+row('베트맨 배당만',N.bet),better(N.pin,N.bet)+' · 그래서 베트맨만인 경기는 6%p 깎습니다');
 h+=sec('② 베트맨만 경기 −6%p 규칙',row('규칙 적용해도 남는 픽',N.keep)+row('규칙으로 빠지는 픽',N.drop),better(N.keep,N.drop));
 h+=sec('③ 🤖 숫자 계산 확률 구간',row('40~44%',A.b40)+row('45~54%',A.b45)+row('55~64%',A.b55)+row('65% 이상',A.b65)+(R?'<div class="r1081R"><span>40% 미만 (규칙으로 뺀 롱샷)</span><b>'+(R.hit+R.miss?Math.round(R.hit/(R.hit+R.miss)*100)+'%':'-')+'</b><i>'+R.hit+'/'+(R.hit+R.miss)+'</i></div>':''),'대표 픽 45% 이상 규칙 · 구간이 높을수록 잘 맞아야 정상');
