@@ -5001,9 +5001,15 @@ for(const x of picks){const k=r662Key(x.gmTs,x.no,x.pick),m=mk.get(String(x.gmTs
 const base=n=>String(n).replace(/\?$/,'');const fresh=(c,o)=>c.filter(n=>{const q=/\?$/.test(n);if(q)return !o.some(y=>base(y)===base(n));return !o.includes(n);});const nh=fresh(cur.h,sn.h),na=fresh(cur.a,sn.a);
 if(nh.length||na.length)W[k]={h:nh,a:na,home:m.home,away:m.away};}
 for(const k of Object.keys(S))if(now-Number(S[k].at||0)>4*86400e3)delete S[k];}
-function r900AnaPicks(state){const out=[],K=(state.r834K||(state.r834K={c:{},p:{}})),A=K.a||(K.a={});state.r900AK={};
+/* R1076 (owner 12/5 15:05 "숫자계산에 가끔씩 이상한 픽 결과가 나오는데 (3마핸 이런거?) … 다시 결과값 재분석해서 제대로 만들어줘"):
+   the numbers analysis used to show long shots (-3.5 마핸 4~6배, 무승부, an underdog 일반승 when the favourite was 1.31 or less) as its pick.
+   tools/claude-picks/fill_ana.cjs no longer does (each market shows its likely side; the card's pick is 45%+). The record is re-done once:
+   picks under 40% that the new rule would never show are taken out of the 🤖 클로드 분석 record (counted in r1076). A game whose
+   analysis pick changes before kick-off now replaces its old record line instead of adding a second one. */
+function r1076Clean(state){const K=state.r834K;if(!K||!K.a||K.r1076)return;const res=state.r662Res||{};let n=0,h=0,m=0;for(const [k,v] of Object.entries(K.a)){if(v&&typeof v==='object'&&v.p!=null&&Number(v.p)<0.40){const r=res[k];n++;if(r&&r.st==='hit')h++;else if(r&&r.st==='miss')m++;delete K.a[k];}}K.r1076={at:Date.now(),n,hit:h,miss:m};}
+function r900AnaPicks(state){const out=[],K=(state.r834K||(state.r834K={c:{},p:{}})),A=K.a||(K.a={});state.r900AK={};try{r1076Clean(state);}catch(_){}const AM=K.am||(K.am={});
 for(const [ak,v] of Object.entries(state.r898Ana||{})){const b=v.m&&v.m[v.b];if(!b)continue;const gm=ak.split(':')[0];const y=(state.markets||[]).find(z=>String(z.gmTs)===gm&&(v.nos||[]).includes(Number(z.no))&&z.marketFamily===b.f&&(b.line==null||z.line==null||Number(z.line)===Number(b.line)));if(!y)continue;
-const x={gmTs:gm,no:Number(y.no),pick:b.pick,line:b.line,odds:b.o||null};out.push(x);const k=r662Key(gm,y.no,b.pick);state.r900AK[ak]=k;A[k]={o:Number(b.o)||1,p:b.p,lg:y.league||'',sp:y.sport||'',f:b.f};}return out;}
+const x={gmTs:gm,no:Number(y.no),pick:b.pick,line:b.line,odds:b.o||null};out.push(x);const k=r662Key(gm,y.no,b.pick);state.r900AK[ak]=k;if(AM[ak]&&AM[ak]!==k&&!(state.r662Res||{})[AM[ak]])delete A[AM[ak]];AM[ak]=k;A[k]={o:Number(b.o)||1,p:b.p,lg:y.league||'',sp:y.sport||'',f:b.f};}return out;}
 function r900Cat(lg,sp){lg=String(lg||'');sp=String(sp||'');if(lg==='NBA')return 'NBA';if(/NHL/.test(lg))return '하키';if(sp==='축구')return /^K리그/.test(lg)?'국내축구':/^J/.test(lg)?'일본축구':'해외축구';if(/KBL/.test(lg))return '국내농구';if(sp==='농구')return '해외농구';if(sp==='배구')return '배구';if(sp==='야구')return '야구';return '기타';}
 const R937_DOM=new Set(['국내축구','국내농구','배구','야구','일본축구']);
 function r900Break(state,w,dom){const K=state?.r834K?.[w]||{},res=state?.r662Res||{};const S={},F={},B={},A={n:0,hit:0,miss:0,void:0,ret:0};const fm={MONEYLINE:'일반승',HANDICAP:'핸디',TOTAL:'언오버'};
@@ -5028,7 +5034,7 @@ for(const t of bs){if(r.st==='hit'||r.st==='miss'){t.n++;t[r.st]++;if(r.st==='hi
 const fin=t=>({n:t.n,hit:t.hit,miss:t.miss,void:t.void,roi:t.n?Math.round((t.ret-t.n)/t.n*1000)/10:null});return {all:fin(T.all),nba:fin(T.nba),kr:fin(T.kr),wc:fin(T.wc),star:fin(T.star),main:fin(T.main),retro:{all:fin(RT.all),nba:fin(RT.nba),kr:fin(RT.kr),wc:fin(RT.wc),ml:fin(RT.ml),x:fin(RT.x),hc:fin(RT.hc),tot:fin(RT.tot),mlFirst:fin(RT.mlFirst),mlFirstNba:fin(RT.mlFirstNba)},kinds:KB,smp};}catch(_){return null;}}
 function r900AllObj(state,w){const K=state?.r834K?.[w]||{},res=state?.r662Res||{};const T={n:0,hit:0,miss:0,void:0,ret:0};for(const [k,v] of Object.entries(K)){const r=res[k];if(!r)continue;const o=typeof v==='object'?Number(v.o)||1:Number(v)||1;if(r.st==='hit'||r.st==='miss'){T.n++;T[r.st]++;if(r.st==='hit')T.ret+=o;}else if(r.st==='void')T.void++;}return {n:T.n,hit:T.hit,miss:T.miss,void:T.void,roi:T.n?Math.round((T.ret-T.n)/T.n*1000)/10:null};}
 function r900Pub(state){const res=state.r662Res||{},W=state.r900W||{},AK=state.r900AK||{};const ana={};for(const [ak,k] of Object.entries(AK)){const r=res[k];ana[ak]={st:r?r.st:'pre',score:r&&r.score||null,w:W[k]||null};}
-return {cBrk:r900Break(state,'c'),cDom:r900Break(state,'c',true)/* R937 (owner 11/18 18:59 "국내경기추천에 누적성적도 국내경기로") */,aAll:r900AllObj(state,'a'),aBrk:r900Break(state,'a'),ana};}
+return {cBrk:r900Break(state,'c'),cDom:r900Break(state,'c',true)/* R937 (owner 11/18 18:59 "국내경기추천에 누적성적도 국내경기로") */,r1076:state.r834K&&state.r834K.r1076||null,aAll:r900AllObj(state,'a'),aBrk:r900Break(state,'a'),ana};}
 /* R903 (owner 11/14 "하나만 더 추천메뉴 없음? … 조건 조금 완화해서 넣어줘"): 🤝 만장일치 — a pick that at least TWO independent views
    back on the same market and side: 사이트 자동마킹 (marked, at its bar), 📌 피나클추천, 🤖 클로드추천, 🤖 클로드 분석, 해외 배당 (Pinnacle 55%+ on that side).
    Kept all-time in r834K.u and settled like the other picks. */
