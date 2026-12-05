@@ -2037,7 +2037,7 @@ const grp=(rows,f)=>{const o={};for(const r of rows||[]){const k=String(Number(r
 if(Array.isArray(B.tot)&&B.tot.length)out.tot=grp(B.tot);if(Array.isArray(B.hc)&&B.hc.length)out.hc=grp(B.hc);}
 try{const x=r1074Find(state,m0);if(x)out.hl={ml:x.ml,pin:x.pin,tot:x.tot,spr:x.spr,n:x.n};}catch(_){}
 return Object.keys(out).length?out:null;}catch(_){return null;}}
-function r507Attach(state){const store=state?.r507Overseas;
+function r507Attach(state){R1082_STATE=state;const store=state?.r507Overseas;
 for(const m of state?.markets||[]){const e=store?.markets?.[`${m.gmTs}:${m.no}`];if(e&&Number(e.kick)===gameTimeMs(m))m.r507Overseas=e;else{let h=null;try{h=r1074Ov(state,m);}catch(_){}if(h)m.r507Overseas=h;else if(m.r507Overseas)delete m.r507Overseas;}
 const bb=store?.b2b?.[gameSeed(m)];if(bb)m.r568=bb;else if(m.r568&&!m.resultFinal)delete m.r568;}}
 function r507ApplyOverseas(m,rows){
@@ -8370,7 +8370,14 @@ const slim=x=>x?{fam:x.leg.marketFamily,line:x.leg.line??null,pick:x.leg.pick,od
 return {at:B.at,sum,list:R.slice(0,80).map(r=>({date:r.date,time:r.time,sport:r.sport,league:r.league,home:r.home,away:r.away,gmTs:r.gmTs,n:slim(r.n),s:slim(r.s),pass:r.pass||null}))};}
 const R1053_FORCE=[{gmTs:'260142',home:'칼리아리',away:'AC밀란',f:'MONEYLINE',pick:'패'}];
 const R1025_WEAK=new Set(['WKBL','UCL','에레디비','라리가','EPL','남축INTL','ACLE','U네이션']);
-function r1025Ok(c){try{const x=c&&c.x;if(!x||Number(x.gmTs)<260141)return true;if(x.r1036No&&String(x.r1036No.pick)===String(c.pick))return false;const f=x.marketFamily,pk=String(c.pick),p=Number(c.p);if(x.sport==='농구'&&f==='HANDICAP'&&p<.64-1e-9)return false;if(x.sport==='농구'&&f==='TOTAL'&&pk==='오버'&&p<.64-1e-9)return false;if(x.sport==='축구'&&f==='HANDICAP'&&p<.62-1e-9)return false;if(R1025_WEAK.has(String(x.league))&&p<.62-1e-9)return false;return true;}catch(_){return true}}
+/* R1082 (owner 12/6 07:05 "해외축구가 요즘 너무 안맞네" → 07:11 "알아서 최적값으로 만들어줘"). Backtest on every graded site soccer
+   pick since round 122: 일반승 hit 60% where 70% is break-even; away 일반승 (원정 승) 17 of 36 = 47% (ROI −33%), home 61 of 95 = 64%;
+   1.40–1.49 favourites 23 of 44 = 52%; half of the 일반승 misses (27 of 53) were draws; UCL 7/19, 에레디비시 8/20, ACLE 13/27.
+   So a soccer 일반승 now needs 67% (home) / 70% (away, and in those three leagues); below that the game takes its next market
+   (no game is dropped). 언오버 and 핸디 bars are unchanged. */
+const R1082={from:260144,home:.67,away:.70,weak:new Set(['UCL','에레디비','ACLE'])};
+let R1082_STATE=null;function r1082Multi(x){try{const S=R1082_STATE;if(!S)return false;const g=gameSeed(x);let fam=new Set();for(const m of S.markets||[]){if(String(m.gmTs)!==String(x.gmTs)||gameSeed(m)!==g)continue;if((m.choices||[]).some(c=>Number(c.odds)>1.31&&String(c.label)!=='무'))fam.add(m.marketFamily);}return fam.size>1;}catch(_){return false;}}/* the rule only applies when the game has another priced market to fall back on */
+function r1025Ok(c){try{const x=c&&c.x;if(!x||Number(x.gmTs)<260141)return true;if(x.r1036No&&String(x.r1036No.pick)===String(c.pick))return false;const f=x.marketFamily,pk=String(c.pick),p=Number(c.p);if(x.sport==='농구'&&f==='HANDICAP'&&p<.64-1e-9)return false;if(x.sport==='농구'&&f==='TOTAL'&&pk==='오버'&&p<.64-1e-9)return false;if(x.sport==='축구'&&f==='HANDICAP'&&p<.62-1e-9)return false;if(R1025_WEAK.has(String(x.league))&&p<.62-1e-9)return false;if(x.sport==='축구'&&f==='MONEYLINE'&&Number(x.gmTs)>=R1082.from&&r1082Multi(x)){if(pk==='패'&&p<R1082.away-1e-9)return false;if(pk==='승'&&p<R1082.home-1e-9)return false;if(R1082.weak.has(String(x.league))&&p<R1082.away-1e-9)return false;}return true;}catch(_){return true}}
 function r987Ok(c){if(!r1025Ok(c))return false;if(c&&c.x&&c.x.sport==='축구'&&!R991_DOM.has(c.x.league))return r991Ok(c);if(!c||!c.x||c.x.league!=='NBA')return true;const f=c.x.marketFamily;if(f==='HANDICAP')return c.p>=.58-1e-9;if(f==='TOTAL'&&String(c.pick)==='오버')return c.p>=.56-1e-9;return true;}
 /* R986 (owner 11/23 18:46 "안막아논사이트 찾아봐서 대입시켜줘"): ESPN's public scoreboard carries the DraftKings line (moneyline incl. draw, total) for NBA and the big soccer leagues — read-only, every 30 min, upcoming games only */
 const R986={gapMs:30*60000,leadMs:36*3600000,maxUrls:14};
