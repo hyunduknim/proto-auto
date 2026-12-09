@@ -13,7 +13,7 @@ function mk(mlP,hcP,totP){return [
 function pick(ms,P){c.PP=P;run('r760Cands=()=>PP');c.ST={gmTs:'260143',round:143,markets:ms};try{run('r771Pick(ST,NOW)');}catch(e){return {err:String(e.stack||e).slice(0,300)};}const m=c.ST.markets.find(x=>x.marked&&x.representativeSelected);return m?{fam:m.marketFamily,pick:m.finalPick,mix:m.r771&&m.r771.mix}:null;}
 const a=pick(mk(.60,.66,.50),[{gmTs:'260143',no:1,pick:'승',p:.60},{gmTs:'260143',no:2,pick:'승',p:.66},{gmTs:'260143',no:3,pick:'언더',p:.50}]);console.log('ML .60 vs HC .66 →',JSON.stringify(a));
 const b=pick(mk(.62,.50,.60),[{gmTs:'260143',no:1,pick:'승',p:.62},{gmTs:'260143',no:2,pick:'승',p:.50},{gmTs:'260143',no:3,pick:'언더',p:.60}]);const d=pick(mk(.60,.70,.50),[{gmTs:'260143',no:1,pick:'승',p:.60},{gmTs:'260143',no:2,pick:'승',p:.70},{gmTs:'260143',no:3,pick:'언더',p:.50}]);console.log('ML .62 vs 언더 .60 →',JSON.stringify(b));
-assert.equal(a.fam,'MONEYLINE','핸디 .66 ≤ 일반승 .60+.06');assert.equal(a.mix.ml,1);assert.equal(d.fam,'HANDICAP','핸디 .70은 그대로');
+assert.equal(a.fam,'MONEYLINE','핸디 .66 ≤ 일반승 .60+.06');/* R1084: the pick is chosen directly by the discounted chance, so no swap record */assert.equal(d.fam,'HANDICAP','핸디 .70은 그대로');
 assert.equal(b.fam,'MONEYLINE','일반승은 언오버로 안 바뀜');
 // record: 메인 / 참고 groups and the back-calculated 메인 픽
 const S={r834K:{c:{'260143:1:승':1.5,'260143:2:패':1.8,'260143:3:언더':1.8,'260143:7:승':1.4,'260143:8:언더':1.8},cg:{'260143:1:승':3,'260143:2:패':2,'260143:3:언더':2,'260143:7:승':1,'260143:8:언더':2},cm:{'260143:1:승':{p:.62,f:'MONEYLINE'},'260143:2:패':{p:.6,f:'HANDICAP'},'260143:3:언더':{p:.55,f:'TOTAL'},'260143:7:승':{p:.66,f:'MONEYLINE'},'260143:8:언더':{p:.70,f:'TOTAL'}}},
