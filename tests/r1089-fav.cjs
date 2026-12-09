@@ -1,6 +1,6 @@
 // R1089: 🎯 가장 유력 on every 경기분석 card (odds ignored; marking keeps 1.31)
 const fs=require('node:fs'),assert=require('node:assert/strict');const s=fs.readFileSync('자동마킹.js','utf8');
-assert.ok(s.includes("tm(m.away,A,'a')+'</div>'+r1089Fav(m);"));
+assert.ok(s.includes("tm(m.away,A,'a')+'</div>'+r1089Fav(m)+r1097Tip(m);"));
 const blk=s.slice(s.indexOf('function r1089Fav('),s.indexOf('function r1068Card(m){'));assert.ok(!blk.includes('`')&&!blk.includes('${'));
 const f=new Function('r1077Mk','r560N','e',blk+';return r1089Fav;');
 const mk=ch=>()=>[{f:'MONEYLINE',ch}];const E=x=>String(x);
