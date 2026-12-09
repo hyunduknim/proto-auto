@@ -2030,13 +2030,22 @@ return {kick:k,at,probs,w:R1074.w,src:'HL평균'+(x.n?x.n+'곳':''),line:m.line?
    each game row carries the overseas prices behind the 배당분석 card — Pinnacle's own price and the average of the other overseas
    bookmakers (The Odds API, eu books) for 일반승, 언오버 and 2-way 핸디 at each line; for Korean basketball/volleyball the
    Highlightly bookmaker average (and its Pinnacle line when listed), as chances. */
+/* R1092 (owner 12/9 18:43 "진행"): 일본FA컵 has no Pinnacle anywhere — Highlightly's bookmaker average (일반승 3-way, 언오버 .5 lines; af_soccer.json
+   "hlx") is matched by kick-off (±20 min) and both team names, and fills the overseas-average columns of 배당분석 / 가장 유력 */
+const R1092={lg:/^일본FA컵$/,names:{'FC도쿄':'FC Tokyo','마치다':'Machida','가시마':'Kashima','가시와':'Kashiwa','가와사키':'Kawasaki','감바':'Gamba','교토':'Kyoto','도쿄 베르디':'Verdy','베르디':'Verdy','비셀':'Vissel|Kobe','히로시마':'Hiroshima','세레소':'Cerezo','시미즈':'Shimizu','마리노스':'Marinos','요코하마FC':'^Yokohama( FC)?$','우라와':'Urawa','오카야마':'Okayama','후쿠오카':'Fukuoka','나고야':'Nagoya','쇼난':'Shonan','니가타':'Niigata','삿포로':'Sapporo','이와타':'Iwata|Jubilo','도스':'Tosu|Sagan','미토':'Mito','센다이':'Sendai|Vegalta','야마가타':'Yamagata|Montedio','오이타':'Oita','지바':'Chiba|JEF','나가사키':'Nagasaki','오미야':'Omiya','도쿠시마':'Tokushima','고후':'Kofu','에히메':'Ehime','이마바리':'Imabari','후지에다':'Fujieda','가나자와':'Kanazawa','구마모토':'Kumamoto','야마구치':'Yamaguchi','기타큐슈':'Kitakyushu','도치기':'Tochigi','군마':'Gunma|Thespa','사가미하라':'Sagamihara','류큐':'Ryukyu','아키타':'Akita','이와키':'Iwaki','가고시마':'Kagoshima','마쓰모토':'Matsumoto','나라':'Nara','돗토리':'Tottori','기후':'Gifu','후쿠시마':'Fukushima','이시카와':'Ishikawa|Zweigen','시가':'Shiga|Reilac'}};
+function r1092Re(kr){const n=String(kr||'');let b=null;for(const [k,v] of Object.entries(R1092.names))if(n.includes(k)&&(!b||k.length>b[0].length))b=[k,v];return b?new RegExp(b[1],'i'):null;}
+function r1092Find(state,m){if(!m||m.sport!=='축구'||!R1092.lg.test(String(m.league||'')))return null;const X=state&&state.r768&&state.r768.hlx;if(!Array.isArray(X)||!X.length)return null;const t=gameTimeMs(m);if(t==null)return null;
+const C=X.filter(x=>Math.abs(Number(x.t)-t)<=20*60000);if(!C.length)return null;const rh=r1092Re(m.home),ra=r1092Re(m.away),sc=x=>(rh&&rh.test(x.h)?1:0)+(ra&&ra.test(x.a)?1:0);const B=C.map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]);
+if(B[0][0]===2)return B[0][1];if(B[0][0]===1&&!(B[1]&&B[1][0]>=1))return B[0][1];return null;}
+function r1092Pack(state,m,out){try{const x=r1092Find(state,m);if(!x)return;const iv=p=>p>0?Math.round(1/p*1000)/1000:null;if(Array.isArray(x.ml)&&x.ml.length===3&&!(out.ml&&out.ml.avg))out.ml={pin:(out.ml&&out.ml.pin)||null,avg:x.ml.map(iv),n:x.n||0};
+const T=out.tot||{};for(const [k,v] of Object.entries(x.tot||{})){if(T[k]&&T[k].avg)continue;const po=Number(v[0]);if(po>0&&po<1)T[k]={pin:(T[k]&&T[k].pin)||null,avg:[iv(1-po),iv(po)],n:v[1]||0};}if(Object.keys(T).length)out.tot=T;out.hlSrc='하이라이틀리 '+(x.n||0)+'곳';}catch(_){}}
 function r1079Pack(state,ms){try{const m0=(ms||[])[0];if(!m0)return null;const out={};const B=state&&state.r507Overseas&&state.r507Overseas.books&&state.r507Overseas.books[gameSeed(m0)];
 const avg=(rows,idx)=>{const R=rows.filter(r=>r[0]!=='pinnacle');if(!R.length)return null;return idx.map(i=>{const v=R.map(r=>Number(r[i])).filter(x=>x>1);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*100)/100:null;});};
 if(B){if(Array.isArray(B.ml)&&B.ml.length){const pin=B.ml.find(r=>r[0]==='pinnacle');out.ml={pin:pin?[pin[1],pin[2]||null,pin[3]]:null,avg:avg(B.ml,[1,2,3]),n:B.ml.filter(r=>r[0]!=='pinnacle').length};}
 const grp=(rows,f)=>{const o={};for(const r of rows||[]){const k=String(Number(r[1]));(o[k]||(o[k]=[])).push(r);}const res={};for(const [k,R] of Object.entries(o)){const pin=R.find(r=>r[0]==='pinnacle');res[k]={pin:pin?[pin[2],pin[3]]:null,avg:avg(R,[2,3]),n:R.filter(r=>r[0]!=='pinnacle').length};}return res;};
 if(Array.isArray(B.tot)&&B.tot.length)out.tot=grp(B.tot);if(Array.isArray(B.hc)&&B.hc.length)out.hc=grp(B.hc);}
 try{const x=r1074Find(state,m0);if(x)out.hl={ml:x.ml,pin:x.pin,tot:x.tot,spr:x.spr,n:x.n};}catch(_){}
-return Object.keys(out).length?out:null;}catch(_){return null;}}
+r1092Pack(state,m0,out);return Object.keys(out).length?out:null;}catch(_){return null;}}
 function r507Attach(state){R1082_STATE=state;const store=state?.r507Overseas;
 for(const m of state?.markets||[]){const e=store?.markets?.[`${m.gmTs}:${m.no}`];if(e&&Number(e.kick)===gameTimeMs(m))m.r507Overseas=e;else{let h=null;try{h=r1074Ov(state,m);}catch(_){}if(h)m.r507Overseas=h;else if(m.r507Overseas)delete m.r507Overseas;}
 const bb=store?.b2b?.[gameSeed(m)];if(bb)m.r568=bb;else if(m.r568&&!m.resultFinal)delete m.r568;}}
@@ -4841,7 +4850,7 @@ audit.matched++;try{(state.r993LegRes||(state.r993LegRes={}))[String(m.gmTs)+':'
 audit.status=audit.matched?'MATCHED':'NO_MATCH';if(audit.settled||audit.claude)markState(state);await saveState(state,env,audit.settled>0);return audit;}
 const R768={url:'https://raw.githubusercontent.com/hyunduknim/proto-auto/apifootball/af_soccer.json',tickMs:10*60000,tolMs:25*60000};
 async function r768Refresh(state,env,options={}){const now=Date.now(),prev=state.r768Audit;if(!options.force&&now-Date.parse(prev?.at||'')<R768.tickMs)return prev;const audit=state.r768Audit={at:new Date(now).toISOString(),status:'START'};
-try{const j=await r633Json(R768.url+'?t='+Math.floor(now/R768.tickMs));if(j&&Array.isArray(j.fx)){state.r768={at:j.at,fx:j.fx.slice(0,600)};audit.fx=j.fx.length;audit.status='OK';}else audit.status='EMPTY';}catch(e){audit.status='ERROR';audit.err=String(e?.message||e).slice(0,120);}return audit;}
+try{const j=await r633Json(R768.url+'?t='+Math.floor(now/R768.tickMs));if(j&&Array.isArray(j.fx)){state.r768={at:j.at,fx:j.fx.slice(0,600),hlx:Array.isArray(j.hlx)?j.hlx.slice(0,200):[]};audit.fx=j.fx.length;audit.status='OK';}else audit.status='EMPTY';}catch(e){audit.status='ERROR';audit.err=String(e?.message||e).slice(0,120);}return audit;}
 const R768_STOP=new Set(['fc','cf','sc','ac','afc','cd','club','de','sv','fk','sk','if','bk','the','u21','calcio','1','04','05','09']);
 function r768Toks(x){return r507En(x).split(' ').filter(t=>t&&!R768_STOP.has(t));}
 function r768Sim(a,b){const A=r768Toks(a),B=r768Toks(b);if(!A.length||!B.length)return 0;const S=new Set(B);let k=0;for(const t of A)if(S.has(t)||[...S].some(u=>u.length>=4&&t.length>=4&&(u.startsWith(t)||t.startsWith(u))))k++;

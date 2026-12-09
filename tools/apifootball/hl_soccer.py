@@ -2,6 +2,8 @@
 # confirmed line-ups (formation + XI, from ~100 min before kick-off) and news headlines to every fixture in af_soccer.json.
 # Matching: same kick-off (±20 min) and team-name overlap; youth/women/reserve sides never match a senior side.
 # Calls are cached (match list per date 3 h, prediction/news 6 h, line-ups until 11 names arrive), at most 80 per run.
+# R1092 (owner 12/9 18:43 "진행"): leagues with no Pinnacle anywhere (일본FA컵 = Emperor's Cup) also get Highlightly's bookmaker average
+# (일반승 3-way and 언오버 lines, margin removed per bookmaker) in af_soccer.json "hlx"; refreshed every 30 min.
 # usage: python3 hl_soccer.py <cache.json> <af_soccer.json>   (rewrites af_soccer.json in place; never prints the key)
 import os, sys, json, re, time, datetime, urllib.request, urllib.parse, urllib.error
 K = os.environ.get('HL_KEY', '').strip().strip('"\'')
@@ -47,8 +49,9 @@ if not K: print('hl_soccer: no key'); sys.exit(0)
 try: D = json.load(open(AF))
 except Exception: print('hl_soccer: no af file'); sys.exit(0)
 now = int(time.time() * 1000)
+HLX = {'Emperor’s Cup', "Emperor's Cup"}
 fx = [f for f in D.get('fx') or [] if isinstance(f.get('t'), (int, float)) and now - 3 * 3600e3 <= f['t'] <= now + 36 * 3600e3]
-days = sorted({(datetime.datetime.utcfromtimestamp(f['t'] / 1000) + datetime.timedelta(hours=9)).strftime('%Y-%m-%d') for f in fx})
+days = sorted({(datetime.datetime.utcfromtimestamp(now / 1000) + datetime.timedelta(hours=9 + h)).strftime('%Y-%m-%d') for h in (0, 24)} | {(datetime.datetime.utcfromtimestamp(f['t'] / 1000) + datetime.timedelta(hours=9)).strftime('%Y-%m-%d') for f in fx})
 for d in days:
     c = C['days'].get(d)
     if c and now - c['at'] < 3 * 3600e3: continue
@@ -57,7 +60,7 @@ for d in days:
         j = get('/matches', {'date': d, 'timezone': 'Asia/Seoul', 'limit': 100, 'offset': off})
         it = items(j)
         for m in it:
-            L.append([m.get('id'), iso_ms(m.get('date')), (m.get('homeTeam') or {}).get('name', ''), (m.get('awayTeam') or {}).get('name', '')])
+            L.append([m.get('id'), iso_ms(m.get('date')), (m.get('homeTeam') or {}).get('name', ''), (m.get('awayTeam') or {}).get('name', ''), (m.get('league') or {}).get('name', '')])
         if len(it) < 100: break
     if L: C['days'][d] = {'at': now, 'L': L}
 pool = [x for d in days for x in (C['days'].get(d) or {}).get('L', [])]
@@ -94,9 +97,44 @@ for f in fx:
     if E.get('pr'): n_pred += 1
     if E.get('lu'): n_lu += 1
     f['hl'] = {'id': mid, 'pr': E.get('pr'), 'nw': E.get('nw') or [], 'lu': E.get('lu')}
+# R1092: bookmaker averages for no-Pinnacle leagues
+def nv(vals, labs):
+    d = {str(v.get('value')): v.get('odd') for v in vals or [] if isinstance(v, dict)}
+    try: q = [1 / float(d[l]) for l in labs]
+    except Exception: return None
+    if any(x <= 0 or x >= 1 for x in q): return None
+    s = sum(q); return [x / s for x in q]
+HX = C.setdefault('hx', {}); hlx = []
+for x in pool:
+    if len(x) < 5 or x[4] not in HLX or x[1] is None or not (now - 30 * 60000 <= x[1] <= now + 36 * 3600e3): continue
+    mid = str(x[0]); E = HX.get(mid) or {}
+    if now - E.get('at', 0) > 30 * 60000:
+        j = get('/odds', {'matchId': mid}); D2 = items(j)
+        ml, tot, books = [], {}, set()
+        for row in D2:
+            for o in row.get('odds') or []:
+                if str(o.get('type') or 'prematch') != 'prematch': continue
+                mk = str(o.get('market') or ''); bk = str(o.get('bookmakerName') or o.get('bookmakerId') or '')
+                if mk == 'Full Time Result':
+                    q = nv(o.get('values'), ['Home', 'Draw', 'Away'])
+                    if q: ml.append(q); books.add(bk)
+                elif mk.startswith('Total Goals '):
+                    try: ln = float(mk.split()[-1])
+                    except Exception: continue
+                    if ln * 2 % 2 != 1: continue
+                    q = nv(o.get('values'), ['Over', 'Under'])
+                    if q: tot.setdefault(str(ln), []).append(q[0])
+        if ml or tot or j is not None:
+            E = {'at': now, 'ml': [round(sum(v[i] for v in ml) / len(ml), 4) for i in range(3)] if ml else None, 'n': len(books),
+                 'tot': {k: [round(sum(v) / len(v), 4), len(v)] for k, v in tot.items() if len(v) >= 3}}
+            HX[mid] = E
+    if E.get('ml') or E.get('tot'):
+        hlx.append({'id': mid, 't': x[1], 'h': x[2], 'a': x[3], 'lg': x[4], 'ml': E.get('ml'), 'n': E.get('n', 0), 'tot': E.get('tot') or {}})
+D['hlx'] = hlx
+C['hx'] = {k: v for k, v in HX.items() if now - v.get('at', 0) < 2 * 86400e3}
 # forget matches older than 3 days
 C['m'] = {k: v for k, v in C['m'].items() if now - v.get('pat', now) < 3 * 86400e3}
 C['days'] = {k: v for k, v in C['days'].items() if k in days or now - v['at'] < 86400e3}
 json.dump(C, open(CACHE, 'w'), ensure_ascii=False)
 json.dump(D, open(AF, 'w'), ensure_ascii=False)
-print('hl_soccer: fx', len(fx), 'matched', n_match, 'pred', n_pred, 'lineups', n_lu, 'calls', calls)
+print('hl_soccer: fx', len(fx), 'matched', n_match, 'pred', n_pred, 'lineups', n_lu, 'hlx', len(hlx), 'calls', calls)
