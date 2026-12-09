@@ -31,6 +31,8 @@ jobs:
           end=$(( $(date +%s) + 5*3600 + 45*60 ))
           while :; do
             python3 tools/apifootball/af_soccer.py afcache/cache.json out/af_soccer.json || true
+            # R1088: Highlightly prediction, line-ups and news added to each fixture (cached, ≤80 calls per 15 min)
+            python3 tools/apifootball/hl_soccer.py afcache/hl.json out/af_soccer.json || true
             # R1020: Korean basketball/volleyball + FIBA World Cup qualifiers (same key, ≤2 calls per 30 min)
             python3 tools/apifootball/aps_kr.py afcache/aps.json out/aps_kr.json || true
             # R840c: never replace a good summary with an empty one (11/8: the daily API limit emptied the fixture list)
