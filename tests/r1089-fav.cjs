@@ -9,3 +9,7 @@ assert.ok(h.includes('뉴저지 승')&&h.includes('80%')&&h.includes('매우 유
 h=f(mk([{l:'승',o:2.6,pp:.36,b:.35},{l:'무',o:3.2,pp:.28,b:.29},{l:'패',o:2.5,pp:.36+.001,b:.36}]),x=>x,E)({home:'A',away:'B'});
 assert.ok(h.includes('B 승')&&h.includes('안 질 확률 64%')&&h.includes('반반'));
 console.log('r1089 ok');
+// R1089b: 핸디캡 · 언오버 rows too
+{const f2=new Function('r1077Mk','r560N','e',fs.readFileSync('자동마킹.js','utf8').slice(s.indexOf('function r1089Fav('),s.indexOf('function r1068Card(m){'))+';return r1089Fav;');
+const h=f2(()=>[{f:'MONEYLINE',no:1,ch:[{l:'승',o:1.2,pp:.8},{l:'패',o:4,pp:.2}]},{f:'HANDICAP',no:2,ln:'-5.5',ch:[{l:'승',o:1.9,pp:.45,lab:'A -5.5'},{l:'패',o:1.8,pp:.55,lab:'B +5.5'}]},{f:'TOTAL',no:3,ln:'210.5',ch:[{l:'언더',o:1.6,pp:.599,lab:'언더 210.5'},{l:'오버',o:2.2,pp:.401,lab:'오버 210.5'}]}],x=>x,String)({home:'A',away:'B'});
+assert.ok(h.includes('B +5.5')&&h.includes('언더 210.5')&&h.includes('⭐ 언더 210.5'),'1.31+ 중 최고에 ⭐');assert.ok(/언더 210.5<\/b><strong class="g">60%<\/strong><em class="g">유력/.test(h),'60%는 유력');console.log('r1089b ok');}
