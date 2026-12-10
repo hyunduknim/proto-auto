@@ -117,7 +117,10 @@ def hl_call(sp, day):
         C['games']['hl' + sp + ':' + str(g.get('id'))] = {
             'sp': sp, 'src': 'hl', 'id': g.get('id'), 'lg': lg, 'co': (g.get('country') or {}).get('name'),
             't': g.get('date'), 'h': (g.get('homeTeam') or {}).get('name'), 'a': (g.get('awayTeam') or {}).get('name'),
-            'st': code, 'hs': hs, 'as': as_, 'per': per, 'u': int(now)}
+            'st': code, 'hs': hs, 'as': as_, 'per': per, 'u': int(now),
+            # R1111: ids for the team context below (standings, team stats, last five, head-to-head)
+            'hid': (g.get('homeTeam') or {}).get('id'), 'aid': (g.get('awayTeam') or {}).get('id'),
+            'lid': (g.get('league') or {}).get('id'), 'sea': (g.get('league') or {}).get('season')}
         n += 1
     return n
 tmr = (kst + datetime.timedelta(days=1)).strftime('%Y-%m-%d')
@@ -220,11 +223,139 @@ if HL:
                 except Exception as e:
                     print('hl odds', sp, 'fail', str(e)[:120])
                 C['last'][k] = now
+# R1111 (owner 12/11 08:11 "그렇게 해줘"): KBL and WKBL team context from Highlightly for the games of today and tomorrow,
+# so the 국내농구 pick run reads real numbers instead of week-old news: league table, season record (total/home/away,
+# points for/against), each team's last five games and the last meetings between the two. Cached; about 60-120 calls a day.
+C.setdefault('ctx', {})
+C.setdefault('tc', {})   # per-call cache: key -> {'u': time, 'd': data}
+KR_BB = ('KBL', 'WKBL')
+
+
+def hl_cached(key, ttl, path, params):
+    c = C['tc'].get(key)
+    if c and now - c.get('u', 0) < ttl:
+        return c.get('d')
+    d = hl_get(path, params)
+    C['tc'][key] = {'u': now, 'd': d}
+    return d
+
+
+def as_list(d):
+    if isinstance(d, dict):
+        d = d.get('data') if 'data' in d else [d]
+    return d if isinstance(d, list) else []
+
+
+def score_of(m):
+    cur = str(((m.get('state') or {}).get('score') or {}).get('current') or '')
+    try:
+        a, b = [int(x.strip()) for x in cur.split('-', 1)]
+        return a, b
+    except Exception:
+        return None
+
+
+def brief(m, tid):
+    """one finished game from team tid's side: date, opponent, home/away, score, W/L, league"""
+    sc = score_of(m)
+    desc = str((m.get('state') or {}).get('description') or '').lower()
+    if sc is None or 'finished' not in desc:
+        return None
+    h, a = m.get('homeTeam') or {}, m.get('awayTeam') or {}
+    home = h.get('id') == tid
+    my, op = (sc[0], sc[1]) if home else (sc[1], sc[0])
+    return {'d': str(m.get('date') or '')[:10], 'vs': (a if home else h).get('name'), 'ha': 'H' if home else 'A',
+            'sc': '%d-%d' % (my, op), 'r': 'W' if my > op else 'L', 'lg': (m.get('league') or {}).get('name')}
+
+
+def season_from(day):
+    y, mo = int(day[:4]), int(day[5:7])
+    return ('%d-09-01' % (y if mo >= 8 else y - 1))
+
+
+def team_ctx(tid, lid, sea, lgname, day):
+    out = {'id': tid}
+    try:
+        T = as_list(hl_cached('ts:%s' % tid, 6 * 3600, '/basketball/teams/statistics/%s' % tid, {'fromDate': season_from(day), 'timezone': 'Asia/Seoul'}))
+        T = [t for t in T if isinstance(t, dict)]
+        pick = [t for t in T if t.get('leagueId') == lid] or [t for t in T if str(t.get('leagueName') or '').startswith(lgname)]
+        if pick:
+            t = sorted(pick, key=lambda x: x.get('season') or 0)[-1]
+            row = {}
+            for k in ('total', 'home', 'away'):
+                v = t.get(k) or {}
+                g, p = v.get('games') or {}, v.get('points') or {}
+                n = g.get('played') or 0
+                row[k] = {'p': n, 'w': g.get('wins'), 'l': g.get('loses'),
+                          'pf': round(p.get('scored') / n, 1) if n and p.get('scored') is not None else None,
+                          'pa': round(p.get('received') / n, 1) if n and p.get('received') is not None else None}
+            out['season'] = row
+    except Exception as e:
+        out['season_err'] = str(e)[:80]
+    try:
+        L = [x for x in as_list(hl_cached('l5:%s' % tid, 3 * 3600, '/basketball/last-five-games', {'teamId': tid})) if isinstance(x, dict)]
+        L = sorted(L, key=lambda m: str(m.get('date') or ''), reverse=True)
+        out['last5'] = [b for b in (brief(m, tid) for m in L) if b][:5]
+    except Exception as e:
+        out['last5_err'] = str(e)[:80]
+    return out
+
+
+def kr_ctx(day):
+    n = 0
+    games = [g for g in C['games'].values() if g.get('src') == 'hl' and g.get('sp') == 'bb' and str(g.get('lg') or '').startswith(KR_BB)
+             and str(g.get('t') or '')[:10] == day and g.get('hid') and g.get('aid')]
+    tables = {}
+    for g in games:
+        lid, sea = g.get('lid'), g.get('sea')
+        if lid and sea and (lid, sea) not in tables:
+            try:
+                d = hl_cached('st:%s:%s' % (lid, sea), 3 * 3600, '/basketball/standings', {'leagueId': lid, 'season': sea})
+                rows = {}
+                for grp in (d.get('groups') if isinstance(d, dict) else None) or []:
+                    for r in grp.get('standings') or []:
+                        t = r.get('team') or {}
+                        gp = r.get('gamesPlayed') or 0
+                        rows[t.get('id')] = {'pos': r.get('position'), 'w': r.get('wins'), 'l': r.get('loses'), 'gp': gp,
+                                             'pf': round(r.get('scoredPoints') / gp, 1) if gp and r.get('scoredPoints') is not None else None,
+                                             'pa': round(r.get('receivedPoints') / gp, 1) if gp and r.get('receivedPoints') is not None else None}
+                tables[(lid, sea)] = rows
+            except Exception as e:
+                print('hl ctx standings fail', str(e)[:120])
+                tables[(lid, sea)] = {}
+    for g in games:
+        lgname = 'WKBL' if str(g.get('lg')).startswith('WKBL') else 'KBL'
+        tb = tables.get((g.get('lid'), g.get('sea'))) or {}
+        h = team_ctx(g['hid'], g.get('lid'), g.get('sea'), lgname, day)
+        a = team_ctx(g['aid'], g.get('lid'), g.get('sea'), lgname, day)
+        h['table'], a['table'] = tb.get(g['hid']), tb.get(g['aid'])
+        h2h = []
+        try:
+            lo, hi = sorted([g['hid'], g['aid']])
+            M = [x for x in as_list(hl_cached('h2h:%s:%s' % (lo, hi), 12 * 3600, '/basketball/head-2-head', {'teamIdOne': lo, 'teamIdTwo': hi})) if isinstance(x, dict)]
+            M = sorted(M, key=lambda m: str(m.get('date') or ''), reverse=True)
+            h2h = [b for b in (brief(m, g['hid']) for m in M) if b][:6]   # from the home team's side
+        except Exception as e:
+            print('hl ctx h2h fail', str(e)[:120])
+        C['ctx']['bb:' + str(g['id'])] = {'id': g['id'], 'lg': lgname, 't': g.get('t'), 'h': g.get('h'), 'a': g.get('a'),
+                                          'home': h, 'away': a, 'h2h': h2h, 'u': int(now)}
+        n += 1
+    return n
+
+
+if HL:
+    for day in (today, tmr):
+        try:
+            print('hl ctx', day, kr_ctx(day))
+        except Exception as e:
+            print('hl ctx fail', str(e)[:120])
 # keep four days
 cut = now - 4 * 86400
 C['games'] = {k: v for k, v in C['games'].items() if v.get('u', 0) >= cut}
 C['last'] = {k: v for k, v in C['last'].items() if v >= cut}
 C['odds'] = {k: v for k, v in C['odds'].items() if v.get('u', 0) >= cut}
+C['ctx'] = {k: v for k, v in C['ctx'].items() if v.get('u', 0) >= cut}
+C['tc'] = {k: v for k, v in C['tc'].items() if v.get('u', 0) >= now - 86400}
 json.dump(C, open(cache_p, 'w'))
-json.dump({'at': datetime.datetime.utcfromtimestamp(now).isoformat() + 'Z', 'games': sorted(C['games'].values(), key=lambda g: str(g.get('t'))), 'odds': sorted(C['odds'].values(), key=lambda g: str(g.get('t')))}, open(out_p, 'w'), ensure_ascii=False)
+json.dump({'at': datetime.datetime.utcfromtimestamp(now).isoformat() + 'Z', 'games': sorted(C['games'].values(), key=lambda g: str(g.get('t'))), 'odds': sorted(C['odds'].values(), key=lambda g: str(g.get('t'))), 'ctx': sorted(C['ctx'].values(), key=lambda g: str(g.get('t')))}, open(out_p, 'w'), ensure_ascii=False)
 print('aps games', len(C['games']))

@@ -249,7 +249,7 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
 
 ## R1057 농구 메인 픽 (owner 12/2 10:38 "농구 종목 확률60이상으로 만드는게 목표임 · 진행")
 - Record so far: site basketball 일반승 61% (NBA 105 picks), 핸디 44%, 언오버 56%; Claude 일반승 64%, 핸디 47%, 언오버 51%.
-- Every basketball post (NBA "a-morning", 국내·월드컵 "q-nba") gives each game exactly ONE 메인 픽 = that game's highest combined chance, but a 핸디 is the 메인 픽 only when there is no pickable 일반승 or 언오버 (back-calculated 메인 픽: 일반승 23/33 = 70%, 언오버 24/50 = 48%, 핸디 8/22 = 36%). Owner 12/2: the 1.31 minimum stays, so a game whose favourite is 1.31 or less takes the better 언오버. Groups: "⭐ 추천" (메인 픽 that clear the ⭐ bar), "🎯 경기별 메인" (the other 메인 픽), "참고 (반반)" (the rest). The site stores the group kind (⭐ 1, 참고 2, 메인 3) and the 🏀 농구 tab headlines the 메인 픽 record (⭐ + 🎯), goal 60%+.
+- (KBL/WKBL: see R1111 below — at most one pick per game, passing allowed.) Every basketball post (NBA "a-morning", 국내·월드컵 "q-nba") gives each game exactly ONE 메인 픽 = that game's highest combined chance, but a 핸디 is the 메인 픽 only when there is no pickable 일반승 or 언오버 (back-calculated 메인 픽: 일반승 23/33 = 70%, 언오버 24/50 = 48%, 핸디 8/22 = 36%). Owner 12/2: the 1.31 minimum stays, so a game whose favourite is 1.31 or less takes the better 언오버. Groups: "⭐ 추천" (메인 픽 that clear the ⭐ bar), "🎯 경기별 메인" (the other 메인 픽), "참고 (반반)" (the rest). The site stores the group kind (⭐ 1, 참고 2, 메인 3) and the 🏀 농구 tab headlines the 메인 픽 record (⭐ + 🎯), goal 60%+.
 - NBA runs also read the official NBA injury report PDF once (ak-static.cms.nba.com/referee/injury/Injury-Report_YYYY-MM-DD_HH_MMPM.pdf, US Eastern time, newest one); it wins over ESPN when they differ.
 - Site auto-marking (자동마킹.js R1057): basketball never swaps a 일반승 for a 핸디/언오버, a 핸디 counts 6%p lower against the same game's 일반승, and the day balance never pushes 일반승 out.
 
@@ -261,3 +261,19 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
 - Use it like the Pinnacle view in the KBL/WKBL and domestic runs, but remember it is a soft-book average, not Pinnacle.
 - One voice per game: KBL/WKBL are picked only by the 🏀 국내농구 run (q-nba); the 국내경기 runs skip them, and no Claude post
   (역배후보 included) may contradict a Claude pick already posted that day for the same game.
+
+## R1111 — 국내농구 1경기 1픽 (owner 12/11 08:11 "그렇게 해줘")
+- Why: Claude KBL/WKBL picks hit 19/58 (33%) vs NBA 66/105. Three near-coin-flip picks per game shared one read (one wrong
+  read lost 2-3 picks), there was no market anchor before 12/5, and foreign-player news was often days old.
+- The 🏀 국내농구 run (q-nba) now gives each KBL/WKBL game AT MOST ONE pick, 일반승 or 언오버 only (no 핸디, no 참고 group).
+  It picks only when Claude's own chance AND the Highlightly overseas average (`mk[...][4]` with "HL평균NN곳" in `mk[...][6]`)
+  are both 58%+ on the same side, with Betman odds over 1.31. Otherwise the game is passed. This replaces, for KBL/WKBL only,
+  the 11/30 "경기 축소나 패스는 안됨" rule and the R1055 blend.
+- Also pass when there is no HL average for that market, or a foreign player's or key player's status is unclear.
+- 확률 = 40% 클로드 + 60% HL평균. Groups: "⭐ 추천" (확률 64%+, both views 60%+) and "🎯 경기별 메인" (the rest).
+  Passed games go in "cautions" as "패스: 팀-팀 · 이유". A post with only cautions is valid.
+- Team numbers: aps_kr.json (apifootball branch) now has "ctx", one entry per KBL/WKBL game today/tomorrow (Highlightly,
+  English team names, `t` in UTC). Each side (home/away) has `table` (pos, w, l, gp, pf/pa per game), `season` (total/home/away:
+  p, w, l, pf, pa per game), `last5` (d, vs, ha, sc from that team's side, r W/L, lg), and `h2h` (last meetings, from the
+  home team's side). Read it with `git fetch --depth 1 origin apifootball && git show FETCH_HEAD:aps_kr.json`.
+  Highlightly has no injuries or line-ups, so foreign-player and injury news still comes from WebSearch.
