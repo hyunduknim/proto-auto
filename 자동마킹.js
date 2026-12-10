@@ -12279,7 +12279,10 @@ try{const v=r1098Perf(m);if(v&&Array.isArray(v.how)){const i={MONEYLINE:0,HANDIC
 try{const Sm=m._sim,ln=Number(x.ln);if(Sm&&x.f==='TOTAL'&&isFinite(ln)){const tot=Sm.kind==='goal'?Sm.lh+Sm.la:Sm.mt;if(tot!=null){const gap=tot-ln,u=Sm.kind==='goal'?'골':'점',same=(c.l==='오버')===(gap>0);const big=Math.abs(gap)>=(Sm.kind==='goal'?.3:3);add(big?(same?1:-1):0,'예상 총'+(u==='골'?'골':'점')+' '+tot.toFixed(1)+u+' vs 기준 '+ln+(big?(same?' — 기준점과 차이가 커서 유리':' — 예상은 반대 방향'):' — 기준점과 비슷'));}}}catch(_){}
 return S;}
 /* R1102 (owner 12/10 18:47 "약함 패스권장이 제일많고 다음이 보통 · 전부 패스위주네 이러면 배당분석 볼 필요가 없는데?"): the verdict leans on the chance itself — 확신 높음 = 60%+ with no ❌ (or 65%+ with ✅ outnumbering ❌ by 2), 보통 = 55%+ and ✅ at least as many as ❌, 약함 otherwise */
-function r1098Verdict(c,S){const pos=S.filter(x=>x[0]>0).length,neg=S.filter(x=>x[0]<0).length,f=Math.round(c.f*100)/100;if(c.fsrc==='베트맨')return f>=.62&&neg===0?['보통 — 해외 배당이 없어 소액만','m',pos,neg]:['약함 — 해외 배당이 없어 확인이 부족함','b',pos,neg];if((f>=.6&&neg===0&&pos>=1)||(f>=.65&&pos-neg>=2))return ['확신 높음 — 걸어볼 만함','g',pos,neg];if(f>=.55&&pos>=neg)return ['보통 — 소액이나 조합 한 폴더로','m',pos,neg];return ['약함 — 패스 권장','b',pos,neg];}
+/* R1104 (owner 12/10 19:10 "그래도 패스가 많네? 다시한번 제대로 계산해봐서 최적값으로 만들어줘봐"): the verdict now weighs the chance AND what Betman pays for it
+   (배당 × 확률 = 100번 걸면 돌아오는 비율): 확신 높음 = 60%+ and the return 0.88+ with at most one ✖ · 보통 = 52%+ and 0.86+ with at most two ✖ ·
+   패스 = a real coin flip (under 52%), a badly cut price (under 0.86) or three ✖. On today's 58 games: 17 초록 · 31 노랑 · 3 빨강 (was 10 · 25 · 16). */
+function r1098Verdict(c,S){const pos=S.filter(x=>x[0]>0).length,neg=S.filter(x=>x[0]<0).length,f=Math.round(c.f*100)/100,ev=Number(c.o)>1?f*Number(c.o):1;if(c.fsrc==='베트맨')return f>=.6&&neg<=1?['보통 — 해외 배당이 없어 소액만','m',pos,neg]:['약함 — 해외 배당이 없어 확인이 부족함','b',pos,neg];if(f>=.6&&ev>=.88&&neg<=1)return ['확신 높음 — 걸어볼 만함','g',pos,neg];if(f>=.52&&ev>=.86&&neg<=2)return ['보통 — 소액이나 조합 한 폴더로','m',pos,neg];return [f<.52?'약함 — 반반이라 패스 권장':ev<.86?'약함 — 베트맨 배당이 너무 짜서 패스 권장':'약함 — 걸리는 점이 많아 패스 권장','b',pos,neg];}
 function r1093Note(m,M,P){const pc=v=>Math.round(v*100)+'%',H=r560N(m.home),A=r560N(m.away),fm={MONEYLINE:'일반승',HANDICAP:'핸디캡',TOTAL:'언오버'};
 const best=x=>x.ch.filter(c=>c.l!=='무'&&c.f!=null).sort((a,b)=>b.f-a.f)[0]||null;const ml=M.find(x=>x.f==='MONEYLINE'),hc=M.find(x=>x.f==='HANDICAP'),tt=M.find(x=>x.f==='TOTAL');
 const P1=[],P2=[],P3=[],P4=[],S=[];const src=(P.rec&&P.rec.fsrc)||'';const srcTxt=src==='피나클'?'피나클(세계 최대 전문 배팅사)':src==='해외 평균'?'해외 배팅사들 평균':'베트맨 배당';
@@ -12308,7 +12311,7 @@ const R1103={on:true};
 function r1103Odds(m){const {M,L}=r1085Rows(m);if(!M.length)return '<div class="r1103 n"><div class="r1103H"><span>⏳</span><b>베트맨 배당 대기</b></div><div class="r1103S">배당이 나오면 자동으로 채워집니다</div></div>';
 const P=r1086Pick(L),c=P.rec,pc=v=>Math.round(v*100)+'%';let sim='';try{sim=r1080Html(m);}catch(_){}
 if(!c){const t=L.some(x=>x.f!=null);return '<div class="r1103 r"><div class="r1103H"><span>⚖️</span><b>'+(t?'반반 경기 — 추천 없음':'해외 배당 대기')+'</b></div><div class="r1103S">'+(t?'45% 넘는 쪽이 없어 쉬는 게 낫습니다':'해외 배당이 들어오면 자동으로 채워집니다')+'</div><details class="r1103D"><summary>자세히 보기</summary>'+sim+'</details></div>';}
-const S=r1098Sig(m,c),V=r1098Verdict(c,S),col=V[1]==='g'?'g':V[1]==='m'?'y':'r',head=col==='g'?['🟢','확신 높음','걸어볼 만함']:col==='y'?['🟡','보통','소액이나 조합 한 폴더로']:['🔴','패스 권장','확실하지 않음'];
+const S=r1098Sig(m,c),V=r1098Verdict(c,S),col=V[1]==='g'?'g':V[1]==='m'?'y':'r',head=col==='g'?['🟢','확신 높음','걸어볼 만함']:col==='y'?['🟡','보통','소액이나 조합 한 폴더로']:['🔴','패스 권장',V[0].replace(/^약함 — /,'').replace(/ 패스 권장$/,'')];
 const g=r1086Grade(c.v),gp=g[0]==='-'?['-','']:[g[0],g[1]==='g'?'g':g[1]==='m'?'y':'r'];
 const imp=S.filter(z=>!/클로드 경기력 결론/.test(z[1])).map((z,i)=>[z,i]).sort((a,b)=>(Math.abs(b[0][0])-Math.abs(a[0][0]))||a[1]-b[1]).slice(0,4).sort((a,b)=>a[1]-b[1]).map(z=>z[0]);
 const ag=S.find(z=>/클로드 경기력 결론/.test(z[1]));

@@ -9,4 +9,4 @@ const c2={...c,f:.52,pp:.5,ap:.55,v:-.15,mv:.06};c2.x={...x,ch:[c2]};const S2=f.
 console.log('r1098 ok');
 // R1102 verdict balance
 {const f2=new Function('r560N','state',fs.readFileSync('자동마킹.js','utf8').slice(s.indexOf('function r1098Perf('),s.indexOf('function r1093Note(m,M,P){'))+';return r1098Verdict;')(x=>x,{});
-assert.equal(f2({f:.61,fsrc:'피나클'},[[1,'a'],[0,'b']])[1],'g');assert.equal(f2({f:.56,fsrc:'피나클'},[[1,'a'],[-1,'b']])[1],'m');assert.equal(f2({f:.52,fsrc:'피나클'},[[1,'a']])[1],'b');console.log('r1102 ok');}
+assert.equal(f2({f:.61,fsrc:'피나클'},[[1,'a'],[0,'b']])[1],'g');assert.equal(f2({f:.56,fsrc:'피나클'},[[1,'a'],[-1,'b']])[1],'m');assert.equal(f2({f:.51,fsrc:'피나클'},[[1,'a']])[1],'b');assert.equal(f2({f:.62,o:1.35,fsrc:'피나클'},[[1,'a']])[1],'b','price too cut');console.log('r1102 ok');}
