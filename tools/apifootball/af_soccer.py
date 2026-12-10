@@ -169,6 +169,48 @@ def main():
             num = lambda v: float(str(v or '0').rstrip('%') or 0) / 100
             prd[kp] = {'at': now, 'h': num(pc.get('home')), 'd': num(pc.get('draw')), 'a': num(pc.get('away')), 'uo': (r0.get('predictions') or {}).get('under_over')}
         g['pred'] = {kk: vv for kk, vv in prd[kp].items() if kk != 'at'}
+    # R1106 (owner 12/10 23:50 "축구에 이런 데이터자료 다 넣어달라고" — 슈팅·유효슈팅·허용 슈팅·점유율·코너킥 on every soccer card):
+    # each team's last 5 finished games (list cached 12 h per team) and their match statistics (cached for good per fixture),
+    # averaged into g['st5'][side]. At most 160 new calls per run so the daily plan is never strained.
+    tl = cache.setdefault('tl', {}); fst = cache.setdefault('fst', {}); budget = [160]
+    def team_last(tid):
+        k = str(tid); e = tl.get(k)
+        if e and now - e.get('at', 0) < 12 * 3600: return e['ids']
+        if budget[0] <= 0: return e['ids'] if e else []
+        budget[0] -= 1
+        r = get('/fixtures', team=tid, last=5, status='FT-AET-PEN').get('response', [])
+        ids = [x['fixture']['id'] for x in r if x.get('fixture')]
+        tl[k] = {'at': now, 'ids': ids}; return ids
+    def fix_stats(fid):
+        k = str(fid)
+        if k in fst: return fst[k]
+        if budget[0] <= 0: return None
+        budget[0] -= 1
+        r = get('/fixtures/statistics', fixture=fid).get('response', [])
+        out = {}
+        for t in r:
+            tid = str((t.get('team') or {}).get('id'))
+            st = {str(x.get('type')): x.get('value') for x in t.get('statistics') or []}
+            num = lambda v: (float(str(v).rstrip('%')) if v not in (None, '') else None)
+            try: out[tid] = {'sh': num(st.get('Total Shots')), 'sot': num(st.get('Shots on Goal')), 'pos': num(st.get('Ball Possession')), 'cor': num(st.get('Corner Kicks'))}
+            except Exception: pass
+        fst[k] = {'at': now, 's': out}; return fst[k]
+    for g in sorted(fx.values(), key=lambda g: g['t']):
+        if g['t'] / 1000 > now + 40 * 3600: continue
+        for side, tid in (('h', g['hid']), ('a', g['aid'])):
+            acc = {'sh': [], 'sot': [], 'sha': [], 'sota': [], 'pos': [], 'cor': []}
+            for fid in team_last(tid):
+                e = fix_stats(fid)
+                if not e or not e.get('s'): continue
+                me = e['s'].get(str(tid)); op = [v for kk, v in e['s'].items() if kk != str(tid)]
+                if not me: continue
+                op = op[0] if op else {}
+                for kk, v in (('sh', me.get('sh')), ('sot', me.get('sot')), ('pos', me.get('pos')), ('cor', me.get('cor')), ('sha', op.get('sh')), ('sota', op.get('sot'))):
+                    if v is not None: acc[kk].append(v)
+            if acc['sh']:
+                g.setdefault('st5', {})[side] = {'n': len(acc['sh']), **{kk: round(sum(v) / len(v), 1) for kk, v in acc.items() if v}}
+    cache['tl'] = {k: v for k, v in tl.items() if now - v.get('at', 0) < 3 * 86400}
+    cache['fst'] = {k: v for k, v in fst.items() if now - v.get('at', 0) < 30 * 86400}
     cache['ros'] = {k: v for k, v in ros.items() if now - v.get('at', 0) < 48 * 3600}
     cache['tst'] = {k: v for k, v in tst.items() if now - v.get('at', 0) < 48 * 3600}
     cache['prd'] = {k: v for k, v in prd.items() if now - v.get('at', 0) < 24 * 3600}
