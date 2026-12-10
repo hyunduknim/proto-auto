@@ -15,3 +15,7 @@ assert.equal(P[0],1,'똑같은 배당 1');assert.equal(P[1]['승'],1);assert.equ
 assert.ok(SRC.includes('r1087:r1087Pub(state),'));assert.ok(SRC.includes("['PAT','📉 배당패턴']"));
 const blk=SRC.slice(SRC.indexOf('function r1087Line('),SRC.indexOf('function r983FlowRender(){'));assert.ok(!blk.includes('`')&&!blk.includes('zentoto'));
 console.log('r1087 ok');
+// R1101: site marking record per choice
+{const S2=fs.readFileSync('자동마킹.js','utf8');assert.ok(S2.includes('R1101 (owner 12/10 14:48'));
+c.ST.settlementLedger=[{gmTs:'260140',no:1,sport:'농구',marketFamily:'MONEYLINE',line:null,pick:'승',odds:1.52,hit:true},{gmTs:'260140',no:2,sport:'농구',marketFamily:'MONEYLINE',line:null,pick:'승',odds:1.47,hit:false},{gmTs:'260140',no:3,sport:'농구',marketFamily:'MONEYLINE',line:null,pick:'승',odds:1.60,hit:true}];
+const P2=run('r1087Pub(ST)').m['260146:5'];assert.equal(JSON.stringify(P2[5]['승']),'[2,1]','±0.05 only');console.log('r1101 ok');}
