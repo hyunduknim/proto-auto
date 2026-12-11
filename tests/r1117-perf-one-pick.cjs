@@ -38,3 +38,6 @@ assert.strictEqual(D(per(T('2026-12-21T08:00:00')).s),'2026-12-21T07:00');
 // 12/25 Fri holiday + weekend: one period from Fri 00:00 to Mon 7:00
 assert.strictEqual(D(per(T('2026-12-27T12:00:00')).s),'2026-12-25T00:00');assert.strictEqual(D(per(T('2026-12-28T06:59:00')).s),'2026-12-25T00:00');assert.strictEqual(D(per(T('2026-12-28T07:01:00')).s),'2026-12-28T07:00');
 console.log('r1117 period ok');}
+// R1117d: 경기분석 redraw keeps the card at the top of the screen in place
+assert(src.includes("let ak=null,at=0;")&&src.includes("window.scrollBy({top:dy,behavior:'instant'})"));
+console.log('r1117 anchor ok');
