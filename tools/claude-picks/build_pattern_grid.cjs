@@ -12,4 +12,4 @@ function csv(t){const L=t.replace(/\r/g,'').replace(/^﻿/,'').split('\n').filte
    const gd=Math.max(-5,Math.min(5,hg-ag))+5,tg=Math.min(8,hg+ag);
    if(aH&&aA){const k=q(bet(aH))+','+q(bet(aA));const c=ml[k]||(ml[k]=new Array(20).fill(0));c[gd]++;c[11+tg]++;n++;}
    if(aU){const k=String(q(bet(aU)));const c=ou[k]||(ou[k]=new Array(9).fill(0));c[tg]++;}}}
- fs.writeFileSync('pattern-grid.json',JSON.stringify({n,ml,ou}));console.log('REPORT games',n,'mlCells',Object.keys(ml).length,'ouCells',Object.keys(ou).length,'bytes',fs.statSync('pattern-grid.json').size);})();
+ fs.writeFileSync('pattern-grid.json',JSON.stringify({n,ml,ou}));{const b=require('zlib').gzipSync(fs.readFileSync('pattern-grid.json')).toString('base64');for(let i=0;i<b.length;i+=4000)console.log('GRID'+String(i/4000).padStart(3,'0')+' '+b.slice(i,i+4000));}console.log('REPORT games',n,'mlCells',Object.keys(ml).length,'ouCells',Object.keys(ou).length,'bytes',fs.statSync('pattern-grid.json').size);})();
