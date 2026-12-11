@@ -12,6 +12,6 @@ assert(s.includes("if(R1125.on&&now>=Date.parse(R1125.from)&&best&&!best.force&&
 console.log('r1125 ok');
 // R1125b: one-time release of old locked picks that fail the new rule
 assert(s.includes("try{if(R1125.on&&!state.r1125Rel&&Date.now()>=Date.parse(R1125.from)){"));
-assert(s.includes("if(r1125Ok({x:mk,p:pz,pin:mk.r771?mk.r771.pin:null}))continue;delete S[k];"));
+assert(s.includes("if(!Number.isFinite(pz)||r1125Ok({x:mk,p:pz,pin:mk.r771.pin}))continue;delete S[k];"));
 assert(!r1125Ok({x:{league:'세리에A',sport:'축구',marketFamily:'MONEYLINE'},p:.587,pin:null}));
 console.log('r1125b ok');
