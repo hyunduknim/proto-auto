@@ -1,0 +1,16 @@
+name: Odds rule backtest (R1116)
+# R1116 (owner 12/11 "배당전문가 ... 새로 다른방식으로 적중률높은 계산추천방식으로"): old 배당전문가 pick vs new 🎯 확률합의 pick on
+# free football-data.co.uk results + Pinnacle / market-average prices. Read-only; prints a REPORT line.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/claude-picks
+      - run: node tools/claude-picks/odds_rule_backtest.cjs
