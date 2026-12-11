@@ -63,8 +63,8 @@ function oldBest(C) { const ok = C.filter(c => c.l !== '무' && c.o > 1.31 && c.
 // new: one pick a game, 경기력 and overseas must point the same way, Betman too; chance = wM × 경기력 + (1-wM) × overseas
 const NEW = { wM: .3, minO: 1.4, maxO: 2.2, minP: .56, mlMin: .6, mMin: .5, strong: .62 };
 function newPick(C, o = NEW) {
-  const ok = C.filter(c => c.l !== '무' && c.o >= o.minO && c.o <= o.maxO && (o.noAgree || (c.mTop && c.oTop && c.bTop)) && c.m >= (o.mMin || 0))
-    .map(c => ({ ...c, p: o.wM * c.m + (1 - o.wM) * c.ov })).filter(c => c.p >= (c.f === 'ML' ? o.mlMin : o.minP) && (!o.ovMin || c.ov >= (c.f === 'ML' ? o.ovMin + .04 : o.ovMin)));
+  const ok = C.filter(c => c.l !== '무' && c.o >= o.minO && c.o <= o.maxO && c.bTop && c.oTop && (o.noAgree || c.mTop) && c.m >= (o.mMin || 0) && (o.veto == null || c.m >= o.veto) && (!o.fam || c.f === o.fam))
+    .map(c => ({ ...c, p: o.wM * c.m + (1 - o.wM) * c.ov })).filter(c => c.p >= (c.f === 'ML' ? o.mlMin : o.minP) && (o.gap == null || c.m >= c.ov - o.gap));
   return ok.sort((a, b) => b.p - a.p)[0] || null;
 }
 const T = () => ({ n: 0, hit: 0, ret: 0, odds: 0, p: 0 });
@@ -76,11 +76,12 @@ const fin = (t, g) => ({ n: t.n, perGame: +(t.n / g).toFixed(3), hit: t.n ? +(t.
   const files = process.argv.slice(2);
   if (files.length) for (const f of files) sets.push(csv(fs.readFileSync(f, 'utf8')));
   else for (const s of SEASONS) for (const l of LEAGUES) { try { const r = await fetch('https://www.football-data.co.uk/mmz4281/' + s + '/' + l + '.csv'); if (!r.ok) continue; sets.push(csv(await r.text())); } catch (_) {} }
-  const V = {
-    'p55': { ...NEW, minP: .55, mlMin: .58 }, 'p58': { ...NEW, minP: .58, mlMin: .62 }, 'p60': { ...NEW, minP: .60, mlMin: .63 },
-    'wM20': { ...NEW, wM: .2 }, 'wM50': { ...NEW, wM: .5 }, 'mMin55': { ...NEW, mMin: .55 }, 'mMin60': { ...NEW, mMin: .60 },
-    'ovOnly(R1116)': { ...NEW, wM: 0, mMin: 0, noAgree: 0, ovOnly: 1 }, 'noAgree': { ...NEW, noAgree: 1, mMin: 0 }, 'min131': { ...NEW, minO: 1.31 }, 'max250': { ...NEW, maxO: 2.5 }
-  };
+  const V = {}; const OV = { ...NEW, wM: 0, mMin: 0, noAgree: 1 };
+  for (const [t, ml] of [[.55, .58], [.56, .60], [.58, .62], [.60, .63]]) {
+    V['ov' + t * 100] = { ...OV, minP: t, mlMin: ml }; V['agree' + t * 100] = { ...NEW, minP: t, mlMin: ml }; V['agreeW0_' + t * 100] = { ...NEW, wM: 0, minP: t, mlMin: ml };
+    V['veto45_' + t * 100] = { ...OV, minP: t, mlMin: ml, veto: .45 }; V['veto50_' + t * 100] = { ...OV, minP: t, mlMin: ml, veto: .50 }; V['gap5_' + t * 100] = { ...OV, minP: t, mlMin: ml, gap: .05 };
+  }
+  for (const f of ['ML', 'OU']) { V['ov56_' + f] = { ...OV, fam: f }; V['agree56_' + f] = { ...NEW, fam: f }; V['veto50_56_' + f] = { ...OV, veto: .5, fam: f }; }
   const R = { ml: T(), best: T(), nw: T(), ng: T(), ny: T(), v: {} }; for (const k in V) R.v[k] = T();
   const cal = {}, calOv = {}, byOdds = {}, oldByOdds = {}, band = o => o < 1.5 ? '1.40~1.49' : o < 1.7 ? '1.50~1.69' : o < 1.9 ? '1.70~1.89' : '1.90+';
   let games = 0;
@@ -96,11 +97,11 @@ const fin = (t, g) => ({ n: t.n, perGame: +(t.n / g).toFixed(3), hit: t.n ? +(t.
         const m = model(H, A, eloD, rest), C = choices(x, m);
         if (C.length) {
           games++;
-          for (const c of C) { if (c.l === '무') continue; const b = Math.min(8, Math.floor(c.m * 20)) / 20; const t = cal[c.f + ' ' + b.toFixed(2)] || (cal[c.f + ' ' + b.toFixed(2)] = [0, 0]); t[0] += c.hit ? 1 : 0; t[1]++; }
+          for (const c of C) { if (c.l === '무') continue; const b = Math.min(19, Math.floor(c.m * 20)) / 20; const t = cal[c.f + ' ' + b.toFixed(2)] || (cal[c.f + ' ' + b.toFixed(2)] = [0, 0]); t[0] += c.hit ? 1 : 0; t[1]++; }
           const o1 = oldMl(C); if (o1) { add(R.ml, o1, o1.m); const b = o1.o < 1.4 ? '1.31~1.39' : band(o1.o); add(oldByOdds[b] || (oldByOdds[b] = T()), o1, o1.m); }
           const o2 = oldBest(C); if (o2) add(R.best, o2, o2.m);
           const n1 = newPick(C); if (n1) { add(R.nw, n1, n1.p); add(n1.p >= NEW.strong ? R.ng : R.ny, n1, n1.p); add(byOdds[band(n1.o)] || (byOdds[band(n1.o)] = T()), n1, n1.p); }
-          for (const k in V) { const o = V[k]; let c; if (o.ovOnly) { c = C.filter(z => z.l !== '무' && z.o >= o.minO && z.o <= o.maxO && z.bTop && z.ov >= (z.f === 'ML' ? o.mlMin : o.minP)).sort((p, q) => q.ov - p.ov)[0]; if (c) c = { ...c, p: c.ov }; } else c = newPick(C, o); if (c) add(R.v[k], c, c.p); }
+          for (const k in V) { const o = V[k]; const c = newPick(C, o); if (c) add(R.v[k], c, c.p); }
         }
       }
       const sh = (k) => { const v = +x[k]; return Number.isFinite(v) && x[k] !== '' ? v : NaN; };
