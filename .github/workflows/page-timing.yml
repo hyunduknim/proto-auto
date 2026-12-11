@@ -8,6 +8,14 @@ on:
         description: "space-separated view names to time"
         required: false
         default: ""
+      prof:
+        description: "function names to time while opening one view"
+        required: false
+        default: ""
+      pview:
+        description: "the view to open while timing those functions"
+        required: false
+        default: "ana"
 
 permissions:
   contents: read
@@ -22,3 +30,5 @@ jobs:
       - run: node tools/speed/page-timing.cjs
         env:
           VIEWS: ${{ github.event.inputs.views }}
+          PROF: ${{ github.event.inputs.prof }}
+          PVIEW: ${{ github.event.inputs.pview }}
