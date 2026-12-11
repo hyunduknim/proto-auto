@@ -4,6 +4,9 @@ name: Page timing (read-only)
 on:
   workflow_dispatch:
     inputs:
+      pat:
+        description: "set to 1 to list what the 배당패턴 tab shows"
+        required: false
       views:
         description: "space-separated view names to time"
         required: false
@@ -37,3 +40,4 @@ jobs:
           PROF: ${{ github.event.inputs.prof }}
           PVIEW: ${{ github.event.inputs.pview }}
           DUMP: ${{ github.event.inputs.dump }}
+          PAT: ${{ github.event.inputs.pat }}
