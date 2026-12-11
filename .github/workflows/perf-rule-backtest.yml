@@ -1,0 +1,16 @@
+name: Perf rule backtest (R1117)
+# R1117 (owner 12/11 "경기력분석도 비슷하게 적중률 올리는방법으로 추천픽은 하나만"): the site's 경기력 model (R704 soccer) played back on
+# free football-data.co.uk results; old 경기력 예상/베스트 vs one pick a game where 경기력 and overseas agree. Read-only; prints a REPORT line.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/claude-picks
+      - run: node tools/claude-picks/perf_rule_backtest.cjs
