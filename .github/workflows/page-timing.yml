@@ -1,0 +1,24 @@
+name: Page timing (read-only)
+
+# R1126c: times the live page in Chrome (phone size, CPU slowed 4x). GET only, never writes to the site.
+on:
+  workflow_dispatch:
+    inputs:
+      views:
+        description: "space-separated view names to time"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save --no-audit --no-fund playwright-core@1.48.2
+      - run: node tools/speed/page-timing.cjs
+        env:
+          VIEWS: ${{ github.event.inputs.views }}
