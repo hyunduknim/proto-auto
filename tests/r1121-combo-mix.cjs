@@ -22,3 +22,13 @@ console.log('r1121',box.list.map(k=>k.type+' '+k.odds+' '+k.legs.map(l=>l.home+'
 const n2=box.list.find(k=>k.type==='nba'),n3=box.list.find(k=>k.type==='am3');assert.ok(n2&&n3,'2폴더·3폴더 섞어서');assert.equal(n3.legs.length,3);
 for(const k of box.list){assert.ok(k.odds>=2,'2.00배 이상 '+k.odds);assert.ok(k.legs.filter(l=>l.marketFamily==='MONEYLINE').length<=1,'일반승 1개까지');assert.equal(k.r1121,1);}
 console.log('r1121 ok');
+// R1121b (owner 12/11 18:58 "조합 만들어난건 없네?"): a thin evening (one leg at 58%+) still makes its 전종목 combos from 55%+ legs
+{c.NOW=Date.parse('2026-12-11T18:58:00+09:00');const mk=[];let no=1;const add=(sport,league,time,tag,fam,ch,pr,line)=>{mk.push({gmTs:'260149',sport,league,date:'2026-12-11',time,home:tag+'H',away:tag+'A',no:no++,marketFamily:fam,...(line!=null?{line}:{}),choices:ch,r507Overseas:{probs:pr}});};
+add('축구','EPL','21:00','BOL','HANDICAP',[{label:'승',odds:2.15},{label:'패',odds:1.43}],{승:.36,패:.64},1.5);
+add('축구','EPL','22:00','AUK','HANDICAP',[{label:'승',odds:2.05},{label:'패',odds:1.47}],{승:.39,패:.61},1.5);
+add('농구','NBA','09:30','BOS','MONEYLINE',[{label:'승',odds:2.25},{label:'패',odds:1.59}],{승:.45,패:.55});mk[mk.length-1].date='2026-12-12';
+c.ST4={r732Combos:{list:[],tally:{hit:0,miss:0,void:0},slots:{},r995:1,r995b:1,r995Slots:[],r746:true},gmTs:'260149',markets:mk,r662Posts:[{id:'2026-12-11-k-domestic',groups:[]}]};
+const b=run('r732Step(ST4,NOW)');const ev=b.list.filter(k=>k.slot==='2026-12-11|all18');
+console.log('r1121b',ev.map(k=>k.type+' '+k.odds+' '+k.legs.map(l=>l.home+' '+l.odds+' '+l.ps).join(', ')));
+assert.ok(ev.some(k=>k.type==='all2'),'저녁 전종목 2폴더 나옴');for(const k of ev){assert.ok(k.odds>=2);assert.ok(k.legs.filter(l=>l.marketFamily==='MONEYLINE').length<=1);assert.ok(k.legs.every(l=>l.ps>=.55));}
+console.log('r1121b ok');}
