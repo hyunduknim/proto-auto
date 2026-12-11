@@ -8,17 +8,18 @@ const K=src.match(/const R1117=\{[^}]*\};/g);assert(K&&K.length===2&&K[0]===K[1]
 const core=new Function(K[0]+f1+';return r1117Core;')();
 const mk=(f,ch,pin,avg,ln=null)=>({f,ln,ch:ch.map(([l,o])=>({l,o})),pin,avg});
 const vm=(fam,rows,line=null)=>({fam,line,rows:Object.entries(rows).map(([l,p])=>({l,p}))});
-// soccer 승무패 needs 62% overseas and the 경기력 model on the same side (50%+)
-let r=core('축구',[mk('MONEYLINE',[['승',1.5],['무',3.8],['패',5.5]],{'승':.63,'무':.23,'패':.14},null)],[vm('MONEYLINE',{'승':.55,'무':.25,'패':.20})]);assert.strictEqual(r.l,'승');assert.strictEqual(r.pm,.55);
-r=core('축구',[mk('MONEYLINE',[['승',1.55],['무',3.6],['패',5]],{'승':.61,'무':.25,'패':.14},null)],[vm('MONEYLINE',{'승':.6,'무':.2,'패':.2})]);assert(r.none&&r.why==='p',JSON.stringify(r));
-// model disagrees -> pass
-r=core('축구',[mk('MONEYLINE',[['승',1.5],['무',3.8],['패',5.5]],{'승':.64,'무':.22,'패':.14},null)],[vm('MONEYLINE',{'승':.45,'무':.3,'패':.25})]);assert(r.none&&r.why==='m',JSON.stringify(r));
-// no model -> pass
-r=core('축구',[mk('MONEYLINE',[['승',1.5],['무',3.8],['패',5.5]],{'승':.64,'무':.22,'패':.14},null)],null);assert(r.none&&r.why==='nom');
-// totals match the model by line; 58% is the bar
-r=core('농구',[mk('TOTAL',[['언더',1.7],['오버',1.95]],{'언더':.59,'오버':.41},null,'210.5')],[vm('TOTAL',{'언더':.53,'오버':.47},210.5)]);assert.strictEqual(r.l,'언더');
-r=core('농구',[mk('TOTAL',[['언더',1.7],['오버',1.95]],{'언더':.57,'오버':.43},null,'210.5')],[vm('TOTAL',{'언더':.53,'오버':.47},210.5)]);assert(r.none&&r.why==='p');
-r=core('농구',[mk('TOTAL',[['언더',1.7],['오버',1.95]],{'언더':.59,'오버':.41},null,'210.5')],[vm('TOTAL',{'언더':.53,'오버':.47},212.5)]);assert(r.none&&r.why==='nom');
+// soccer 승무패 needs 58% overseas; the 경기력 model may not rate that side under 45%
+let r=core('축구',[mk('MONEYLINE',[['승',1.5],['무',3.8],['패',5.5]],{'승':.59,'무':.25,'패':.16},null)],[vm('MONEYLINE',{'승':.47,'무':.28,'패':.25})]);assert.strictEqual(r.l,'승');assert.strictEqual(r.pm,.47);
+r=core('축구',[mk('MONEYLINE',[['승',1.55],['무',3.6],['패',5]],{'승':.57,'무':.27,'패':.16},null)],[vm('MONEYLINE',{'승':.6,'무':.2,'패':.2})]);assert(r.none&&r.why==='p',JSON.stringify(r));
+// model against -> pass
+r=core('축구',[mk('MONEYLINE',[['승',1.5],['무',3.8],['패',5.5]],{'승':.64,'무':.22,'패':.14},null)],[vm('MONEYLINE',{'승':.40,'무':.3,'패':.30})]);assert(r.none&&r.why==='m',JSON.stringify(r));
+// no model -> overseas and Betman only
+r=core('축구',[mk('MONEYLINE',[['승',1.5],['무',3.8],['패',5.5]],{'승':.64,'무':.22,'패':.14},null)],null);assert.strictEqual(r.l,'승');assert.strictEqual(r.pm,null);
+// totals: 55% is the bar, model matched by line
+r=core('농구',[mk('TOTAL',[['언더',1.7],['오버',1.95]],{'언더':.56,'오버':.44},null,'210.5')],[vm('TOTAL',{'언더':.53,'오버':.47},210.5)]);assert.strictEqual(r.l,'언더');
+r=core('농구',[mk('TOTAL',[['언더',1.7],['오버',1.95]],{'언더':.54,'오버':.46},null,'210.5')],[vm('TOTAL',{'언더':.53,'오버':.47},210.5)]);assert(r.none&&r.why==='p');
+r=core('농구',[mk('TOTAL',[['언더',1.7],['오버',1.95]],{'언더':.56,'오버':.44},null,'210.5')],[vm('TOTAL',{'언더':.40,'오버':.60},212.5)]);assert.strictEqual(r.l,'언더');
+r=core('농구',[mk('TOTAL',[['언더',1.7],['오버',1.95]],{'언더':.56,'오버':.44},null,'210.5')],[vm('TOTAL',{'언더':.40,'오버':.60},210.5)]);assert(r.none&&r.why==='m');
 // odds 1.40-2.20 and Betman favourite
 r=core('야구',[mk('MONEYLINE',[['승',1.35],['패',3.0]],{'승':.72,'패':.28},null)],[vm('MONEYLINE',{'승':.7,'패':.3})]);assert(r.none&&r.why==='low');
 r=core('농구',[mk('TOTAL',[['언더',1.9],['오버',1.75]],{'언더':.6,'오버':.4},null,'210.5')],[vm('TOTAL',{'언더':.6,'오버':.4},210.5)]);assert(r.none&&r.why==='fav');
