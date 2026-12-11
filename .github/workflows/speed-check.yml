@@ -9,6 +9,10 @@ on:
         description: "space-separated paths to time"
         required: false
         default: "/ /api/state /api/live"
+      save:
+        description: "set to 1 to also keep a copy of /api/state (gzip) for offline timing"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -25,6 +29,7 @@ jobs:
       - name: Time each page five times
         env:
           P: ${{ github.event.inputs.paths }}
+          S: ${{ github.event.inputs.save }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
@@ -39,6 +44,7 @@ jobs:
             done
             curl -sS -m 60 -D - -o /dev/null -H 'accept-encoding: gzip, br' "$B$p" | grep -iE '^(content-encoding|content-length|cache-control|x-r[0-9]+)' | sed "s#^#$p #" >> headers.txt || true
           done
+          if [ "$S" = "1" ]; then curl -sS -m 60 --compressed "$B/api/state" | gzip -9 > state.json.gz; curl -sS -m 60 --compressed "$B/" | gzip -9 > index.html.gz; fi
           date -u +%FT%TZ > at.txt
           git init -q -b speed
           git config user.name "diag-bot"; git config user.email "diag-bot@users.noreply.github.com"
