@@ -28,3 +28,13 @@ r=core('축구',[mk('HANDICAP',[['승',2.4],['패',1.45]],{'승':.33,'패':.67},
 assert(src.includes('try{r1117Step(state,Date.now());}')&&src.includes('r1117:(()=>{try{return r1117Pub(state);}')&&src.includes('if(R1117.on)h+=r1117Box(st,m);'));
 const a=src.indexOf('const R1117=',src.indexOf('const R1117=')+5);assert(!src.slice(a,a+12000).includes('${')&&!src.slice(a,a+12000).includes('`'));
 console.log('r1117 ok');
+// R1117c: record period — weekday resets at midnight KST, Sat/Sun/holidays run on until 7:00 KST of the next working day
+{const H=src.match(/const R1117H=\[[^\]]*\];/g);assert(H&&H.length===2&&H[0]===H[1]);const f=(at)=>{const i=src.indexOf('function r1117Per(',at);const j=src.indexOf('\n',i);return [src.slice(i,j),j];};const [p1,q1]=f(0),[p2]=f(q1);assert.strictEqual(p1,p2);
+const per=new Function(H[0]+p1+';return r1117Per;')(),T=x=>Date.parse(x+'+09:00'),D=t=>new Date(t+9*3600e3).toISOString().slice(0,16);
+assert.strictEqual(D(per(T('2026-12-15T10:00:00')).s),'2026-12-15T00:00');assert.strictEqual(per(T('2026-12-15T10:00:00')).k,'day');
+assert.strictEqual(D(per(T('2026-12-19T10:00:00')).s),'2026-12-19T00:00');assert.strictEqual(per(T('2026-12-19T10:00:00')).k,'rest');
+assert.strictEqual(D(per(T('2026-12-21T03:00:00')).s),'2026-12-19T00:00');assert.strictEqual(D(per(T('2026-12-21T03:00:00')).e),'2026-12-21T07:00');
+assert.strictEqual(D(per(T('2026-12-21T08:00:00')).s),'2026-12-21T07:00');
+// 12/25 Fri holiday + weekend: one period from Fri 00:00 to Mon 7:00
+assert.strictEqual(D(per(T('2026-12-27T12:00:00')).s),'2026-12-25T00:00');assert.strictEqual(D(per(T('2026-12-28T06:59:00')).s),'2026-12-25T00:00');assert.strictEqual(D(per(T('2026-12-28T07:01:00')).s),'2026-12-28T07:00');
+console.log('r1117 period ok');}
