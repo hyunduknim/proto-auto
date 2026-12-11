@@ -1,0 +1,46 @@
+name: Speed check (read-only)
+
+# R1126c: measures how long the live site's main page and its data take to arrive, from outside.
+# Only GET requests; never writes to the site. Results go to the "speed" branch (overwritten each run).
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "space-separated paths to time"
+        required: false
+        default: "/ /api/state /api/live"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: speed-check
+  cancel-in-progress: true
+
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Time each page five times
+        env:
+          P: ${{ github.event.inputs.paths }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          mkdir out && cd out
+          B="https://protonumber.mystyle276.workers.dev"
+          for p in $P; do
+            case "$p" in /*) ;; *) continue;; esac
+            for i in 1 2 3 4 5; do
+              curl -sS -m 60 --compressed -o /dev/null -w "$p\t%{http_code}\tfirst_byte=%{time_starttransfer}\ttotal=%{time_total}\tbytes=%{size_download}\n" "$B$p" >> speed.tsv || echo "$p fail" >> speed.tsv
+              sleep 2
+            done
+            curl -sS -m 60 -D - -o /dev/null -H 'accept-encoding: gzip, br' "$B$p" | grep -iE '^(content-encoding|content-length|cache-control|x-r[0-9]+)' | sed "s#^#$p #" >> headers.txt || true
+          done
+          date -u +%FT%TZ > at.txt
+          git init -q -b speed
+          git config user.name "diag-bot"; git config user.email "diag-bot@users.noreply.github.com"
+          git add . && git commit -qm "speed snapshot"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" speed
