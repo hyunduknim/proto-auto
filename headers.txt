@@ -1,0 +1,4 @@
+/api/state cache-control: no-store
+/api/state x-r958-age: 9
+/api/state x-r958-src: mem
+/api/state content-encoding: br
