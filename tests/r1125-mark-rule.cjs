@@ -11,7 +11,7 @@ assert(r1125Ok(c('KBL','농구','MONEYLINE',.60,.60)));assert(!r1125Ok(c('KOVO�
 assert(s.includes("if(R1125.on&&now>=Date.parse(R1125.from)&&best&&!best.force&&!cut825&&best.x.league!=='NBA'&&!r1125Ok(best))"));
 console.log('r1125 ok');
 // R1125b: one-time release of old locked picks that fail the new rule
-assert(s.includes("try{if(R1125.on&&!state.r1125Rel&&Date.now()>=Date.parse(R1125.from)){"));
+assert(s.includes("try{if(R1125.rel&&R1125.on&&!state.r1125Rel&&Date.now()>=Date.parse(R1125.from)){"));
 assert(s.includes("if(!Number.isFinite(pz)||r1125Ok({x:mk,p:pz,pin:mk.r771.pin}))continue;delete S[k];"));
 assert(!r1125Ok({x:{league:'세리에A',sport:'축구',marketFamily:'MONEYLINE'},p:.587,pin:null}));
 console.log('r1125b ok');
