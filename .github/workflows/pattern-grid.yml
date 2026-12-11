@@ -1,0 +1,19 @@
+name: Pattern grid build (read-only)
+# R1127: builds the soccer past-game grid for the 배당패턴 tab and keeps it as a downloadable file.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/claude-picks
+      - run: node tools/claude-picks/build_pattern_grid.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pattern-grid
+          path: pattern-grid.json
