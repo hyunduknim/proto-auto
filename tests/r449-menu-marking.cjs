@@ -4,7 +4,7 @@ const worker=vm.createContext({URL,Response,Request,TextEncoder,TextDecoder,Abor
 vm.runInContext(source.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const WORKER_DEFAULT = {'),worker);
 const html=vm.runInContext('INDEX',worker),client=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const nodes={},buttons=[];
-const document={getElementById(id){return nodes[id]??={innerHTML:'',textContent:'',style:{},classList:{toggle(){}},setAttribute(){}}},querySelector(){return document.getElementById('title')},querySelectorAll(){return buttons}};
+const document={getElementById(id){return nodes[id]??={innerHTML:'',textContent:'',style:{setProperty(){}},classList:{toggle(){}},setAttribute(){}}},querySelector(){return document.getElementById('title')},querySelectorAll(){return buttons}};
 const ctx=vm.createContext({document,console,Date,Intl,setInterval(){},setTimeout(){},clearTimeout(){},localStorage:{setItem(){}},URL,AbortController});
 vm.runInContext(client.slice(0,client.indexOf('function bindActionButton')),ctx);
 const card={gmTs:'260121',no:7785,game:'삼성 vs KT',home:'삼성',away:'KT',date:'2026-10-12',time:'18:30',displayGrade:'추천',pick:'패',odds:1.47,marketFamily:'MONEYLINE',market:'일반승',resultFinal:true,hit:true,result:'패',score:'2:4',marketRows:[{no:7785,market:'일반승',marketFamily:'MONEYLINE',marked:true,finalPick:'패',choices:[{label:'승',odds:2.1},{label:'패',odds:1.47}]}]};
