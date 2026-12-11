@@ -1,0 +1,15 @@
+name: Flow signal backtest (read-only)
+# 12/11 형님 "배당흐름이 배당패턴보다 좋은건가?": 배당흐름 signal vs 확률합의 chance on past soccer data. Prints a REPORT line.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/claude-picks
+      - run: node tools/claude-picks/flow_signal_backtest.cjs
