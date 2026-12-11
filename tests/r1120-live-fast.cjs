@@ -1,0 +1,11 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');const s=fs.readFileSync('자동마킹.js','utf8');
+const f=s.slice(s.indexOf('function r804Start'),s.indexOf('function r804Start')+700);
+assert.ok(f.includes('},10000);'),'live board asks every 10 s');assert.ok(!f.includes('},20000);'));
+const y=fs.readFileSync('.github/workflows/live.yml','utf8');
+assert.ok(y.includes('s=$(( 15 - ($(date +%s) - t0) ))'),'a pass every 15 s');assert.ok(y.includes('HL: ${{ secrets.HIGHLIGHTLY_KEY }}'),'Highlightly key for Korean games');
+assert.ok(y.includes('-ge 55 ]'),'live branch pushed about once a minute');
+const p=fs.readFileSync('tools/live/live.py','utf8');
+assert.ok(p.includes('def af_gap():')&&p.includes("NOW - last.get('fb', 0) >= af_gap() - 4"),'API-Football paced by quota');
+assert.ok(p.includes("calls.get('hl', 0) >= 700")&&p.includes("hlq['left'] < 2000"),'Highlightly capped');
+assert.ok(p.includes('def kr_apply(sport, it, in_list):')&&p.includes("g.update(_old); G[gid] = g; return"),'slower source never moves the board back');
+console.log('r1120 ok');

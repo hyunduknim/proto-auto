@@ -7,7 +7,7 @@ One pass: reads the previous live.json, refreshes what is live, writes live.json
                   stuck live game is re-asked by id every 10 min); the play-by-play text
                   is written from the score changes between passes.
 Keys come from the environment only and are never printed."""
-import json, os, re, sys, time, urllib.request, datetime as dt
+import json, os, re, sys, time, urllib.request, urllib.parse, datetime as dt
 
 KEY = re.sub(r'[\s"\']', '', os.environ.get('K', ''))
 NOW = time.time()
@@ -127,7 +127,32 @@ def sc_espn(g, ev, hc):
         if sc['h'] or sc['a']: g['sc'] = sc
     except Exception as e:
         log.append('espn sc ' + str(e)[:50])
-if win and KEY:
+# R1120 (owner 12/11 16:19 "실시간문자중계 딜레이가 너무 느린것같다 … 바로바로 나오게"): the loop now runs every 15 s. ESPN (NBA, NHL)
+# is read every pass. API-Football's live list is read every 15 s while a soccer game is on (30 s or 60 s when the day's
+# quota is tighter; 60 s when nothing is on). The quota comes from /status, which API-Football does not count.
+AF_DOWN = bool(prev.get('afdown'))
+AFQ = prev.get('afq') if (prev.get('afq') or {}).get('day') == UTCDAY else {}
+if KEY and NOW - (AFQ or {}).get('at', 0) >= 600:
+    try:
+        _r = ((get('https://v3.football.api-sports.io/status', key=True, timeout=10) or {}).get('response') or {})
+        _r = (_r.get('requests') or {}) if isinstance(_r, dict) else {}
+        AFQ = {'day': UTCDAY, 'at': int(NOW), 'cur': int(_r.get('current') or 0), 'lim': int(_r.get('limit_day') or 0), 'fb0': calls.get('fb', 0)}
+    except Exception as e:
+        AFQ = {**(AFQ or {}), 'day': UTCDAY, 'at': int(NOW)}
+        log.append('af status ' + str(e)[:60])
+def af_gap():
+    hot = any(g.get('sp') == '축구' and g.get('live') for g in G.values()) or any(-600 <= NOW - x.get('t', 0) / 1000 <= 150 * 60 for x in fx.values())
+    if not hot:
+        return 60
+    lim = (AFQ or {}).get('lim') or 0
+    if not lim:
+        return 30 if calls.get('fb', 0) < 3000 else 60
+    used = AFQ.get('cur', 0) + calls.get('fb', 0) - AFQ.get('fb0', 0)
+    left = lim - used - 1500  # kept for the fixtures/line-up loop and finals
+    secs = 86400 - (NOW % 86400)  # until the quota resets (00:00 UTC)
+    return 15 if left >= secs / 15 else 30 if left >= secs / 30 else 60
+if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
+    last['fb'] = NOW
     try:
         j = get('https://v3.football.api-sports.io/fixtures?live=all', key=True)
         AF_DOWN = bool(j.get('errors'))  # R840c: daily limit reached → ESPN takes over below
@@ -465,6 +490,104 @@ def dom_due(sport):
     # 5세트 12:10 and the card stayed "live" for hours. Ten calls are now held back for games that run long (one every 4 min).
     gap = min(300, max(60, span / max(1, left - 10))) if span > 0 else 240
     return NOW - last.get(sport, 0) >= gap - 5
+def _pts(sport, hs, as_, per):
+    if sport == 'volleyball':
+        return (hs or 0) * 1000 + sum((x[0] or 0) + (x[1] or 0) for x in per or [] if x and x[0] is not None)
+    return (hs or 0) + (as_ or 0)
+
+def kr_apply(sport, it, in_list):
+    # R1120: one api-sports game (or a Highlightly game rewritten in the same shape) applied to the board
+    gid = f"{sport[:2]}{it['id']}"; t = int(it['timestamp']) * 1000
+    st = it['status']; short = st.get('short') or ''
+    g = G.get(gid) or {'id': gid, 'sp': SPK[sport], 'src': 'as', 'lg': it['league']['name'], 't': t, 'h': kr(sport, it['teams']['home']['name']), 'a': kr(sport, it['teams']['away']['name'])}
+    g['h'], g['a'] = kr(sport, it['teams']['home']['name']), kr(sport, it['teams']['away']['name'])
+    g['hid'] = it['teams']['home'].get('id')
+    ph, pa = g.get('hs'), g.get('as')
+    _old = {k: g[k] for k in ('per', 'stx', 'clock', 'hits') if k in g}
+    fin = short in ('FT', 'AOT', 'AP', 'FIN', 'POST') or 'Finished' in (st.get('long') or '')
+    notstarted = short in ('NS', 'TBD', 'CANC', 'PST', 'POST') and not fin
+    if sport == 'basketball':
+        S = it['scores']; hs, as_ = S['home']['total'], S['away']['total']
+        qs = [[S['home'].get(k), S['away'].get(k)] for k in ('quarter_1', 'quarter_2', 'quarter_3', 'quarter_4', 'over_time')]
+        per = [q for q in qs if q[0] is not None]
+        g.update({'per': per, 'clock': (f"{st.get('timer')}분" if st.get('timer') and short not in ('HT', 'BT') else ''), 'stx': {'Q1': '1쿼터', 'Q2': '2쿼터', 'Q3': '3쿼터', 'Q4': '4쿼터', 'OT': '연장', 'BT': '쿼터 휴식', 'HT': '하프타임'}.get(short, st.get('long'))})
+    elif sport == 'volleyball':
+        S = it['scores']; hs, as_ = S['home'], S['away']; P = it.get('periods') or {}
+        per = [[P[k]['home'], P[k]['away']] for k in ('first', 'second', 'third', 'fourth', 'fifth') if P.get(k) and P[k].get('home') is not None]
+        g.update({'per': per, 'clock': '', 'stx': {'S1': '1세트', 'S2': '2세트', 'S3': '3세트', 'S4': '4세트', 'S5': '5세트'}.get(short, st.get('long'))})
+    else:
+        S = it['scores']; hs, as_ = S['home']['total'], S['away']['total']
+        inn = [[S['home']['innings'].get(str(i)), S['away']['innings'].get(str(i))] for i in range(1, 10)]
+        per = [q for q in inn if q[0] is not None or q[1] is not None]
+        g.update({'per': per, 'hits': [S['home'].get('hits'), S['away'].get('hits')], 'clock': '', 'stx': re.sub(r'Inning (\d+)', r'\1회', st.get('long') or '')})
+    # R1120: a slower source never moves the board back (Highlightly may already be ahead of api-sports, or the other way round)
+    if hs is not None and g.get('hs') is not None and not fin and _pts(sport, hs, as_, per) < _pts(sport, g['hs'], g['as'], _old.get('per') or []):
+        g.update(_old); G[gid] = g; return
+    if it.get('_hl'):
+        if notstarted or hs is None:
+            return
+        g['_hlAt'] = int(NOW * 1000)
+    if notstarted or hs is None:
+        g.update({'live': False, 'fin': False, 'hs': None, 'as': None}); G[gid] = g; return
+    g.update({'hs': hs, 'as': as_, 'live': not fin, 'fin': fin, 'up': int(NOW * 1000)})
+    H, A = g['h'], g['a']
+    # ---- 중계 문장 (점수 변화로 작성) ----
+    if sport == 'basketball':
+        prevper = g.get('_per') or []
+        brk = short in ('HT', 'BT')
+        # a quarter that has not started yet (0:0 at a break) is not "finished"
+        if per and (per[-1][0] or 0) + (per[-1][1] or 0) == 0 and not fin:
+            per = per[:-1]; brk = True
+        g['feed'] = [x for x in g.get('feed', []) if not (str(x.get('k', '')).startswith('q') and '이 쿼터' in x.get('x', '') and ' 0:0 ' in x.get('x', ''))]
+        for i, q in enumerate(per):
+            done = i < len(per) - 1 or fin or brk
+            if done and (i >= len(prevper) or not prevper[i][2:] or (prevper[i][0] or 0) + (prevper[i][1] or 0) == 0):
+                nm = f'{i+1}쿼터' if i < 4 else '연장'
+                cum = [sum(x[0] or 0 for x in per[:i+1]), sum(x[1] or 0 for x in per[:i+1])]
+                lead = H if cum[0] > cum[1] else A if cum[1] > cum[0] else None
+                feed_add(g, f'⏸ {nm} 종료 · 이 쿼터 {H} {q[0]}:{q[1]} {A} · 누적 {cum[0]}:{cum[1]}' + (f' ({lead} {abs(cum[0]-cum[1])}점 리드)' if lead else ' (동점)'), 'period', key=f'q{i}')
+        g['_per'] = [q + ['d'] if (i < len(per) - 1 or fin or brk) else q for i, q in enumerate(per)]
+        if ph is not None and (hs, as_) != (ph, pa) and not fin:
+            dh, da = hs - ph, as_ - pa
+            run = H if dh - da >= 7 else A if da - dh >= 7 else None
+            flip = (ph - pa) * (hs - as_) < 0
+            tag = '🔥 ' + run + f' {max(dh,da)}:{min(dh,da)} 몰아치기! ' if run else ''
+            tag += '🔄 역전! ' if flip else '🤝 동점! ' if hs == as_ else ''
+            feed_add(g, f"🏀 {g.get('stx','')} {g.get('clock','')} · {tag}{H} {hs}:{as_} {A} (득점 {H} +{dh} · {A} +{da})".replace('  ', ' '), 'run' if run or flip else 'score', key=f's{hs}-{as_}')
+    elif sport == 'volleyball':
+        prevn = g.get('_sets', 0)
+        done = len(per) if fin else max(0, len(per) - 1)
+        for i in range(prevn, done):
+            q = per[i]; w = H if q[0] > q[1] else A
+            sh = sum(1 for x in per[:i+1] if x[0] > x[1]); sa = sum(1 for x in per[:i+1] if x[1] > x[0])
+            feed_add(g, f'🏐 {i+1}세트 {w} 승리 {q[0]}:{q[1]} · 세트 스코어 {H} {sh}:{sa} {A}', 'period', key=f'set{i}')
+        g['_sets'] = done
+        if per and not fin:
+            cur = per[-1]; pc = g.get('_cur') or [0, 0]
+            dh, da = (cur[0] or 0) - pc[0], (cur[1] or 0) - pc[1]
+            if cur != pc and len(per) == g.get('_curn', 0) and dh >= 0 and da >= 0:
+                run = H if dh - da >= 4 else A if da - dh >= 4 else None
+                sh = sum(1 for x in per[:-1] if x[0] > x[1]); sa = sum(1 for x in per[:-1] if x[1] > x[0])
+                feed_add(g, f'🏐 {len(per)}세트 {H} {cur[0]}:{cur[1]} {A} (이번에 {dh}:{da} 득점 · 세트 {sh}:{sa})' + (f' · 🔥 {run} {max(dh,da)}:{min(dh,da)} 연속 득점' if run else '') + (' · 세트포인트!' if max(cur) >= 24 and abs(cur[0]-cur[1]) >= 1 and len(per) < 5 or max(cur) >= 14 and len(per) == 5 else ''), 'run' if run else 'score', key=f'c{len(per)}-{cur[0]}-{cur[1]}')
+            g['_cur'] = [cur[0] or 0, cur[1] or 0]; g['_curn'] = len(per)
+    else:
+        prevr = g.get('_inn') or []
+        for i, q in enumerate(per):
+            for side, idx, nm in ((A, 1, '초'), (H, 0, '말')):
+                r = q[idx]
+                pr = prevr[i][idx] if i < len(prevr) and prevr[i][idx] is not None else 0
+                if r is not None and r > pr:
+                    add = r - pr
+                    feed_add(g, f'⚾ {i+1}회{nm} {side} 득점! +{add}점' + (f' (이번 회 {r}점)' if pr else '') + (f' · {H} {hs}:{as_} {A}' if prevr else ''), 'score', key=f'i{i}{idx}{r}')
+        g['_inn'] = per
+    if fin:
+        if not g.get('finAt'):
+            # R883: a final found late by the recheck is dated when the game really ended (about 3 h after the start), so yesterday's game clears with yesterday's
+            g['finAt'] = NOW if in_list else min(NOW, g.get('t', NOW * 1000) / 1000 + 3 * 3600)
+        g['stx'] = '경기 종료'; g['clock'] = ''
+        feed_add(g, f'🏁 경기 종료 · {H} {hs}:{as_} {A}', 'end', key='end')
+    G[gid] = g
+
 sched = prev.get('sched') or {}
 for sport in ('basketball', 'volleyball', 'baseball'):
     if not KEY:
@@ -501,91 +624,119 @@ for sport in ('basketball', 'volleyball', 'baseball'):
             gid = f"{sport[:2]}{it['id']}"; t = int(it['timestamp']) * 1000
             if in_list:
                 ts.append(t); ids.append(gid)
-            st = it['status']; short = st.get('short') or ''
-            g = G.get(gid) or {'id': gid, 'sp': SPK[sport], 'src': 'as', 'lg': it['league']['name'], 't': t, 'h': kr(sport, it['teams']['home']['name']), 'a': kr(sport, it['teams']['away']['name'])}
-            g['h'], g['a'] = kr(sport, it['teams']['home']['name']), kr(sport, it['teams']['away']['name'])
-            g['hid'] = it['teams']['home'].get('id')
-            ph, pa = g.get('hs'), g.get('as')
-            fin = short in ('FT', 'AOT', 'AP', 'FIN', 'POST') or 'Finished' in (st.get('long') or '')
-            notstarted = short in ('NS', 'TBD', 'CANC', 'PST', 'POST') and not fin
-            if sport == 'basketball':
-                S = it['scores']; hs, as_ = S['home']['total'], S['away']['total']
-                qs = [[S['home'].get(k), S['away'].get(k)] for k in ('quarter_1', 'quarter_2', 'quarter_3', 'quarter_4', 'over_time')]
-                per = [q for q in qs if q[0] is not None]
-                g.update({'per': per, 'clock': (f"{st.get('timer')}분" if st.get('timer') and short not in ('HT', 'BT') else ''), 'stx': {'Q1': '1쿼터', 'Q2': '2쿼터', 'Q3': '3쿼터', 'Q4': '4쿼터', 'OT': '연장', 'BT': '쿼터 휴식', 'HT': '하프타임'}.get(short, st.get('long'))})
-            elif sport == 'volleyball':
-                S = it['scores']; hs, as_ = S['home'], S['away']; P = it.get('periods') or {}
-                per = [[P[k]['home'], P[k]['away']] for k in ('first', 'second', 'third', 'fourth', 'fifth') if P.get(k) and P[k].get('home') is not None]
-                g.update({'per': per, 'clock': '', 'stx': {'S1': '1세트', 'S2': '2세트', 'S3': '3세트', 'S4': '4세트', 'S5': '5세트'}.get(short, st.get('long'))})
-            else:
-                S = it['scores']; hs, as_ = S['home']['total'], S['away']['total']
-                inn = [[S['home']['innings'].get(str(i)), S['away']['innings'].get(str(i))] for i in range(1, 10)]
-                per = [q for q in inn if q[0] is not None or q[1] is not None]
-                g.update({'per': per, 'hits': [S['home'].get('hits'), S['away'].get('hits')], 'clock': '', 'stx': re.sub(r'Inning (\d+)', r'\1회', st.get('long') or '')})
-            if notstarted or hs is None:
-                g.update({'live': False, 'fin': False, 'hs': None, 'as': None}); G[gid] = g; continue
-            g.update({'hs': hs, 'as': as_, 'live': not fin, 'fin': fin, 'up': int(NOW * 1000)})
-            H, A = g['h'], g['a']
-            # ---- 중계 문장 (점수 변화로 작성) ----
-            if sport == 'basketball':
-                prevper = g.get('_per') or []
-                brk = short in ('HT', 'BT')
-                # a quarter that has not started yet (0:0 at a break) is not "finished"
-                if per and (per[-1][0] or 0) + (per[-1][1] or 0) == 0 and not fin:
-                    per = per[:-1]; brk = True
-                g['feed'] = [x for x in g.get('feed', []) if not (str(x.get('k', '')).startswith('q') and '이 쿼터' in x.get('x', '') and ' 0:0 ' in x.get('x', ''))]
-                for i, q in enumerate(per):
-                    done = i < len(per) - 1 or fin or brk
-                    if done and (i >= len(prevper) or not prevper[i][2:] or (prevper[i][0] or 0) + (prevper[i][1] or 0) == 0):
-                        nm = f'{i+1}쿼터' if i < 4 else '연장'
-                        cum = [sum(x[0] or 0 for x in per[:i+1]), sum(x[1] or 0 for x in per[:i+1])]
-                        lead = H if cum[0] > cum[1] else A if cum[1] > cum[0] else None
-                        feed_add(g, f'⏸ {nm} 종료 · 이 쿼터 {H} {q[0]}:{q[1]} {A} · 누적 {cum[0]}:{cum[1]}' + (f' ({lead} {abs(cum[0]-cum[1])}점 리드)' if lead else ' (동점)'), 'period', key=f'q{i}')
-                g['_per'] = [q + ['d'] if (i < len(per) - 1 or fin or brk) else q for i, q in enumerate(per)]
-                if ph is not None and (hs, as_) != (ph, pa) and not fin:
-                    dh, da = hs - ph, as_ - pa
-                    run = H if dh - da >= 7 else A if da - dh >= 7 else None
-                    flip = (ph - pa) * (hs - as_) < 0
-                    tag = '🔥 ' + run + f' {max(dh,da)}:{min(dh,da)} 몰아치기! ' if run else ''
-                    tag += '🔄 역전! ' if flip else '🤝 동점! ' if hs == as_ else ''
-                    feed_add(g, f"🏀 {g.get('stx','')} {g.get('clock','')} · {tag}{H} {hs}:{as_} {A} (득점 {H} +{dh} · {A} +{da})".replace('  ', ' '), 'run' if run or flip else 'score', key=f's{hs}-{as_}')
-            elif sport == 'volleyball':
-                prevn = g.get('_sets', 0)
-                done = len(per) if fin else max(0, len(per) - 1)
-                for i in range(prevn, done):
-                    q = per[i]; w = H if q[0] > q[1] else A
-                    sh = sum(1 for x in per[:i+1] if x[0] > x[1]); sa = sum(1 for x in per[:i+1] if x[1] > x[0])
-                    feed_add(g, f'🏐 {i+1}세트 {w} 승리 {q[0]}:{q[1]} · 세트 스코어 {H} {sh}:{sa} {A}', 'period', key=f'set{i}')
-                g['_sets'] = done
-                if per and not fin:
-                    cur = per[-1]; pc = g.get('_cur') or [0, 0]
-                    dh, da = (cur[0] or 0) - pc[0], (cur[1] or 0) - pc[1]
-                    if cur != pc and len(per) == g.get('_curn', 0) and dh >= 0 and da >= 0:
-                        run = H if dh - da >= 4 else A if da - dh >= 4 else None
-                        sh = sum(1 for x in per[:-1] if x[0] > x[1]); sa = sum(1 for x in per[:-1] if x[1] > x[0])
-                        feed_add(g, f'🏐 {len(per)}세트 {H} {cur[0]}:{cur[1]} {A} (이번에 {dh}:{da} 득점 · 세트 {sh}:{sa})' + (f' · 🔥 {run} {max(dh,da)}:{min(dh,da)} 연속 득점' if run else '') + (' · 세트포인트!' if max(cur) >= 24 and abs(cur[0]-cur[1]) >= 1 and len(per) < 5 or max(cur) >= 14 and len(per) == 5 else ''), 'run' if run else 'score', key=f'c{len(per)}-{cur[0]}-{cur[1]}')
-                    g['_cur'] = [cur[0] or 0, cur[1] or 0]; g['_curn'] = len(per)
-            else:
-                prevr = g.get('_inn') or []
-                for i, q in enumerate(per):
-                    for side, idx, nm in ((A, 1, '초'), (H, 0, '말')):
-                        r = q[idx]
-                        pr = prevr[i][idx] if i < len(prevr) and prevr[i][idx] is not None else 0
-                        if r is not None and r > pr:
-                            add = r - pr
-                            feed_add(g, f'⚾ {i+1}회{nm} {side} 득점! +{add}점' + (f' (이번 회 {r}점)' if pr else '') + (f' · {H} {hs}:{as_} {A}' if prevr else ''), 'score', key=f'i{i}{idx}{r}')
-                g['_inn'] = per
-            if fin:
-                if not g.get('finAt'):
-                    # R883: a final found late by the recheck is dated when the game really ended (about 3 h after the start), so yesterday's game clears with yesterday's
-                    g['finAt'] = NOW if in_list else min(NOW, g.get('t', NOW * 1000) / 1000 + 3 * 3600)
-                g['stx'] = '경기 종료'; g['clock'] = ''
-                feed_add(g, f'🏁 경기 종료 · {H} {hs}:{as_} {A}', 'end', key='end')
-            G[gid] = g
+            kr_apply(sport, it, in_list)
         if listed:
             sched[sport] = {'day': TODAY, 't': ts, 'ids': ids}
     except Exception as e:
         log.append(sport + ' ' + str(e)[:120])
+
+# R1120 (owner 12/11 16:19 "실시간문자중계 딜레이가 너무 느린것같다 … 바로바로 나오게"): api-sports' free plan allows only ~100
+# calls a day per sport, so Korean games were refreshed every 2-5 min. While a KBL/WKBL/V리그 game is on, the paid Highlightly
+# plan is asked too (one call per sport covers all Korean games), about every 30 s; whichever source is further along wins.
+# Capped at 700 calls a day here, and it stops when Highlightly says fewer than 2,000 calls are left today.
+HLK = re.sub(r'[\s"\']', '', os.environ.get('HL', ''))
+HLQ = {'KBL': 'KBL', 'WKBL Women': 'WKBL', 'WKBL': 'WKBL', 'Volleyball League': 'V리그 남자', 'Volleyball League Women': 'V리그 여자', 'V-League': 'V리그 남자', 'V-League Women': 'V리그 여자'}
+LGK0 = {'Volleyball League': 'V리그 남자', 'Volleyball League Women': 'V리그 여자', 'WKBL W': 'WKBL', 'KBL': 'KBL', 'KBO': 'KBO'}
+def _sc(v):
+    if isinstance(v, str) and '-' in v:
+        try:
+            a, b = [int(x.strip()) for x in v.split('-', 1)]
+            return [a, b]
+        except Exception:
+            return None
+    return None
+def _hl_short(sport, desc):
+    d = (desc or '').lower()
+    if 'finish' in d or d in ('ended', 'final', 'after over time', 'after overtime'):
+        return 'FT'
+    if 'not started' in d or 'scheduled' in d or not d:
+        return 'NS'
+    if 'postpon' in d or 'cancel' in d or 'abandon' in d or 'suspend' in d or 'delay' in d:
+        return 'PST'
+    if 'half' in d and 'time' in d or d in ('halftime', 'ht'):
+        return 'HT'
+    if 'break' in d or 'pause' in d or 'interval' in d:
+        return 'BT'
+    if 'over' in d or 'extra' in d:
+        return 'OT'
+    for i, w in enumerate(('first', 'second', 'third', 'fourth', 'fifth')):
+        if w in d or str(i + 1) in d:
+            return ('S' if sport == 'volleyball' else 'Q') + str(i + 1)
+    return 'LIVE'
+hlx = list(prev.get('hlx') or [])[-40:]
+hlq = prev.get('hlq') or {}
+for sport in ('basketball', 'volleyball'):
+    if not HLK or calls.get('hl', 0) >= 700 or (hlq.get('day') == UTCDAY and hlq.get('left') is not None and hlq['left'] < 2000):
+        break
+    mine = [g for g in G.values() if g.get('src') == 'as' and g.get('sp') == SPK[sport] and not g.get('fin')
+            and g.get('t', 0) / 1000 - 120 <= NOW <= g.get('t', 0) / 1000 + 4 * 3600]
+    if not mine or NOW - last.get('hl' + sport, 0) < 25:
+        continue
+    last['hl' + sport] = NOW
+    try:
+        q = urllib.parse.urlencode({'date': TODAY, 'timezone': 'Asia/Seoul', 'limit': 100, 'countryName': 'South Korea'})
+        req = urllib.request.Request(f'https://sports.highlightly.net/{sport}/matches?{q}', headers={'x-rapidapi-key': HLK, 'Accept': 'application/json', 'User-Agent': 'proto-live/1.0'})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            left = r.headers.get('x-ratelimit-requests-remaining')
+            d = json.loads(r.read().decode('utf-8', 'replace'))
+        calls['hl'] = calls.get('hl', 0) + 1
+        if left is not None and str(left).strip().isdigit():
+            hlq = {'day': UTCDAY, 'left': int(str(left).strip()), 'at': int(NOW)}
+        for m in (d.get('data') if isinstance(d, dict) else d) or []:
+            st = m.get('state') or {}; sc = st.get('score') or {}
+            desc = str(st.get('description') or ''); short = _hl_short(sport, desc)
+            cur = _sc(sc.get('current'))
+            if short in ('NS', 'PST') or not cur:
+                continue
+            try:
+                hlt = dt.datetime.fromisoformat(str(m.get('date')).replace('Z', '+00:00')).timestamp()
+            except Exception:
+                continue
+            hn = kr(sport, str((m.get('homeTeam') or {}).get('name') or '')); an = kr(sport, str((m.get('awayTeam') or {}).get('name') or ''))
+            lg = HLQ.get(str((m.get('league') or {}).get('name') or ''), '')
+            best, bs = None, 0
+            for g in mine:
+                if abs(g.get('t', 0) / 1000 - hlt) > 1800:
+                    continue
+                sc0 = (g.get('h') == hn) + (g.get('a') == an)
+                if not sc0 and lg and LGK0.get(g.get('lg'), g.get('lg')) == lg and sum(1 for x in mine if abs(x.get('t', 0) / 1000 - hlt) <= 1800 and LGK0.get(x.get('lg'), x.get('lg')) == lg) == 1:
+                    sc0 = 0.5
+                if sc0 > bs:
+                    best, bs = g, sc0
+            if not best:
+                continue
+            g = best
+            before = (g.get('hs'), g.get('as')); before_p = json.dumps(g.get('per'))
+            if sport == 'basketball':
+                qs = [_sc(sc.get(k)) for k in ('q1', 'q2', 'q3', 'q4', 'overTime')]
+                S = {'home': {'total': cur[0]}, 'away': {'total': cur[1]}}
+                for k, v in zip(('quarter_1', 'quarter_2', 'quarter_3', 'quarter_4', 'over_time'), qs):
+                    S['home'][k] = v[0] if v else None; S['away'][k] = v[1] if v else None
+                if not any(qs) and g.get('per'):  # no quarter split from Highlightly: keep the one on the board
+                    for k, v in zip(('quarter_1', 'quarter_2', 'quarter_3', 'quarter_4', 'over_time'), g['per']):
+                        S['home'][k], S['away'][k] = v[0], v[1]
+                clk = st.get('clock')
+                it = {'id': g['id'][2:], 'timestamp': int(g.get('t', 0) / 1000), 'country': {'name': 'South Korea'}, 'league': {'name': g.get('lg')},
+                      'teams': {'home': {'name': g['h'], 'id': g.get('hid')}, 'away': {'name': g['a']}}, 'scores': S,
+                      'status': {'short': short, 'long': g.get('stx') if short == 'LIVE' else desc, 'timer': clk if isinstance(clk, (int, str)) and str(clk).strip() not in ('', '0') else None}, '_hl': 1}
+            else:
+                P = {}
+                for k, w in (('firstSet', 'first'), ('secondSet', 'second'), ('thirdSet', 'third'), ('fourthSet', 'fourth'), ('fifthSet', 'fifth')):
+                    v = _sc(sc.get(k))
+                    if v:
+                        P[w] = {'home': v[0], 'away': v[1]}
+                if not P:
+                    continue
+                if max(cur) > 3:  # 'current' is the set score; anything else is not understood
+                    continue
+                it = {'id': g['id'][2:], 'timestamp': int(g.get('t', 0) / 1000), 'country': {'name': 'South Korea'}, 'league': {'name': g.get('lg')},
+                      'teams': {'home': {'name': g['h'], 'id': g.get('hid')}, 'away': {'name': g['a']}}, 'scores': {'home': cur[0], 'away': cur[1]}, 'periods': P,
+                      'status': {'short': short, 'long': g.get('stx') if short == 'LIVE' else desc}, '_hl': 1}
+            kr_apply(sport, it, False)
+            after = (g.get('hs'), g.get('as'))
+            hlx.append({'at': int(NOW), 'g': f"{g['h']}-{g['a']}", 'hl': f'{cur[0]}-{cur[1]} {desc}'[:40], 'b': f'{before[0]}-{before[1]}', 'used': after != before or json.dumps(g.get('per')) != before_p})
+    except Exception as e:
+        log.append('hl ' + sport + ' ' + str(e)[:80])
 
 # R861 (owner 11/10 "공식사이트 안되면 타분석 사이트는 안되나?"): KBL·WKBL player records from the same licensed API
 # (API-Sports basketball /games/statistics/players) — every 10 min per live game, once more at the final, max 3 a pass
@@ -619,7 +770,7 @@ for g in G.values():
     g['lg'] = LGK.get(g.get('lg'), g.get('lg'))
 games = [g for g in G.values() if keep(g)]
 games.sort(key=lambda g: (not g.get('live'), g.get('fin', False), g.get('t', 0)))
-out = {'at': dt.datetime.utcfromtimestamp(NOW).isoformat() + 'Z', 'games': games, 'calls': calls, 'last': last, 'sched': sched, 'log': log[-10:]}
+out = {'at': dt.datetime.utcfromtimestamp(NOW).isoformat() + 'Z', 'games': games, 'calls': calls, 'last': last, 'sched': sched, 'log': log[-10:], 'hlx': hlx[-40:], 'hlq': hlq, 'afq': AFQ, 'afdown': bool(globals().get('AF_DOWN'))}
 os.makedirs('out', exist_ok=True)
 json.dump(out, open('out/live.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('games', len(games), 'live', sum(1 for g in games if g.get('live')), 'calls', calls, 'log', log[-3:])
