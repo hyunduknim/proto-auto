@@ -45,8 +45,8 @@ function oldPick(C) {
   return { c: rec, verdict };
 }
 // new 🎯 확률합의: chance = Pinnacle 70% + overseas average 30% (power method), Betman must favour the same side,
-// odds 1.40~2.20, chance 55%+ (soccer 일반승 58%+ for the draw), one pick per game: the highest chance
-const NEW = { wPin: .7, minO: 1.4, maxO: 2.2, minP: .55, mlMin: .58, strong: .62 };
+// odds 1.40~2.20, chance 56%+ (soccer 일반승 60%+ because of the draw), one pick per game: the highest chance
+const NEW = { wPin: .7, minO: 1.4, maxO: 2.2, minP: .56, mlMin: .60, strong: .62 };
 function newPick(C, opt = NEW) {
   const ok = C.filter(c => c.l !== '무' && c.o >= opt.minO && c.o <= opt.maxO).map(c => ({ ...c, p: opt.wPin * c.pw + (1 - opt.wPin) * c.aw }))
     .filter(c => (opt.noAgree || c.btop) && c.p >= (c.f === 'ML' ? opt.mlMin : opt.minP));
@@ -65,23 +65,23 @@ const fin = (t, games) => ({ n: t.n, perGame: +(t.n / games).toFixed(3), hit: t.
     try { const r = await fetch('https://www.football-data.co.uk/mmz4281/' + s + '/' + l + '.csv'); if (!r.ok) continue; rows.push(...csv(await r.text())); } catch (_) {}
   }
   const G = rows.map(game).filter(Boolean);
-  const R = { old: { all: T(), g: T(), gy: T() }, nw: { all: T(), g: T() }, variants: {} };
+  const R = { old: { all: T(), g: T(), gy: T(), y: T() }, nw: { all: T(), g: T(), y: T() }, variants: {} };
   const V = {
-    'p52': { ...NEW, minP: .52, mlMin: .55 }, 'p58': { ...NEW, minP: .58, mlMin: .60 }, 'p60': { ...NEW, minP: .60, mlMin: .60 },
+    'p55': { ...NEW, minP: .55, mlMin: .58 }, 'p52': { ...NEW, minP: .52, mlMin: .55 }, 'p58': { ...NEW, minP: .58, mlMin: .60 }, 'p60': { ...NEW, minP: .60, mlMin: .60 },
     'noAgree': { ...NEW, noAgree: 1 }, 'pinOnly': { ...NEW, wPin: 1 }, 'min131': { ...NEW, minO: 1.31 }, 'max250': { ...NEW, maxO: 2.5 }
   };
   for (const k in V) R.variants[k] = T();
   const byOddsNew = {}, byOddsOld = {}, band = o => o < 1.5 ? '1.40~1.49' : o < 1.7 ? '1.50~1.69' : o < 1.9 ? '1.70~1.89' : '1.90+';
   for (const C of G) {
     const o = oldPick(C);
-    if (o) { add(R.old.all, o.c, o.c.pp); if (o.verdict === 'g') add(R.old.g, o.c, o.c.pp); if (o.verdict !== 'r') { add(R.old.gy, o.c, o.c.pp); const b = o.c.o < 1.4 ? '1.31~1.39' : band(o.c.o); add(byOddsOld[b] || (byOddsOld[b] = T()), o.c, o.c.pp); } }
+    if (o) { add(R.old.all, o.c, o.c.pp); if (o.verdict === 'g') add(R.old.g, o.c, o.c.pp); if (o.verdict === 'y') add(R.old.y, o.c, o.c.pp); if (o.verdict !== 'r') { add(R.old.gy, o.c, o.c.pp); const b = o.c.o < 1.4 ? '1.31~1.39' : band(o.c.o); add(byOddsOld[b] || (byOddsOld[b] = T()), o.c, o.c.pp); } }
     const nw = newPick(C);
-    if (nw) { add(R.nw.all, nw.c, nw.c.p); if (nw.verdict === 'g') add(R.nw.g, nw.c, nw.c.p); const b = band(nw.c.o); add(byOddsNew[b] || (byOddsNew[b] = T()), nw.c, nw.c.p); }
+    if (nw) { add(R.nw.all, nw.c, nw.c.p); if (nw.verdict === 'g') add(R.nw.g, nw.c, nw.c.p); else add(R.nw.y, nw.c, nw.c.p); const b = band(nw.c.o); add(byOddsNew[b] || (byOddsNew[b] = T()), nw.c, nw.c.p); }
     for (const k in V) { const x = newPick(C, V[k]); if (x) add(R.variants[k], x.c, x.c.p); }
   }
   const g = G.length, out = { games: g, cut: CUT, old: {}, new: {}, variants: {}, oldByOdds: {}, newByOdds: {} };
-  out.old = { 추천전체: fin(R.old.all, g), 초록: fin(R.old.g, g), 초록노랑: fin(R.old.gy, g) };
-  out.new = { 전체: fin(R.nw.all, g), 강력: fin(R.nw.g, g) };
+  out.old = { 추천전체: fin(R.old.all, g), 초록: fin(R.old.g, g), 노랑: fin(R.old.y, g), 초록노랑: fin(R.old.gy, g) };
+  out.new = { 전체: fin(R.nw.all, g), 강력: fin(R.nw.g, g), 추천: fin(R.nw.y, g) };
   for (const k in V) out.variants[k] = fin(R.variants[k], g);
   for (const k in byOddsOld) out.oldByOdds[k] = fin(byOddsOld[k], g);
   for (const k in byOddsNew) out.newByOdds[k] = fin(byOddsNew[k], g);
