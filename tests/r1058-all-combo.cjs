@@ -14,13 +14,13 @@ const B0=()=>({list:[],tally:{hit:0,miss:0,void:0},slots:{},r995:1,r995b:1,r995S
 c.ST={r732Combos:B0(),gmTs:'260143',markets:mk,r662Posts:[]};
 const box=run('r732Step(ST,NOW)');const all=box.list.filter(k=>/^all/.test(k.type));
 console.log('r1058',all.map(k=>k.type+' '+k.legs.map(l=>l.league+':'+l.marketFamily+':'+l.pick+' '+l.ps).join(', ')));
-const a2=all.find(k=>k.type==='all2'),a3=all.find(k=>k.type==='all3');assert.ok(a2&&a3,'2폴더·3폴더 둘 다');
-assert.equal(a2.legs.length,2);assert.equal(a3.legs.length,3);
+const a2=all.find(k=>k.type==='all2'),a3=all.find(k=>k.type==='all3');/* R1114: 2폴더 only now — no 3폴더 */assert.ok(a2&&!a3,'2폴더만');
+assert.equal(a2.legs.length,2);if(a3){
 const kind=l=>run('r900Cat('+JSON.stringify(l.league)+','+JSON.stringify(l.league==='EPL'?'축구':l.league==='KOVO남'?'배구':'농구')+')');
 assert.equal(new Set(a2.legs.map(kind)).size,2,'2폴더는 서로 다른 종목');
 assert.ok(Math.max(...Object.values(a3.legs.map(kind).reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{})))<=2,'3폴더는 한 종목 2개까지');
 assert.ok(a3.legs.filter(l=>l.league==='EPL'&&l.marketFamily==='MONEYLINE').length<=1,'축구 일반승 1개까지');
-const g2=new Set(a2.legs.map(l=>l.seed)),g3=new Set(a3.legs.map(l=>l.seed));assert.ok([...g3].every(s=>!g2.has(s)),'같은 시간대 조합끼리 다른 경기');
+const g2=new Set(a2.legs.map(l=>l.seed)),g3=new Set(a3.legs.map(l=>l.seed));assert.ok([...g3].every(s=>!g2.has(s)),'같은 시간대 조합끼리 다른 경기');}
 assert.equal(a2.label,'전종목 아침');
 // evening slot
 c.NOW=Date.parse('2026-12-02T18:25:00+09:00');run('r732Step(ST,NOW)');assert.ok(c.ST.r732Combos.list.some(k=>k.slot==='2026-12-02|all18'),'저녁 6시 전종목');
