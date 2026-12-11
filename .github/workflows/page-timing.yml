@@ -16,6 +16,10 @@ on:
         description: "the view to open while timing those functions"
         required: false
         default: "ana"
+      dump:
+        description: "set to 1 to list the first marking cards as shown"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -32,3 +36,4 @@ jobs:
           VIEWS: ${{ github.event.inputs.views }}
           PROF: ${{ github.event.inputs.prof }}
           PVIEW: ${{ github.event.inputs.pview }}
+          DUMP: ${{ github.event.inputs.dump }}
