@@ -42,5 +42,5 @@ console.log('r1117 period ok');}
 assert(src.includes("let ak=null,at=0;")&&src.includes("window.scrollBy({top:dy,behavior:'instant'})"));
 console.log('r1117 anchor ok');
 // R1127: 경기분석 swaps only changed cards and waits while the reader scrolls
-assert(src.includes("if(el.innerHTML&&Date.now()-r897Act<1500)")&&src.includes("lst.replaceChild(t.content.firstElementChild,lst.children[i])")&&src.includes("#r897Panel{overflow-anchor:none}"));
+assert(src.includes("if(el.innerHTML&&Date.now()-r897Act<1500)")&&src.includes("lst.insertBefore(nodes[i],lst.children[i]||null)")&&src.includes("R1128b")&&src.includes("#r897Panel{overflow-anchor:none}"));
 console.log('r1127 calm redraw ok');
