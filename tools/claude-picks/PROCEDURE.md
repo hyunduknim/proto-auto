@@ -277,3 +277,8 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
   p, w, l, pf, pa per game), `last5` (d, vs, ha, sc from that team's side, r W/L, lg), and `h2h` (last meetings, from the
   home team's side). Read it with `git fetch --depth 1 origin apifootball && git show FETCH_HEAD:aps_kr.json`.
   Highlightly has no injuries or line-ups, so foreign-player and injury news still comes from WebSearch.
+
+## R1118 — NBA 참고 (반반) 기록 제외 (owner 12/11 16:34 "기록에서 빼기")
+- NBA posts may still carry the 참고 (반반) group, but the site leaves those picks out of every Claude record
+  (today's tally, all-time, 🏀 농구 record) and shows them as "기록 제외". They need no 🔁 복기.
+- Picks method is unchanged (Pinnacle + Claude + StatsHawk). KBL/WKBL 참고 follow R1111.

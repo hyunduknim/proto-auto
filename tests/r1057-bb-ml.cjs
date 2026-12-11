@@ -19,7 +19,7 @@ assert.equal(b.fam,'MONEYLINE','일반승은 언오버로 안 바뀜');
 const S={r834K:{c:{'260143:1:승':1.5,'260143:2:패':1.8,'260143:3:언더':1.8,'260143:7:승':1.4,'260143:8:언더':1.8},cg:{'260143:1:승':3,'260143:2:패':2,'260143:3:언더':2,'260143:7:승':1,'260143:8:언더':2},cm:{'260143:1:승':{p:.62,f:'MONEYLINE'},'260143:2:패':{p:.6,f:'HANDICAP'},'260143:3:언더':{p:.55,f:'TOTAL'},'260143:7:승':{p:.66,f:'MONEYLINE'},'260143:8:언더':{p:.70,f:'TOTAL'}}},
  r662Res:{'260143:1:승':{st:'hit',sport:'농구',league:'NBA',home:'A',away:'B',date:'2026-12-03'},'260143:2:패':{st:'miss',sport:'농구',league:'NBA',home:'A',away:'B'},'260143:3:언더':{st:'miss',sport:'농구',league:'NBA',home:'A',away:'B'},'260143:7:승':{st:'miss',sport:'농구',league:'KBL',home:'C',away:'D',date:'2026-12-03'},'260143:8:언더':{st:'hit',sport:'농구',league:'KBL',home:'C',away:'D'}}};
 c.S2=S;const R=run('r1026Bb(S2)');
-assert.equal(R.main.n,2);assert.equal(R.main.hit,1);assert.equal(R.all.n,5);
+assert.equal(R.main.n,2);assert.equal(R.main.hit,1);assert.equal(R.all.n,3,'R1118: NBA 참고 2개는 기록 제외');
 assert.equal(R.retro.all.n,2,'경기당 1개');assert.equal(R.retro.all.hit,2,'A: 일반승 .62 (핸디 .60-.05) · C: 언더 .70');assert.equal(R.retro.ml.n,1);
 assert.ok(SRC.includes("R1057={on:true,hcPen:.06}"));
 console.log('r1057 ok',JSON.stringify(R.main),JSON.stringify(R.retro.all));
