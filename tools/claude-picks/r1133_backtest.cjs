@@ -94,7 +94,8 @@ const OPT = {
   }
   // the record boxes show the day's 3 highest chances
   for (const v of days.values()) for (const k in OPT) { const L = (v[k] || []).sort((a, b) => b.p - a.p).slice(0, 3); for (const c of L) add(top[k], c); }
-  const nd = days.size, out = { games, days: nd, perGame: {}, top3: {}, nowByKind: {}, cal: {} };
+  const topN = {}; for (const k of ['now_target', 'noHandicap', 'noHC_bar60']) for (const N of [1, 2, 3]) for (const mp of [0, .65, .68]) { const t = T(); let full = 0; for (const v of days.values()) { const L = (v[k] || []).filter(c => c.p >= mp).sort((a, b) => b.p - a.p).slice(0, N); if (L.length === N) full++; for (const c of L) add(t, c); } topN[k + ' top' + N + ' p' + mp] = { ...fin(t, days.size), daysFull: +(full / days.size * 100).toFixed(0) }; }
+  const nd = days.size, out = { games, days: nd, topN, perGame: {}, top3: {}, nowByKind: {}, cal: {} };
   for (const k in OPT) { out.perGame[k] = fin(R[k], nd); out.top3[k] = fin(top[k], nd); }
   for (const k in byKind) out.nowByKind[k] = fin(byKind[k], nd);
   for (const k of Object.keys(cal).sort()) out.cal[k] = [cal[k][1], +(cal[k][0] / cal[k][1] * 100).toFixed(1)];
