@@ -6388,7 +6388,7 @@ const R570_OWNER_SCORES=[{gmTs:"260123",date:"2026-10-18",home:/베이징|궈안
 {gmTs:"260125",date:"2026-10-21",home:/쇼난/,away:/이와키/,score:"1:1",families:["MONEYLINE","HANDICAP","TOTAL"],note:"9607 쇼난 벨마레 1:1 이와키FC (site showed 3:1) J2 (owner flashscore)"},
 {gmTs:"260125",date:"2026-10-22",home:/브뤼허|브뤼헤|브루게/,away:/랑스/,score:"3:0",families:["MONEYLINE","HANDICAP","TOTAL"],note:"9724 클뤼프 브뤼허 3:0 RC랑스 UCL (site showed 199:0; verified sportytrader)"},
 {gmTs:"260134",date:"2026-11-13",home:/체코/,away:/스페인/,score:"0:2",families:["MONEYLINE","HANDICAP","TOTAL"],note:"3842 체코 0:2 스페인 U네이션 (site showed 1:2; owner 11/13 \"스페인 1마핸 적중인데 왜 낙첨\"; Yahoo/AFP: Baena pen 39', Pubill 90+)"},
-{gmTs:"260147",date:"2026-12-13",home:/웨스트햄/,away:/브리스틀/,score:"2:0",families:["MONEYLINE","HANDICAP","TOTAL"],note:"8735~8739 웨스트햄 2:0 브리스틀 시티 EFL챔 (site showed 0:0; owner 12/13 02:02 \"웨스트햄 2대0 이겼는데 왜 낙첨이지?\"; ESPN: Mukasa 70', Pablo 77')"}];
+{r1133:1,gmTs:"260147",date:"2026-12-13",home:/웨스트햄/,away:/브리스틀/,score:"2:0",families:["MONEYLINE","HANDICAP","TOTAL"],note:"8735~8739 웨스트햄 2:0 브리스틀 시티 EFL챔 (site showed 0:0; owner 12/13 02:02 \"웨스트햄 2대0 이겼는데 왜 낙첨이지?\"; ESPN: Mukasa 70', Pablo 77')"}];
 function r570OwnerScores(state){if(!state)return 0;let n=0;const at=nowIso(),lr=state.r556LegResults||(state.r556LegResults={});
 for(const fx of R570_OWNER_SCORES)for(const m of state.markets||[]){if((fx.gmTs&&String(m.gmTs||"")!==fx.gmTs)||(fx.families&&!fx.families.includes(m.marketFamily))||(fx.dates?!fx.dates.includes(String(m.date||"")):String(m.date||"")!==fx.date)||!fx.home.test(String(m.home||""))||!fx.away.test(String(m.away||"")))continue;
 const rr={no:m.no,family:m.marketFamily,score:fx.score,terminal:true,outcome:null};let res;try{res=resolveOfficialOutcome(rr,m);}catch(_){res=null;}if(!res||!res.outcome)continue;
@@ -6402,6 +6402,14 @@ m.resultStatus="경기종료 · 사용자 확인 스코어";m.resultScoreText=fx
 try{recordSettlementLedger(state,m);upsertSettledCard(state,m);}catch(_){}n++;}
 for(const row of Object.values(state.r554ManualLog||{}))for(const side of ["auto","manual"]){const l=row[side];const o=l&&lr[l.k];if(o&&o.source==="OWNER_CONFIRMED_SCORE"){l.status=o.outcome==="void"?"void":String(l.pick)===String(o.outcome)?"hit":"miss";l.result=o.outcome;delete l.recheck;}}
 if(n){state.r570Audit={at,fixed:n+(state.r570Audit?.fixed||0)};state.updatedAt=at;MEM.publicCacheKey=null;MEM.publicCache=null;}return n;}
+/* R1133b: an owner-confirmed score also re-grades the side records that had already been graded on the wrong score
+   (the two 추천 기록 boxes R1116/R1117 and the 경기력 vs 배당 log R676) — only for entries flagged r1133. */
+function r1133Regrade(state){if(!state)return 0;let n=0;const one=(fx,leg,x)=>{if(!leg||!x)return;let m=null;try{m=r554FindMarket(state,leg);}catch(_){}if(!m)return;let res=null;try{res=resolveOfficialOutcome({no:m.no,family:m.marketFamily,score:fx.score,terminal:true,outcome:null},m);}catch(_){}if(!res||(!res.outcome&&!res.void))return;const st=res.void?'void':String(res.outcome)===String(leg.pick)?'hit':'miss';if(x.st===st&&x.score===fx.score)return;x.st=st;x.score=fx.score;x.r1133=1;n++;};
+const ok=(fx,d,h,a,g)=>(!fx.gmTs||String(g||'')===fx.gmTs)&&String(d||'')===fx.date&&fx.home.test(String(h||''))&&fx.away.test(String(a||''));
+for(const fx of R570_OWNER_SCORES){if(!fx.r1133)continue;
+for(const B of [state.r1116,state.r1117])for(const r of Object.values((B&&B.L)||{})){if(!ok(fx,r.date,r.home,r.away,r.gmTs))continue;for(const w of ['n','o'])if(r[w]&&r[w].leg)one(fx,r[w].leg,r[w]);}
+for(const x of ((state.r676&&state.r676.log)||[])){if(!ok(fx,x.d,x.home,x.away,x.gmTs)||!x.bet)continue;const m=(state.markets||[]).find(z=>String(z.gmTs)===String(x.gmTs)&&Number(z.no)===Number(x.bet.no));if(!m)continue;let leg=null;try{leg=r554Leg(r554Opt(m,x.bet.pick,x.bet.odds,0,false));}catch(_){}one(fx,leg,x);}}
+if(n){state.updatedAt=nowIso();MEM.publicCacheKey=null;MEM.publicCache=null;}return n;}
 /* R561: owner says proto #8959 (round 260123) does not exist on Betman — drop it everywhere, every pass. */
 const R561_REMOVED=[["260123",8959],["260124",9425],["260124",9427],["260124",9428]]; /* R608: owner asked to drop the 서울SK vs 안양정관장 game (9425·9427·9428, no pick after R598B) from 배당 정밀분석 */
 /* R1059 (owner 12/2 11:18 "농구월드컵은 인제 모두 다 삭제"): FIBA World Cup qualifiers (남농월예·여농월예) are taken off the site — no marking, no combos, not in any record or list. The data itself is kept (hidden, not deleted). (redeploy) */const R1059_WC=/^(남농월예|여농월예)$/;function r1059Wc(m){return !!m&&R1059_WC.test(String(m.league||m.lg||''));}
@@ -6516,7 +6524,7 @@ try{r559PostponedVoid(state);}catch(_){}
 try{r560FixManual8640(state);}catch(_){}
 try{r585Fix9331(state);}catch(_){}
 try{r598Fix9427(state);}catch(_){}
-try{r570OwnerScores(state);}catch(_){}
+try{r570OwnerScores(state);}catch(_){}try{r1133Regrade(state);}catch(_){}
 try{r555FixScoresDay(state);}catch(_){}
 r507Attach(state);
 if(state.r398Protocol?.backupPrerequisite==="TRANSACTIONAL_DO_UNAVAILABLE"){state.r398EvidenceAudit={policy:"NO_NEW_MARKING_WITHOUT_RESTORABLE_BACKUP",blocked:true};return state;}
