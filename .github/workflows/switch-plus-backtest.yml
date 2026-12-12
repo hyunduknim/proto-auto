@@ -1,0 +1,16 @@
+name: Switch plus backtest (R1136)
+# R1136 (owner 12/13 "핸디전환 플핸도 추가 · 언오버전환도 배당좋으면 추가"): past test for 플핸 in 🔁 핸디 전환 and better-priced picks in
+# 🔁 언오버 전환, on free football-data.co.uk soccer results + Pinnacle / market-average prices. Read-only; prints a REPORT line.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/claude-picks
+      - run: node tools/claude-picks/switch_plus_backtest.cjs
