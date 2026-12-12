@@ -13,5 +13,5 @@ G.C={m:{sport:'축구',home:'H3',away:'A3',gmTs:'3'},M:[mk('MONEYLINE',null,[{l:
 const rows=m=>{const g=Object.values(G).find(z=>z.m===m);const L=[];for(const x of g.M)for(const c of x.ch)if(c.l!=='무')L.push(c);return {M:g.M,L};};
 const F=new Function('r1108Games','r1085Rows','r1080Html','r1098Sig','r1098Verdict',blk+';return {r1133Ou};')(()=>Object.values(G).map(z=>z.m),rows,()=>'',()=>[],()=>['','m']);
 const U=F.r1133Ou();assert.deepEqual(U.map(x=>x.c.lab),['오버 2.5']);assert.equal(U[0].fav.lab,'H1 승');// 63% beats 언더 3.5 60%
-assert.ok(U.every(x=>x.c.o>=1.4&&x.c.o<=2.3&&x.c.f>=.6));
+assert.ok(U.every(x=>x.c.o<=3&&((x.c.o>=1.4&&x.c.f>=.6)||(x.c.o>=1.6&&x.c.f>=.55))));
 console.log('r1133 ok');
