@@ -1,7 +1,7 @@
 // R1113: 💰 1.5배↑ and 🔁 핸디 전환 tabs in 오늘의 BEST
 const fs=require('node:fs'),assert=require('node:assert/strict');const s=fs.readFileSync('자동마킹.js','utf8');
 const blk=s.slice(s.indexOf('function r1113Plus('),s.indexOf('function r1108Head(m){'));assert.ok(blk.length>200&&!blk.includes('`')&&!blk.includes('${')&&!blk.includes('\\'));
-assert.ok(s.includes("['best','🏆 BEST'],['b15','💰 1.5배↑'],['hc','🔁 핸디 전환'],['calc',"));
+assert.ok(s.includes("['best','🏆 BEST'],['b15','💰 1.5배↑'],['hc','🔁 핸디 전환'],['ou','🔁 언오버 전환'],['calc',"));
 const mk=(f,ln,ch)=>{const x={f,ln,no:f,ch:[]};x.ch=ch.map(c=>({...c,x,fsrc:c.fsrc||'피나클'}));return x;};
 const G={};
 // game A: soccer — 일반승 1.25 at 78% (too low) · 핸디 -1 home 1.85 at 56% · 언더 1.70 at 58%
