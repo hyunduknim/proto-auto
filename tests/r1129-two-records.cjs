@@ -2,7 +2,7 @@
 const fs=require('fs'),assert=require('assert');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const a=src.indexOf('const R1129={'),b=src.indexOf('/* R1081 (owner 12/5 22:12',a);assert(a>0&&b>a);
 assert(src.includes('try{r1129Step(state,Date.now());}'));
-const mk=(stubs)=>new Function('S',`const {groupMarkets,currentRoundMarket,gameTimeMs,gameSeed,started,r1079Pack,r1116Mk,r1117Core,r1116Core}=S;const R1117={on:true};${src.slice(a,b)};return r1129Step;`)(stubs);
+const mk=(stubs)=>new Function('S',`const {groupMarkets,currentRoundMarket,gameTimeMs,gameSeed,started,r1079Pack,r1116Mk,r1117Core,r1116Core}=S;const r1135Ok=S.r1135Ok||(()=>true);const R1117={on:true};${src.slice(a,b)};return r1129Step;`)(stubs);
 // unfrozen later games of 12/12 with current overseas chances
 const later=[{k:'g|x1',d:'2026-12-12',p:.70},{k:'g|x2',d:'2026-12-12',p:.50}];
 const S={groupMarkets:ms=>new Map(ms.map(m=>[m.k,[m]])),currentRoundMarket:()=>true,gameTimeMs:()=>Date.parse('2026-12-12T20:00:00+09:00'),gameSeed:m=>m.k.split('|')[1],started:()=>false,r1079Pack:()=>null,r1116Mk:ms=>ms,
