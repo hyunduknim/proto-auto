@@ -6,7 +6,7 @@ const c=(league,sport,fam,p,pin,date='2026-12-10')=>({x:{league,sport,marketFami
 assert(r1125Ok(c('NBA','농구','MONEYLINE',.55,null)));
 assert(!r1125Ok(c('EPL','축구','TOTAL',.70,null)),'Betman-only out');
 assert(!r1125Ok(c('EPL','축구','MONEYLINE',.61,.61)));assert(r1125Ok(c('EPL','축구','MONEYLINE',.62,.62)));
-/* R1134: soccer 언오버 now from 57% (was 60%) */assert(!r1125Ok(c('EPL','축구','TOTAL',.56,.56)));assert(r1125Ok(c('EPL','축구','TOTAL',.57,.57)));assert(!r1125Ok(c('EPL','축구','HANDICAP',.59,.59)),'other markets still 60%');
+/* R1134b: soccer 언더 from 57%, 오버 stays 60% */assert(!r1125Ok({...c('EPL','축구','TOTAL',.56,.56),pick:'언더'}));assert(r1125Ok({...c('EPL','축구','TOTAL',.57,.57),pick:'언더'}));assert(!r1125Ok({...c('EPL','축구','TOTAL',.59,.59),pick:'오버'}));assert(r1125Ok({...c('EPL','축구','TOTAL',.60,.60),pick:'오버'}));assert(!r1125Ok(c('EPL','축구','HANDICAP',.59,.59)),'other markets still 60%');
 assert(r1125Ok(c('KBL','농구','MONEYLINE',.60,.60)));assert(r1125Ok(c('KOVO남','배구','HANDICAP',.65,null)),'R1125g volleyball back');
 assert(s.includes("if(R1125.on&&now>=Date.parse(R1125.from)&&best&&!best.force&&!cut825&&best.x.league!=='NBA'&&!r1125Ok(best))"));
 console.log('r1125 ok');
