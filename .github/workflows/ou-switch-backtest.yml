@@ -1,0 +1,16 @@
+name: OU switch backtest (R1133)
+# R1133 (owner 12/12 "언오버전환도 만들어줘"): past test for the 🔁 언오버 전환 tab on free football-data.co.uk soccer results +
+# Pinnacle / market-average prices. Read-only; prints a REPORT line.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/claude-picks
+      - run: node tools/claude-picks/ou_switch_backtest.cjs
