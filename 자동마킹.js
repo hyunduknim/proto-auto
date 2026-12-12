@@ -16219,7 +16219,7 @@ if(Number(cur.gmTs||0)<260121)r414ApplyOwnerRound121(cur);
 try{r598Fix9427(cur);}catch(_){}
 try{const n0=(cur.r557Calib?.seen||[]).length;r557Track(cur);if((cur.r557Calib?.seen||[]).length>n0)await saveState(cur,env,true);cur=MEM.state||cur;}catch(_){}
 try{if(await r599Verify(cur)>0){try{r557Track(cur);}catch(_){}await saveState(cur,env,true);cur=MEM.state||cur;}}catch(_){}
-try{const f585=r585Fix9331(cur);if(r570OwnerScores(cur)>0||f585>0){try{r557Track(cur);}catch(_){}await saveState(cur,env,true);cur=MEM.state||cur;}}catch(_){}
+try{const f585=r585Fix9331(cur);let f1133=0;try{f1133=r1133Regrade(cur);}catch(_){}if(r570OwnerScores(cur)>0||f585>0||(f1133+(()=>{try{return r1133Regrade(cur);}catch(_){return 0;}})())>0){try{r557Track(cur);}catch(_){}await saveState(cur,env,true);cur=MEM.state||cur;}}catch(_){}
 const fiveMinuteDue=r394FiveMinuteDue(cur,Date.now());
 const pendingBefore=pendingSettlementMarkets(cur).length;
 const settlementFirst=pendingBefore>0;
