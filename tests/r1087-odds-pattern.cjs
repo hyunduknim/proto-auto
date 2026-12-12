@@ -12,7 +12,7 @@ c.ST={r734:{at:new Date().toISOString(),g:{
  markets:[{gmTs:'260146',no:5,sport:'농구',marketFamily:'MONEYLINE',line:null,choices:[{label:'승',odds:1.5},{label:'패',odds:2.4}]}]};
 const R=run('r1087Pub(ST)');const P=R.m['260146:5'];
 assert.equal(P[0],1,'똑같은 배당 1');assert.equal(P[1]['승'],1);assert.equal(P[2],1,'비슷한 배당 1 (±0.08)');assert.equal(P[3]['패'],1);assert.equal(P[4].length,2,'다른 종목·먼 배당 제외');
-assert.ok(SRC.includes('r1087:r1087Pub(state),'));assert.ok(SRC.includes("['PAT','📉 배당패턴']"));
+assert.ok(SRC.includes('r1087:r1087Pub(state),'));/* R1131 removed the 배당패턴 tab from the screen (data kept) */;
 const blk=SRC.slice(SRC.indexOf('function r1087Line('),SRC.indexOf('function r983FlowRender(){'));assert.ok(!blk.includes('`')&&!blk.includes('zentoto'));
 console.log('r1087 ok');
 // R1101: site marking record per choice
