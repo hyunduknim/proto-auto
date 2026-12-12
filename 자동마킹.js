@@ -6387,7 +6387,8 @@ const R570_OWNER_SCORES=[{gmTs:"260123",date:"2026-10-18",home:/베이징|궈안
 {gmTs:"260125",date:"2026-10-21",home:/도쿠시마/,away:/하치노헤|반라우레/,score:"0:1",families:["MONEYLINE","HANDICAP","TOTAL"],note:"9624 도쿠시마 0:1 반라우레 하치노헤 (site showed 0:0) J2 (owner flashscore)"},
 {gmTs:"260125",date:"2026-10-21",home:/쇼난/,away:/이와키/,score:"1:1",families:["MONEYLINE","HANDICAP","TOTAL"],note:"9607 쇼난 벨마레 1:1 이와키FC (site showed 3:1) J2 (owner flashscore)"},
 {gmTs:"260125",date:"2026-10-22",home:/브뤼허|브뤼헤|브루게/,away:/랑스/,score:"3:0",families:["MONEYLINE","HANDICAP","TOTAL"],note:"9724 클뤼프 브뤼허 3:0 RC랑스 UCL (site showed 199:0; verified sportytrader)"},
-{gmTs:"260134",date:"2026-11-13",home:/체코/,away:/스페인/,score:"0:2",families:["MONEYLINE","HANDICAP","TOTAL"],note:"3842 체코 0:2 스페인 U네이션 (site showed 1:2; owner 11/13 \"스페인 1마핸 적중인데 왜 낙첨\"; Yahoo/AFP: Baena pen 39', Pubill 90+)"}];
+{gmTs:"260134",date:"2026-11-13",home:/체코/,away:/스페인/,score:"0:2",families:["MONEYLINE","HANDICAP","TOTAL"],note:"3842 체코 0:2 스페인 U네이션 (site showed 1:2; owner 11/13 \"스페인 1마핸 적중인데 왜 낙첨\"; Yahoo/AFP: Baena pen 39', Pubill 90+)"},
+{gmTs:"260147",date:"2026-12-13",home:/웨스트햄/,away:/브리스틀/,score:"2:0",families:["MONEYLINE","HANDICAP","TOTAL"],note:"8735~8739 웨스트햄 2:0 브리스틀 시티 EFL챔 (site showed 0:0; owner 12/13 02:02 \"웨스트햄 2대0 이겼는데 왜 낙첨이지?\"; ESPN: Mukasa 70', Pablo 77')"}];
 function r570OwnerScores(state){if(!state)return 0;let n=0;const at=nowIso(),lr=state.r556LegResults||(state.r556LegResults={});
 for(const fx of R570_OWNER_SCORES)for(const m of state.markets||[]){if((fx.gmTs&&String(m.gmTs||"")!==fx.gmTs)||(fx.families&&!fx.families.includes(m.marketFamily))||(fx.dates?!fx.dates.includes(String(m.date||"")):String(m.date||"")!==fx.date)||!fx.home.test(String(m.home||""))||!fx.away.test(String(m.away||"")))continue;
 const rr={no:m.no,family:m.marketFamily,score:fx.score,terminal:true,outcome:null};let res;try{res=resolveOfficialOutcome(rr,m);}catch(_){res=null;}if(!res||!res.outcome)continue;
@@ -14354,6 +14355,8 @@ if(["TOTAL","HANDICAP"].includes(m.marketFamily)&&
 rejects("BET_LINE_MISMATCH");continue;
 }
 if(r461ZentotoFixtureConflict(rows,m,gmTs)){rejects("CONFLICTING_FIXTURE_FINAL");continue;}
+/* R1133 (owner 12/13 02:02 "웨스트햄 2대0 이겼는데 왜 낙첨이지?"): this public full-time feed sometimes shows 0:0 right at the final whistle before the real score is in (웨스트햄 2:0 브리스틀, and earlier 헤타페·고후·니가타·도쿠시마 all graded on a fake 0:0). A 0:0 (or a total of 0) is never graded from this feed — Betman's official result settles those games instead. */
+if(/^\s*0\s*:\s*0\s*$/.test(String(r.score||""))||String(r.score||"").trim()==="0"){rejects("ZERO_ZERO_WAITS_FOR_OFFICIAL");continue;}
 let outcome=null,score=null;
 if(m.marketFamily==="TOTAL"){
 if(!/^\d{1,3}$/.test(String(r.score||""))){rejects("NO_FULLTIME_TOTAL");continue;}
@@ -14399,7 +14402,7 @@ candidates:0,matched:0,settled:0,skippedAmbiguous:0,skippedPush:0};
 if(!Array.isArray(rows)||rows.length>1000)return audit;
 const candidates=rows.filter(r=>r&&r.source==="ZENTOTO_LEGACY_FULLTIME"&&
 r.terminal===true&&r.fullTime===true&&r.marketFamily==="MONEYLINE"&&
-String(r.gmTs)===String(gmTs)&&/^\d{1,3}:\d{1,3}$/.test(String(r.score||""))&&
+String(r.gmTs)===String(gmTs)&&/^\d{1,3}:\d{1,3}$/.test(String(r.score||""))&&!/^0+:0+$/.test(String(r.score||""))&&/* R1133 */
 r.date&&r.time&&r.home&&r.away&&Number.isSafeInteger(Number(r.no))&&Number(r.no)>0);
 audit.candidates=candidates.length;
 const key=r=>[String(r.gmTs),String(r.date),String(r.time).slice(0,5),
