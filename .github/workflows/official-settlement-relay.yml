@@ -347,9 +347,11 @@ jobs:
               owner:context.repo.owner,repo:context.repo.repo,
               workflow_id:"official-settlement-relay.yml",per_page:20
             });
+            // R1130: a dispatched run stuck in "queued" since 12/10 02:30Z made every run stop the chain;
+            // a run still queued/pending after 30 minutes is ignored.
             const other=(existing.workflow_runs||[]).filter(w=>
               w.id!==context.runId&&["queued","pending","in_progress","waiting","requested"]
-                .includes(w.status));
+                .includes(w.status)&&!(w.status!=="in_progress"&&Date.now()-Date.parse(w.created_at)>30*60*1000));
             if(other.length){
               core.info("OFFICIAL_LIVE_QUEUED="+other.map(w=>w.id).join(","));
               return;
