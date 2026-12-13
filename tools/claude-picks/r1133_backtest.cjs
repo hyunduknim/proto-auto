@@ -32,12 +32,12 @@ function markets(x) {
   const fo = fit({ h: ovML[0], d: ovML[1], a: ovML[2], ov: ovOU[1] }), fa = fit({ h: avML[0], d: avML[1], a: avML[2], ov: avOU[1] });
   const go = grid(fo), ga = grid(fa), M = [];
   M.push({ f: 'ML', ln: null, ch: [['승', bet(aH), ovML[0], hg > ag], ['무', bet(aD), ovML[1], hg === ag], ['패', bet(aA), ovML[2], hg < ag]], real: 1 });
-  for (const L of [1.5, 2.5, 3.5, 4.5]) {
+  for (const L of (process.env.REAL ? [2.5] : [1.5, 2.5, 3.5, 4.5])) {
     const po = L === 2.5 ? ovOU : tot(go, L), pb = L === 2.5 ? avOU : tot(ga, L);
     M.push({ f: 'TOT', ln: L, ch: [['언더', bet(1 / pb[0]), po[0], hg + ag < L], ['오버', bet(1 / pb[1]), po[1], hg + ag > L]], real: L === 2.5 ? 1 : 0 });
   }
   const homeFav = avML[0] >= avML[2], favP = Math.max(avML[0], avML[2]);
-  const lines = [homeFav ? -1 : 1]; if (favP >= .62) lines.push(homeFav ? -2 : 2);
+  let lines = [homeFav ? -1 : 1]; if (favP >= .62) lines.push(homeFav ? -2 : 2); if (process.env.REAL) lines = [lines[lines.length - 1]];
   for (const L of lines) {
     const po = hc3(go, L), pb = hc3(ga, L), z = hg + L - ag;
     M.push({ f: 'HC', ln: L, ch: [['승', bet(1 / pb[0]), po[0], z > 0], ['무', bet(1 / pb[1]), po[1], z === 0], ['패', bet(1 / pb[2]), po[2], z < 0]], real: 0, mg: z === 0 });
@@ -65,19 +65,19 @@ const add = (t, c) => { t.n++; t.odds += c.o; t.p += c.p; if (c.hit) t.hit++; el
 const fin = (t, d) => ({ n: t.n, perDay: d ? +(t.n / d).toFixed(2) : undefined, hit: t.n ? +(t.hit / t.n * 100).toFixed(1) : null, avgOdds: t.n ? +(t.odds / t.n).toFixed(2) : null, claim: t.n ? +(t.p / t.n * 100).toFixed(1) : null, missOnDrawLine: t.n - t.hit ? +(t.dl / (t.n - t.hit) * 100).toFixed(0) : null });
 const kind = c => c.f === 'ML' ? '일반승' : c.f === 'TOT' ? (c.ln === 2.5 ? '언오버2.5' : '언오버' + c.ln) : (c.plus ? '핸디 받는쪽' + Math.abs(c.ln) : '핸디 주는쪽' + Math.abs(c.ln));
 const BASE = { minO: 1.4, maxO: 2.2, minP: .56, mlMin: .6 };
+const NOHC = x => x.f !== 'HC';
 const OPT = {
   now_target: BASE,
-  noHC_bar60: { ...BASE, minP: .60, mlMin: .64, only: x => x.f !== 'HC' },
-  noHC_bar60_o130: { ...BASE, minO: 1.30, minP: .60, mlMin: .64, only: x => x.f !== 'HC' },
-  noHC_bar60_o125: { ...BASE, minO: 1.25, minP: .60, mlMin: .64, only: x => x.f !== 'HC' },
-  noHC_bar58_o130: { ...BASE, minO: 1.30, minP: .58, mlMin: .62, only: x => x.f !== 'HC' },
-  noHC_bar56_o130: { ...BASE, minO: 1.30, minP: .56, mlMin: .60, only: x => x.f !== 'HC' },
-  noHC_bar55_o130: { ...BASE, minO: 1.30, minP: .55, mlMin: .58, only: x => x.f !== 'HC' },
-  noHC_bar52_o130: { ...BASE, minO: 1.30, minP: .52, mlMin: .55, only: x => x.f !== 'HC' },
-  noHC_any_o130: { ...BASE, minO: 1.30, minP: 0, mlMin: 0, only: x => x.f !== 'HC' },
-  noHC_bar56_o140: { ...BASE, minP: .56, mlMin: .60, only: x => x.f !== 'HC' },
-  hc1recv_bar60_o130: { ...BASE, minO: 1.30, minP: .60, mlMin: .64, hcMin: .62, only: x => !(x.f === 'HC' && Math.abs(x.ln) === 2) },
-  noHC_bar56_o130_val: { ...BASE, minO: 1.30, minP: .56, mlMin: .60, val: .93, only: x => x.f !== 'HC' },
+  noHC_bar60: { ...BASE, minP: .60, mlMin: .64, only: NOHC },
+  noHC_bar60_o131: { ...BASE, minO: 1.31, minP: .60, mlMin: .64, only: NOHC },
+  hc65_bar60_o131: { ...BASE, minO: 1.31, minP: .60, mlMin: .64, hcMin: .65 },
+  hc62_bar60_o131: { ...BASE, minO: 1.31, minP: .60, mlMin: .64, hcMin: .62 },
+  hc60_bar60_o131: { ...BASE, minO: 1.31, minP: .60, mlMin: .64, hcMin: .60 },
+  hc65_bar57_o131: { ...BASE, minO: 1.31, minP: .57, mlMin: .62, hcMin: .65 },
+  hc62_bar57_o131: { ...BASE, minO: 1.31, minP: .57, mlMin: .62, hcMin: .62 },
+  noHC_bar57_o131: { ...BASE, minO: 1.31, minP: .57, mlMin: .62, only: NOHC },
+  noHC_bar55_o131: { ...BASE, minO: 1.31, minP: .55, mlMin: .60, only: NOHC },
+  all_o131_bar56: { ...BASE, minO: 1.31, minP: .56, mlMin: .60 },
 };
 (async () => {
   const sets = [];

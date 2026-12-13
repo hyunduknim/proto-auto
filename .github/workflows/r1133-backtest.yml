@@ -15,3 +15,5 @@ jobs:
         with:
           sparse-checkout: tools/claude-picks
       - run: node tools/claude-picks/r1133_backtest.cjs
+        env:
+          REAL: '1'
