@@ -1,4 +1,4 @@
-// R1133 (owner 12/13 06:11 "경기력 배당분석 추천픽 성적 너무 안좋네 적중률 좀 올릴수있게 방법 좀 마련해봐"):
+// R1140 (owner 12/14 00:09 "추천없음이 너무 많은데? 새로운 방법이 없냐?"): more per-game picks without dropping hit rate. Based on R1133 (owner 12/13 06:11 "경기력 배당분석 추천픽 성적 너무 안좋네 적중률 좀 올릴수있게 방법 좀 마련해봐"):
 // replays both record boxes (🎯 배당분석 r1116Core, ⭐ 경기력 r1117Core) on football-data.co.uk soccer games, now with every
 // market the site really picks from: 일반승 3-way, 언오버 1.5/2.5/3.5/4.5 and Betman's 3-way 핸디 ±1/±2. The site gets 핸디 and
 // the non-2.5 totals chances from a Poisson fit to the overseas 일반승 + 2.5 prices (r507SoccerFit), so this does the same.
@@ -53,7 +53,7 @@ function pick(M, o) {
     for (const [l, od, p, hit] of x.ch) {
       if (l === '무') continue;
       const need = x.f === 'ML' ? o.mlMin : x.f === 'HC' ? (o.hcMin || o.minP) : o.minP;
-      if (od < o.minO || od > o.maxO || od > lo + 1e-9 || p < need) continue;
+      if (od < o.minO || od > o.maxO || od > lo + 1e-9 || p < need || (o.val && p * od < o.val)) continue;
       const c = { f: x.f, ln: x.ln, l, o: od, p, hit, real: x.real, plus: x.f === 'HC' && ((l === '승' && x.ln > 0) || (l === '패' && x.ln < 0)), drawLine: x.f === 'HC' && x.mg };
       if (!best || p > best.p) best = c; if (!c.plus && (!keep || p > keep.p)) keep = c;
     }
@@ -67,16 +67,17 @@ const kind = c => c.f === 'ML' ? '일반승' : c.f === 'TOT' ? (c.ln === 2.5 ? '
 const BASE = { minO: 1.4, maxO: 2.2, minP: .56, mlMin: .6 };
 const OPT = {
   now_target: BASE,
-  star_now: { ...BASE, minP: .55, mlMin: .58 },
-  noHC_bar60_noTot35: { ...BASE, minP: .60, mlMin: .64, only: x => x.f !== 'HC' && !(x.f === 'TOT' && x.ln >= 3.5) },
-  noHandicap: { ...BASE, only: x => x.f !== 'HC' },
-  realPriceOnly: { ...BASE, only: x => x.real },
-  hc66: { ...BASE, hcMin: .66 },
-  bar60: { ...BASE, minP: .60, mlMin: .64 },
   noHC_bar60: { ...BASE, minP: .60, mlMin: .64, only: x => x.f !== 'HC' },
-  noHC_bar58: { ...BASE, minP: .58, mlMin: .62, only: x => x.f !== 'HC' },
-  noHC_noUnder35: { ...BASE, only: x => x.f !== 'HC' && !(x.f === 'TOT' && x.ln >= 3.5) },
-  noHC_odds150: { ...BASE, maxO: 1.70, only: x => x.f !== 'HC' },
+  noHC_bar60_o130: { ...BASE, minO: 1.30, minP: .60, mlMin: .64, only: x => x.f !== 'HC' },
+  noHC_bar60_o125: { ...BASE, minO: 1.25, minP: .60, mlMin: .64, only: x => x.f !== 'HC' },
+  noHC_bar58_o130: { ...BASE, minO: 1.30, minP: .58, mlMin: .62, only: x => x.f !== 'HC' },
+  noHC_bar56_o130: { ...BASE, minO: 1.30, minP: .56, mlMin: .60, only: x => x.f !== 'HC' },
+  noHC_bar55_o130: { ...BASE, minO: 1.30, minP: .55, mlMin: .58, only: x => x.f !== 'HC' },
+  noHC_bar52_o130: { ...BASE, minO: 1.30, minP: .52, mlMin: .55, only: x => x.f !== 'HC' },
+  noHC_any_o130: { ...BASE, minO: 1.30, minP: 0, mlMin: 0, only: x => x.f !== 'HC' },
+  noHC_bar56_o140: { ...BASE, minP: .56, mlMin: .60, only: x => x.f !== 'HC' },
+  hc1recv_bar60_o130: { ...BASE, minO: 1.30, minP: .60, mlMin: .64, hcMin: .62, only: x => !(x.f === 'HC' && Math.abs(x.ln) === 2) },
+  noHC_bar56_o130_val: { ...BASE, minO: 1.30, minP: .56, mlMin: .60, val: .93, only: x => x.f !== 'HC' },
 };
 (async () => {
   const sets = [];
@@ -94,8 +95,8 @@ const OPT = {
   }
   // the record boxes show the day's 3 highest chances
   for (const v of days.values()) for (const k in OPT) { const L = (v[k] || []).sort((a, b) => b.p - a.p).slice(0, 3); for (const c of L) add(top[k], c); }
-  const topN = {}; for (const k of ['now_target', 'noHandicap', 'noHC_bar60']) for (const N of [1, 2, 3]) for (const mp of [0, .65, .68]) { const t = T(); let full = 0; for (const v of days.values()) { const L = (v[k] || []).filter(c => c.p >= mp).sort((a, b) => b.p - a.p).slice(0, N); if (L.length === N) full++; for (const c of L) add(t, c); } topN[k + ' top' + N + ' p' + mp] = { ...fin(t, days.size), daysFull: +(full / days.size * 100).toFixed(0) }; }
-  const nd = days.size, out = { games, days: nd, topN, perGame: {}, top3: {}, nowByKind: {}, cal: {} };
+  const topN = {}; for (const k of ['noHC_bar60']) for (const N of [1, 2, 3]) for (const mp of [0, .65, .68]) { const t = T(); let full = 0; for (const v of days.values()) { const L = (v[k] || []).filter(c => c.p >= mp).sort((a, b) => b.p - a.p).slice(0, N); if (L.length === N) full++; for (const c of L) add(t, c); } topN[k + ' top' + N + ' p' + mp] = { ...fin(t, days.size), daysFull: +(full / days.size * 100).toFixed(0) }; }
+  const nd = days.size, out = { cover: Object.fromEntries(Object.keys(OPT).map(k => [k, +(R[k].n / games * 100).toFixed(1)])), games, days: nd, topN, perGame: {}, top3: {}, nowByKind: {}, cal: {} };
   for (const k in OPT) { out.perGame[k] = fin(R[k], nd); out.top3[k] = fin(top[k], nd); }
   for (const k in byKind) out.nowByKind[k] = fin(byKind[k], nd);
   for (const k of Object.keys(cal).sort()) out.cal[k] = [cal[k][1], +(cal[k][0] / cal[k][1] * 100).toFixed(1)];

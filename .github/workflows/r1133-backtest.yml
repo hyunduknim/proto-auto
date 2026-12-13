@@ -2,7 +2,7 @@ name: R1133 pick backtest
 # R1133 (owner 12/13 "추천픽 성적 너무 안좋네 적중률 좀 올릴수있게"): both record boxes replayed on football-data.co.uk with 핸디/언오버 lines. Read-only.
 on:
   push:
-    branches: [bt-r1133]
+    branches: [bt-r1133, bt-r1140]
   workflow_dispatch: {}
 permissions:
   contents: read
