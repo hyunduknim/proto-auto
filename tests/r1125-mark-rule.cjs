@@ -16,7 +16,7 @@ assert(s.includes("if(!Number.isFinite(pz)||r1125Ok({x:mk,p:pz,pin:mk.r771.pin})
 assert(!r1125Ok({x:{league:'세리에A',sport:'축구',marketFamily:'MONEYLINE'},p:.587,pin:null}));
 console.log('r1125b ok');
 // R1125f: weekend (Sat/Sun) foreign soccer — 58% with an overseas price, 60% Betman-only; K-league and weekdays unchanged
-assert(r1125Ok(c('EPL','축구','MONEYLINE',.58,.58,'2026-12-12')));assert(!r1125Ok(c('EPL','축구','MONEYLINE',.57,.57,'2026-12-13')));
+assert(r1125Ok(c('EPL','축구','HANDICAP',.58,.58,'2026-12-12')),'weekend 핸디 keeps 58%');/* R1145: weekend 일반승 62%, 오버 60% */assert(!r1125Ok(c('EPL','축구','MONEYLINE',.61,.61,'2026-12-12')));assert(r1125Ok(c('EPL','축구','MONEYLINE',.62,.62,'2026-12-12')));assert(!r1125Ok(c('EPL','축구','MONEYLINE',.61,null,'2026-12-13')),'weekend Betman-only 일반승 62% too');assert(!r1125Ok(c('EPL','축구','MONEYLINE',.57,.57,'2026-12-13')));
 assert(r1125Ok(c('EPL','축구','TOTAL',.60,null,'2026-12-13')));assert(!r1125Ok(c('EPL','축구','TOTAL',.59,null,'2026-12-13')));
 assert(!r1125Ok(c('EPL','축구','MONEYLINE',.58,.58,'2026-12-11')));assert(!r1125Ok(c('K리그1','축구','TOTAL',.65,null,'2026-12-13')));
 assert(r1125Ok(c('KBL','농구','TOTAL',.65,null,'2026-12-13')),'R1125g KBL back');

@@ -30,5 +30,5 @@ console.log('r1134 ok');
 
 // R1134b (owner 12/13 01:28 "언더만 57%"): 오버 back to old bars — weekday 60% with overseas, weekend 58% with overseas
 assert(!r1125Ok(c('EFL챔','축구','TOTAL',.59,.59,'2026-12-14','오버')));assert(r1125Ok(c('EFL챔','축구','TOTAL',.60,.60,'2026-12-14','오버')));
-assert(!r1125Ok(c('세리에A','축구','TOTAL',.575,.575,'2026-12-13','오버')));assert(r1125Ok(c('세리에A','축구','TOTAL',.58,.58,'2026-12-13','오버')));
+assert(!r1125Ok(c('세리에A','축구','TOTAL',.59,.59,'2026-12-13','오버')),'R1145 weekend 오버 60%');assert(r1125Ok(c('세리에A','축구','TOTAL',.60,.60,'2026-12-13','오버')));assert(r1125Ok(c('세리에A','축구','TOTAL',.57,.57,'2026-12-13','언더')),'weekend 언더 57% kept');
 console.log('r1134b ok');
