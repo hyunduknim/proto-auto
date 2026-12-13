@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync('자동마킹.js','utf8');const a=src.indexOf('const R1125={on:true'),b=src.indexOf('const R1074={tickMs');
+const ctx=vm.createContext({Date});vm.runInContext(src.slice(a,b).replace(/\bconst (R1125|R1145|R1125G|R1134|R1146)=/g,'var $1='),ctx);
+const ok=vm.runInContext('r1125Ok',ctx),x=(lg,f)=>({sport:'축구',league:lg,marketFamily:f,date:'2026-12-16'});
+assert.equal(ok({x:x('잉리그컵','MONEYLINE'),p:.75,pin:.75,pick:'승'}),false);
+assert.equal(ok({x:x('일본FA컵','MONEYLINE'),p:.7,pin:.7,pick:'승'}),false);
+assert.equal(ok({x:x('잉리그컵','HANDICAP'),p:.62,pin:.62,pick:'패'}),true);
+assert.equal(ok({x:x('잉리그컵','TOTAL'),p:.58,pin:.58,pick:'언더'}),true);
+assert.equal(ok({x:x('EPL','MONEYLINE'),p:.63,pin:.63,pick:'승'}),true);
+assert.equal(ok({x:x('UCL','MONEYLINE'),p:.63,pin:.63,pick:'승'}),true);
+assert.equal(ok({x:{sport:'농구',league:'NBA컵',marketFamily:'MONEYLINE'},p:.6,pin:.6,pick:'승'}),true);
+console.log('r1146 ok');
