@@ -68,6 +68,9 @@ const BASE = { minO: 1.4, maxO: 2.2, minP: .56, mlMin: .6 };
 const OPT = {
   now_target: BASE,
   star_now: { ...BASE, minP: .55, mlMin: .58 },
+  // R1138 (owner 12/13 23:31 1번): 2골 핸디 빠진 지금 규칙
+  new_target: { ...BASE, only: x => !(x.f === 'HC' && Math.abs(x.ln) >= 2) },
+  star_new: { ...BASE, minP: .55, mlMin: .58, only: x => !(x.f === 'HC' && Math.abs(x.ln) >= 2) },
   noHC_bar60_noTot35: { ...BASE, minP: .60, mlMin: .64, only: x => x.f !== 'HC' && !(x.f === 'TOT' && x.ln >= 3.5) },
   noHandicap: { ...BASE, only: x => x.f !== 'HC' },
   realPriceOnly: { ...BASE, only: x => x.real },
