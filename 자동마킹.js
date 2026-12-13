@@ -261,7 +261,8 @@ function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 function norm(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC").toLowerCase().replace(/[^a-z0-9가-힣]/g,""); }
 function json(v,status=200){ return new Response(JSON.stringify(v),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}}); }
 /* R1130 (owner 12/12 "사이트 딜레이도 최소로 해줘"): the ~800KB page was sent again on every visit (no-store); it now carries a fingerprint, so a phone that already has this version gets "not changed" in a few bytes and opens from its own copy. A new deploy changes the fingerprint, so the page is never stale. */
-let R1130_IX=null;function r1130Index(req){if(!R1130_IX){let h=2166136261;for(let i=0;i<INDEX.length;i++){h^=INDEX.charCodeAt(i);h=Math.imul(h,16777619);}R1130_IX='"ix-'+(h>>>0).toString(36)+'-'+INDEX.length+'"';}
+let R1130_IX=null;function r1137Ix(){if(!R1130_IX){let h=2166136261;for(let i=0;i<INDEX.length;i++){h^=INDEX.charCodeAt(i);h=Math.imul(h,16777619);}R1130_IX='"ix-'+(h>>>0).toString(36)+'-'+INDEX.length+'"';}return R1130_IX;}
+function r1130Index(req){if(!R1130_IX){let h=2166136261;for(let i=0;i<INDEX.length;i++){h^=INDEX.charCodeAt(i);h=Math.imul(h,16777619);}R1130_IX='"ix-'+(h>>>0).toString(36)+'-'+INDEX.length+'"';}
 const inm=String(req&&req.headers&&req.headers.get('if-none-match')||'').split(/\s*,\s*/).map(x=>x.replace(/^W\//,''));const H={"content-type":"text/html; charset=utf-8","cache-control":"no-cache",etag:R1130_IX};if(inm.includes(R1130_IX))return new Response(null,{status:304,headers:H});return new Response(INDEX,{status:200,headers:H});}
 function html(v,status=200){ return new Response(v,{status,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}}); }
 function jsonDownload(v,filename){
@@ -9478,7 +9479,11 @@ function r501FastStateResponse(req,state){
   MEM.r501PayloadView=view;
   MEM.r501PayloadJobKey=jobKey;
  }
- const h={'cache-control':'no-store','etag':MEM.r501PayloadETag};
+ /* R1137b (owner 12/13 23:19 "경기분석 배당분석 둘 다 안나온다"): a page left open from before a deploy kept the old code (R1135 had
+    emptied every game's pick there). Each state reply now says which page build is current, and an open page reloads itself once
+    when it sees a newer build. */
+ let ix='';try{ix=r1137Ix();}catch(_){}
+ const h={'cache-control':'no-store','etag':MEM.r501PayloadETag,'x-ix':ix};
  if(req.headers.get('if-none-match')===MEM.r501PayloadETag){
   return new Response(null,{status:304,headers:h});
  }
@@ -14185,6 +14190,7 @@ try{document.addEventListener('visibilitychange',()=>{if(!document.hidden){clear
 async function load(){if(document.hidden&&!pendingRefreshId){clearTimeout(timer);timer=setTimeout(load,R748_POLL);return;}const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
 try{const headers=R501_LAST_ETAG?{'If-None-Match':R501_LAST_ETAG}:{};
 const r=await fetch('/api/state',{cache:'no-store',headers,signal:ac.signal});
+try{const ix=r.headers.get('x-ix')||'';if(ix){if(!window.__r1137Ix)window.__r1137Ix=ix;else if(ix!==window.__r1137Ix&&!window.__r1137R){window.__r1137R=1;location.reload();return;}}}catch(_){}
 if(r.status===304){clearTimeout(timer);timer=setTimeout(load,pendingRefreshId?1000:R748_POLL);return;}
 if(!r.ok)throw new Error('HTTP_'+r.status);
 R501_LAST_ETAG=r.headers.get('etag')||'';
