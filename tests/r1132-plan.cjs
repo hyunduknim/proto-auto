@@ -5,7 +5,7 @@ const a=src.indexOf('/* R1132 (owner'),b=src.indexOf('function r1129Td(',a);asse
 const S={R1129:{on:true,cap:3},groupMarkets:ms=>new Map(ms.map(m=>[m.k,[m]])),currentRoundMarket:()=>true,gameTimeMs:m=>Date.parse(m.date+'T'+m.time+':00+09:00'),gameSeed:m=>m.k.split('|')[1],started:()=>false,r1079Pack:()=>null,r1116Mk:ms=>ms,r704Model:()=>null,
 r1117Core:(sp,mk)=>mk[0].p7==null?{none:'cut'}:({p:mk[0].p7,pm:mk[0].pm,xi:0,l:0,o:1.5}),r1116Core:(sp,mk)=>mk[0].p6==null?{none:'cut'}:({p:mk[0].p6,xi:0,l:0,o:1.5}),
 r554Opt:(m,l,o,p)=>({pick:'승',o}),r554Leg:x=>({pick:x.pick,marketFamily:'MONEYLINE',line:null,odds:x.o})};
-const f=new Function('S','const {R1129,groupMarkets,currentRoundMarket,gameTimeMs,gameSeed,started,r1079Pack,r1116Mk,r704Model,r1117Core,r1116Core,r554Opt,r554Leg}=S;const r1135Ok=S.r1135Ok||(()=>true);'+src.slice(a,b)+';return [r1132Plan,r1132Pub];')(S);
+const f=new Function('S','const {R1129,groupMarkets,currentRoundMarket,gameTimeMs,gameSeed,started,r1079Pack,r1116Mk,r704Model,r1117Core,r1116Core,r554Opt,r554Leg}=S;const r1135Ok=S.r1135Ok||(()=>true);const r1138Sp=S.r1138Sp||(m=>String(m&&m.sport||''));'+src.slice(a,b)+';return [r1132Plan,r1132Pub];')(S);
 const [plan,pub]=f;const now=Date.parse('2026-12-12T16:30:00+09:00');
 const g=(k,t,p7,p6,pm,date)=>({k:'g|'+k,gmTs:'g',date:date||'2026-12-12',time:t,sport:'축구',home:k,away:'z',p7,p6,pm,m:{}});
 const st={markets:[g('A','21:30',.70,.70),g('B','22:00',.66,.66),g('C','23:00',.64,.65,.4),g('D','23:30',.60,.62),g('E','23:45',null,.61),g('F','20:00',.59,.60),g('T','01:00',.9,.9,null,'2026-12-13')],
