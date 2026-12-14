@@ -1,5 +1,5 @@
 name: R1149 per-game pick backtest
-# R1149 (owner 12/14 "두가지 분석정리(경기력 배당) 결과 기록이 60이상되게" · 16:23 "축구말고 다른종목도 모의실험 해봐줘"): per-game rule replayed on past games. Read-only.
+# R1149 (owner 12/14 "두가지 분석정리(경기력 배당) 결과 기록이 60이상되게" · 16:23 "축구말고 다른종목도 모의실험 해봐줘"): past games for the per-game rule. Read-only.
 on:
   push:
     branches: [bt-r1149]
@@ -8,9 +8,14 @@ permissions:
 jobs:
   bt:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: tools/claude-picks
-      - run: node tools/claude-picks/r1149_nba_backtest.cjs
+      - run: node tools/claude-picks/r1149_betman_fetch.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: betman-rounds
+          path: out
+          retention-days: 3
