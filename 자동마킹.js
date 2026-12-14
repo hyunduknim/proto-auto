@@ -13456,10 +13456,10 @@ if(c&&c.mv!=null&&Math.abs(c.mv)>=.03)rows.push(['📉 배당 흐름','베트맨
 if(!cr['🚑']&&inj&&(ic(inj.h)+ic(inj.a)>0))rows.push(['🚑 결장','확정 결장 '+E(H)+' '+ic(inj.h)+'명 · '+E(A)+' '+ic(inj.a)+'명 (API-Football)']);
 for(const r of ((v&&v.rows)||[])){if(String(r[0]||'').indexOf('💹')===0)continue;rows.push([E(r[0]),E(r[1])]);}
 /* conclusion */
-let q1='';if(rec){q1='⭐ '+E(lab)+' 쪽입니다. '+(p>=.7?'한쪽으로 확실하게 기운 경기입니다.':p>=.62?'이쪽이 분명히 앞섭니다.':'앞서지만 압도적이지는 않습니다.');}
+let q1='';if(rec){q1='⭐ '+E(lab)+' 쪽입니다. '+(neg.length>=2?'확률로는 앞서지만 걸리는 점도 있습니다.':p>=.7?'한쪽으로 확실하게 기운 경기입니다.':p>=.62?'이쪽이 분명히 앞섭니다.':'앞서지만 압도적이지는 않습니다.');}
 else q1='이 경기는 쉬어 가는 게 낫습니다. 이유: '+E(whyT[why]||whyT.cut)+'.';
-let k3=[];if(rec){k3=pos.slice(0,3);while(k3.length<3&&neu.length)k3.push(neu.shift());}else{k3=neg.slice(0,2);if(pos.length)k3.push([1,'그래도 '+pos[0][1]]);}
-const q2=k3.length?'근거 '+['한','두','세','네'][k3.length-1]+' 가지: '+k3.map((z,i)=>num[i]+' '+z[1]).join(' '):'';
+const nl=(L,h)=>L.length?h+': '+L.map((z,i)=>num[i]+' '+z[1]).join(' '):'';
+const q2=rec?nl(pos.slice(0,3),'근거'):[nl(neg.slice(0,2),'걸리는 점'),nl(pos.slice(0,1),'좋은 점')].filter(Boolean).join(' ');
 let q4='';if(c&&p!=null){let how='';const ln=x0?Number(x0.ln):NaN;
 if(soc&&fam==='MONEYLINE'&&x0){const dp=pr(x0.ch.find(z=>z.l==='무')),op=pr(x0.ch.find(z=>z.l===(c.l==='승'?'패':'승')));if(dp!=null&&op!=null)how='무승부 '+pc(dp)+', '+E(ot)+' 승 '+pc(op);}
 else if(soc&&fam==='HANDICAP'&&G&&isFinite(ln)){const win=c.l==='승'?(i,j)=>i-j+ln>0:(i,j)=>i-j+ln<0;const d0=gsum((i,j)=>Math.abs(i-j+ln)<.01),lo=gsum((i,j)=>!win(i,j)&&Math.abs(i-j+ln)>=.01);if(d0!=null)how=(Math.abs(ln)>=1?'핸디를 넣고 비기는 경우 '+pc(d0)+', ':'')+'반대쪽으로 끝나는 경우 '+pc(lo);}
@@ -13467,7 +13467,7 @@ else if(soc&&fam==='TOTAL'&&G&&isFinite(ln)){const k=Math.ceil(ln);how=c.l==='�
 else if(fam==='HANDICAP'&&bb&&isFinite(ln))how='점수 차가 '+Math.abs(ln)+'점 근처에서 갈리는 경우';
 else if(fam==='TOTAL')how=c.l==='언더'?'초반부터 점수가 많이 나는 경우':'경기가 느리게 흘러 점수가 적은 경우';
 q4=(rec?'빠질 확률은 ':'이쪽을 골라도 빠질 확률은 ')+pc(1-p)+'입니다'+(how?' ('+how+')':'')+'. ';
-if(rec&&neg.length)q4+='위험 요소는 '+neg.slice(0,2).map(z=>z[1].replace(/[.]$/,'')).join(', 그리고 ')+'. ';else if(rec)q4+='반대 신호는 뚜렷하지 않습니다. ';
+if(rec&&neg.length)q4+=nl(neg.slice(0,2),'걸리는 점')+' ';else if(rec)q4+='반대 신호는 뚜렷하지 않습니다. ';
 if(o)q4+='베트맨 '+o.toFixed(2)+'배는 '+pc(1/o)+' 맞아야 본전인 배당이라, 확률대로 계산하면 1만원당 평균 '+won(o*p-1)+'입니다'+(o*p<1?'(베트맨 배당이 해외 적정 배당보다 낮은 만큼)':'')+'. ';}
 const q5=rec?'자신감 '+conf+'.':'';
 const sum=[q1,q2,q4+q5].filter(Boolean).join(NL);
