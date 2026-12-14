@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync('자동마킹.js','utf8');
-const a=src.indexOf('const R1128={on:true,k:2};'),b=src.indexOf('function r841Summary(state){');
+const a=src.indexOf('const R1128={on:false,k:2};'),b=src.indexOf('function r841Summary(state){');
 const ctx=vm.createContext({});vm.runInContext(src.slice(a,b).replace('const R1128','var R1128'),ctx);
 const pk=(hk,ak,fam,side,p,st,pick)=>({hk,ak,fam,side,p,st,pick:pick||'',line:fam==='TOTAL'?5.5:-1.5,odds:1.5,t:0});
 const state={r1049:{'000000|필라델피아|캘거리':{rows:[['🗓 일정','캘거리 12/10 아일랜더스 원정 뒤 연전(백투백)']],sum:'클로드 일반승 확률 필라델피아 54% — 자신감 낮음.'},'000000|새너제이|LA 킹스':{rows:[],sum:'클로드 일반승 확률 새너제이 58%'}}};
