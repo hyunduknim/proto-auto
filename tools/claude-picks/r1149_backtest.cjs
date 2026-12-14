@@ -74,7 +74,7 @@ OPT['live_R1141'] = { bar: .60, ml: .64, fit: .60, over: 0, minO: 1.31, maxO: 2.
 OPT['old_R1116'] = { bar: .56, ml: .60, fit: .56, over: 0, minO: 1.40, maxO: 2.2 };
 const base = { bar: .60, ml: .64, fit: .60, over: 0, minO: 1.31, maxO: 2.2 };
 OPT['R1150'] = base;
-for (const lb of [.56, .58, .60, .62, .64, .66]) for (const h2 of [0, 1]) for (const pl of [0, 1]) {
+for (const lb of [0, .50, .52, .54, .56, .58, .60]) for (const h2 of [0]) for (const pl of [1]) {
   OPT[`low${Math.round(lb*100)}${h2 ? '_hc2' : ''}${pl ? '' : '_noPlus'}`] = Object.assign({}, base, { low: { bar: lb, fit: lb, hc2: !!h2, noPlus: !pl } });
 }
 OPT['low_off'] = Object.assign({}, base, { low: { bar: 9, fit: 9 } });
@@ -99,7 +99,7 @@ const kind = c => c.f === 'ML' ? '일반승' : c.f === 'TOT' ? ('언오버' + c.
         const isLow = lowOf(g.M); if (isLow) lowGames[part]++;
         for (const k in OPT) { const c = pick(g.M, OPT[k]); if (!c) continue; add(R[part][k], c); if (isLow) add(RL[part][k], c);
           if (part === 'test') { const w = Math.floor((d + 3) / 7); const t = wk[k][w] || (wk[k][w] = [0, 0]); t[0]++; if (c.hit) t[1]++; }
-          if (isLow && /^(R1150|low58_hc2|low60_hc2|low62_hc2|low64_hc2|low60_hc2_noPlus|low62_hc2_noPlus)$/.test(k)) { const kk = k + ' ' + kind(c); add(kinds[kk] || (kinds[kk] = T()), c); } }
+          if (isLow && /^(R1150|low0|low50|low54)$/.test(k)) { const kk = k + ' ' + kind(c); add(kinds[kk] || (kinds[kk] = T()), c); } }
         if (menu === 'B') for (const m of g.M) { if (m.real) continue; const lo = Math.min(...m.ch.map(c => c[1])); for (const [l, od, p, hit] of m.ch) { if (l === '무' || od > lo + 1e-9 || od < 1.31) continue; const b = (m.f === 'HC' ? 'HC' + Math.abs(m.ln) + ' ' : 'TOT' + m.ln + ' ') + (Math.floor(p * 20) / 20).toFixed(2); const t = cal[b] || (cal[b] = [0, 0, 0]); t[0] += hit ? 1 : 0; t[1]++; t[2] += p; } }
       } }
     const res = {};
