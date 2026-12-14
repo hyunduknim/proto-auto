@@ -12665,7 +12665,16 @@ else how='주전 결장 같은 경기 전 소식';
 q4='빠질 확률은 시장 기준 '+pc(lose)+'입니다'+(how&&!mcS?' ('+how+')':'')+'. '+mcS;
 if(pic)q4+='배당이 그리는 그림은 '+pic+'입니다. ';
 q4+=rec?'자신감 '+conf+' — 결론: '+e(rec.lab)+' '+pc(sp0)+(P.g==='g'?' (강력 추천)':'')+'.':'자신감 낮음 — 결론: 이 경기는 쉬어 가기.';}
-const sum=[q1,q2,q3,q4].filter(Boolean).join(NL);
+/* R1148e (owner 12/14 23:48 "리포트랑 결론이 똑같네?"): the ✅ 결론 no longer repeats the report rows. It only says what to do, which signals weigh for and against (short names, no numbers again), and what to watch before kick-off. */
+const tagF=t=>{t=String(t);return t.indexOf('이 사이트에서')===0?'지난 기록':t.indexOf('비슷한 배당')===0?'비슷한 배당 결과':t.indexOf('피나클')===0?'큰손 돈':t.indexOf('무승부 확률')===0?'무승부 위험':t.indexOf('플러스 핸디')===0?'비겨도 적중':t.indexOf('배당으로 계산')===0?'예상 점수 차':t.indexOf('클로드 경기력')===0?'경기력 분석':t.indexOf('베트맨 배당이')===0?(c.mv<0?'돈이 몰리는 흐름':'인기가 식는 흐름'):'';};
+const tg=a=>a.map(z=>tagF(z[1])).filter(Boolean).filter((v,i,s)=>s.indexOf(v)===i);
+const gT=tg(pos),bT=tg(neg);
+let s1,s2='',s3='';
+if(rec){s1='👉 <b>'+e(rec.lab)+'</b> — '+(conf==='높음'?'믿고 갈 만한 쪽입니다.':conf==='보통'?'걸 만하지만 확실한 경기는 아니니 큰 금액은 피하는 게 좋습니다.':'추천 기준은 넘었지만 걸리는 점이 있어 가볍게 보는 게 좋습니다.')+(grW==='나쁨'?' 베트맨 가격이 평소보다 짜다는 점도 기억해 두세요.':grW==='후함'?' 베트맨이 평소보다 후하게 준 드문 가격입니다.':'');}
+else{const why=P.why,t=P.top||{};s1='👉 <b>쉬어 가기</b> — '+(why==='low'?'유력한 쪽은 있지만 배당이 너무 낮아 걸 값이 안 됩니다.':why==='high'?'배당이 높은 만큼 불안한 경기입니다.':why==='fav'?'해외와 베트맨이 서로 다른 쪽을 유력하게 봅니다.':why==='p'?'가장 유력한 쪽도 추천 기준에 못 미칩니다.':'확실한 쪽이 없습니다.');}
+if(gT.length||bT.length)s2=(gT.length?'좋은 신호: '+gT.join(' · '):'좋은 신호: 뚜렷한 것 없음')+(bT.length?' / 걸리는 점: '+bT.join(' · '):' / 걸리는 점: 뚜렷한 것 없음');
+{const ck=[];if(rec&&MC&&MC.lose&&MC.lose.length){const k0=MC.lose[0][0];ck.push('가장 많이 빠지는 그림은 '+(k0.indexOf('점')>=0?k0+' 차로 갈리는 경우':lbT(k0))+'입니다');}if(c.mv!=null&&Math.abs(c.mv)>=.03)ck.push('경기 직전 베트맨 배당이 '+(c.mv>0?'더 오르면 인기가 더 식는 것이니':'다시 오르면 몰리던 돈이 빠지는 것이니')+' 한 번 더 보세요');ck.push(soc?'경기 1시간 전 선발 명단에 주전이 빠졌는지 확인하세요':'경기 전 주전 결장 소식을 확인하세요');s3='⚠️ '+ck.join('. ')+'.';}
+const sum=[s1,s2,s3].filter(Boolean).join(NL);
 /* one line per market */
 const st=mx=>{const isRec=rec&&rec.x===mx;const pr=b=>{const p=r1148Pr(b),ok=!noOv&&b.fsrc!=='베트맨'&&p!=null;return b.o.toFixed(2)+'배'+(ok?'(적정 '+(1/p).toFixed(2)+') · 1만원당 '+won(b.o*p-1):'');};
 if(isRec)return e(rec.lab)+' '+pc(sp0)+' · '+pr(rec)+' — 이 경기 추천';const b=best(mx);if(!b)return '판단 보류 — 배당 부족';const p=r1148Pr(b),lim=mx.ch.length===3?.45:.53;if(p<lim)return '비추 — 반반 ('+e(b.lab)+' '+pc(p)+')';if(b.o<1.31)return e(b.lab)+' '+pc(p)+' — 유력하지만 '+b.o.toFixed(2)+'배라 너무 낮음';if(!rec&&b===sub)return e(b.lab)+' '+pc(p)+' · '+pr(b)+' — 쉬어 가기';return e(b.lab)+' '+pc(p)+' · '+pr(b)+(rec?' — 추천은 아님':'');};

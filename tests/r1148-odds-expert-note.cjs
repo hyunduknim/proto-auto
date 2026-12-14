@@ -13,11 +13,11 @@ const game=(ml,pin,tot,totPin)=>({gmTs:'260150',no:1,home:'리버풀',away:'첼�
 // strong home favourite -> pick shown, note follows it
 let m=game([1.45,4.2,6.5],[1.42,4.9,7.8],[2.0,1.75],[2.05,1.82]);let R=r1116Pick(m);assert(R.c,'expected a pick');let h=r1148Note(m,R);
 console.log(R.c.lab,Math.round(R.P.p*100));console.log(h.replace(/<br>/g,'\n').replace(/<[^>]+>/g,' | ').replace(/( \| )+/g,' | '));
-assert(h.includes('✅ 배당전문가 결론')&&h.includes(R.c.lab+' 쪽입니다'));assert(h.includes('본전 적중률')&&h.includes('1만원당')&&h.includes('📝 한 줄 판정')&&h.includes('빠질 확률'));assert(h.includes('결정 요인'));assert(h.includes('이 경기 추천'));
+assert(h.includes('✅ 배당전문가 결론'));assert(h.includes('본전 적중률')&&h.includes('1만원당')&&h.includes('📝 한 줄 판정')&&h.includes('10,000번'));{const cc=h.split('✅ 배당전문가 결론')[1].split('r1049M')[0];assert(cc.includes('👉')&&cc.includes(R.c.lab)&&cc.includes('좋은 신호')&&cc.includes('⚠️'));assert(!cc.includes('본전')&&!cc.includes('1만원당')&&!cc.includes('%'),'결론 must not repeat report numbers');}assert(h.includes('이 경기 추천'));
 // coin flip -> 쉬어 가기, no conflicting pick
 m=game([2.6,3.2,2.7],[2.55,3.3,2.85],[1.85,1.9],[1.9,1.95]);R=r1116Pick(m);assert(!R.c);h=r1148Note(m,R);
 console.log('---');console.log(h.replace(/<br>/g,'\n').replace(/<[^>]+>/g,' | ').replace(/( \| )+/g,' | '));
-assert(h.includes('쉬어 가는 게 낫습니다')&&h.includes('결론: 이 경기는 쉬어 가기'));
+assert(h.includes('👉')&&h.includes('쉬어 가기'));
 // domestic game, Betman odds only
 m={gmTs:'260150',no:5,home:'SK',away:'KCC',sport:'농구',league:'KBL',marketRows:[{no:5,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.35},{label:'패',odds:2.6}]}],r1079:{}};R=r1116Pick(m);h=r1148Note(m,R);
 console.log('---');console.log(h.replace(/<br>/g,'\n').replace(/<[^>]+>/g,' | ').replace(/( \| )+/g,' | '));assert(h.includes('해외 배당이 없어'));
