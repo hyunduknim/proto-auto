@@ -13,9 +13,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: tools/claude-picks
-      - run: node tools/claude-picks/r1149_betman_fetch.cjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: betman-rounds
-          path: out
-          retention-days: 3
+      - run: node tools/claude-picks/r1149_backtest.cjs
