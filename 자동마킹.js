@@ -12627,7 +12627,7 @@ let pick3=[];if(rec){pick3=pos.slice(0,2);while(pick3.length<2&&neu.length)pick3
 else{pick3=neg.slice(0,2);while(pick3.length<2&&neu.length)pick3.push(neu.shift());if(pos.length)pick3.push([1,'그래도 '+pos[0][1]]);else if(neg[2])pick3.push(neg[2]);else if(neu.length)pick3.push(neu.shift());}
 const num=['①','②','③'];
 let conf;if(rec){const g=P.g==='g';conf=g&&neg.length===0?'높음':g||neg.length<=1?'보통':'보통~낮음';}else conf='낮음';
-const gr=ovC?r1086Grade(v0)[0]:'-',grW=gr==='좋음'?'좋음':gr==='보통'?'보통':gr==='나쁨'?'나쁨':'비교 불가';
+const gr=ovC?r1086Grade(v0)[0]:'-',grW=!ovC?'비교 불가':v0>=0?'후함':fee!=null?(v0+fee>=.03?'좋음':v0+fee<=-.03?'나쁨':'보통'):gr;
 /* one-line verdict at the top */
 rows.unshift(['📝 한 줄 판정',rec?'<b>'+e(rec.lab)+'</b> · 맞을 확률 '+pc(sp0)+' · 가격 '+grW+' · 자신감 '+conf+(P.g==='g'?' · 강력 추천':''):'<b>쉬어 가기</b> · 가장 유력한 쪽 '+e(sub.lab)+' '+pc(sp0)+' · '+sub.o.toFixed(2)+'배']);
 /* paragraph 1: what the market says */
@@ -12643,7 +12643,7 @@ const q3=pick3.length?'결정 요인 '+['한','두','세'][pick3.length-1]+' 가
 let q4='';
 {const lose=1-sp0;let how='';
 if(soc&&x.f==='MONEYLINE'){const q=l=>r1148Pr(x.ch.find(z=>z.l===l));const dp=q('무'),op=q(c.l==='승'?'패':'승');if(dp!=null&&op!=null)how='무승부 '+pc(dp)+', '+e(c.l==='승'?A:H)+' 승 '+pc(op);}
-else if(soc&&x.f==='HANDICAP'&&G){const ln=Number(x.ln);let d0=0;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const d=(i-j+ln)*(c.l==='승'?1:-1);if(Math.abs(d)<.01)d0+=G[i][j];}if(d0>=.01)how='그중 딱 기준점에 걸리는 경우 '+pc(d0);}
+else if(soc&&x.f==='HANDICAP'&&G){const ln=Number(x.ln),hk=c.l==='승'?ln:-ln,me=c.l==='승'?H:A,ot=c.l==='승'?A:H,k=Math.abs(hk),tw=x.ch.some(z=>z.l==='무');let d0=0,dl=0;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const d=(i-j+ln)*(c.l==='승'?1:-1);if(Math.abs(d)<.01)d0+=G[i][j];else if(d<0)dl+=G[i][j];}if(tw&&d0>=.01&&isFinite(k)&&k>0)how='점수 모형으로 보면 '+(hk>0?e(ot)+' 딱 '+k+'골 차 승 '+pc(d0)+', '+(k+1)+'골 차 이상 승 '+pc(dl):e(me)+' 딱 '+k+'골 차 승 '+pc(d0)+', '+(k===1?'비기거나 지는 경우':(k-1)+'골 차 이하로 이기거나 비기거나 지는 경우')+' '+pc(dl));}
 else if(x.f==='TOTAL')how=c.l==='언더'?'이른 선제골로 경기가 열리는 경우':'초반에 골 없이 경기가 굳어지는 경우';
 else if(x.f==='HANDICAP')how=soc?(String(c.lab).indexOf('+')>=0?'상대가 '+(Math.abs(Number(x.ln))+1)+'골 차 이상으로 이기는 경우':Math.abs(Number(x.ln))+'골 차 이하로 이기거나 비기는 경우'):'막판 점수 차가 기준점 근처에서 갈리는 경우';
 else how='주전 결장 같은 경기 전 소식';
