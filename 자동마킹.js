@@ -13392,7 +13392,87 @@ h+='</article>';}
 el.innerHTML=h;}
 /* R953 (owner 11/21 00:37 "경기분석에 왜 경기력분석 글이 없지? 자세히 만들어줘"): a written 경기력 분석 on every card — form, home/away, rest, absences, attack/defence, conclusion — built from the team data already on the card */
 function r1049Html(m){try{const P=(state&&state.r1049)||{};const k=String(m.gmTs)+'|'+m.home+'|'+m.away;let v=P[k];/* R1049c: Betman relists a game in the next round (new gmTs) — find the conclusion by the two teams and the date */if(!v){const tl='|'+m.home+'|'+m.away;for(const kk in P){if(kk.slice(6)===tl&&(!P[kk].d||P[kk].d===m.date)){v=P[kk];break;}}}if(!v)return '';return '<div class="r953 r1049"><div class="r953H">🤖 클로드 경기력 분석</div>'+v.rows.map(x=>'<div class="r953R"><em>'+e(x[0])+'</em><p>'+e(x[1])+'</p></div>').join('')+(v.sum?'<div class="r1049C"><div class="r1049T">✅ 클로드 결론</div><p>'+e(v.sum).split(String.fromCharCode(10)).join('<br>')+'</p>'+((v.how||[]).length?'<div class="r1049M">'+v.how.map(x=>'<div><em>'+e(x[0])+'</em><span>'+e(x[1])+'</span></div>').join('')+'</div>':'')/* R1090 (owner 12/9 13:51 "2번 지워"): the 🎯 final-pick line under 클로드 결론 is no longer shown (kept in the data) */+'</div>':'')+'</div>';}catch(_){return '';}}
-function r953Story(m,cx,P){/* R1051 (owner 11/30 17:29 "경기력에 왜 데이터분석이 빠졌는지? 데이터분석 추가"): Claude's conclusion AND the data analysis are both shown *//* R1051b (owner 12/1 01:04 "데이터분석은 빼자 경기력분석이랑 비슷하네"): only one — Claude's when it exists, otherwise the automatic one */return r1049Html(m)||r953Story0(m,cx,P);}
+/* R1160 (owner 12/14 23:30 "경기분석도 마찬가지 뭔가가 알맹이가 없다 유료전문가가 분석한거처럼 디테일하게 만들어줘"): the 🤖 클로드 경기력 분석 box on every 경기분석 card becomes a full written report, built only from numbers the card already has (해외 배당, 경기력 점수·계산, 최근 5경기, 득실, 결장, 여러 사이트 의견, 배당 흐름, 점수 모형) plus Claude's own written rows. It always follows the card's ⭐ 경기력 추천픽 (or its 쉬어 가기), so the conclusion never contradicts the pick; Claude's free-written conclusion moves into a folded 📝 현장 메모 and its per-market lines are replaced by lines that follow the card. Picks, records and auto-marking untouched. R1160.on=false brings back the old box. */
+const R1160={on:true};
+function r1160Note(st,m,cx,V){try{if(typeof r1117Pick!=='function')return '';const E=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=r1117Pick(st,m),M=R.M||[],P=R.P||{},lk=R.lk,v=r1098Perf(m);if(!M.length&&!v)return '';
+const H=r560N(m.home),A=r560N(m.away),pc=x=>Math.round(x*100)+'%',sp=String(m.sport||''),soc=/축구/.test(sp),bb=/농구/.test(sp),NL=String.fromCharCode(10),num=['①','②','③','④'];
+const won=x=>{const w=Math.round(x*1000)*10;return (w>0?'+':w<0?'-':'')+Math.abs(w).toLocaleString('ko-KR')+'원';};
+const fn={MONEYLINE:'일반승',HANDICAP:'핸디',TOTAL:'언오버'};const main=f=>M.filter(x=>x.f===f).sort((a,b)=>Number(a.no)-Number(b.no))[0]||null;const ml=main('MONEYLINE'),hc=main('HANDICAP'),tt=main('TOTAL');
+const pr=c=>typeof r1148Pr==='function'?r1148Pr(c):(c&&c.pp!=null?c.pp:c&&c.ap!=null?c.ap:c&&c.b!=null?c.b:null);
+/* the card's own decision: locked pick, open pick, or 쉬어 가기 */
+let c=null,p=null,pm=null,rec=false,why=null,need=null,lab='',o=null;
+if(lk&&lk.pk){const x=M.find(y=>y.f===lk.fam&&(lk.fam==='MONEYLINE'||Number(y.ln)===Number(lk.ln)));c=x?x.ch.find(z=>z.l===String(lk.pk))||null:null;p=Number(lk.p);pm=lk.pm==null?null:Number(lk.pm);rec=true;lab=c?c.lab:String(R.ll||'');o=Number(lk.o)>1?Number(lk.o):(c?c.o:null);}
+else if(R.c){c=R.c;p=P.p;pm=P.pm==null?null:P.pm;need=P.need;rec=true;lab=c.lab;o=c.o;}
+else{c=R.tc;const T=P.top||{};p=T.p!=null?T.p:(c?pr(c):null);pm=T.pm==null?null:T.pm;need=T.need||null;why=(lk&&lk.nw)||P.why||'cut';lab=c?c.lab:'';o=c?c.o:null;}
+const x0=c&&c.x?c.x:null,fam=x0?x0.f:(lk&&lk.fam)||null;
+const side=!x0||fam==='TOTAL'?null:(c.l==='승'?'h':c.l==='패'?'a':null),me=side==='h'?H:side==='a'?A:null,ot=side==='h'?A:side==='a'?H:null;
+/* numbers the card already shows */
+const met={};for(const z of ((cx&&cx.metrics)||[]))met[String(z.name)]=z;const nb=s=>{const q=String(s==null?'':s).match(/-?[0-9]+(?:[.][0-9]+)?/);return q?Number(q[0]):null;};
+const f5=m.r555||{},fh=f5.home||{},fa=f5.away||{},frm=t=>t.w+'승'+(t.d?' '+t.d+'무':'')+' '+t.l+'패',rate=t=>t&&t.n?(t.w+(t.d||0)/2)/t.n:null;
+const gf=met['평균 득점']||met['경기당 득점'],ga=met['평균 실점']||met['경기당 실점'],gd=met['경기당 득실차'];
+const hG=gf?nb(gf.ht):null,aG=gf?nb(gf.at):null,hC=ga?nb(ga.ht):null,aC=ga?nb(ga.at):null;
+const Sm=m._sim||null;let G=null;if(Sm&&Sm.kind==='goal'&&soc&&typeof r1080Grid==='function'){try{G=r1080Grid(Sm.lh,Sm.la,true,10);}catch(_){G=null;}}
+const gsum=fnc=>{let s=0;if(!G)return null;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++)if(fnc(i,j))s+=G[i][j];return s;};
+let vote=null;try{const t=String(r984Src(st,m)||'').replace(/<[^>]+>/g,' ');const q=t.match(/🤝 *(.+?) 쪽 우세 · ([0-9]+)곳 중 ([0-9]+)곳/);if(q){const who=q[1].trim();vote={s:who===H?'h':who===A?'a':null,n:Number(q[2]),k:Number(q[3]),who};}else if(/의견이 갈립니다/.test(t))vote={s:null,n:0,k:0,split:true};}catch(_){}
+const inj=m.r768&&m.r768.inj?m.r768.inj:null,ic=L=>(L||[]).filter(z=>!z.q).length;
+const cr={};for(const r of ((v&&v.rows)||[])){const k=String(r[0]||'');for(const t of ['📈','🏟','📊','🚑','🗓','🤝','🎯','⚔️','⏱','💹'])if(k.indexOf(t)===0&&!cr[t])cr[t]=String(r[1]||'');}
+/* factors: [+1 for the pick / -1 against / 0 neutral, sentence] */
+const F=[];let W=0;const add=(s,t)=>F.push([s,t,W]);
+W=3;if(c&&c.pp!=null&&c.ap!=null){const d=c.pp-c.ap;if(d>=.02)add(1,'피나클이 다른 배팅사 평균보다 이쪽을 '+Math.round(d*100)+'%p 더 높게 봐, 큰손 돈이 이쪽으로 들어왔습니다.');else if(d<=-.02)add(-1,'피나클은 다른 배팅사 평균보다 이쪽을 '+Math.round(-d*100)+'%p 낮게 봐, 큰손 돈은 반대쪽입니다.');}
+W=3;if(vote&&side){if(vote.s===side&&vote.n>=2)add(1,'다른 사이트 자료 '+vote.n+'곳 중 '+vote.k+'곳이 '+E(me)+' 쪽입니다'+(vote.k===vote.n?' (전부 같은 의견)':'')+'.');else if(vote.s&&vote.s!==side&&vote.n>=2)add(-1,'다른 사이트 자료 '+vote.n+'곳 중 '+vote.k+'곳은 오히려 '+E(ot)+' 쪽입니다.');else if(vote.split)add(-1,'다른 사이트 자료끼리 의견이 갈립니다.');}
+W=3;if(pm!=null&&fam!=='TOTAL'){add(pm>=.55?1:pm<.45?-1:0,'경기력 계산(두 팀 기록으로 따로 낸 확률)은 이쪽 '+pc(pm)+(pm>=.55?'로 같은 방향입니다.':pm<.45?'로 오히려 반대 쪽에 가깝습니다.':'로 반반에 가깝습니다.'));}
+W=5;if(cx&&cx.score&&side){const s0=Number(cx.score[0]),s1=Number(cx.score[1]),mine=side==='h'?s0:s1,his=side==='h'?s1:s0;if(isFinite(mine)&&isFinite(his))add(mine-his>=10?1:his-mine>=10?-1:0,'경기력 점수는 '+E(me)+' '+mine+' : '+his+' '+E(ot)+(mine-his>=10?'로 이쪽이 확실히 앞섭니다.':his-mine>=10?'로 상대가 앞섭니다.':'로 큰 차이가 없습니다.'));}
+W=5;if(fh.n&&fa.n&&side){const rm=rate(side==='h'?fh:fa),ro=rate(side==='h'?fa:fh),tm=side==='h'?fh:fa,to=side==='h'?fa:fh;if(rm!=null&&ro!=null)add(rm-ro>=.2?1:ro-rm>=.2?-1:0,'최근 '+tm.n+'경기 '+E(me)+' '+frm(tm)+(tm.st?'('+E(tm.st)+')':'')+', '+E(ot)+' '+frm(to)+(to.st?'('+E(to.st)+')':'')+(rm-ro>=.2?' — 흐름은 이쪽입니다.':ro-rm>=.2?' — 흐름은 상대가 좋습니다.':' — 흐름은 비슷합니다.'));}
+W=4;if(hG!=null&&aG!=null&&hC!=null&&aC!=null){const eh=(hG+aC)/2,ea=(aG+hC)/2;if(fam==='TOTAL'&&x0){const ln=Number(x0.ln),tot=eh+ea,u=soc?'골':'점',gap=tot-ln,ok=(c.l==='오버')===(gap>0),big=Math.abs(gap)>=(soc?.4:4);add(big?(ok?1:-1):0,'두 팀 평균 득점·실점으로 따지면 예상 합계 '+tot.toFixed(1)+u+'('+E(H)+' 경기당 '+hG+'득 '+hC+'실, '+E(A)+' '+aG+'득 '+aC+'실)로 기준 '+ln+u+(big?(ok?'과 차이가 커서 이쪽이 유리합니다.':'과 반대 방향입니다.'):'과 비슷합니다.'));}
+else if(side&&soc){const mg=side==='h'?eh-ea:ea-eh;add(mg>=.4?1:mg<=-.3?-1:0,'평균 득점·실점으로 본 예상 점수는 '+E(H)+' '+eh.toFixed(1)+' : '+ea.toFixed(1)+' '+E(A)+'('+E(H)+' 경기당 '+hG+'득 '+hC+'실, '+E(A)+' '+aG+'득 '+aC+'실)'+(mg>=.4?'로 이쪽이 앞섭니다.':mg<=-.3?'로 상대가 앞섭니다.':'로 팽팽합니다.'));}}
+W=4;if(inj&&side){const mi=ic(side==='h'?inj.h:inj.a),oi=ic(side==='h'?inj.a:inj.h);if(mi+oi>0)add(oi-mi>=3?1:mi-oi>=3?-1:0,'확정 결장은 '+E(me)+' '+mi+'명, '+E(ot)+' '+oi+'명'+(oi-mi>=3?'으로 상대 쪽 공백이 더 큽니다.':mi-oi>=3?'으로 이쪽 공백이 더 큽니다.':'으로 비슷합니다.')+(cr['🚑']?' ('+E(cr['🚑'])+')':''));}
+W=2;if(c&&c.mv!=null&&Math.abs(c.mv)>=.03)add(c.mv<0?1:-1,'베트맨 배당이 '+(c.o-c.mv).toFixed(2)+'에서 '+c.o.toFixed(2)+'배로 '+(c.mv<0?'내려가 이쪽에 돈이 몰리고 있습니다.':'올라 이쪽 인기가 식고 있습니다.'));
+W=4;if(Sm&&x0){try{const ln=Number(x0.ln);if(Sm.kind==='goal'&&fam==='MONEYLINE'&&side){const d=side==='h'?Sm.lh-Sm.la:Sm.la-Sm.lh;add(d>=.5?1:d<0?-1:0,'배당으로 만든 점수 모형은 '+E(H)+' '+Sm.lh.toFixed(1)+' : '+Sm.la.toFixed(1)+' '+E(A)+(d>=.5?'로 이쪽이 한 골 가까이 앞섭니다.':d<0?'로 상대가 앞섭니다.':'로 차이가 크지 않습니다.'));}
+else if(Sm.kind==='goal'&&fam==='TOTAL'&&isFinite(ln)){const tot=Sm.lh+Sm.la,ok=(c.l==='오버')===(tot>ln),big=Math.abs(tot-ln)>=.3;add(big?(ok?1:-1):0,'배당으로 만든 점수 모형의 예상 합계는 '+tot.toFixed(1)+'골로 기준 '+ln+'골'+(big?(ok?'과 차이가 납니다.':'과 반대 방향입니다.'):'과 비슷합니다.'));}
+else if(Sm.kind==='pts'&&Sm.mu!=null&&side){const mg=(side==='h'?1:-1)*Sm.mu+(fam==='HANDICAP'&&isFinite(ln)?(side==='h'?ln:-ln):0);add(mg>=3?1:mg<0?-1:0,'배당으로 만든 점수 모형은 '+E(Sm.mu>=0?H:A)+' 약 '+Math.abs(Sm.mu).toFixed(1)+'점 차 우세'+(fam==='HANDICAP'?', 핸디 '+ln+'을 넣으면 이쪽 여유 '+mg.toFixed(1)+'점':'')+(mg>=3?'로 이쪽에 여유가 있습니다.':mg<0?'로 이쪽에 불리합니다.':'로 기준점 근처입니다.'));}
+else if(Sm.kind==='pts'&&Sm.mt!=null&&fam==='TOTAL'&&isFinite(ln)){const ok=(c.l==='오버')===(Sm.mt>ln),big=Math.abs(Sm.mt-ln)>=3;add(big?(ok?1:-1):0,'배당으로 만든 예상 총점은 '+Sm.mt.toFixed(0)+'점으로 기준 '+ln+'점'+(big?(ok?'과 차이가 납니다.':'과 반대 방향입니다.'):'과 비슷합니다.'));}}catch(_){}}
+W=2;if(soc&&fam==='MONEYLINE'&&x0){const dp=pr(x0.ch.find(z=>z.l==='무'));if(dp!=null&&dp>=.27)add(-1,'무승부 확률이 '+pc(dp)+(dp>=.27?'로 높아 비기면 낙첨되는 위험이 큽니다.':'로 낮은 편입니다.'));}
+W=1;if(soc&&fam==='HANDICAP'&&/[+]/.test(String(lab)))add(1,'플러스 핸디라 '+E(me||'')+' 쪽이 비기기만 해도 맞습니다.');
+W=2;if(v&&Array.isArray(v.how)&&fam){const i={MONEYLINE:0,HANDICAP:1,TOTAL:2}[fam],t=String((v.how[i]||[])[1]||'');if(t&&!/미발표/.test(t)){if(fam==='TOTAL'){const op=c.l==='언더'?'오버':'언더';if(t.indexOf(c.l)>=0&&t.indexOf(op)<0)add(1,'클로드가 경기 소식을 읽고 낸 의견도 '+c.l+' 쪽입니다.');else if(t.indexOf(op)>=0&&t.indexOf(c.l)<0)add(-1,'클로드가 경기 소식을 읽고 낸 의견은 '+op+' 쪽이라 갈립니다.');}else if(me){const hm=t.indexOf(me.slice(0,2))>=0,ho=t.indexOf(ot.slice(0,2))>=0;if(/비추|반반/.test(t))add(0,'클로드가 경기 소식을 읽고 낸 의견은 이 시장을 반반으로 봤습니다.');else if(hm&&!ho)add(1,'클로드가 경기 소식을 읽고 낸 의견도 '+E(me)+' 쪽입니다.');else if(ho&&!hm)add(-1,'클로드가 경기 소식을 읽고 낸 의견은 '+E(ot)+' 쪽이라 갈립니다.');}}}
+const by=(a,b)=>b[2]-a[2],pos=F.filter(z=>z[0]>0).sort(by),neg=F.filter(z=>z[0]<0).sort(by),neu=F.filter(z=>z[0]===0).sort(by);
+/* rows */
+const rows=[];let conf='낮음';if(rec){conf=p>=.65&&neg.length===0?'높음':(p>=.6&&neg.length<=1)||neg.length===0?'보통':'보통~낮음';}
+const whyT={wait:'해외 배당이 아직 없습니다',cut:'조건에 맞는 쪽이 없습니다',low:'배당이 '+(o?o.toFixed(2):'-')+'배로 너무 낮습니다',high:'배당이 2.20배를 넘어 그만큼 불안합니다',fav:'해외와 베트맨이 더 유력하게 보는 쪽이 서로 다릅니다',p:'확률 '+(p!=null?pc(p):'-')+'가 기준 '+(need?pc(need):'')+'에 못 미칩니다',nom:'경기력 기록이 부족합니다',m:'경기력 계산이 해외 배당과 반대 쪽을 봅니다',sport:'이 종목은 지금 추천을 쉽니다'};
+rows.push(['📝 한 줄 판정',rec?'<b>⭐ '+E(lab)+'</b> · 맞을 확률 '+pc(p)+(o?' · '+o.toFixed(2)+'배':'')+' · 자신감 '+conf:'<b>쉬어 가기</b>'+(c?' · 가장 유력한 '+E(lab)+' '+(p!=null?pc(p):'')+(o?' · '+o.toFixed(2)+'배':''):'')+' · '+E(whyT[why]||whyT.cut)]);
+{const t=[];if(cx&&cx.score)t.push('경기력 점수 '+E(H)+' <b>'+E(cx.score[0])+'</b> : <b>'+E(cx.score[1])+'</b> '+E(A));if(V&&V.p3&&V.p3.length>=2){const q=V.p3.map(z=>pc(z));t.push('경기력 계산 홈승 '+q[0]+(V.p3.length===3?' · 무 '+q[1]+' · 원정승 '+q[2]:' · 원정승 '+q[1]));}if(gd)t.push('경기당 득실차 '+E(gd.ht)+' : '+E(gd.at));if(t.length)rows.push(['⚖️ 경기력',t.join(' · ')]);}
+if(!cr['📈']&&fh.n&&fa.n)rows.push(['📈 최근 흐름',E(H)+' '+frm(fh)+(fh.st?' ('+E(fh.st)+')':'')+' · '+E(A)+' '+frm(fa)+(fa.st?' ('+E(fa.st)+')':'')+(hG!=null&&aG!=null?' · 경기당 득점 '+hG+' : '+aG+(hC!=null&&aC!=null?', 실점 '+hC+' : '+aC:''):'')]);
+{const t=[];if(ml){const q=l=>pr(ml.ch.find(z=>z.l===l));const h=q('승'),d=q('무'),a=q('패');if(h!=null&&a!=null)t.push(E(H)+' '+pc(h)+(d!=null?' · 무 '+pc(d):'')+' · '+E(A)+' '+pc(a));}if(c&&p!=null&&p>0)t.push(E(lab)+' 적정 배당 '+(1/p).toFixed(2)+'배'+(o?' vs 베트맨 '+o.toFixed(2)+'배 (본전 적중률 '+pc(1/o)+')':''));if(vote&&vote.n)t.push('다른 사이트 '+vote.n+'곳 중 '+vote.k+'곳 '+E(vote.who)+' 쪽');else if(vote&&vote.split)t.push('다른 사이트 의견 갈림');if(t.length)rows.push(['🌐 시장 판단',t.join(' · ')]);}
+if(Sm){if(Sm.kind==='goal')rows.push(['🎲 예상 스코어','배당 기준 '+E(H)+' '+Sm.lh.toFixed(1)+' : '+Sm.la.toFixed(1)+' '+E(A)+' · 많이 나올 스코어 '+Sm.top.map(z=>z[0]+':'+z[1]+' '+pc(z[2])).join(' · ')+(hG!=null&&aC!=null&&aG!=null&&hC!=null?' · 평균 기록 기준 '+((hG+aC)/2).toFixed(1)+' : '+((aG+hC)/2).toFixed(1):'')]);
+else if(Sm.kind==='pts'&&Sm.mu!=null)rows.push(['🎲 예상 점수',E(Sm.mu>=0?H:A)+' 약 '+Math.abs(Sm.mu).toFixed(1)+'점 차 우세'+(Sm.mt!=null?' · 총점 약 '+Sm.mt.toFixed(0)+'점':'')+(hG!=null&&aC!=null&&aG!=null&&hC!=null?' · 평균 기록 기준 '+((hG+aC)/2).toFixed(0)+' : '+((aG+hC)/2).toFixed(0):'')]);
+else if(Sm.kind==='set')rows.push(['🎲 예상 세트','많이 나올 세트 '+Sm.top.map(z=>z[0]+' '+pc(z[1])).join(' · ')]);}
+if(c&&c.mv!=null&&Math.abs(c.mv)>=.03)rows.push(['📉 배당 흐름','베트맨 '+E(lab)+' 첫 배당 '+(c.o-c.mv).toFixed(2)+' → 지금 <b>'+c.o.toFixed(2)+'</b> — '+(c.mv<0?'배당이 내려감 = 이쪽에 돈이 몰림':'배당이 올라감 = 이쪽 인기가 식음')]);
+if(!cr['🚑']&&inj&&(ic(inj.h)+ic(inj.a)>0))rows.push(['🚑 결장','확정 결장 '+E(H)+' '+ic(inj.h)+'명 · '+E(A)+' '+ic(inj.a)+'명 (API-Football)']);
+for(const r of ((v&&v.rows)||[])){if(String(r[0]||'').indexOf('💹')===0)continue;rows.push([E(r[0]),E(r[1])]);}
+/* conclusion */
+let q1='';if(rec){q1='⭐ '+E(lab)+' 쪽입니다. 해외 배당은 이쪽이 맞을 확률을 '+pc(p)+'로 보고'+(p>0?'(적정 배당 '+(1/p).toFixed(2)+'배)':'')+(pm!=null&&fam!=='TOTAL'?', 경기력 계산은 '+pc(pm)+'입니다':'')+'. '+(p>=.7?'한쪽으로 확실하게 기운 경기입니다.':p>=.62?'분명히 앞서는 쪽입니다.':'앞서지만 압도적이지는 않습니다.');}
+else q1='이 경기는 쉬어 가는 게 낫습니다. '+(c?'가장 유력한 쪽은 '+E(lab)+(p!=null?'('+pc(p)+(o?', '+o.toFixed(2)+'배':'')+')':'')+'지만, ':'')+E(whyT[why]||whyT.cut)+'.';
+let k3=[];if(rec){k3=pos.slice(0,3);while(k3.length<3&&neu.length)k3.push(neu.shift());}else{k3=neg.slice(0,2);if(pos.length)k3.push([1,'그래도 '+pos[0][1]]);}
+const q2=k3.length?'근거 '+['한','두','세','네'][k3.length-1]+' 가지: '+k3.map((z,i)=>num[i]+' '+z[1]).join(' '):'';
+let q3='';if(Sm&&Sm.kind==='goal'){q3='예상 그림은 '+E(H)+' '+Sm.lh.toFixed(1)+' : '+Sm.la.toFixed(1)+' '+E(A)+'(배당 기준), 가장 많이 나올 스코어는 '+Sm.top.map(z=>z[0]+':'+z[1]+'('+pc(z[2])+')').join(', ')+'입니다. ';const tg=Sm.lh+Sm.la;q3+=tg<2.3?'골이 많지 않은 팽팽한 경기로 봅니다.':tg>2.9?'골이 많이 나올 수 있는 열린 경기로 봅니다.':'보통 수준의 득점을 봅니다.';}
+else if(Sm&&Sm.kind==='pts'&&Sm.mu!=null)q3='예상 그림은 '+E(Sm.mu>=0?H:A)+'의 약 '+Math.abs(Sm.mu).toFixed(0)+'점 차 우세'+(Sm.mt!=null?', 총점 약 '+Sm.mt.toFixed(0)+'점':'')+'입니다. '+(Math.abs(Sm.mu)<4?'막판까지 가는 접전입니다.':Math.abs(Sm.mu)>=9?'중반 이후 점수 차가 벌어질 가능성이 큽니다.':'한쪽이 조금씩 앞서 나가는 흐름입니다.');
+let q4='';if(c&&p!=null){let how='';const ln=x0?Number(x0.ln):NaN;
+if(soc&&fam==='MONEYLINE'&&x0){const dp=pr(x0.ch.find(z=>z.l==='무')),op=pr(x0.ch.find(z=>z.l===(c.l==='승'?'패':'승')));if(dp!=null&&op!=null)how='무승부 '+pc(dp)+', '+E(ot)+' 승 '+pc(op);}
+else if(soc&&fam==='HANDICAP'&&G&&isFinite(ln)){const win=c.l==='승'?(i,j)=>i-j+ln>0:(i,j)=>i-j+ln<0;const d0=gsum((i,j)=>Math.abs(i-j+ln)<.01),lo=gsum((i,j)=>!win(i,j)&&Math.abs(i-j+ln)>=.01);if(d0!=null)how=(Math.abs(ln)>=1?'핸디를 넣고 비기는 경우 '+pc(d0)+', ':'')+'반대쪽으로 끝나는 경우 '+pc(lo);}
+else if(soc&&fam==='TOTAL'&&G&&isFinite(ln)){const k=Math.ceil(ln);how=c.l==='언더'?k+'골 이상 나오는 경우':(k-1)+'골 이하로 끝나는 경우';}
+else if(fam==='HANDICAP'&&bb&&isFinite(ln))how='점수 차가 '+Math.abs(ln)+'점 근처에서 갈리는 경우';
+else if(fam==='TOTAL')how=c.l==='언더'?'초반부터 점수가 많이 나는 경우':'경기가 느리게 흘러 점수가 적은 경우';
+q4=(rec?'빠질 확률은 ':'이쪽을 골라도 빠질 확률은 ')+pc(1-p)+'입니다'+(how?' ('+how+')':'')+'. ';
+if(rec&&neg.length)q4+='위험 요소는 '+neg.slice(0,2).map(z=>z[1].replace(/[.]$/,'')).join(', 그리고 ')+'. ';else if(rec)q4+='반대 신호는 뚜렷하지 않습니다. ';
+if(o)q4+='베트맨 '+o.toFixed(2)+'배는 '+pc(1/o)+' 맞아야 본전인 배당이라, 확률대로 계산하면 1만원당 평균 '+won(o*p-1)+'입니다'+(o*p<1?'(베트맨 배당이 해외 적정 배당보다 낮은 만큼)':'')+'. ';}
+const q5=rec?'자신감 '+conf+' — 결론: ⭐ '+E(lab)+' '+pc(p)+(o?' ('+o.toFixed(2)+'배)':'')+'.':'자신감 낮음 — 결론: 이 경기는 쉬어 가기.';
+const sum=[q1,q2,q3,q4+q5].filter(Boolean).join(NL);
+/* one line per market, always in line with the card */
+const st2=mx=>{const b=mx.ch.filter(z=>z.l!=='무'&&pr(z)!=null).sort((a,b2)=>pr(b2)-pr(a))[0];if(rec&&c&&c.x===mx)return '⭐ '+E(lab)+' '+pc(p)+(o?' · '+o.toFixed(2)+'배':'')+' — 이 경기 추천';if(!b)return '판단 보류 — 배당 부족';const q=pr(b),lim=mx.ch.length===3?.45:.53;if(q<lim)return '반반 ('+E(b.lab)+' '+pc(q)+') — 추천 안 함';if(b.o<1.31)return E(b.lab)+' '+pc(q)+' — 유력하지만 '+b.o.toFixed(2)+'배라 너무 낮음';return E(b.lab)+' '+pc(q)+' · '+b.o.toFixed(2)+'배 (적정 '+(1/q).toFixed(2)+') — '+(rec?'추천은 아님':'쉬어 가기');};
+const how=[ml?['일반승',st2(ml)]:null,hc?['핸디 '+(Number(hc.ln)>0?'+':'')+hc.ln,st2(hc)]:null,tt?['언오버 '+tt.ln,st2(tt)]:null].filter(Boolean);
+const memo=v&&String(v.sum||'').trim()?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;opacity:.85">📝 클로드 현장 메모 (선수·전적 소식, 참고)</summary><p style="margin:6px 0 0;font-size:12.5px;line-height:1.55;opacity:.9">'+E(v.sum).split(NL).join('<br>')+'</p></details>':'';
+return '<div class="r953 r1049 r1160"><div class="r953H">🤖 클로드 경기 분석 리포트</div>'+rows.map(z=>'<div class="r953R"><em>'+z[0]+'</em><p>'+z[1]+'</p></div>').join('')+'<div class="r1049C"><div class="r1049T">✅ 클로드 결론</div><p>'+sum.split(NL).join('<br>')+'</p>'+(how.length?'<div class="r1049M">'+how.map(z=>'<div><em>'+E(z[0])+'</em><span>'+z[1]+'</span></div>').join('')+'</div>':'')+memo+'</div></div>';}catch(_){return '';}}
+function r953Story(m,cx,P,st){/* R1051 (owner 11/30 17:29 "경기력에 왜 데이터분석이 빠졌는지? 데이터분석 추가"): Claude's conclusion AND the data analysis are both shown *//* R1051b (owner 12/1 01:04 "데이터분석은 빼자 경기력분석이랑 비슷하네"): only one — Claude's when it exists, otherwise the automatic one *//* R1160: the full report that follows the card's pick comes first */let r='';if(typeof R1160!=='undefined'&&R1160.on&&st){r=r1160Note(st,m,cx,P);}return r||r1049Html(m)||r953Story0(m,cx,P);}
 function r953Story0(m,cx,P){try{
 const H=r560N(m.home),A=r560N(m.away),soc=m.sport==='축구',bb=m.sport==='농구',vb=m.sport==='배구',u=soc?'골':bb?'점':'세트';
 const td=m.teamData||{},mh=((td.home&&td.home.matches)||[]).slice(),ma=((td.away&&td.away.matches)||[]).slice();
@@ -13689,7 +13769,7 @@ h+='</div>';}
 if(subs.length)h+='<div class="a97Sub">'+subs.map(e).join(' · ')+'</div>';try{h+=r902Line(st,m,pk.cls);}catch(_){}
 const M=(cx&&cx.metrics)||[];const row=x=>{const s=Number(x.sh),hw=x.low?s<.5:s>.5,aw=x.low?s>.5:s<.5,eq=!isFinite(s)||Math.abs(s-.5)<.02;return '<div class="a97M"><span class="'+(!eq&&(x.low?s>.5:s>.5)?'win':'')+'">'+e(x.ht)+'</span><em>'+e(x.name)+'</em><span class="'+(!eq&&(x.low?s<.5:s<.5)?'win':'')+'">'+e(x.at)+'</span></div>';};
 if(M.length)h+='<div class="a97Ms">'+M.slice(0,4).map(row).join('')+'</div>';
-h+=r984Src(st,m)+r953Story(m,cx,P)+r977Chart(m);const open=!!r897Open[key];
+h+=r984Src(st,m)+r953Story(m,cx,P,st)+r977Chart(m);const open=!!r897Open[key];
 h+='<details class="a97D" data-k="'+e(key)+'"'+(open?' open':'')+'><summary>자세히</summary>'+(R1117.on&&ex?'<div class="r1117X">다른 방식 참고 (따로 기록)</div>'+ex:'')+(M.length>4?'<div class="a97Ms">'+M.slice(4).map(row).join('')+'</div>':'')+(cx&&cx.cats&&cx.cats.length?'<div class="a97Cat">'+cx.cats.map(c=>'<span>'+e(c.c)+' <b>'+e(c.h)+'</b>:<b>'+e(c.a)+'</b></span>').join('')+'</div>':'')+'<button type="button" class="a97Go" onclick="r897Exp(this.dataset.k)" data-k="'+e(key)+'">배당·확률 전체 분석 보기 ›</button></details>';
 return h+'</article>';}
 function r897Render(st){const el=$('r897Panel');if(!el||!st)return;const all=orderCurrentRows(st.markingGames||[]).filter(m=>{if(m.gameStarted||m.resultFinal)return false;const k=liveGameStartMs(m);return !(isFinite(k)&&Date.now()>=k);});
