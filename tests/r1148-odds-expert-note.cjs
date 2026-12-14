@@ -4,7 +4,7 @@ const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(name,last){const i=last?src.lastIndexOf('function '+name+'('):src.indexOf('function '+name+'(');assert(i>=0,name);let d=0,j=src.indexOf('{',i);for(let k=j;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)return src.slice(i,k+1);}}}
 const blk=src.slice(src.indexOf('const R1148={'),src.indexOf('function r1116Card(m){'));assert(blk.length>1000);assert(!blk.includes('`')&&!blk.includes('${')&&!blk.includes('\\'));
 assert(src.includes("((typeof R1148!=='undefined'&&R1148.on)?r1148Note(m,R):r1093Note(m,M,OP))"));
-const names=['r1077Mk','r1077Lab','r1077Pw','r1079Nv','r1080Phi','r1080Inv','r1080Pois','r1080Grid','r1080Base','r1080Sim','r1085Rows','r1116Core','r1116Pick','r1144ValM','r1086Grade','r1098Perf','r1148Pr','r1148Note'];
+const names=['r1077Mk','r1077Lab','r1077Pw','r1079Nv','r1080Phi','r1080Inv','r1080Pois','r1080Grid','r1080Base','r1080Sim','r1085Rows','r1116Core','r1116Pick','r1144ValM','r1086Grade','r1098Perf','r1148Pr','r1148Mc','r1148Note'];
 const code=names.map(n=>grab(n,true)).join('\n');
 const consts=['R1085','R1086','R1091','R1116','R1138','R1139','R1140','R1141','R1144','R1148'].map(n=>{const m=src.match(new RegExp('const '+n+'=\\{[^;]*?\\};'));assert(m,n);return m[0];}).join('');
 const f=new Function('state',consts+'const e=s=>String(s??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]));const r560N=x=>String(x);function r1138Sp(m){return String(m&&m.sport||"")+(/NBA/.test(String(m&&m.league||""))?" NBA":"");}'+code+';return {r1116Pick,r1148Note};');
