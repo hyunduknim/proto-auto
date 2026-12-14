@@ -12578,59 +12578,84 @@ function r1116Chip(m){try{const R=r1116Pick(m);const vz=(()=>{try{const V=r1144V
 const R1148={on:true};
 function r1148Pr(c){if(!c)return null;const pp=c.pp,ap=c.ap;if(pp!=null&&ap!=null)return .7*pp+.3*ap;if(pp!=null)return pp;if(ap!=null)return ap;const X=c.x&&c.x.ch;if(X&&X.length){let s1=0;for(const z of X)s1+=1/Number(z.o);if(s1>0&&Number(c.o)>1)return (1/Number(c.o))/s1;}return c.b!=null?c.b:null;}
 function r1148Note(m,R){try{const M=R.M,P=R.P,rec=R.c,sub=rec||R.tc;if(!M.length||!sub)return '';
-const pc=v=>Math.round(v*100)+'%',H=r560N(m.home),A=r560N(m.away),NL=String.fromCharCode(10),sp=String(m.sport||''),soc=/축구/.test(sp);
+const pc=v=>Math.round(v*100)+'%',p1=v=>(Math.round(v*1000)/10)+'%',H=r560N(m.home),A=r560N(m.away),NL=String.fromCharCode(10),sp=String(m.sport||''),soc=/축구/.test(sp);
+const won=v=>{const w=Math.round(v*1000)*10;return (w>0?'+':w<0?'-':'')+Math.abs(w).toLocaleString('ko-KR')+'원';};
 const fm={MONEYLINE:'일반승',HANDICAP:'핸디',TOTAL:'언오버'};const ml=M.find(x=>x.f==='MONEYLINE'),hc=M.find(x=>x.f==='HANDICAP'),tt=M.find(x=>x.f==='TOTAL');
 const anyPin=M.some(x=>x.ch.some(c=>c.pp!=null)),anyAvg=M.some(x=>x.ch.some(c=>c.ap!=null)),noOv=!anyPin&&!anyAvg;
-const whoS=anyPin?'피나클(세계 최대 전문 배팅사)은':'해외 배팅사들은',whoR=anyPin?'피나클 기준 ':'해외 평균 기준 ';
+const whoS=anyPin?'피나클(세계 최대 전문 배팅사)은':'해외 배팅사들은';
 const best=x=>x?x.ch.filter(c=>c.l!=='무'&&r1148Pr(c)!=null).sort((a,b)=>r1148Pr(b)-r1148Pr(a))[0]||null:null;
 const sp0=rec?P.p:(P.top&&P.top.p!=null?P.top.p:r1148Pr(sub));
+const c=sub,x=c.x,f0=r1148Pr(c),ovC=!noOv&&f0!=null&&c.fsrc!=='베트맨',fair=f0?1/f0:null,be=1/c.o,v0=ovC?c.o*f0-1:null,fee=x.pay?1-x.pay:null;
+const pm=xx=>{if(!xx||!xx.ch.every(z=>Number(z.po)>1))return null;let s=0;for(const z of xx.ch)s+=1/Number(z.po);return s-1;};
 const rows=[];
-/* 1. what the overseas books think */
-{const t=[];if(ml){const q=l=>{const c=ml.ch.find(z=>z.l===l);const v=r1148Pr(c);return v==null?null:v;};const h=q('승'),d=q('무'),a=q('패');if(h!=null&&a!=null)t.push(e(H)+' 승 <b>'+pc(h)+'</b>'+(d!=null?' · 무 '+pc(d):'')+' · '+e(A)+' 승 <b>'+pc(a)+'</b>');}
-if(tt){const b=best(tt);if(b)t.push('언오버 '+e(String(tt.ln))+' 기준 '+e(b.l)+' '+pc(r1148Pr(b)));}
-if(hc&&sub.x===hc)t.push('핸디 '+e(sub.lab)+' '+pc(r1148Pr(sub)));
-if(t.length)rows.push(['💹 해외 판단',(noOv?'해외 배당이 없어 베트맨 배당으로 계산 — ':whoR)+t.join(' · ')]);}
-/* 2. sharp money: Pinnacle against the other books */
-{const c=sub;if(c.pp!=null&&c.ap!=null){const d=c.pp-c.ap;rows.push(['🧠 전문가 돈',Math.abs(d)<.02?'피나클과 다른 배팅사'+(c.x.n?' '+c.x.n+'곳':'')+' 평균이 '+e(c.lab)+' 쪽을 거의 같게 봅니다 (차이 '+Math.round(Math.abs(d)*100)+'%p)':d>0?'피나클이 다른 배팅사보다 '+e(c.lab)+' 쪽을 <b>'+Math.round(d*100)+'%p 더 높게</b> 봅니다 — 전문가 돈이 이쪽':'피나클이 다른 배팅사보다 '+e(c.lab)+' 쪽을 <u>'+Math.round(-d*100)+'%p 낮게</u> 봅니다 — 전문가 돈은 반대쪽']);}}
-/* 3. Betman price against the fair price */
-{const c=sub,t=[];const f=r1148Pr(c);if(!noOv&&f!=null&&c.fsrc!=='베트맨'){const fair=1/f,v=c.o*f-1;t.push('베트맨 '+e(c.lab)+' <b>'+c.o.toFixed(2)+'배</b> · 해외 기준 '+fair.toFixed(2)+'배 — '+(v>=0?'베트맨이 '+Math.round(v*100)+'% 더 후함':v>=-.06?'거의 같아 손해 적음':v>=-.14?'베트맨치고 보통 ('+Math.round(-v*100)+'% 낮음)':'<u>'+Math.round(-v*100)+'% 짬</u>'));}else t.push('베트맨 '+e(c.lab)+' <b>'+c.o.toFixed(2)+'배</b> — 해외 배당이 없어 비교 못 함');
-if(c.x.pay)t.push(fm[c.x.f]+' 수수료 '+Math.round((1-c.x.pay)*100)+'%');
-try{const V=r1144ValM(M);if(V)t.push('💰 '+e(V.c.lab)+' '+V.o.toFixed(2)+'배는 피나클 기준 '+(1/V.pp).toFixed(2)+'배보다 후하게 나옴');}catch(_){}
-rows.push(['🏦 베트맨 가격',t.join(' · ')]);}
-/* 4. price movement */
-{const mv=M.flatMap(x=>x.ch.filter(c=>c.mv!=null&&Math.abs(c.mv)>=.05&&r1148Pr(c)!=null&&r1148Pr(c)>=.25)).sort((a,b)=>Math.abs(b.mv)-Math.abs(a.mv))[0];rows.push(['📉 배당 흐름',mv?e(mv.lab)+' '+(mv.o-mv.mv).toFixed(2)+' → <b>'+mv.o.toFixed(2)+'</b>'+(mv.mv<0?' — 이쪽에 돈이 몰리는 중':' — 이쪽 인기가 식는 중'):'처음 배당에서 크게 움직이지 않음 — 큰 소식이나 쏠림 없음']);}
-/* 5. the picture the odds paint */
-const Sm=m._sim;let pic='';if(Sm){if(Sm.kind==='goal'){pic=e(H)+' '+Sm.lh.toFixed(1)+' : '+Sm.la.toFixed(1)+' '+e(A)+' (총 '+(Sm.lh+Sm.la).toFixed(1)+'골)';rows.push(['🎲 예상 그림','예상 득점 '+pic+' · 많이 나올 스코어 '+Sm.top.map(z=>z[0]+':'+z[1]).join(', ')]);}else if(Sm.kind==='pts'&&Sm.mu!=null){pic=e(Sm.mu>=0?H:A)+' 약 '+Math.abs(Sm.mu).toFixed(1)+'점 차 우세'+(Sm.mt!=null?', 총점 약 '+Sm.mt.toFixed(0)+'점':'');rows.push(['🎲 예상 그림',pic]);}else if(Sm.kind==='set'){pic=e(H)+' 세트 따낼 확률 '+pc(Sm.q)+', 많이 나올 세트 '+Sm.top.map(z=>z[0]).join(', ');rows.push(['🎲 예상 그림',pic]);}}
-/* 6. the site's own past records for this kind of price */
-const F=[];const add=(s,t)=>F.push([s,t]);const c=sub,x=c.x,f0=r1148Pr(c);
-try{const Fm={MONEYLINE:'일반승',HANDICAP:'핸디캡',TOTAL:'언오버'}[x.f],o=c.o,b=o<1.4?'1.31~1.39':o<1.6?'1.40~1.59':o<1.9?'1.60~1.89':'1.90 이상',Rr=state.r1081&&state.r1081.site&&state.r1081.site.cx&&state.r1081.site.cx[sp+'|'+Fm+'|'+b];if(Rr&&Rr.n>=15){const hr=Rr.hit/Rr.n,be=1/o;rows.push(['📚 지난 기록','사이트 '+e(sp)+' '+Fm+' '+b+'배: '+Rr.n+'번 중 '+Rr.hit+'번 적중('+pc(hr)+')']);add(hr>=be?1:hr<be-.08?-1:0,'이 사이트에서 '+e(sp)+' '+Fm+' '+b+'배는 '+Rr.n+'번 중 '+Rr.hit+'번 맞았습니다('+pc(hr)+')'+(hr>=be?'. 본전('+pc(be)+')보다 높은 구간입니다.':hr<be-.08?'. 본전('+pc(be)+')보다 한참 낮은 구간이라 조심해야 합니다.':'. 본전 근처입니다.'));}}catch(_){}
+/* 1. market chance with the bookmaker's cut taken out */
+{const t=[];if(ml){const q=l=>r1148Pr(ml.ch.find(z=>z.l===l));const h=q('승'),d=q('무'),a=q('패');if(h!=null&&a!=null){const pr=ml.ch.every(z=>Number(z.po)>1)?'피나클 배당 '+ml.ch.map(z=>Number(z.po).toFixed(2)).join(' / ')+' (피나클 수수료 '+p1(pm(ml))+') → 수수료 빼면 ':'';t.push(pr+e(H)+' 승 <b>'+pc(h)+'</b>'+(d!=null?' · 무 '+pc(d):'')+' · '+e(A)+' 승 <b>'+pc(a)+'</b>');}}
+if(tt){const b=best(tt);if(b)t.push('언오버 '+e(String(tt.ln))+' '+e(b.l)+' '+pc(r1148Pr(b)));}
+if(hc&&x===hc)t.push('핸디 '+e(c.lab)+' '+pc(f0));
+if(fair&&ovC)t.push(e(c.lab)+' 적정 배당 <b>'+fair.toFixed(2)+'배</b>');
+if(t.length)rows.push(['📊 시장 확률',(noOv?'해외 배당이 없어 베트맨 배당에서 수수료를 빼고 계산 — ':anyPin?'':'해외 평균 기준 — ')+t.join(' · ')]);}
+/* 2. what the sharp book thinks against the ordinary books */
+if(c.pp!=null&&c.ap!=null){const d=c.pp-c.ap;rows.push(['🧠 큰손 돈','피나클 '+pc(c.pp)+' vs 다른 배팅사'+(x.n?' '+x.n+'곳':'')+' 평균 '+pc(c.ap)+' — '+(Math.abs(d)<.02?'의견 거의 같음 (시장이 한쪽으로 모임)':d>0?'<b>피나클이 '+Math.round(d*100)+'%p 더 높게 봄</b> → 큰손 돈이 이쪽':'<u>피나클이 '+Math.round(-d*100)+'%p 낮게 봄</u> → 큰손 돈은 반대쪽')+' · 피나클은 큰손 배팅을 받으며 배당을 가장 빨리 고치는 곳']);}
+/* 3. price: what you need to hit to break even, and the expected result per 10,000 won */
+{const t=['베트맨 '+e(c.lab)+' <b>'+c.o.toFixed(2)+'배</b> → 본전 적중률 '+pc(be)];if(ovC){const g=f0-be;t.push('시장 확률 '+pc(f0)+' ('+(g>=0?Math.round(g*100)+'%p 남음':Math.round(-g*100)+'%p 모자람')+')');t.push('1만원당 계산상 <b>'+won(v0)+'</b>');}else t.push('해외 배당이 없어 손익 계산은 못 함');
+if(fee!=null)t.push('이 시장 베트맨 수수료 '+Math.round(fee*100)+'%');
+try{const V=r1144ValM(M);if(V)t.push('💰 '+e(V.c.lab)+' '+V.o.toFixed(2)+'배는 피나클 적정 '+(1/V.pp).toFixed(2)+'배보다 높음');}catch(_){}
+rows.push(['💵 가격 판단',t.join(' · ')]);}
+/* 4. price movement on Betman */
+{const big=z=>z&&z.mv!=null&&Math.abs(z.mv)>=.03;const mv=big(c)?c:M.flatMap(xx=>xx.ch.filter(z=>z.mv!=null&&Math.abs(z.mv)>=.05&&r1148Pr(z)!=null&&r1148Pr(z)>=.25)).sort((a,b)=>Math.abs(b.mv)-Math.abs(a.mv))[0];
+if(mv){const o0=mv.o-mv.mv;rows.push(['📉 배당 흐름','베트맨 '+e(mv.lab)+' 첫 배당 '+o0.toFixed(2)+' → 지금 <b>'+mv.o.toFixed(2)+'</b> (본전 적중률 '+pc(1/o0)+' → '+pc(1/mv.o)+') — '+(mv.mv<0?'배당이 내려감 = 이쪽에 돈이 몰림':'배당이 올라감 = 이쪽 인기가 식음')]);}
+else rows.push(['📉 배당 흐름','베트맨 첫 배당에서 거의 안 움직임 — 큰 소식이나 한쪽 쏠림 없음']);}
+/* 5. score model built from the odds */
+const Sm=m._sim;let pic='',G=null;
+if(Sm){if(Sm.kind==='goal'){pic=e(H)+' '+Sm.lh.toFixed(1)+' : '+Sm.la.toFixed(1)+' '+e(A);const t=['예상 득점 '+pic,'많이 나올 스코어 '+Sm.top.map(z=>z[0]+':'+z[1]+' '+pc(z[2])).join(' · ')];if(Sm.dw!=null)t.push('무승부 '+pc(Sm.dw));
+if(soc){try{G=r1080Grid(Sm.lh,Sm.la,true,10);let h2=0,a2=0;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){if(i-j>=2)h2+=G[i][j];if(j-i>=2)a2+=G[i][j];}t.push((h2>=a2?e(H):e(A))+' 2골 차 이상 승 '+pc(Math.max(h2,a2)));}catch(_){G=null;}}
+rows.push(['🎲 점수 모형',t.join(' · ')]);}
+else if(Sm.kind==='pts'&&Sm.mu!=null){const fav=Sm.mu>=0?H:A,mu=Math.abs(Sm.mu);pic=e(fav)+' 약 '+mu.toFixed(1)+'점 차 우세'+(Sm.mt!=null?', 총점 약 '+Sm.mt.toFixed(0)+'점':'');let t=pic;try{const k=mu>=8?15:10,q=1-r1080Phi((k-mu)/Sm.sd);t+=' · '+e(fav)+' '+k+'점 차 이상 승 '+pc(q);}catch(_){}rows.push(['🎲 점수 모형',t]);}
+else if(Sm.kind==='set'){pic=e(H)+' 세트 따낼 확률 '+pc(Sm.q);rows.push(['🎲 점수 모형',pic+' · 많이 나올 세트 '+Sm.top.map(z=>z[0]+' '+pc(z[1])).join(' · ')]);}}
+/* 6. the site's own past records for this kind of price, and the factors */
+const F=[];const add=(s,t)=>F.push([s,t]);
+try{const Fm={MONEYLINE:'일반승',HANDICAP:'핸디캡',TOTAL:'언오버'}[x.f],o=c.o,b=o<1.4?'1.31~1.39':o<1.6?'1.40~1.59':o<1.9?'1.60~1.89':'1.90 이상',Rr=state.r1081&&state.r1081.site&&state.r1081.site.cx&&state.r1081.site.cx[sp+'|'+Fm+'|'+b];if(Rr&&Rr.n>=15){const hr=Rr.hit/Rr.n;rows.push(['📚 지난 기록','사이트 '+e(sp)+' '+Fm+' '+b+'배: '+Rr.n+'번 중 '+Rr.hit+'번 적중 ('+pc(hr)+') · 이 구간 본전 '+pc(be)]);add(hr>=be?1:hr<be-.08?-1:0,'이 사이트에서 '+e(sp)+' '+Fm+' '+b+'배는 '+Rr.n+'번 중 '+Rr.hit+'번 맞았습니다('+pc(hr)+')'+(hr>=be?'. 본전('+pc(be)+')보다 높은 구간입니다.':hr<be-.08?'. 본전('+pc(be)+')보다 한참 낮은 구간이라 조심해야 합니다.':'. 본전 근처입니다.'));}}catch(_){}
 try{const X=state.r1087&&state.r1087.m&&state.r1087.m[String(m.gmTs)+':'+x.no];if(X){const n=X[0]+X[2],k=(X[1][c.l]||0)+(X[3][c.l]||0);if(n>=8){const r=k/n;add(r>=.6?1:r<=.4?-1:0,'비슷한 배당이던 지난 '+n+'경기 중 '+k+'번이 이쪽으로 끝났습니다('+pc(r)+').');}}}catch(_){}
-/* factors for the conclusion */
-if(c.pp!=null&&c.ap!=null){const d=c.pp-c.ap;if(d>=.02)add(1,'피나클이 다른 배팅사보다 이쪽을 '+Math.round(d*100)+'%p 더 높게 봅니다. 전문 배팅사 돈이 이쪽으로 들어왔다는 뜻입니다.');else if(d<=-.02)add(-1,'피나클은 다른 배팅사보다 이쪽을 '+Math.round(-d*100)+'%p 낮게 봅니다. 전문가 돈은 오히려 반대쪽입니다.');else add(0,'피나클과 다른 배팅사들 의견이 거의 같아 판단이 한쪽으로 모여 있습니다.');}
-if(!noOv&&f0!=null){const v=c.o*f0-1,fair=(1/f0).toFixed(2);if(v>=0)add(1,'베트맨 '+c.o.toFixed(2)+'배가 해외 기준 '+fair+'배보다 높아 베트맨이 오히려 후하게 줍니다.');else if(v>=-.06)add(1,'베트맨 '+c.o.toFixed(2)+'배가 해외 기준 '+fair+'배와 거의 같아 배당 손해가 적습니다.');else if(v<-.14)add(-1,'베트맨 '+c.o.toFixed(2)+'배는 해외 기준 '+fair+'배보다 '+Math.round(-v*100)+'% 짜게 나와 배당 손해가 큽니다.');else add(0,'베트맨 '+c.o.toFixed(2)+'배는 해외 기준 '+fair+'배보다 조금 낮은 보통 수준입니다(베트맨은 원래 해외보다 10% 정도 낮게 줍니다).');}
+if(c.pp!=null&&c.ap!=null){const d=c.pp-c.ap;if(d>=.02)add(1,'피나클이 다른 배팅사보다 이쪽을 '+Math.round(d*100)+'%p 더 높게 봅니다. 큰손 돈이 이쪽으로 들어왔다는 뜻입니다.');else if(d<=-.02)add(-1,'피나클은 다른 배팅사보다 이쪽을 '+Math.round(-d*100)+'%p 낮게 봅니다. 큰손 돈은 오히려 반대쪽입니다.');else add(0,'피나클과 다른 배팅사들 의견이 '+(Math.round(Math.abs(d)*100)?Math.round(Math.abs(d)*100)+'%p 차이로 거의 같아':'똑같아')+' 시장 판단이 한쪽으로 모여 있습니다.');}
 if(c.mv!=null&&Math.abs(c.mv)>=.03)add(c.mv<0?1:-1,c.mv<0?'베트맨 배당이 '+(c.o-c.mv).toFixed(2)+'에서 '+c.o.toFixed(2)+'배로 내려갔습니다. 이쪽에 돈이 몰리고 있습니다.':'베트맨 배당이 '+(c.o-c.mv).toFixed(2)+'에서 '+c.o.toFixed(2)+'배로 올랐습니다. 이쪽 인기가 식고 있습니다.');
-if(soc&&x.f==='MONEYLINE'){const dr=x.ch.find(o=>o.l==='무'),dp=r1148Pr(dr);if(dp!=null)add(dp>=.26?-1:0,'무승부 확률이 '+pc(dp)+(dp>=.26?'로 높아 일반승은 비기면 낙첨되는 위험이 있습니다.':'로 낮은 편이라 비길 걱정은 크지 않습니다.'));}
+if(soc&&x.f==='MONEYLINE'){const dr=x.ch.find(o=>o.l==='무'),dp=r1148Pr(dr);if(dp!=null)add(dp>=.26?-1:0,'무승부 확률이 '+pc(dp)+(dp>=.26?'로 높아 비기면 낙첨되는 위험이 큽니다.':'로 낮은 편이라 비길 걱정은 크지 않습니다.'));}
 if(x.f==='HANDICAP'&&soc&&String(c.lab).indexOf('+')>=0)add(1,'플러스 핸디라 비기거나 이겨도 적중이라 무승부 걱정이 없습니다.');
-try{if(Sm){const ln=Number(x.ln);if(x.f==='TOTAL'&&isFinite(ln)){const tot=Sm.kind==='goal'?Sm.lh+Sm.la:Sm.mt;if(tot!=null){const u=Sm.kind==='goal'?'골':'점',gap=tot-ln,same=(c.l==='오버')===(gap>0),big=Math.abs(gap)>=(Sm.kind==='goal'?.3:3);add(big?(same?1:-1):0,'배당으로 계산한 예상 총'+u+'이 '+tot.toFixed(1)+u+'로 기준('+ln+')'+(big?(same?'과 차이가 커서 이쪽이 유리합니다.':'과 반대 방향이라 조심해야 합니다.'):'과 비슷해 끝까지 가 봐야 압니다.'));}}else if(Sm.kind==='goal'&&x.f==='MONEYLINE'){const me=c.l==='승'?Sm.lh-Sm.la:Sm.la-Sm.lh;add(me>=.5?1:me<0?-1:0,'배당으로 계산한 예상 득점은 '+e(H)+' '+Sm.lh.toFixed(1)+' : '+Sm.la.toFixed(1)+' '+e(A)+(me>=.5?'로 이쪽이 한 골 가까이 앞섭니다.':me<0?'로 오히려 상대가 앞섭니다.':'로 차이가 크지 않습니다.'));}else if(Sm.kind==='pts'&&Sm.mu!=null&&x.f!=='TOTAL'){const side=(c.l==='승'?1:-1)*Sm.mu+(x.f==='HANDICAP'&&isFinite(ln)?(c.l==='승'?ln:-ln):0);add(side>=3?1:side<0?-1:0,'배당으로 계산하면 약 '+Math.abs(Sm.mu).toFixed(1)+'점 차로 '+e(Sm.mu>=0?H:A)+' 우세입니다'+(side>=3?'. 이쪽에 여유가 있습니다.':side<0?'. 이쪽에는 불리한 숫자입니다.':'. 기준점 근처라 끝까지 가 봐야 압니다.'));}}}catch(_){}
+try{if(Sm){const ln=Number(x.ln);if(x.f==='TOTAL'&&isFinite(ln)){const tot=Sm.kind==='goal'?Sm.lh+Sm.la:Sm.mt;if(tot!=null){const u=Sm.kind==='goal'?'골':'점',gap=tot-ln,same=(c.l==='오버')===(gap>0),bg=Math.abs(gap)>=(Sm.kind==='goal'?.3:3);add(bg?(same?1:-1):0,'배당으로 계산한 예상 총'+u+'이 '+tot.toFixed(1)+u+'로 기준('+ln+')'+(bg?(same?'과 차이가 커서 이쪽이 유리합니다.':'과 반대 방향이라 조심해야 합니다.'):'과 비슷해 끝까지 가 봐야 압니다.'));}}else if(Sm.kind==='goal'&&x.f==='MONEYLINE'){const me=c.l==='승'?Sm.lh-Sm.la:Sm.la-Sm.lh;add(me>=.5?1:me<0?-1:0,'배당으로 계산한 예상 득점은 '+e(H)+' '+Sm.lh.toFixed(1)+' : '+Sm.la.toFixed(1)+' '+e(A)+(me>=.5?'로 이쪽이 한 골 가까이 앞섭니다.':me<0?'로 오히려 상대가 앞섭니다.':'로 차이가 크지 않습니다.'));}else if(Sm.kind==='pts'&&Sm.mu!=null&&x.f!=='TOTAL'){const side=(c.l==='승'?1:-1)*Sm.mu+(x.f==='HANDICAP'&&isFinite(ln)?(c.l==='승'?ln:-ln):0);add(side>=3?1:side<0?-1:0,'배당으로 계산하면 약 '+Math.abs(Sm.mu).toFixed(1)+'점 차로 '+e(Sm.mu>=0?H:A)+' 우세입니다'+(side>=3?'. 이쪽에 여유가 있습니다.':side<0?'. 이쪽에는 불리한 숫자입니다.':'. 기준점 근처라 끝까지 가 봐야 압니다.'));}}}catch(_){}
 try{const v=r1098Perf(m);if(v&&Array.isArray(v.how)){const i={MONEYLINE:0,HANDICAP:1,TOTAL:2}[x.f],t=String((v.how[i]||[])[1]||'');if(t&&!/미발표/.test(t)){if(x.f==='TOTAL'){const opp=c.l==='언더'?'오버':'언더';if(t.indexOf(c.l)>=0&&t.indexOf(opp)<0)add(1,'클로드 경기력 분석도 '+c.l+' 쪽이라 두 분석이 같은 방향입니다.');else if(t.indexOf(opp)>=0&&t.indexOf(c.l)<0)add(-1,'클로드 경기력 분석은 '+opp+' 쪽이라 두 분석이 갈립니다.');}else{const me=c.l==='승'?H:A,ot=c.l==='승'?A:H;if(/비추|반반/.test(t))add(0,'클로드 경기력 분석은 '+fm[x.f]+' 쪽을 반반으로 봤습니다.');else if(t.indexOf(me)>=0&&t.indexOf(ot)<0)add(1,'클로드 경기력 분석도 '+e(me)+' 쪽이라 두 분석이 같은 방향입니다.');else if(t.indexOf(ot)>=0&&t.indexOf(me)<0)add(-1,'클로드 경기력 분석은 '+e(ot)+' 쪽이라 두 분석이 갈립니다.');}}}}catch(_){}
 const pos=F.filter(z=>z[0]>0),neg=F.filter(z=>z[0]<0),neu=F.filter(z=>z[0]===0);
 let pick3=[];if(rec){pick3=pos.slice(0,2);while(pick3.length<2&&neu.length)pick3.push(neu.shift());if(neg.length)pick3.push([-1,'다만 '+neg[0][1]]);else if(pos[2])pick3.push(pos[2]);else if(neu.length)pick3.push(neu.shift());}
 else{pick3=neg.slice(0,2);while(pick3.length<2&&neu.length)pick3.push(neu.shift());if(pos.length)pick3.push([1,'그래도 '+pos[0][1]]);else if(neg[2])pick3.push(neg[2]);else if(neu.length)pick3.push(neu.shift());}
 const num=['①','②','③'];
-/* headline */
-let p1='';if(rec){p1=e(rec.lab)+' 쪽으로 봅니다. '+(noOv?'베트맨 배당에서 수수료를 빼고 계산하면 맞을 확률 '+pc(sp0)+'이고':whoS+' 이쪽이 맞을 확률을 '+pc(sp0)+'로 보고')+', 베트맨도 이쪽을 가장 유력하게 봅니다. '+(sp0>=.7?'한쪽으로 확실하게 기운 경기입니다.':sp0>=.62?'분명히 앞서는 쪽입니다.':'앞서지만 압도적이지는 않습니다.');}
-else{const why=P.why,t=P.top||{};const rs=why==='low'?'배당이 '+sub.o.toFixed(2)+'배라 너무 낮아 걸 만한 값이 안 됩니다':why==='high'?'배당이 2.20배를 넘어 그만큼 불안한 쪽입니다':why==='fav'?'해외와 베트맨이 더 유력하게 보는 쪽이 서로 다릅니다':why==='p'?'확률이 '+pc(sp0)+'라 추천 기준 '+pc(t.need||.6)+'에 못 미칩니다':'확실한 쪽이 없습니다';p1='이 경기는 쉬어 가는 게 낫습니다. 가장 유력한 쪽은 '+e(sub.lab)+'('+sub.o.toFixed(2)+'배, '+pc(sp0)+')지만, '+rs+'.';}
-const p2=pick3.length?'결정 요인 '+['한','두','세'][pick3.length-1]+' 가지: '+pick3.map((z,i)=>num[i]+' '+z[1]).join(' '):'';
-/* picture · risk · confidence */
-const risk=x.f==='MONEYLINE'&&soc?'무승부':x.f==='TOTAL'?(c.l==='언더'?'이른 선제골로 경기가 열리는 경우':'초반에 골 없이 경기가 굳어지는 경우'):x.f==='HANDICAP'?(soc?(String(c.lab).indexOf('+')>=0?'상대가 '+(Math.abs(Number(x.ln))+1)+'골 차 이상으로 이기는 경우':Math.abs(Number(x.ln))+'골 차 이하로 이기거나 비기는 경우'):'막판 점수 차가 기준점 근처에서 갈리는 경우'):'주전 결장 같은 경기 전 소식';
 let conf;if(rec){const g=P.g==='g';conf=g&&neg.length===0?'높음':g||neg.length<=1?'보통':'보통~낮음';}else conf='낮음';
-let p3='';if(pic)p3+='예상 그림은 '+pic+'입니다. ';
-p3+='변수는 '+risk+'입니다. ';p3+=rec?'자신감 '+conf+' — 배당전문가 '+e(rec.lab)+' '+pc(sp0)+(P.g==='g'?' (강력 추천)':'')+'.':'자신감 낮음 — 배당전문가 판단은 쉬어 가기.';
-const sum=[p1,p2,p3].filter(Boolean).join(NL);
+const gr=ovC?r1086Grade(v0)[0]:'-',grW=gr==='좋음'?'좋음':gr==='보통'?'보통':gr==='나쁨'?'나쁨':'비교 불가';
+/* one-line verdict at the top */
+rows.unshift(['📝 한 줄 판정',rec?'<b>'+e(rec.lab)+'</b> · 맞을 확률 '+pc(sp0)+' · 가격 '+grW+' · 자신감 '+conf+(P.g==='g'?' · 강력 추천':''):'<b>쉬어 가기</b> · 가장 유력한 쪽 '+e(sub.lab)+' '+pc(sp0)+' · '+sub.o.toFixed(2)+'배']);
+/* paragraph 1: what the market says */
+let q1='';if(rec){q1=e(rec.lab)+' 쪽입니다. '+(noOv?'해외 배당이 없어 베트맨 배당에서 수수료를 빼고 계산하면 맞을 확률은 '+pc(sp0)+'입니다':whoS+' 이쪽이 맞을 확률을 '+pc(sp0)+'로 봅니다'+(fair&&ovC?'(수수료 없는 적정 배당 '+fair.toFixed(2)+'배)':''))+'. '+(sp0>=.7?'한쪽으로 확실하게 기운 경기입니다.':sp0>=.62?'분명히 앞서는 쪽입니다.':'앞서지만 압도적이지는 않습니다.');}
+else{const why=P.why,t=P.top||{};const rs=why==='low'?'배당이 '+sub.o.toFixed(2)+'배라 너무 낮아 걸 만한 값이 안 됩니다':why==='high'?'배당이 2.20배를 넘어 그만큼 불안한 쪽입니다':why==='fav'?'해외와 베트맨이 더 유력하게 보는 쪽이 서로 다릅니다':why==='p'?'확률이 '+pc(sp0)+'라 추천 기준 '+pc(t.need||.6)+'에 못 미칩니다':'확실한 쪽이 없습니다';q1='이 경기는 쉬어 가는 게 낫습니다. 가장 유력한 쪽은 '+e(sub.lab)+'('+sub.o.toFixed(2)+'배, '+pc(sp0)+')지만, '+rs+'.';}
+/* paragraph 2: the price */
+let q2='베트맨 '+c.o.toFixed(2)+'배는 '+pc(be)+' 맞아야 본전인 배당입니다. ';
+if(ovC){q2+='시장 확률 '+pc(f0)+'를 넣으면 1만원당 계산상 '+won(v0)+'입니다. ';if(v0>=0)q2+='베트맨이 해외보다 후하게 준 드문 경우입니다.';else if(fee!=null){const rel=v0+fee;q2+='베트맨은 '+fm[x.f]+' 수수료가 '+Math.round(fee*100)+'%라 평균적으로 그만큼 손해를 보는데, '+(rel>=.03?'이쪽은 평균보다 덜 손해라 가격은 괜찮은 편입니다.':rel<=-.03?'이쪽은 평균보다 손해가 커서 가격은 나쁜 편입니다.':'이쪽은 평균 수준입니다.');}else q2+='가격은 '+grW+' 수준입니다.';}
+else q2+='해외 배당이 없어 손익은 계산하지 못했습니다.';
+/* paragraph 3: the deciding factors */
+const q3=pick3.length?'결정 요인 '+['한','두','세'][pick3.length-1]+' 가지: '+pick3.map((z,i)=>num[i]+' '+z[1]).join(' '):'';
+/* paragraph 4: how it can lose, and the call */
+let q4='';
+{const lose=1-sp0;let how='';
+if(soc&&x.f==='MONEYLINE'){const q=l=>r1148Pr(x.ch.find(z=>z.l===l));const dp=q('무'),op=q(c.l==='승'?'패':'승');if(dp!=null&&op!=null)how='무승부 '+pc(dp)+', '+e(c.l==='승'?A:H)+' 승 '+pc(op);}
+else if(soc&&x.f==='HANDICAP'&&G){const ln=Number(x.ln);let d0=0;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const d=(i-j+ln)*(c.l==='승'?1:-1);if(Math.abs(d)<.01)d0+=G[i][j];}if(d0>=.01)how='그중 딱 기준점에 걸리는 경우 '+pc(d0);}
+else if(x.f==='TOTAL')how=c.l==='언더'?'이른 선제골로 경기가 열리는 경우':'초반에 골 없이 경기가 굳어지는 경우';
+else if(x.f==='HANDICAP')how=soc?(String(c.lab).indexOf('+')>=0?'상대가 '+(Math.abs(Number(x.ln))+1)+'골 차 이상으로 이기는 경우':Math.abs(Number(x.ln))+'골 차 이하로 이기거나 비기는 경우'):'막판 점수 차가 기준점 근처에서 갈리는 경우';
+else how='주전 결장 같은 경기 전 소식';
+q4='빠질 확률은 '+pc(lose)+'입니다'+(how?' ('+how+')':'')+'. ';
+if(pic)q4+='배당이 그리는 그림은 '+pic+'입니다. ';
+q4+=rec?'자신감 '+conf+' — 결론: '+e(rec.lab)+' '+pc(sp0)+(P.g==='g'?' (강력 추천)':'')+'.':'자신감 낮음 — 결론: 이 경기는 쉬어 가기.';}
+const sum=[q1,q2,q3,q4].filter(Boolean).join(NL);
 /* one line per market */
-const st=mx=>{const isRec=rec&&rec.x===mx;if(isRec)return e(rec.lab)+' '+rec.o.toFixed(2)+'배 쪽 — 이 경기 추천';const b=best(mx);if(!b)return '판단 보류 — 배당 부족';const p=r1148Pr(b),lim=mx.ch.length===3?.45:.53;if(p<lim)return '비추 — 반반 ('+e(b.lab)+' '+pc(p)+')';if(b.o<1.31)return e(b.lab)+' '+pc(p)+' — 유력하지만 '+b.o.toFixed(2)+'배라 너무 낮음';if(!rec&&b===sub)return e(b.lab)+' '+pc(p)+' · '+b.o.toFixed(2)+'배 — 쉬어 가기';const g=r1086Grade(b.fsrc==='베트맨'?null:b.o*p-1);return e(b.lab)+' 쪽 '+pc(p)+' · '+b.o.toFixed(2)+'배'+(g[0]!=='-'?' · 배당 '+g[0]:'')+(rec?' — 추천은 아님':'');};
+const st=mx=>{const isRec=rec&&rec.x===mx;const pr=b=>{const p=r1148Pr(b),ok=!noOv&&b.fsrc!=='베트맨'&&p!=null;return b.o.toFixed(2)+'배'+(ok?'(적정 '+(1/p).toFixed(2)+') · 1만원당 '+won(b.o*p-1):'');};
+if(isRec)return e(rec.lab)+' '+pc(sp0)+' · '+pr(rec)+' — 이 경기 추천';const b=best(mx);if(!b)return '판단 보류 — 배당 부족';const p=r1148Pr(b),lim=mx.ch.length===3?.45:.53;if(p<lim)return '비추 — 반반 ('+e(b.lab)+' '+pc(p)+')';if(b.o<1.31)return e(b.lab)+' '+pc(p)+' — 유력하지만 '+b.o.toFixed(2)+'배라 너무 낮음';if(!rec&&b===sub)return e(b.lab)+' '+pc(p)+' · '+pr(b)+' — 쉬어 가기';return e(b.lab)+' '+pc(p)+' · '+pr(b)+(rec?' — 추천은 아님':'');};
 const how=[ml?['일반승',st(ml)]:null,hc?['핸디 '+(Number(hc.ln)>0?'+':'')+hc.ln,st(hc)]:null,tt?['언오버 '+tt.ln,st(tt)]:null].filter(Boolean);
-return '<div class="r953 r1049 r1148"><div class="r953H">🧠 배당전문가 배당 분석</div>'+rows.map(z=>'<div class="r953R"><em>'+z[0]+'</em><p>'+z[1]+'</p></div>').join('')+'<div class="r1049C"><div class="r1049T">✅ 배당전문가 결론</div><p>'+sum.split(NL).join('<br>')+'</p>'+(how.length?'<div class="r1049M">'+how.map(z=>'<div><em>'+e(z[0])+'</em><span>'+z[1]+'</span></div>').join('')+'</div>':'')+'</div></div>';}catch(_){return '';}}
+return '<div class="r953 r1049 r1148"><div class="r953H">🧠 배당전문가 리포트</div>'+rows.map(z=>'<div class="r953R"><em>'+z[0]+'</em><p>'+z[1]+'</p></div>').join('')+'<div class="r1049C"><div class="r1049T">✅ 배당전문가 결론</div><p>'+sum.split(NL).join('<br>')+'</p>'+(how.length?'<div class="r1049M">'+how.map(z=>'<div><em>'+e(z[0])+'</em><span>'+z[1]+'</span></div>').join('')+'</div>':'')+'</div></div>';}catch(_){return '';}}
 function r1116Card(m){const R=r1116Pick(m),{M,L,P}=R,pc=v=>Math.round(v*100)+'%';if(!M.length)return '<div class="r1103 n"><div class="r1103H"><span>⏳</span><b>베트맨 배당 대기</b></div><div class="r1103S">배당이 나오면 자동으로 채워집니다</div></div>';
 let sim='';try{sim=r1080Html(m);}catch(_){}let old='',ocx=null,obx='';/* R1116b (owner 12/11 16:33 "결과가 분석결과 나오게 만들어줘 · 전문가 추천픽도 나오게 만들어줘"): the 배당전문가 pick and its written analysis sit open on the card under the 🎯 pick, not inside 자세히 보기 */try{const OP=r1086Pick(L),oc=OP.rec;ocx=oc;if(oc){const S=r1098Sig(m,oc),V=r1098Verdict(oc,S),cc=V[1]==='g'?'g':V[1]==='m'?'y':'r';obx='<div class="r1116X '+cc+'"><div class="r1116XH">🧠 배당전문가 추천픽 <i>'+(cc==='g'?'🟢':cc==='y'?'🟡':'🔴')+' '+e(V[0])+'</i></div><div class="r1116XP"><b>'+e(oc.lab)+'</b><span>'+oc.o.toFixed(2)+'배 · '+pc(oc.f)+'</span></div></div>';}else obx='<div class="r1116X r"><div class="r1116XH">🧠 배당전문가 추천픽 <i>45% 넘는 쪽이 없어 추천 없음</i></div></div>';old+='<div class="r1116N">'+((typeof R1148!=='undefined'&&R1148.on)?r1148Note(m,R):r1093Note(m,M,OP))+'</div>';}catch(_){}
 /* R1138d (owner 12/13 23:45 "배당분석도 똑같이 만들어야 되는데?"): like the 경기분석 tip line, the small 🧠 배당전문가 pick box and its line under 분석 결론 no longer show above the 🎯 pick; the written 배당 전문가 결론 stays */const hideX=true;if(hideX)obx='';
