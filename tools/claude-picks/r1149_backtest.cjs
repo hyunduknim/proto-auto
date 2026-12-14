@@ -46,10 +46,13 @@ function markets(x) {
 }
 let MENU = process.env.MENU || 'B';
 // the site's per-game rule (r1116Core): Betman favourite of a market, odds band, chance bars; prefers a non-plus pick
-function pick(M, o) {
+// R1152 (owner 12/14 "너무 저배당은 핸디캡 언오버로 변경해주고 적중률 올려줘"): a game is low-odds when Betman's 일반승 favourite pays under minO
+const lowOf = M => { const m = M.find(x => x.f === 'ML'); return !!m && Math.min(m.ch[0][1], m.ch[2][1]) < 1.31; };
+function pick(M, o0) {
   let best = null, keep = null;
+  const low = lowOf(M), o = low && o0.low ? Object.assign({}, o0, o0.low) : o0;
   for (const x of M) {
-    if (x.f === 'HC' && Math.abs(x.ln) >= 2) continue; // R1138: 2-goal handicaps out (soccer)
+    if (x.f === 'HC' && Math.abs(x.ln) >= 2 && !o.hc2) continue; // R1138: 2-goal handicaps out (soccer)
     if (x.f === 'HC' && o.fit === 'off') continue;
     if (x.f === 'TOT' && !x.real && o.fit === 'off' && o.fitTot !== 'on') continue;
     const lo = Math.min(...x.ch.map(c => c[1]));
@@ -60,6 +63,7 @@ function pick(M, o) {
       if (x.f === 'TOT' && l === '오버') need += o.over || 0;
       if (od < o.minO || od > o.maxO || od > lo + 1e-9 || p < need) continue;
       const c = { f: x.f, ln: x.ln, l, o: od, p, hit, real: x.real, plus: x.f === 'HC' && ((l === '승' && x.ln > 0) || (l === '패' && x.ln < 0)) };
+      if (o.noPlus && c.plus) continue;
       if (!best || p > best.p) best = c; if (!c.plus && (!keep || p > keep.p)) keep = c;
     }
   }
@@ -68,10 +72,12 @@ function pick(M, o) {
 const OPT = {};
 OPT['live_R1141'] = { bar: .60, ml: .64, fit: .60, over: 0, minO: 1.31, maxO: 2.2 };
 OPT['old_R1116'] = { bar: .56, ml: .60, fit: .56, over: 0, minO: 1.40, maxO: 2.2 };
-for (const bar of [.56, .57, .58, .59, .60, .62]) for (const md of [.02, .04]) for (const fd of [0]) for (const ov of [0]) {
-  const k = `b${Math.round(bar*100)}_m${Math.round((bar+md)*100)}_f${fd === 'off' ? 'off' : Math.round((bar+fd)*100)}_o${Math.round(ov*100)}`;
-  OPT[k] = { bar, ml: +(bar + md).toFixed(2), fit: fd === 'off' ? 'off' : +(bar + fd).toFixed(2), over: ov, minO: 1.31, maxO: 2.2 };
+const base = { bar: .60, ml: .64, fit: .60, over: 0, minO: 1.31, maxO: 2.2 };
+OPT['R1150'] = base;
+for (const lb of [.56, .58, .60, .62, .64, .66]) for (const h2 of [0, 1]) for (const pl of [0, 1]) {
+  OPT[`low${Math.round(lb*100)}${h2 ? '_hc2' : ''}${pl ? '' : '_noPlus'}`] = Object.assign({}, base, { low: { bar: lb, fit: lb, hc2: !!h2, noPlus: !pl } });
 }
+OPT['low_off'] = Object.assign({}, base, { low: { bar: 9, fit: 9 } });
 const TUNE = ['2122', '2223', '2324'], TEST = ['2425', '2526'];
 const T = () => ({ n: 0, hit: 0, odds: 0, p: 0 });
 const add = (t, c) => { t.n++; t.odds += c.o; t.p += c.p; if (c.hit) t.hit++; };
@@ -81,23 +87,24 @@ const kind = c => c.f === 'ML' ? '일반승' : c.f === 'TOT' ? ('언오버' + c.
   const sets = [];
   for (const s of [...TUNE, ...TEST]) for (const l of LEAGUES) { try { const r = await fetch('https://www.football-data.co.uk/mmz4281/' + s + '/' + l + '.csv'); if (!r.ok) continue; sets.push({ s, rows: csv(await r.text()) }); } catch (_) {} }
   const out = {};
-  for (const menu of ['B', 'A']) {
+  for (const menu of ['B']) {
     MENU = menu;
-    const R = { tune: {}, test: {} }, days = { tune: new Set(), test: new Set() }, wk = {}, kinds = {}, cal = {};
-    for (const k in OPT) { R.tune[k] = T(); R.test[k] = T(); wk[k] = {}; }
+    const R = { tune: {}, test: {} }, RL = { tune: {}, test: {} }, lowGames = { tune: 0, test: 0 }, days = { tune: new Set(), test: new Set() }, wk = {}, kinds = {}, cal = {};
+    for (const k in OPT) { R.tune[k] = T(); R.test[k] = T(); RL.tune[k] = T(); RL.test[k] = T(); wk[k] = {}; }
     let games = 0;
     for (const { s, rows } of sets) { const part = TUNE.includes(s) ? 'tune' : 'test';
       for (const x of rows) {
         const d = day(x.Date); if (d == null || x.FTHG === '' || x.FTHG == null) continue;
         const g = markets(x); if (!g) continue; games++; days[part].add(d);
-        for (const k in OPT) { const c = pick(g.M, OPT[k]); if (!c) continue; add(R[part][k], c);
+        const isLow = lowOf(g.M); if (isLow) lowGames[part]++;
+        for (const k in OPT) { const c = pick(g.M, OPT[k]); if (!c) continue; add(R[part][k], c); if (isLow) add(RL[part][k], c);
           if (part === 'test') { const w = Math.floor((d + 3) / 7); const t = wk[k][w] || (wk[k][w] = [0, 0]); t[0]++; if (c.hit) t[1]++; }
-          if (k === 'live_R1141' || k === 'b62_m66_f64_o0' || k === 'b63_m66_f65_o2') { const kk = k + ' ' + kind(c); add(kinds[kk] || (kinds[kk] = T()), c); } }
+          if (isLow && /^(R1150|low58_hc2|low60_hc2|low62_hc2|low64_hc2|low60_hc2_noPlus|low62_hc2_noPlus)$/.test(k)) { const kk = k + ' ' + kind(c); add(kinds[kk] || (kinds[kk] = T()), c); } }
         if (menu === 'B') for (const m of g.M) { if (m.real) continue; const lo = Math.min(...m.ch.map(c => c[1])); for (const [l, od, p, hit] of m.ch) { if (l === '무' || od > lo + 1e-9 || od < 1.31) continue; const b = (m.f === 'HC' ? 'HC' + Math.abs(m.ln) + ' ' : 'TOT' + m.ln + ' ') + (Math.floor(p * 20) / 20).toFixed(2); const t = cal[b] || (cal[b] = [0, 0, 0]); t[0] += hit ? 1 : 0; t[1]++; t[2] += p; } }
       } }
     const res = {};
-    for (const k in OPT) { const W = Object.values(wk[k]).filter(v => v[0] >= 15); res[k] = { tune: fin(R.tune[k], days.tune.size), test: fin(R.test[k], days.test.size), testWeeks60: W.length ? +(W.filter(v => v[1] / v[0] >= .6).length / W.length * 100).toFixed(0) : null }; }
-    out[menu] = { games, days: { tune: days.tune.size, test: days.test.size }, res, kinds: Object.fromEntries(Object.entries(kinds).map(([k, t]) => [k, fin(t, days.tune.size + days.test.size)])), cal: Object.fromEntries(Object.keys(cal).sort().map(k => [k, [cal[k][1], +(cal[k][0] / cal[k][1] * 100).toFixed(1), +(cal[k][2] / cal[k][1] * 100).toFixed(1)]])) };
+    for (const k in OPT) { const W = Object.values(wk[k]).filter(v => v[0] >= 15); res[k] = { tune: fin(R.tune[k], days.tune.size), test: fin(R.test[k], days.test.size), lowTune: fin(RL.tune[k], days.tune.size), lowTest: fin(RL.test[k], days.test.size), testWeeks60: W.length ? +(W.filter(v => v[1] / v[0] >= .6).length / W.length * 100).toFixed(0) : null }; }
+    out[menu] = { games, lowGames, days: { tune: days.tune.size, test: days.test.size }, res, kinds: Object.fromEntries(Object.entries(kinds).map(([k, t]) => [k, fin(t, days.tune.size + days.test.size)])), cal: Object.fromEntries(Object.keys(cal).sort().map(k => [k, [cal[k][1], +(cal[k][0] / cal[k][1] * 100).toFixed(1), +(cal[k][2] / cal[k][1] * 100).toFixed(1)]])) };
   }
   console.log('REPORT ' + JSON.stringify(out));
 })();
