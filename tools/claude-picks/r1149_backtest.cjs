@@ -68,7 +68,7 @@ function pick(M, o) {
 const OPT = {};
 OPT['live_R1141'] = { bar: .60, ml: .64, fit: .60, over: 0, minO: 1.31, maxO: 2.2 };
 OPT['old_R1116'] = { bar: .56, ml: .60, fit: .56, over: 0, minO: 1.40, maxO: 2.2 };
-for (const bar of [.60, .61, .62, .63, .64, .65]) for (const md of [.02, .04]) for (const fd of [0, .02, .04, 'off']) for (const ov of [0, .02]) {
+for (const bar of [.56, .57, .58, .59, .60, .62]) for (const md of [.02, .04]) for (const fd of [0]) for (const ov of [0]) {
   const k = `b${Math.round(bar*100)}_m${Math.round((bar+md)*100)}_f${fd === 'off' ? 'off' : Math.round((bar+fd)*100)}_o${Math.round(ov*100)}`;
   OPT[k] = { bar, ml: +(bar + md).toFixed(2), fit: fd === 'off' ? 'off' : +(bar + fd).toFixed(2), over: ov, minO: 1.31, maxO: 2.2 };
 }
