@@ -24,6 +24,7 @@ for (const [tag, from] of [['server', 0], ['page', pageAt]]) {
   }
 }
 ok(/rec\.rv=1149/.test(src) && (src.match(/rec\.rv=1149/g) || []).length === 2, 'both steps stamp rv 1149');
-ok(src.includes("+r1149Box(X,'🎯')+r1131Tot(") && src.includes("+r1149Box(X,'⭐')+r1131Tot("), 'both record cards show the new box');
+// R1172: the new-method record now sits inside the total box (r1172One), which still uses r1149Box/r1131Tot when R1172 is off.
+ok((src.includes("+r1149Box(X,'🎯')+r1131Tot(") && src.includes("+r1149Box(X,'⭐')+r1131Tot(")) || (src.includes("+r1172One(X,S&&S.n,'🎯'") && src.includes("+r1172One(X,S,'⭐'") && src.includes("if(!R1172.on)return r1149Box(X,ic)+r1131Tot(")), 'both record cards show the new box');
 ok(/nw:r1149Sum\(B\)/.test(src) && (src.match(/nw:r1149Sum\(B\)/g) || []).length === 2, 'both pubs send nw');
 console.log(fail ? 'r1149 FAIL ' + fail : 'r1149 ok'); process.exit(fail ? 1 : 0);
