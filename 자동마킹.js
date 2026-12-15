@@ -294,7 +294,8 @@ if(v==="list"){c+=P+".navCard.r980 .r980G,"+P+".navCard.r980 .r980G.r996Base,"+P
 +P+".navCard.r980 .r980Sec{margin-bottom:16px!important}"
 +P+".scoreWrap .score{background:#141416!important;border:0!important;border-radius:12px!important}";}
 return c;}
-const R1170={def:"",cache:{},themes:{
+/* R1170f (owner 12/15 21:53 "블랙 민트 타일"): bmint is now the default look for everyone; ?theme=off still shows the old look. */
+const R1170={def:"bmint",cache:{},themes:{
 court:{name:"농구 코트",nh:24,ns:.30,ah:24,meta:"#1a120c",disp:"'Black Han Sans','Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"Black+Han+Sans",rad:1,
  css:"html[data-pt=court] body{background-color:#140d08!important;background-image:repeating-linear-gradient(90deg,rgba(255,190,140,.022) 0 1px,transparent 1px 58px),radial-gradient(900px 420px at 50% -160px,#3a2414 0,transparent 70%)!important}html[data-pt=court] body .app .hero{border-top:3px solid #f2852f!important}html[data-pt=court] body .app .navCard.r980 .r980H,html[data-pt=court] body .app .scoreTitle,html[data-pt=court] body .app .r535Title{font-family:'Black Han Sans','Pretendard Variable',sans-serif!important;font-weight:400!important;letter-spacing:.2px!important;font-size:15px!important}html[data-pt=court] body .app .nCard.c5{border-left:3px solid #f2852f!important}"},
 pitch:{name:"잔디 구장",nh:148,ns:.34,ah:172,meta:"#0b1a12",disp:"'Do Hyeon','Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"Do+Hyeon",rad:1.25,
@@ -335,8 +336,8 @@ function r1170Pick(req){try{const u=new URL(req.url);const q=u.searchParams.get(
 function r1170Index(req){const pk=r1170Pick(req);if(!pk.id&&!pk.set)return r1130Index(req);let html=INDEX,etag=null;if(pk.id){const b=r1170Build(pk.id);html=b.html;etag=b.etag;}else{r1137Ix();etag=R1130_IX;}
 const H={"content-type":"text/html; charset=utf-8","cache-control":"no-cache",etag,vary:"Cookie"};if(pk.set)H["set-cookie"]="pt="+pk.set+"; Path=/; Max-Age=2592000; SameSite=Lax; Secure";
 const inm=String(req&&req.headers&&req.headers.get('if-none-match')||'').split(/\s*,\s*/).map(x=>x.replace(/^W\//,''));if(!pk.set&&inm.includes(etag))return new Response(null,{status:304,headers:H});return new Response(html,{status:200,headers:H});}
-let R1130_IX=null;function r1137Ix(){if(!R1130_IX){let h=2166136261;for(let i=0;i<INDEX.length;i++){h^=INDEX.charCodeAt(i);h=Math.imul(h,16777619);}R1130_IX='"ix-'+(h>>>0).toString(36)+'-'+INDEX.length+'"';}return R1130_IX;}
-function r1130Index(req){if(!R1130_IX){let h=2166136261;for(let i=0;i<INDEX.length;i++){h^=INDEX.charCodeAt(i);h=Math.imul(h,16777619);}R1130_IX='"ix-'+(h>>>0).toString(36)+'-'+INDEX.length+'"';}
+let R1130_IX=null;function r1137Ix(){if(!R1130_IX){let h=2166136261;for(let i=0;i<INDEX.length;i++){h^=INDEX.charCodeAt(i);h=Math.imul(h,16777619);}R1130_IX='"ix-'+(h>>>0).toString(36)+'-'+INDEX.length+(R1170.def?'-'+R1170.def:'')+'"';}return R1130_IX;}
+function r1130Index(req){if(!R1130_IX){let h=2166136261;for(let i=0;i<INDEX.length;i++){h^=INDEX.charCodeAt(i);h=Math.imul(h,16777619);}R1130_IX='"ix-'+(h>>>0).toString(36)+'-'+INDEX.length+(R1170.def?'-'+R1170.def:'')+'"';}
 const inm=String(req&&req.headers&&req.headers.get('if-none-match')||'').split(/\s*,\s*/).map(x=>x.replace(/^W\//,''));const H={"content-type":"text/html; charset=utf-8","cache-control":"no-cache",etag:R1130_IX};if(inm.includes(R1130_IX))return new Response(null,{status:304,headers:H});return new Response(INDEX,{status:200,headers:H});}
 function html(v,status=200){ return new Response(v,{status,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}}); }
 function jsonDownload(v,filename){
