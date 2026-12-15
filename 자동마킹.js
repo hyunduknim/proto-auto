@@ -262,6 +262,38 @@ function norm(s){ return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]
 function json(v,status=200){ return new Response(JSON.stringify(v),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}}); }
 /* R1130 (owner 12/12 "사이트 딜레이도 최소로 해줘"): the ~800KB page was sent again on every visit (no-store); it now carries a fingerprint, so a phone that already has this version gets "not changed" in a few bytes and opens from its own copy. A new deploy changes the fingerprint, so the page is never stale. */
 /* R1170 (owner 12/15 21:31 "사이트 디자인도 바꼈으면 하는데?" → "전체"): whole-site look themes. Only colours of the slate/blue base, corner shapes and fonts change; pick rules, records, menus and the 적중 yellow (#ffd400) / 적중확률 red (#ff3b3b) / rainbow neon stay exactly as they are. Preview: /?theme=court|pitch|board|bmint|bsky|blav (12/15 21:40 owner "산뜻하고 보기좋고 눈 편한 스타일로 3개정도", 21:46 "배경은 블랙으로": black background, soft pastel accents) (kept in a cookie), /?theme=off goes back. */
+/* R1170e (owner 12/15 21:49 "그냥 처음이랑 똑같은데 뭐가 바꼈나?"): black themes now change the layout look too, not only colours: flat sections on pure black, new menu tile shapes (filled tiles / thin lines / list rows), accent section titles. Looks only. */
+function r1170Bold(id,a,v){const P="html[data-pt="+id+"] body .app ",R="html[data-pt="+id+"] body";const rgb=a.match(/\w\w/g).map(x=>parseInt(x,16)).join(",");const t=o=>"rgba("+rgb+","+o+")";
+let c=R+"{background:#000!important;background-image:none!important}"
++P+".hero{background:#000!important;border:0!important;box-shadow:none!important;padding-top:14px!important;padding-bottom:14px!important}"
++P+".scoreWrap,"+P+".navCard.r980{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:2px!important;padding-right:2px!important}"
++P+".navCard.r980 .r980Sec.reco,"+P+".navCard.r980 .r980Sec.ana{background:transparent!important;border:0!important;padding:0!important}"
++P+".navCard.r980 .r980H,"+P+".scoreWrap .scoreTitle,"+P+".scoreWrap .scoreTitle span{color:"+a+"!important;font-size:14px!important;font-weight:800!important;letter-spacing:0!important}"
++P+".navCard.r980 .r980Sec.reco .r980H,"+P+".navCard.r980 .r980Sec.ana .r980H{color:"+a+"!important}"
++P+".nCard.c5{background:#0e0e10!important;box-shadow:none!important}";
+if(v==="fill"){c+=P+".navCard.r980 .r980G button{background:#151517!important;border:0!important;border-radius:18px!important;min-height:78px!important}"
++P+".navCard.r980 .r980G button i{width:40px;height:40px;border-radius:50%;background:"+t(.13)+";display:flex!important;align-items:center;justify-content:center;font-size:20px!important}"
++P+".navCard.r980 .r980G button.on,"+P+".navCard.r980 .r980Sec.reco .r980G button.on{background:"+a+"!important;border:0!important;box-shadow:none!important}"
++P+".navCard.r980 .r980G button.on span{color:#06110d!important;font-weight:800!important}"
++P+".navCard.r980 .r980G button.on i{background:rgba(0,0,0,.14)}"
++P+".navCard.r980 .r980Sec{margin-bottom:18px!important}"
++P+".scoreWrap .score{background:#151517!important;border:0!important;border-radius:16px!important}";}
+if(v==="line"){c+=P+".navCard.r980 .r980H,"+P+".scoreWrap .scoreTitle{border-bottom:1px solid "+t(.35)+"!important;padding-bottom:7px!important;margin-bottom:10px!important}"
++P+".navCard.r980 .r980G button{background:transparent!important;border:1px solid #2b2d33!important;border-radius:10px!important}"
++P+".navCard.r980 .r980G button.on,"+P+".navCard.r980 .r980Sec.reco .r980G button.on{background:transparent!important;border:2px solid "+a+"!important;box-shadow:none!important}"
++P+".navCard.r980 .r980G button.on span{color:"+a+"!important}"
++P+".navCard.r980 .r980Sec{margin-bottom:20px!important}"
++P+".scoreWrap .score{background:transparent!important;border:1px solid #2b2d33!important;border-radius:10px!important}"
++P+".nCard.c5{background:#000!important}";}
+if(v==="list"){c+=P+".navCard.r980 .r980G,"+P+".navCard.r980 .r980G.r996Base,"+P+".navCard.r980 .r980Sec.ana .r980G{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}"
++P+".navCard.r980 .r980G button{flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;min-height:52px!important;padding:8px 12px!important;background:#141416!important;border:0!important;border-left:3px solid "+t(.55)+"!important;border-radius:12px!important;text-align:left}"
++P+".navCard.r980 .r980G button i{font-size:20px!important}"
++P+".navCard.r980 .r980G button span{font-size:13.5px!important}"
++P+".navCard.r980 .r980G button.on,"+P+".navCard.r980 .r980Sec.reco .r980G button.on{background:"+t(.2)+"!important;border:0!important;border-left:3px solid "+a+"!important;box-shadow:none!important}"
++P+".navCard.r980 .r980G button.on span{color:#fff!important}"
++P+".navCard.r980 .r980Sec{margin-bottom:16px!important}"
++P+".scoreWrap .score{background:#141416!important;border:0!important;border-radius:12px!important}";}
+return c;}
 const R1170={def:"",cache:{},themes:{
 court:{name:"농구 코트",nh:24,ns:.30,ah:24,meta:"#1a120c",disp:"'Black Han Sans','Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"Black+Han+Sans",rad:1,
  css:"html[data-pt=court] body{background-color:#140d08!important;background-image:repeating-linear-gradient(90deg,rgba(255,190,140,.022) 0 1px,transparent 1px 58px),radial-gradient(900px 420px at 50% -160px,#3a2414 0,transparent 70%)!important}html[data-pt=court] body .app .hero{border-top:3px solid #f2852f!important}html[data-pt=court] body .app .navCard.r980 .r980H,html[data-pt=court] body .app .scoreTitle,html[data-pt=court] body .app .r535Title{font-family:'Black Han Sans','Pretendard Variable',sans-serif!important;font-weight:400!important;letter-spacing:.2px!important;font-size:15px!important}html[data-pt=court] body .app .nCard.c5{border-left:3px solid #f2852f!important}"},
@@ -270,12 +302,12 @@ pitch:{name:"잔디 구장",nh:148,ns:.34,ah:172,meta:"#0b1a12",disp:"'Do Hyeon'
 board:{name:"전광판",nh:220,ns:.03,ah:205,lk:.78,meta:"#060606",disp:"'Oswald','IBM Plex Sans KR','Noto Sans KR',sans-serif",body:"'IBM Plex Sans KR','Noto Sans KR',Arial,sans-serif",font:"Oswald:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;700",rad:0,
  css:"html[data-pt=board] body{background-color:#050505!important;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px)!important;background-size:6px 6px!important}html[data-pt=board] body .app .hero,html[data-pt=board] body .app .scoreWrap,html[data-pt=board] body .app .navCard.r980,html[data-pt=board] body .app .nCard.c5{border:1px solid #3a3a3a!important;box-shadow:none!important}html[data-pt=board] body .app .navCard.r980 .r980H,html[data-pt=board] body .app .scoreTitle,html[data-pt=board] body .app .r535Title{font-weight:700!important;letter-spacing:.3px!important}html[data-pt=board] body .app .scoreGrid .score b,html[data-pt=board] body .app .c5t,html[data-pt=board] body .app .c5pk .o b{font-family:'Oswald','IBM Plex Sans KR',sans-serif!important;font-weight:600!important;letter-spacing:.5px!important}"}
 ,
-bmint:{name:"블랙 민트",mode:"black",nh:160,ns:.05,ah:162,meta:"#000000",disp:"'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"",rad:1.15,
- css:"html[data-pt=bmint] body{background:#000!important;background-image:none!important}html[data-pt=bmint] body .app .hero,html[data-pt=bmint] body .app .scoreWrap,html[data-pt=bmint] body .app .navCard.r980,html[data-pt=bmint] body .app .nCard.c5{box-shadow:none!important}html[data-pt=bmint] body .app .hero{background:#0c0c0e!important;border:1px solid #1f2024!important;border-top:2px solid #5fd3b0!important}"},
-bsky:{name:"블랙 하늘",mode:"black",nh:210,ns:.05,ah:203,meta:"#000000",disp:"'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"",rad:1.15,
- css:"html[data-pt=bsky] body{background:#000!important;background-image:none!important}html[data-pt=bsky] body .app .hero,html[data-pt=bsky] body .app .scoreWrap,html[data-pt=bsky] body .app .navCard.r980,html[data-pt=bsky] body .app .nCard.c5{box-shadow:none!important}html[data-pt=bsky] body .app .hero{background:#0c0c0e!important;border:1px solid #1f2024!important;border-top:2px solid #6cb8ef!important}"},
-blav:{name:"블랙 라벤더",mode:"black",nh:262,ns:.05,ah:262,meta:"#000000",disp:"'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"",rad:1.15,
- css:"html[data-pt=blav] body{background:#000!important;background-image:none!important}html[data-pt=blav] body .app .hero,html[data-pt=blav] body .app .scoreWrap,html[data-pt=blav] body .app .navCard.r980,html[data-pt=blav] body .app .nCard.c5{box-shadow:none!important}html[data-pt=blav] body .app .hero{background:#0c0c0e!important;border:1px solid #1f2024!important;border-top:2px solid #a99cf0!important}"}
+bmint:{name:"블랙 민트 타일",mode:"black",nh:160,ns:.05,ah:162,meta:"#000000",disp:"'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"",rad:1.15,
+ css:r1170Bold("bmint","#5fd3b0","fill")},
+bsky:{name:"블랙 하늘 라인",mode:"black",nh:210,ns:.05,ah:203,meta:"#000000",disp:"'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"",rad:1.15,
+ css:r1170Bold("bsky","#6cb8ef","line")},
+blav:{name:"블랙 라벤더 목록",mode:"black",nh:262,ns:.05,ah:262,meta:"#000000",disp:"'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif",body:"'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif",font:"",rad:1.15,
+ css:r1170Bold("blav","#a99cf0","list")}
 },
 keep:{"#ffd400":1,"#ff3b3b":1,"#33d6ff":1,"#6a5cff":1,"#3dff7a":1,"#ff4fd8":1,"#ffe14d":1,"#ff9f1a":1}};
 function r1170Hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;}return [h,s,l];}
