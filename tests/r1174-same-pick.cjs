@@ -9,4 +9,5 @@ const h=f(()=>M,x=>x,x=>String(x),st,{on:true,from:0})({gmTs:'260148',home:'우�
 assert.ok(h.includes('⭐ 신한 +5.5 승'),h);assert.ok(!h.includes('⭐ 오버'));assert.ok(h.includes('클로드 경기 분석 픽'));
 const h2=f(()=>M,x=>x,x=>String(x),{r662:{posts:[]},r1049:{}},{on:true,from:0})({gmTs:'260148',home:'우리',away:'신한',date:'2026-12-16'});
 assert.ok(h2.includes('⭐ 오버 129.5')&&h2.includes('1.31 이상 중 가장 유력한 선택'));
+assert.ok(h.includes('클로드 분석 · 확신 낮음')&&h.includes('퍼센트는 배당 참고')&&h.indexOf('신한 +5.5')<h.indexOf('오버 129.5'));assert.ok(h2.includes('확실한 쪽'));
 console.log('r1174 ok');
