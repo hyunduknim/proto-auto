@@ -49,6 +49,9 @@ Pick independently; a game GPT also picked is fine (the site marks agreement wit
      Pinnacle and other sharp books when available.
    - `site`: the site's own pick. `rest`: days since the last game (`r649`; under 3.5 = 휴식 부족). `inj`: NBA key players
      Out/doubtful. `rot`: missing regulars (only about 1 h before kick-off).
+   - `nbaOff` (R1173, NBA only): the NBA official injury report the league publishes every 15 minutes. `rep` = report
+     time KST; `h`/`a` each have `o` Out, `d` Doubtful, `q` Questionable (player names), `ns` true = the team has not
+     submitted yet. Use it next to `inj`; it is newer than ESPN near tip-off. null = no report matched yet.
    - `af` also carries (R778, owner's paid plan — USE THEM, they are the reason it was bought):
      `keyOut.h/.a` = REGULARS (60%+ starts) out, or missing from the published XI when `keyOut.xi` is true;
      `pred` = API-Football's own 1X2 chances {h,d,a} (null when it is only a template like 10/45/45 — then ignore it); `xg` = goals expected from home/away averages {h,a}; `form` = last 5 (W/D/L);
@@ -148,7 +151,7 @@ he saw no early-morning NBA games and moved the run to 07:00 ("NBA 새벽시간�
 - The run (about 06:52, post up around 07:00) covers every NBA game tipping off from 07:15 to 14:00 KST and is the only NBA
   pick run. Most statuses are decided by then; mark a still-doubtful key player "(경기 전 확인)".
 1. `tools/claude-picks/snap.sh "slate&h=9" > slate.json`. Keep the NBA games (`sp` 농구, `lg` NBA) whose KST tip-off
-   time is inside this run's window. If there are none, stop: publish nothing and send nothing. `inj` shows what the site itself has detected (key players Out = `h`/`a`, doubtful = `hq`/`aq`). `site` shows
+   time is inside this run's window. If there are none, stop: publish nothing and send nothing. `inj` shows what the site itself has detected (key players Out = `h`/`a`, doubtful = `hq`/`aq`). `nbaOff` is the NBA official injury report for the game (Out `o` / Doubtful `d` / Questionable `q`, `rep` = report time KST) — when it is there you can use it instead of fetching the PDF yourself. `site` shows
    the site's pick and grade; a 추천 backing a team with a key player Out is dropped to 일반 automatically.
 2. Current posts: `gh api -H "Accept: application/vnd.github.raw" "repos/hyunduknim/proto-auto/contents/picks.json?ref=claude-picks"`.
    Find the earlier 클로드추천 picks on today's NBA games.

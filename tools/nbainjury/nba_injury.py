@@ -16,6 +16,12 @@ TEAMS = ['Atlanta Hawks','Boston Celtics','Brooklyn Nets','Charlotte Hornets','C
  'Minnesota Timberwolves','New Orleans Pelicans','New York Knicks','Oklahoma City Thunder','Orlando Magic',
  'Philadelphia 76ers','Phoenix Suns','Portland Trail Blazers','Sacramento Kings','San Antonio Spurs','Toronto Raptors',
  'Utah Jazz','Washington Wizards']
+ABBR = {'ATL':'Atlanta Hawks','BOS':'Boston Celtics','BKN':'Brooklyn Nets','CHA':'Charlotte Hornets','CHI':'Chicago Bulls',
+ 'CLE':'Cleveland Cavaliers','DAL':'Dallas Mavericks','DEN':'Denver Nuggets','DET':'Detroit Pistons','GSW':'Golden State Warriors',
+ 'HOU':'Houston Rockets','IND':'Indiana Pacers','LAC':'LA Clippers','LAL':'Los Angeles Lakers','MEM':'Memphis Grizzlies','MIA':'Miami Heat',
+ 'MIL':'Milwaukee Bucks','MIN':'Minnesota Timberwolves','NOP':'New Orleans Pelicans','NYK':'New York Knicks','OKC':'Oklahoma City Thunder',
+ 'ORL':'Orlando Magic','PHI':'Philadelphia 76ers','PHX':'Phoenix Suns','POR':'Portland Trail Blazers','SAC':'Sacramento Kings',
+ 'SAS':'San Antonio Spurs','TOR':'Toronto Raptors','UTA':'Utah Jazz','WAS':'Washington Wizards'}
 STATUS = ('Out','Doubtful','Questionable','Probable','Available')
 RE_DATE = re.compile(r'\b(\d{2})/(\d{2})/(\d{4})\b')
 RE_TIME = re.compile(r'\b(\d{1,2}:\d{2})\s*\(ET\)')
@@ -53,6 +59,7 @@ def team_in(cell):
 
 def parse(text):
     games, cur_date, cur_time, cur_game, cur_team, last = {}, None, None, None, None, None
+    loose, open_row = [], False
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith('Injury Report:') or re.match(r'^Page \d+ of \d+', line):
@@ -72,7 +79,8 @@ def parse(text):
             if m:
                 key = f'{cur_date}|{m.group(0)}'
                 cur_game = games.setdefault(key, {'date': cur_date, 'time': cur_time, 'matchup': m.group(0),
-                                                  'away': m.group(1), 'home': m.group(2), 'teams': {}})
+                                                  'away': m.group(1), 'home': m.group(2),
+                                                  'awayName': ABBR.get(m.group(1)), 'homeName': ABBR.get(m.group(2)), 'teams': {}})
                 cur_team = None; used.add(i); continue
         rest = [c for i, c in enumerate(cells) if i not in used]
         if rest:
@@ -85,17 +93,29 @@ def parse(text):
             continue
         joined = ' '.join(rest)
         if 'NOT YET SUBMITTED' in joined:
-            cur_team['notSubmitted'] = True; last = None; continue
+            cur_team['notSubmitted'] = True; last = None; loose = []; continue
         si = next((i for i, c in enumerate(rest) if c in STATUS), None)
         if si is not None and si >= 1:
             pm = RE_PLAYER.match(rest[si - 1])
             if pm:
                 name = (pm.group(2).strip() + ' ' + pm.group(1).strip()).strip()
-                last = {'name': name, 'status': rest[si], 'reason': ' '.join(rest[si + 1:])[:120]}
+                inline = ' '.join(rest[si + 1:])
+                if inline and loose and last is not None:
+                    last['reason'] = (last['reason'] + ' ' + ' '.join(loose)).strip()[:120]
+                    loose = []
+                # A reason that wraps is printed around the row, half above and half below.
+                last = {'name': name, 'status': rest[si], 'reason': (inline or ' '.join(loose)).strip()[:120]}
+                open_row = not inline
+                loose = []
                 cur_team['players'].append(last)
                 continue
-        if last is not None and si is None and len(rest) == 1 and not RE_PLAYER.match(rest[0]):
-            last['reason'] = (last['reason'] + ' ' + rest[0]).strip()[:120]
+        if si is None and len(rest) == 1 and not RE_PLAYER.match(rest[0]):
+            if last is not None and open_row:
+                last['reason'] = (last['reason'] + ' ' + rest[0]).strip()[:120]; open_row = False
+            else:
+                loose.append(rest[0])
+    if loose and last is not None:
+        last['reason'] = (last['reason'] + ' ' + ' '.join(loose)).strip()[:120]
     return [g for g in games.values() if g['teams']]
 
 
@@ -113,6 +133,7 @@ def main():
     games = parse(text)
     rows = sum(len(tm['players']) for g in games for tm in g['teams'].values())
     res = {'at': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'report': t.strftime('%Y-%m-%d %I:%M %p ET'),
+           'reportKst': t.astimezone(ZoneInfo('Asia/Seoul')).strftime('%m/%d %H:%M'),
            'url': url, 'games': games}
     json.dump(res, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f'{url} -> {len(games)} games, {rows} players')
