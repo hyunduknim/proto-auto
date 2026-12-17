@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updatedAt": "2026-12-17T09:52:37.797Z",
+ "updatedAt": "2026-12-17T13:00:39.728Z",
  "posts": [
   {
    "id": "2026-12-17-n-soccer",
@@ -703,7 +703,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.157Z",
-   "bt": 0.489,
+   "bt": 0.459,
    "btv": 3
   },
   "260149:9310": {
@@ -779,7 +779,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.556,
+   "bt": 0.546,
    "btv": 3
   },
   "260149:9320": {
@@ -855,7 +855,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.52,
+   "bt": 0.494,
    "btv": 3
   },
   "260149:9330": {
@@ -896,7 +896,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.615,
+   "bt": 0.608,
    "btv": 3
   },
   "260149:9334": {
@@ -937,7 +937,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.616,
+   "bt": 0.611,
    "btv": 3
   },
   "260149:9338": {
@@ -978,7 +978,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.53,
+   "bt": 0.548,
    "btv": 3
   },
   "260149:9342": {
@@ -1019,7 +1019,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.645,
+   "bt": 0.636,
    "btv": 3
   },
   "260149:9346": {
@@ -1060,7 +1060,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.569,
+   "bt": 0.591,
    "btv": 3
   },
   "260149:9350": {
@@ -1177,7 +1177,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.158Z",
-   "bt": 0.536,
+   "bt": 0.545,
    "btv": 3
   },
   "260149:9364": {
@@ -1253,7 +1253,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.159Z",
-   "bt": 0.395,
+   "bt": 0.352,
    "btv": 3
   },
   "260149:9374": {
@@ -1296,7 +1296,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.159Z",
-   "bt": 0.559,
+   "bt": 0.529,
    "btv": 3
   },
   "260149:9380": {
@@ -1372,7 +1372,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T05:56:12.159Z",
-   "bt": 0.417,
+   "bt": 0.383,
    "btv": 3
   },
   "260149:9390": {
@@ -1406,7 +1406,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 1.9 : 0.8 · 언더 3.5 계산 70% · 베트맨 배당과 합쳐 65% (베트맨 기준 63%, +2%p) · 최근 5경기 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.422,
+   "bt": 0.408,
    "btv": 3,
    "at": "2026-12-16T05:56:12.181Z"
   },
@@ -1931,7 +1931,7 @@
    "auto": 1,
    "v": 1076,
    "at": "2026-12-16T17:13:15.709Z",
-   "bt": 0.54,
+   "bt": 0.534,
    "btv": 3
   },
   "260149:9291": {
@@ -2162,40 +2162,40 @@
   }
  },
  "nbaElo": {
-  "at": "2026-12-17T00:03:51.824Z",
-  "games": 3032,
+  "at": "2026-12-17T13:00:55.978Z",
+  "games": 3045,
   "hca": 100,
   "teams": {
-   "Boston Celtics": 1699,
-   "New York Knicks": 1626,
-   "Los Angeles Lakers": 1614,
-   "Minnesota Timberwolves": 1635,
-   "Detroit Pistons": 1613,
-   "Indiana Pacers": 1450,
+   "Boston Celtics": 1700,
+   "New York Knicks": 1628,
+   "Los Angeles Lakers": 1622,
+   "Minnesota Timberwolves": 1627,
+   "Detroit Pistons": 1591,
+   "Indiana Pacers": 1465,
    "Atlanta Hawks": 1568,
-   "Brooklyn Nets": 1385,
-   "Miami Heat": 1581,
-   "Orlando Magic": 1571,
+   "Brooklyn Nets": 1377,
+   "Miami Heat": 1574,
+   "Orlando Magic": 1544,
    "Philadelphia 76ers": 1520,
-   "Milwaukee Bucks": 1326,
-   "Toronto Raptors": 1495,
-   "Cleveland Cavaliers": 1470,
-   "Houston Rockets": 1629,
-   "Charlotte Hornets": 1442,
-   "New Orleans Pelicans": 1360,
-   "Chicago Bulls": 1410,
-   "Utah Jazz": 1360,
-   "Memphis Grizzlies": 1525,
-   "LA Clippers": 1415,
-   "Phoenix Suns": 1481,
+   "Milwaukee Bucks": 1325,
+   "Toronto Raptors": 1487,
+   "Cleveland Cavaliers": 1498,
+   "Houston Rockets": 1630,
+   "Charlotte Hornets": 1452,
+   "New Orleans Pelicans": 1358,
+   "Chicago Bulls": 1423,
+   "Utah Jazz": 1347,
+   "Memphis Grizzlies": 1532,
+   "LA Clippers": 1405,
+   "Phoenix Suns": 1504,
    "Portland Trail Blazers": 1527,
-   "Golden State Warriors": 1495,
-   "Washington Wizards": 1327,
-   "Dallas Mavericks": 1493,
-   "San Antonio Spurs": 1716,
+   "Golden State Warriors": 1481,
+   "Washington Wizards": 1326,
+   "Dallas Mavericks": 1500,
+   "San Antonio Spurs": 1723,
    "Denver Nuggets": 1546,
-   "Oklahoma City Thunder": 1591,
-   "Sacramento Kings": 1278,
+   "Oklahoma City Thunder": 1593,
+   "Sacramento Kings": 1276,
    "Team Chuck": 1498,
    "Team Kenny": 1501,
    "Team Shaq": 1519,
