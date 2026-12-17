@@ -25,7 +25,7 @@ r=core('배구',[mk('MONEYLINE',[['승',1.5],['패',2.4]],null,{'승':.64,'패':
 r=core('축구',[mk('MONEYLINE',[['승',1.5],['무',3.8],['패',5.5]],null,null)]);assert.strictEqual(r.none,'wait');
 // 강력
 r=core('야구',[mk('MONEYLINE',[['승',1.45],['패',2.5]],{'승':.65,'패':.35},null)]);assert.strictEqual(r.g,'g');
-assert(src.includes('if(R1116.on)return r1116Card(m);')&&src.includes('if(R1116.on)return r1116Chip(m);')&&src.includes('try{r1116Step(state,Date.now());}'));
+assert(src.includes('if(R1116.on)return r1116Card(m)+r1182Line(m);')&&src.includes('if(R1116.on)return r1116Chip(m);')&&src.includes('try{r1116Step(state,Date.now());}'));
 // page script must stay free of template holes
 const a=src.indexOf('const R1116=',src.indexOf('const R1116=')+5);assert(!src.slice(a,a+12000).includes('${'));
 // a 플핸 that passes yields to a plain pick that also passes
