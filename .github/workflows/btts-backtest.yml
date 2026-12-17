@@ -1,0 +1,16 @@
+name: BTTS backtest (R1188)
+# R1188 (owner 12/17 "양팀득점 … 확률 높은걸로 만들어줘"): hit rate of the site's 양팀득점 chance by band, on free
+# football-data.co.uk results + Pinnacle odds. Read-only; prints a REPORT line.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/claude-picks
+      - run: node tools/claude-picks/btts_backtest.cjs
