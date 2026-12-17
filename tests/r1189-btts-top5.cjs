@@ -10,7 +10,8 @@ const f=new Function('state','$','r983Esc','r560N','r950IsSoc','R1096','r1096End
 f(state,()=>el,x=>String(x),x=>x,()=>true,{on:true},()=>now+48*H);
 const h=el.innerHTML;const box=h.split('📋')[0].split('⭐ 양팀득점 추천')[1];
 const names=[...box.matchAll(/<b>(H[0-9]+) vs/g)].map(m=>m[1]);
-assert.deepStrictEqual(names,['H2','H8','H4','H6','H5'],'5 likeliest, likeliest first: '+names);
+// R1193: finished games (H8) go to ✅ 끝난 경기
+assert.deepStrictEqual(names,['H2','H4','H6','H5','H1'],'5 likeliest, likeliest first: '+names);
 assert(!h.includes('H9 vs')&&!h.includes('H10 vs'),'games more than 24h after kick-off are gone');
 assert(h.includes('H8 vs')&&h.includes('H7 vs'),'yesterday within 24h stays; full list keeps all');
 console.log('r1189 ok');
