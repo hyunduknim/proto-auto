@@ -17,3 +17,10 @@ const r2=rows.find(r=>nm(r)==='H2');assert(r2.includes('예 70%')&&!r2.includes(
 const r8=rows.find(r=>nm(r)==='H8');assert(r8.includes('2:6 · ⭕ 적중')&&r8.includes('⭐ 추천했던 경기')&&r8.includes('두 팀 모두 득점 흐름'),'finished row');
 assert(!h.includes('반대')&&!h.includes('없는 경기'),'Claude 아니오 / unmatched notes dropped');assert(!rows.some(r=>r.includes('아니오')),'예 only');
 console.log('r1213 ok');
+// card line: ⭐ only for the same 5 games the list stars
+{const fn=s.match(/function r1213Top\(st\)\{[\s\S]*?\n/)[0]+s.match(/function r1188Card\(st,m\)\{[\s\S]*?catch\(_\)\{return '';\}\}/)[0]+s.match(/function r1188Line\(bt,star\)\{[\s\S]*?<\/div>';\}/)[0];
+const st={r1009:{},r898:{}};[[1,.63,2*H],[2,.70,3*H],[3,.62,4*H],[4,.66,5*H],[5,.64,6*H],[6,.65,7*H],[8,.69,-2*H,{st:'hit',both:true}]].forEach(([n,bt,dt,x])=>{st.r1009['g'+n+'|H'+n+'|A'+n]={t:now+dt,bt,...x};st.r898['g'+n+':1']={bt};});
+const card=new Function('Date','R1096','r1096End','r898Of',fn+';return r1188Card;')(D,{on:true},()=>now+48*H,(S,m)=>S.r898[m.gmTs+':1']);
+const c=n=>card(st,{sport:'축구',gmTs:'g'+n,home:'H'+n,away:'A'+n});
+assert(c(2).includes('⭐ 추천')&&c(1).includes('예 63%')&&c(1).includes('⭐ 추천'),'top 5 starred');assert(!c(3).includes('⭐'),'62% not in top 5: no star on card');assert(c(8).includes('⭐ 추천했던 경기'),'finished');}
+console.log('r1213 card ok');
