@@ -12748,24 +12748,24 @@ const pc=v=>Math.round(v*100)+'%',p1=v=>(Math.round(v*1000)/10)+'%',H=r560N(m.ho
 const won=v=>{const w=Math.round(v*1000)*10;return (w>0?'+':w<0?'-':'')+Math.abs(w).toLocaleString('ko-KR')+'원';};
 const fm={MONEYLINE:'일반승',HANDICAP:'핸디',TOTAL:'언오버'};const ml=M.find(x=>x.f==='MONEYLINE'),hc=M.find(x=>x.f==='HANDICAP'),tt=M.find(x=>x.f==='TOTAL');
 const anyPin=M.some(x=>x.ch.some(c=>c.pp!=null)),anyAvg=M.some(x=>x.ch.some(c=>c.ap!=null)),noOv=!anyPin&&!anyAvg;
-const whoS=anyPin&&!np?'피나클(세계 최대 전문 배팅사)은':'해외 배팅사들은';
+const whoS=anyPin&&np!==true?'피나클(세계 최대 전문 배팅사)은':'해외 배팅사들은';
 const best=x=>x?x.ch.filter(c=>c.l!=='무'&&r1148Pr(c)!=null).sort((a,b)=>r1148Pr(b)-r1148Pr(a))[0]||null:null;
 const sp0=rec?P.p:(P.top&&P.top.p!=null?P.top.p:r1148Pr(sub));
 const c=sub,x=c.x,f0=r1148Pr(c),ovC=!noOv&&f0!=null&&c.fsrc!=='베트맨',fair=f0?1/f0:null,be=1/c.o,v0=ovC?c.o*f0-1:null,fee=x.pay?1-x.pay:null;
 const pm=xx=>{if(!xx||!xx.ch.every(z=>Number(z.po)>1))return null;let s=0;for(const z of xx.ch)s+=1/Number(z.po);return s-1;};
 const rows=[];
 /* 1. market chance with the bookmaker's cut taken out */
-{const t=[];if(ml){const q=l=>r1148Pr(ml.ch.find(z=>z.l===l));const h=q('승'),d=q('무'),a=q('패');if(h!=null&&a!=null){const pr=!np&&ml.ch.every(z=>Number(z.po)>1)?'피나클 배당 '+ml.ch.map(z=>Number(z.po).toFixed(2)).join(' / ')+' (피나클 수수료 '+p1(pm(ml))+') → 수수료 빼면 ':'';t.push(pr+e(H)+' 승 <b>'+pc(h)+'</b>'+(d!=null?' · 무 '+pc(d):'')+' · '+e(A)+' 승 <b>'+pc(a)+'</b>');}}
+{const t=[];if(ml){const q=l=>r1148Pr(ml.ch.find(z=>z.l===l));const h=q('승'),d=q('무'),a=q('패');if(h!=null&&a!=null){const pr=np!==true&&ml.ch.every(z=>Number(z.po)>1)?'피나클 배당 '+ml.ch.map(z=>Number(z.po).toFixed(2)).join(' / ')+' (피나클 수수료 '+p1(pm(ml))+') → 수수료 빼면 ':'';t.push(pr+e(H)+' 승 <b>'+pc(h)+'</b>'+(d!=null?' · 무 '+pc(d):'')+' · '+e(A)+' 승 <b>'+pc(a)+'</b>');}}
 if(tt){const b=best(tt);if(b)t.push('언오버 '+e(String(tt.ln))+' '+e(b.l)+' '+pc(r1148Pr(b)));}
 if(hc&&x===hc)t.push('핸디 '+e(c.lab)+' '+pc(f0));
 if(fair&&ovC)t.push(e(c.lab)+' 적정 배당 <b>'+fair.toFixed(2)+'배</b>');
 if(t.length)rows.push(['📊 시장 확률',(noOv?'해외 배당이 없어 베트맨 배당에서 수수료를 빼고 계산 — ':anyPin?'':'해외 평균 기준 — ')+t.join(' · ')]);}
 /* 2. what the sharp book thinks against the ordinary books */
-if(!np&&c.pp!=null&&c.ap!=null){const d=c.pp-c.ap;rows.push(['🧠 큰손 돈','피나클 '+pc(c.pp)+' vs 다른 배팅사'+(x.n?' '+x.n+'곳':'')+' 평균 '+pc(c.ap)+' — '+(Math.abs(d)<.02?'의견 거의 같음 (시장이 한쪽으로 모임)':d>0?'<b>피나클이 '+Math.round(d*100)+'%p 더 높게 봄</b> → 큰손 돈이 이쪽':'<u>피나클이 '+Math.round(-d*100)+'%p 낮게 봄</u> → 큰손 돈은 반대쪽')+' · 피나클은 큰손 배팅을 받으며 배당을 가장 빨리 고치는 곳']);}
+if(np!==true&&c.pp!=null&&c.ap!=null){const d=c.pp-c.ap;rows.push(['🧠 큰손 돈','피나클 '+pc(c.pp)+' vs 다른 배팅사'+(x.n?' '+x.n+'곳':'')+' 평균 '+pc(c.ap)+' — '+(Math.abs(d)<.02?'의견 거의 같음 (시장이 한쪽으로 모임)':d>0?'<b>피나클이 '+Math.round(d*100)+'%p 더 높게 봄</b> → 큰손 돈이 이쪽':'<u>피나클이 '+Math.round(-d*100)+'%p 낮게 봄</u> → 큰손 돈은 반대쪽')+' · 피나클은 큰손 배팅을 받으며 배당을 가장 빨리 고치는 곳']);}
 /* 3. price: what you need to hit to break even, and the expected result per 10,000 won */
 {const t=['베트맨 '+e(c.lab)+' <b>'+c.o.toFixed(2)+'배</b> → 본전 적중률 '+pc(be)];if(ovC){const g=f0-be;t.push('시장 확률 '+pc(f0)+' ('+(g>=0?Math.round(g*100)+'%p 남음':Math.round(-g*100)+'%p 모자람')+')');t.push('1만원당 계산상 <b>'+won(v0)+'</b>');}else t.push('해외 배당이 없어 손익 계산은 못 함');
 if(fee!=null)t.push('이 시장 베트맨 수수료 '+Math.round(fee*100)+'%');
-try{const V=np?null:r1144ValM(M);if(V)t.push('💰 '+e(V.c.lab)+' '+V.o.toFixed(2)+'배는 피나클 적정 '+(1/V.pp).toFixed(2)+'배보다 높음');}catch(_){}
+try{const V=np===true?null:r1144ValM(M);if(V&&(np!==2||V.ev>=1))t.push('💰 '+e(V.c.lab)+' '+V.o.toFixed(2)+'배는 피나클 적정 '+(1/V.pp).toFixed(2)+'배보다 높음');}catch(_){}
 rows.push(['💵 가격 판단',t.join(' · ')]);}
 /* 4. price movement on Betman */
 {const big=z=>z&&z.mv!=null&&Math.abs(z.mv)>=.03;const mv=big(c)?c:M.flatMap(xx=>xx.ch.filter(z=>z.mv!=null&&Math.abs(z.mv)>=.05&&r1148Pr(z)!=null&&r1148Pr(z)>=.25)).sort((a,b)=>Math.abs(b.mv)-Math.abs(a.mv))[0];
@@ -13664,18 +13664,18 @@ return '<div class="r953 r1049 r1160"><div class="r953H">🤖 클로드 경기 �
    📈 배당흐름: how each market's Betman odds moved (same tables as the 배당흐름 menu, the ⭐ pick marked), and
    🧠 배당전문가 판단: the odds-only expert read (the old 배당분석 rule, without Claude's pick), written like the old 배당전문가 리포트, saying whether it agrees with the ⭐ pick.
    Pinnacle names and odds stay off the card (R1203). Picks, records and auto-marking untouched. R1207.on=false hides both. */
-const R1207={on:true};
+/* R1207b (owner 12/19 00:12 "피나클도 넣기"): inside these two boxes only, each 📈 market also shows its 🌍 피나클 table, and 🧠 배당전문가 keeps 피나클 words and the 큰손 돈 row; the 💰 line shows only when Betman really pays more than the 피나클 fair price. Rest of the 경기분석 card stays without 피나클 (R1203). */const R1207={on:true};
 function r1207Pick(m){const {M,L}=r1085Rows(m);const ob=(x,k)=>{const o={};let n=0;for(const c of x.ch)if(c[k]!=null){o[c.l]=c[k];n++;}return n?o:null;};const mk=M.map(x=>({f:x.f,ln:x.ln,ch:x.ch.map(c=>({l:c.l,o:c.o})),pin:ob(x,'pp'),avg:ob(x,'ap')}));const P=r1116Core(r1138Sp(m),mk);const cl=z=>z&&M[z.xi]?M[z.xi].ch.find(c=>c.l===z.l)||null:null;return {M,L,P,c:P.none?null:cl(P),tc:P.top?cl(P.top):null,ac:P.alt?cl(P.alt):null};}
 function r1207Flow(m,c){try{const fn={MONEYLINE:'일반승',HANDICAP:'핸디캡',TOTAL:'언오버'},x0=c&&c.x?c.x:null,rows=(m.marketRows||[]).filter(r=>fn[r.marketFamily]).sort((a,b)=>Number(a.no)-Number(b.no));let h='',n=0;
 for(const f of ['MONEYLINE','HANDICAP','TOTAL']){const cand=rows.filter(r=>r.marketFamily===f);if(!cand.length)continue;const r=cand.find(z=>x0&&x0.f===f&&String(x0.no)===String(z.no))||cand[0];let d=null;try{d=r485FlowData(r,m);}catch(_){}if(!d)continue;
 const sel=x0&&x0.f===f&&String(x0.no)===String(r.no)?String(c.l):'';const lb=d.choices.map(x=>x.label);const mv=d.choices.map(x=>x.first!=null&&x.current!=null&&Math.abs(x.current-x.first)>=.005?e(x.label)+' '+x.first.toFixed(2)+'→'+x.current.toFixed(2):'').filter(Boolean);
 const sc=d.choices.find(x=>x.label===sel)||null;const tip=sc&&sc.first!=null&&sc.current!=null&&Math.abs(sc.current-sc.first)>=.005?(sc.current<sc.first?' · ⭐ 픽 배당 내려감 👍':' · ⭐ 픽 배당 올라감 ⚠️'):'';
 let tb='';try{tb=d.rows&&d.rows.length>=2?r1006Tbl('🇰🇷 베트맨 · '+r1006Fam(r.marketFamily,r.line,lb),lb,d.rows.map(p=>({t:typeof p.at==='number'?p.at:Date.parse(p.at||''),v:lb.map(l=>Number((p.values||{})[l]))})),sel,10):'';}catch(_){}
-const k=d.changeCount||0;if(k)n++;h+='<details class="r985D"><summary>'+e(fn[f])+(r.line==null||r.line===''?'':' '+e(r.line))+' · 변동 '+k+'회'+tip+(mv.length?'<small>'+mv.join(' · ')+'</small>':'<small>처음 배당 그대로</small>')+'</summary>'+(tb||'<div class="r1207N">배당이 바뀐 기록이 없습니다</div>')+'</details>';}
+const k=d.changeCount||0;if(k)n++;let pt='';try{pt=r1207Pin(m,r,sel,lb)||r1028Pin(m,f);}catch(_){}h+='<details class="r985D"><summary>'+e(fn[f])+(r.line==null||r.line===''?'':' '+e(r.line))+' · 변동 '+k+'회'+tip+(mv.length?'<small>'+mv.join(' · ')+'</small>':'<small>처음 배당 그대로</small>')+'</summary>'+(tb||'<div class="r1207N">베트맨 배당이 바뀐 기록이 없습니다</div>')+(pt||'<div class="r1207N">🌍 피나클 · 이 종류는 아직 기록 없음</div>')+'</details>';}
 if(!h)return '<div class="r1207"><div class="r1207H">📈 배당흐름</div><div class="r1207N">베트맨 배당 기록이 아직 없습니다</div></div>';
-return '<div class="r1207"><div class="r1207H">📈 배당흐름 <small>베트맨 배당이 어떻게 바뀌었는지 · 눌러서 표 보기 · 배당이 내려가면 그쪽에 돈이 몰린 것</small></div>'+(n?'':'<div class="r1207N">세 시장 모두 처음 배당에서 거의 안 움직였습니다 — 한쪽 쏠림 없음</div>')+h+'</div>';}catch(_){return '';}}
+return '<div class="r1207"><div class="r1207H">📈 배당흐름 <small>베트맨·피나클 배당이 어떻게 바뀌었는지 · 눌러서 표 보기 · 배당이 내려가면 그쪽에 돈이 몰린 것</small></div>'+(n?'':'<div class="r1207N">세 시장 모두 처음 배당에서 거의 안 움직였습니다 — 한쪽 쏠림 없음</div>')+h+'</div>';}catch(_){return '';}}
 function r1207Expert(m,c){try{const R=r1207Pick(m);if(!R.M.length)return '<div class="r1207"><div class="r1207H">🧠 배당전문가 판단</div><div class="r1207N">베트맨 배당이 나오면 채워집니다</div></div>';
-let h='';try{h=r1148Note(m,R,true).split('피나클').join('해외');}catch(_){h='';}if(!h)return '<div class="r1207"><div class="r1207H">🧠 배당전문가 판단</div><div class="r1207N">해외 배당이 아직 없어 판단을 기다립니다</div></div>';
+let h='';try{h=r1148Note(m,R,2);}catch(_){h='';}if(!h)return '<div class="r1207"><div class="r1207H">🧠 배당전문가 판단</div><div class="r1207N">해외 배당이 아직 없어 판단을 기다립니다</div></div>';
 const s=R.c,sm=x=>x&&x.x?x.x.f+'|'+String(x.x.no)+'|'+String(x.l):'';let cmp='';
 if(s&&c)cmp=sm(s)===sm(c)?'<div class="r1207S g">🤝 배당전문가도 ⭐ 경기력 추천픽과 <b>같은 쪽</b>입니다 — '+e(s.lab)+'</div>':'<div class="r1207S y">↔ 배당만 보면 <b>'+e(s.lab)+'</b> 쪽 — ⭐ 경기력 추천픽('+e(c.lab)+')과 다릅니다 · 참고만 하세요</div>';
 else if(s)cmp='<div class="r1207S y">배당만 보면 <b>'+e(s.lab)+'</b> 쪽입니다 · 경기력 추천은 이 경기를 쉬어 갑니다</div>';
@@ -13683,6 +13683,7 @@ else if(c)cmp='<div class="r1207S y">배당만 보면 이 경기는 <b>쉬어 �
 else cmp='<div class="r1207S g">배당전문가도 이 경기는 <b>쉬어 가기</b>로 봅니다</div>';
 const i=h.indexOf('<div class="r1049C">'),hd='<div class="r953H">🧠 배당전문가 리포트</div>',j=h.indexOf(hd);let rows='',con=h;if(i>0&&j>=0){rows=h.slice(j+hd.length,i);con=h.slice(i,h.length-6);}
 return '<div class="r1207"><div class="r1207H">🧠 배당전문가 판단 <small>배당만 보고 따로 낸 판단 · 기록·자동마킹에는 안 들어감</small></div>'+cmp+con+(rows?'<details class="r985D"><summary>📊 배당전문가 리포트 자세히<small>시장 확률 · 가격 · 시뮬레이션 · 지난 기록</small></summary><div>'+rows+'</div></details>':'')+'</div>';}catch(_){return '';}}
+function r1207Pin(m,r,sel,lb){try{const H=state&&state.r977;if(!H||!r)return '';const D=H[String(m.gmTs)+':'+r.no];if(!D)return '';const L=D.l||[],P=D.h||[];if(P.length<2)return '';return r1006Tbl('🌍 피나클 (해외) · '+r1006Fam(r.marketFamily,r.line,L),L,P.map(q=>({t:q[0]*60000,v:q.slice(1).map(z=>z>0?Math.round(100/z)/100:0)})),sel,10);}catch(_){return '';}}
 function r1207Box(m,c){try{return r1207Flow(m,c)+r1207Expert(m,c);}catch(_){return '';}}
 function r953Story(m,cx,P,st){/* R1051 (owner 11/30 17:29 "경기력에 왜 데이터분석이 빠졌는지? 데이터분석 추가"): Claude's conclusion AND the data analysis are both shown *//* R1051b (owner 12/1 01:04 "데이터분석은 빼자 경기력분석이랑 비슷하네"): only one — Claude's when it exists, otherwise the automatic one *//* R1160: the full report that follows the card's pick comes first */let r='';if(typeof R1160!=='undefined'&&R1160.on&&st){r=r1160Note(st,m,cx,P);}return r||(r1049Html(m)?r1049Html(m)+r1187Box(m):'')||r953Story0(m,cx,P);}
 function r953Story0(m,cx,P){try{
