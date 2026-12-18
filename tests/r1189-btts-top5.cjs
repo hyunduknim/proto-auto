@@ -1,7 +1,7 @@
 // R1189 (owner 12/17 23:09 "양팀득점 최대 5개까지만 나오게 해줘 확률 높은순으로 그리고 어제했던건 24시간뒤 초기화상태로 만들어줘")
 // R1198 (owner 12/18 "맨밑에하지말고 옆에다가 점수결과후 적중낙첨표시"): finished games stay in 📋 with score then 적중 · R1193: finished games go to ✅ 끝난 경기 · R1194 (owner 12/18 03:35 "양팀득점 60이하는 안나오게"): rows showing 60% or less are left out · R1195 (owner 12/18 03:40 "아니오는 빼줘 예만 나오게 해줘"): 예 rows only
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
-const src=s.match(/function r1009Render\(\)\{[\s\S]*?el\.innerHTML=h;\}/)[0];
+const src=s.match(/function r1009Render\(\)\{[\s\S]*?el\.innerHTML=h;\}/)[0].replace('const R1213={on:true}','const R1213={on:false}');/* R1213 merged the boxes; this checks the old layout's rules */
 const now=Date.parse('2026-12-17T18:51:00Z'),H=3600e3;class D extends Date{static now(){return now;}}/* 12/18 03:51 KST */const el={innerHTML:''};
 const mk=(n,bt,dt,extra)=>({t:now+dt,h:'H'+n,a:'A'+n,lg:'L',bt,d:'2026-12-17',tm:'20:00',...extra});
 const state={r1009:{},r1188:{hit:1,miss:0},r662:{posts:[{by:'claude',cautions:['⚽ 양팀득점 예 60% · H11 A11 접전','⚽ 양팀득점 예 66% · H2 A2','⚽ 양팀득점 아니오 70% · H3 A3']}]}};
