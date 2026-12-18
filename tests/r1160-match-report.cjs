@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(name,last){const i=last?src.lastIndexOf('function '+name+'('):src.indexOf('function '+name+'(');assert(i>=0,name);let d=0,j=src.indexOf('{',i);for(let k=j;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)return src.slice(i,k+1);}}}
 const blk=src.slice(src.indexOf('const R1160={'),src.indexOf('function r953Story('));assert(blk.length>3000);assert(!blk.includes('`')&&!blk.includes('${')&&!blk.includes('\\'));
-assert(src.includes('r953Story(m,cx,P,st)+r977Chart(m)'));
+assert(src.includes("r953Story(m,cx,P,st)+(R1203.on?'':r977Chart(m))"));
 const code=['r1080Pois','r1080Grid','r1148Pr','r1160Note'].map(n=>grab(n,true)).join('\n');
 const f=new Function('X',"const R1160={on:true};const r560N=x=>String(x);let PK=null,PF=null,SRC='';const r1117Pick=()=>PK,r1098Perf=()=>PF,r984Src=()=>SRC;"+code+";return {r1160Note,set:(a,b,c)=>{PK=a;PF=b;SRC=c;}};");
 const {r1160Note,set}=f();
