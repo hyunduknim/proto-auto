@@ -8742,7 +8742,8 @@ return {at:B.at,sum,list:R.slice(0,80).map(r=>({date:r.date,time:r.time,sport:r.
    Per NBA game the new calculation's top option (R1037 r1037Choose: de-vigged Pinnacle chance, odds over 1.31) is the pick when it is Pinnacle-based and 58%+; otherwise the game is passed.
    The pick is fixed 60 min before tip (same moment as R1037) and settled from the game result. Same picks on the 11/21~12/18 record: 일반승 29/49 (59%), about -7만 at 1만원 each.
    KBL·WKBL have no Pinnacle price, so 국내농구 is not in it. 자동마킹, 경기분석 and NHL are untouched. */
-const R1205={on:true,minP:.58,ouP:.55,lock:60*60000,keep:400,ahead:24*3600000};
+/* R1210 (owner 12/19 02:30 "1번", after "농구도 언더 축구도 언더 하키도 언더"): 🏀 농구 추천픽 언오버 now counts from 58% like 일반승·핸디 (NBA 언더 at 55~57% went 9/19 on the 11/2~12/18 record). Games not locked yet are picked again with the new bar; 자동마킹, 축구, 하키 untouched. */
+const R1205={on:true,minP:.58,ouP:.58,lock:60*60000,keep:400,ahead:24*3600000};
 function r1205Nba(m){return /NBA/.test(String(m&&m.league||''));}
 /* R1206 (owner 12/18 22:40 "언오버는 55이상으로", 22:41 "핸디는 58"): 언오버 counts from 55%, 일반승·핸디 stay at 58%. The game's best-scoring Pinnacle option that clears its own bar is the pick. Old 언오버 auto-mark record at 55%+: 12/23. */
 function r1205Min(c){return String(c&&c.m&&c.m.marketFamily||'')==='MONEYLINE'||String(c&&c.m&&c.m.marketFamily||'')==='HANDICAP'?R1205.minP:R1205.ouP;}
@@ -14322,7 +14323,7 @@ function r1205On(){return true;}/* page switch (a function so it works before th
 function r1205Pk(x){if(x.fam==='MONEYLINE')return ['일반승',(x.pick==='승'?x.home:x.pick==='패'?x.away:x.pick)+' 승'];if(x.fam==='HANDICAP')return ['핸디',(x.line!=null&&x.line!==''?(Number(x.line)>0?'+':'')+x.line+' ':'')+x.pick];return ['언오버',x.pick+(x.line!=null&&x.line!==''?' '+x.line:'')];}
 function r1205Row(x,e){const ic={hit:'⭕',miss:'❌',void:'⚪'},k=r1205Pk(x);return '<div class="r841R"><span class="r841S">'+(ic[x.st]||'⏳')+'</span><div class="r841M"><div class="r841G">'+e(String(x.date||'').slice(5).replace('-','/'))+' '+e(x.time)+' · '+e(x.home)+' vs '+e(x.away)+(x.score?' · <b>'+e(x.score)+'</b>':'')+'</div><div class="r841P"><i>'+e(k[0])+'</i> <b>'+e(k[1])+'</b> · 베트맨 '+e(Number(x.odds).toFixed(2))+' · '+e(Math.round(Number(x.p)*1000)/10)+'%'+(x.pre?' · <small>경기 1시간 전에 확정</small>':'')+'</div></div></div>';}
 function r1205Html(st){const X=st&&st.r1205;const e=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let h='<div class="r617Hd"><b>🏀 NBA 추천픽</b><small>경기마다 피나클 배당으로 계산한 맞을 확률이 일반승·핸디는 58% 이상, 언오버는 55% 이상인 픽만 올립니다. 경기 시작 1시간 전에 확정되고, 경기가 끝나면 자동으로 채점됩니다. 국내농구는 피나클 배당이 없어서 빠집니다.</small></div>';
+let h='<div class="r617Hd"><b>🏀 NBA 추천픽</b><small>경기마다 피나클 배당으로 계산한 맞을 확률이 일반승·핸디·언오버 모두 58% 이상인 픽만 올립니다. 경기 시작 1시간 전에 확정되고, 경기가 끝나면 자동으로 채점됩니다. 국내농구는 피나클 배당이 없어서 빠집니다.</small></div>';
 if(!X)return h+'<div class="pastEmpty">불러오는 중입니다.</div>';const S=X.sum||{};
 if(S.n)h+='<div class="r854Box"><div class="r854T">📊 NBA 추천픽 누적 성적 (12/19부터)</div><div class="r854N"><b>'+e(S.hit)+'</b>적중 <i>'+e(S.miss)+'</i>낙첨'+((S.hit+S.miss)?' <span>'+Math.round(S.hit*100/(S.hit+S.miss))+'%</span>':'')+'</div><div class="r854S">1만원씩 걸었으면 '+(S.pl>0?'+':'')+e(Math.round(S.pl*10)/10)+'만원'+(S.void?' · 적특 '+e(S.void):'')+'</div></div>';
 const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),L=X.list||[];
