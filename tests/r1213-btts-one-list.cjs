@@ -24,3 +24,6 @@ const card=new Function('Date','R1096','r1096End','r898Of',fn+';return r1188Card
 const c=n=>card(st,{sport:'축구',gmTs:'g'+n,home:'H'+n,away:'A'+n});
 assert(c(2).includes('⭐ 추천')&&c(1).includes('예 63%')&&c(1).includes('⭐ 추천'),'top 5 starred');assert(!c(3).includes('⭐'),'62% not in top 5: no star on card');assert(c(8).includes('⭐ 추천했던 경기'),'finished');}
 console.log('r1213 card ok');
+{const fn=s.match(/function r1213Top\(st\)\{[\s\S]*?\n/)[0]+s.match(/function r1188Card\(st,m\)\{[\s\S]*?catch\(_\)\{return '';\}\}/)[0]+s.match(/function r1188Line\(bt,star\)\{[\s\S]*?<\/div>';\}/)[0];
+const card=new Function('Date','R1096','r1096End','r898Of',fn+';return r1188Card;')(D,{on:true},()=>now+48*H,()=>({bt:.66}));const c=card({r1009:{}},{sport:'축구',gmTs:'j',home:'J',away:'K'});assert(c.includes('예 66%')&&!c.includes('⭐'),'not on the list: % but no star');}
+console.log('r1213 unlisted ok');
