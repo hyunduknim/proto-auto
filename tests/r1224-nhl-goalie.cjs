@@ -19,11 +19,12 @@ st.r1224.at=0;J={events:[ev(['Jacob Markstrom','confirmed'],['Devin Cooley','con
 g=st.r1224.games['플로리다|캘거리'];assert(g.h.n==='Jacob Markstrom'&&g.h.c===1&&g.h0==='Sergei Bobrovsky'&&g.a.c===1);
 st.r1224.hist={'플로리다':['Sergei Bobrovsky','Sergei Bobrovsky','Spencer Knight']};const P=f.r1224Pub(st);assert.strictEqual(P.games['플로리다|캘거리'].hu,'Sergei Bobrovsky');
 // card
-const Box=new Function('state','Date0',"const r983Esc=v=>String(v==null?'':v),r560N=x=>x;function liveGameStartMs(m){return m.t;}function r1187Perf(){return null;}function r1187Box(){return 'LU';}"+box+lu+';return {r1224Box,r1220Lu};');
+const Box=new Function('state','Date0',"const r983Esc=v=>String(v==null?'':v),r560N=x=>x;function liveGameStartMs(m){return m.t;}function r1187Perf(){return state.PF||null;}function r1187Box(){return 'LU';}"+box+lu+';return {r1224Box,r1220Lu};');
 const m={_nhl:{},home:'플로리다',away:'캘거리',t:T};
 let h=Box({r1224:P}).r1220Lu(m);assert(h.includes('선발 골리')&&h.includes('Jacob Markstrom')&&h.includes('✅ 확정')&&h.includes('처음 예상(Sergei Bobrovsky)에서 바뀜')&&h.includes('평소 골리(Sergei Bobrovsky) 대신')&&h.includes('r1187 c'));
 h=Box({r1224:{at:now,games:{}}}).r1220Lu(m);assert(h.includes('⏳ 확인 중')&&!h.includes('02:00쯤'),'no bare time when not found yet');
 h=Box({r1224:{at:now-3*3600e3,games:{}}}).r1220Lu(m);assert(h.includes('확인 못 함'));
 h=Box({r1224:{at:now,games:{}}}).r1220Lu({...m,t:now+5*3600e3});assert(h.includes('3시간 전부터'));
+h=Box({r1224:{at:now,games:{'콜럼버스|킹스':{t:T,h:{n:'Jet Greaves',c:1},a:{n:'Anton Forsberg',c:1}}}},PF:{rows:[['🥅 골리','ESPN 예상 콜럼버스 Cam Talbot · LA 킹스 Anton Forsberg']]}}).r1220Lu({_nhl:{},home:'콜럼버스',away:'킹스',t:T});assert(h.includes('아래 분석은 Cam Talbot 기준')&&h.split('아래 분석은').length===2&&h.includes('r1187 c'),'analysis assumed another goalie');
 assert.strictEqual(Box({}).r1220Lu({home:'a',away:'b',t:T}),'LU','other sports unchanged');
 console.log('r1224 ok');})().catch(e=>{console.error(e);process.exit(1);});
