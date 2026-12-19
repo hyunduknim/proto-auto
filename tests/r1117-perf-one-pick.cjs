@@ -25,7 +25,7 @@ r=core('야구',[mk('MONEYLINE',[['승',1.35],['패',3.0]],{'승':.72,'패':.28}
 r=core('농구',[mk('TOTAL',[['언더',1.9],['오버',1.75]],{'언더':.6,'오버':.4},null,'210.5')],[vm('TOTAL',{'언더':.6,'오버':.4},210.5)]);assert(r.none&&r.why==='fav');
 // a plain pick goes before a 플핸
 r=core('축구',[mk('HANDICAP',[['승',2.4],['패',1.45]],{'승':.33,'패':.67},null,'-1'),mk('TOTAL',[['언더',1.6],['오버',2.1]],{'언더':.6,'오버':.4},null,'2.5')],[vm('HANDICAP',{'승':.35,'패':.65},-1),vm('TOTAL',{'언더':.55,'오버':.45},2.5)]);assert.strictEqual(r.f,'TOTAL');
-assert(src.includes('try{r1117Step(state,Date.now());}')&&src.includes('r1117:(()=>{try{return r1117Pub(state);}')&&src.includes('if(R1117.on)h+=r1117Box(st,m);'));
+assert(src.includes('try{r1117Step(state,Date.now());}')&&src.includes('r1117:(()=>{try{return r1117Pub(state);}')&&src.includes("if(R1117.on)h+=R1228.on?r1228Fold(")&&src.includes(":r1117Box(st,m);let ex="));
 const a=src.indexOf('const R1117=',src.indexOf('const R1117=')+5);assert(!src.slice(a,a+12000).includes('${')&&!src.slice(a,a+12000).includes('`'));
 console.log('r1117 ok');
 // R1117c: record period — weekday resets at midnight KST, Sat/Sun/holidays run on until 7:00 KST of the next working day

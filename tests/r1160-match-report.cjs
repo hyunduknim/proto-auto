@@ -5,7 +5,7 @@ function grab(name,last){const i=last?src.lastIndexOf('function '+name+'('):src.
 const blk=src.slice(src.indexOf('const R1160={'),src.indexOf('function r953Story('));assert(blk.length>3000);assert(!blk.includes('`')&&!blk.includes('${')&&!blk.includes('\\'));
 assert(src.includes("r953Story(m,cx,P,st)+(R1203.on?'':r977Chart(m))"));
 const code=['r1080Pois','r1080Grid','r1148Pr','r1160Note'].map(n=>grab(n,true)).join('\n');
-const f=new Function('X',"const R1160={on:true};const r560N=x=>String(x);let PK=null,PF=null,SRC='';const r1117Pick=()=>PK,r1098Perf=()=>PF,r984Src=()=>SRC;"+code+";return {r1160Note,set:(a,b,c)=>{PK=a;PF=b;SRC=c;}};");
+const f=new Function('X',"const R1160={on:true};const R1228={on:false};const r560N=x=>String(x);let PK=null,PF=null,SRC='';const r1117Pick=()=>PK,r1098Perf=()=>PF,r984Src=()=>SRC;"+code+";return {r1160Note,set:(a,b,c)=>{PK=a;PF=b;SRC=c;}};");
 const {r1160Note,set}=f();
 const txt=h=>h.replace(/<br>/g,'\n').replace(/<[^>]+>/g,' | ').replace(/( \| )+/g,' | ');
 const mk=(f,ln,ch)=>{const x={f,ln,no:f==='MONEYLINE'?1:f==='HANDICAP'?2:3,ch:[]};x.ch=ch.map(c=>({...c,x}));return x;};
