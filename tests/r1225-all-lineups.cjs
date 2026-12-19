@@ -15,7 +15,7 @@ assert(x.includes('3-5-2')&&x.includes('주전 2명 빠짐')&&x.includes('선발
 // soccer waiting
 x=F.lu(Object.assign({sport:'축구',league:'EPL',r1225e:true},base));assert(x.includes('발표 기다리는 중'),'waiting within 1h');
 T=Date.now()+5*3600e3;x=F.lu(Object.assign({sport:'축구',league:'EPL',r1225e:true},base));assert(x.includes('쯤 발표')&&x.includes('자동으로'),'before 1h: time shown');
-x=F.lu(Object.assign({sport:'축구',league:'??'},base));assert(x.includes('자료 없음'),'no source said plainly');
+x=F.lu(Object.assign({sport:'축구',league:'??'},base));assert(x.includes('기사로 확인'),'no source said plainly');
 T=Date.now()+30*60000;
 // NBA official report
 x=F.lu(Object.assign({sport:'농구',league:'NBA',r1173:{rep:'12:30',hin:true,ain:true,h:{o:['Star'],d:[],q:['Q1'],ns:false},a:{o:[],d:[],q:[],ns:false}}},base));
@@ -24,7 +24,10 @@ x=F.lu(Object.assign({sport:'농구',league:'NBA',r644:{home:{keyOut:['K'],out:[
 assert(x.includes('ESPN 부상 명단')&&x.includes('⭐K')&&x.includes('불투명 P'),'NBA ESPN fallback: '+x);
 x=F.lu(Object.assign({sport:'농구',league:'NBA'},base));assert(x.includes('부상 리포트 기다리는 중'),'NBA waiting');
 // domestic
-for(const [sp,lg] of [['농구','KBL'],['농구','WKBL'],['배구','KOVO남'],['배구','V리그여']]){x=F.lu(Object.assign({sport:sp,league:lg},base));assert(x.includes('자료 없음')&&x.includes('국내 농구·배구'),lg+': '+x);}
+for(const [sp,lg] of [['농구','KBL'],['농구','WKBL'],['배구','KOVO남'],['배구','V리그여']]){x=F.lu(Object.assign({sport:sp,league:lg},base));assert(x.includes('기사로 확인')&&x.includes('국내 농구·배구는 공식 선발 자료가 없어')&&x.includes('확인 중'),lg+': '+x);}
+// R1226: once Claude's news check (perf lu) is in, the domestic card shows it instead of the no-data box
+st.r1049['1|국내홈|국내원정']={lu:{at:'13:13',ch:false,txt:'결장 소식 없음'}};
+{const g=Object.assign({},base,{sport:'농구',league:'KBL',home:'국내홈',away:'국내원정'});const p=F.lu(g);assert(p.includes('13:13')&&p.includes('결장 소식 없음')&&!p.includes('기사로 확인'),'domestic lu shown: '+p);}
 // Claude's own lineup check still shows under it
 st.r1049['1|홈|원정']={lu:{at:'21:00',ch:false,txt:'ok'}};
 // hockey untouched
