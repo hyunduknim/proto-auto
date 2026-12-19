@@ -32,7 +32,7 @@ h=r1207Box(m,null);assert(h.includes('배당만 보면')&&h.includes('쉬어 갑
 // no Betman odds yet
 h=r1207Box({home:'a',away:'b',sport:'축구',marketRows:[]},null);assert(r1207Box(m,R.c).split('🌍 피나클 (해외)').length===2,'one 피나클 table (only the moneyline has history)');assert(h.includes('베트맨 배당이 나오면'));
 // R1214b (owner 12/19 14:01 "배당에대해선 아무것도 없고 그냥 경기력분석만 따라가는것만"): the open 결론 shows odds reasons, no 경기력 tag, and the ⭐ comparison sits at the bottom as 참고
-{const hb=r1207Box(m,R.c),xb=hb.slice(hb.indexOf('🧠 배당전문가 판단'));assert(xb.includes('① 배당이 말하는 확률')&&xb.includes('② 가격')&&xb.includes('③ 배당 흐름')&&xb.includes('피나클 1.52→1.43배'),'odds reasons');assert(!xb.includes('경기력 분석')&&!xb.includes('좋은 신호'),'no 경기력 tags');assert(xb.indexOf('참고 · ')>xb.indexOf('✅ 배당전문가 결론'),'⭐ comparison at the bottom');}
+{const hb=r1207Box(m,R.c),xb=hb.slice(hb.indexOf('🧠 배당전문가 판단'));assert(xb.includes('① 확률')&&xb.includes('② 가격')&&xb.includes('③ 흐름')&&xb.includes('피나클 1.52→1.43배'),'odds reasons');assert(!xb.includes('경기력 분석')&&!xb.includes('좋은 신호'),'no 경기력 tags');assert(xb.indexOf('참고 · ')>xb.indexOf('✅ 배당전문가 결론'),'⭐ comparison at the bottom');}
 // R1214: a game under the strict ⭐ bar gets a weak lean instead of 쉬어 가기 (KBL-like 2-way 일반승 59% at 1.50)
 const k={gmTs:'260151',no:1,home:'KCC',away:'모비스',sport:'농구',date:'2026-12-19',marketRows:[
  {no:1,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.50},{label:'패',odds:2.13}]},
@@ -40,7 +40,7 @@ const k={gmTs:'260151',no:1,home:'KCC',away:'모비스',sport:'농구',date:'202
  r1079:{ml:{pin:[1.62,2.3],avg:[1.64,2.25],n:8},tot:{'172.5':{pin:[1.95,1.87],avg:[1.95,1.87],n:8}}}};
 const RK=r1207Pick(k);assert(RK.P.lean&&RK.c&&RK.c.l==='승','lean to the likelier side');
 h=r1207Box(k,null);console.log(txt(h).slice(0,700));
-assert(!h.includes('👉 <b>쉬어 가기</b>'),'no 쉬어 가기');assert(h.includes('약한')&&h.includes('추천 기준에는 못 미치는'),'weak lean wording');assert(h.includes('자신감 낮음'),'low confidence');assert(h.includes('배당전문가 쪽 (약한 우세)'),'market row');
+assert(!h.includes('👉 <b>쉬어 가기</b>'),'no 쉬어 가기');assert(h.includes('약한')&&h.includes('추천 기준 아래'),'weak lean wording');assert(h.includes('자신감 낮음'),'low confidence');assert(h.includes('배당전문가 쪽 (약한 우세)'),'market row');
 // coin flip everywhere -> still 쉬어 가기
 const fz={gmTs:'260152',no:1,home:'A',away:'B',sport:'농구',date:'2026-12-19',marketRows:[{no:1,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.80},{label:'패',odds:1.80}]}],r1079:{ml:{pin:[1.95,1.95],avg:[1.95,1.95],n:8}}};
 assert(!r1207Pick(fz).c,'50:50 stays 쉬어 가기');assert(r1207Box(fz,null).includes('쉬어 가기'));

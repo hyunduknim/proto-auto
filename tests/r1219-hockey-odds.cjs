@@ -38,5 +38,5 @@ const st3={r1219:{games:{'a|b':{t:1,h:[[1,1.6,2.4,-1.5,2.2,1.7,6,1.9,1.9],[2,1.6
 const C3=new Function('state',"const R1219H={on:true};const r560N=x=>String(x);const r983Esc=v=>String(v==null?'':v);"+['r1219G','r1219Mk','r1219Pk','r1219Fav','r1219Steam','r1219Top'].map(grab).join('')+';return r1219Top;')(st3);
 assert(C3({home:'a',away:'b'}).includes('🔥 배당급변</em><b>없음'),'calm box');
 const Calm=new Function('rows',"const R1219H={on:true};const r983Esc=v=>String(v);function r1085Rows(){return rows;}"+grab('r1219Calm')+';return r1219Calm;');
-assert(Calm({M:[{ch:[{}]}]})({}).includes('베트맨 배당이 한쪽으로')&&Calm({M:[{ch:[{pp:.5}]}]})({}).includes('피나클·베트맨'),'betman calm box');
+assert(Calm({M:[{ch:[{}]}]})({}).includes('베트맨 돈 쏠림 없음')&&Calm({M:[{ch:[{pp:.5}]}]})({}).includes('피나클·베트맨'),'betman calm box');
 console.log('r1219 ok');})().catch(e=>{console.error(e);process.exit(1);});
