@@ -5,9 +5,9 @@ function grab(name,last){const i=last?src.lastIndexOf('function '+name+'('):src.
 const page=src.indexOf('const INDEX=`');const a=src.indexOf('const R1207={on:true};');assert(a>page,'R1207 lives in the page');
 const blk=src.slice(src.indexOf('/* R1207 (owner'),src.indexOf('function r953Story(m,cx,P,st)'));assert(!/`|\$\{|\\/.test(blk),'no template-breaking characters');
 assert(src.includes("(typeof R1207!=='undefined'&&R1207.on&&typeof r1207Box==='function'?r1207Box(m,rec?c:null):'')+'</div>';}catch(_){return '';}}"),'box appended inside the 클로드 report');
-const names=['r1077Mk','r1077Lab','r1077Pw','r1079Nv','r1080Phi','r1080Inv','r1080Pois','r1080Grid','r1080Base','r1080Sim','r1085Rows','r1116Core','r1116Pick','r1144ValM','r1086Grade','r1098Perf','r1148Pr','r1148Mc','r1148Note','r485FlowData','r1006Fam','r1006Tbl','r1006When','r1207Pick','r1028Pin','r1207Pin','r1207Flow','r1207Expert','r1207Box'];
+const names=['r1077Mk','r1077Lab','r1077Pw','r1079Nv','r1080Phi','r1080Inv','r1080Pois','r1080Grid','r1080Base','r1080Sim','r1085Rows','r1116Core','r1116Pick','r1144ValM','r1086Grade','r1098Perf','r1148Pr','r1148Mc','r1148Note','r485FlowData','r1006Fam','r1006Tbl','r1006When','r1207Pick','r1207Lean','r1028Pin','r1207Pin','r1207Flow','r1207Expert','r1207Box'];
 const code=names.map(n=>grab(n,true)).join('\n');
-const consts=['R1085','R1086','R1091','R1116','R1138','R1139','R1140','R1141','R1144','R1148','R1207'].map(n=>{const m=src.match(new RegExp('const '+n+'=\\{[^;]*?\\};'));assert(m,n);return m[0];}).join('');
+const consts=['R1085','R1086','R1091','R1116','R1138','R1139','R1140','R1141','R1144','R1148','R1207','R1214'].map(n=>{const m=src.match(new RegExp('const '+n+'=\\{[^;]*?\\};'));assert(m,n);return m[0];}).join('');
 const f=new Function('state',consts+'const R1161={on:true,from:0};function r1161Apply(){return {xi:0,l:"패",p:.5,cl:true};}function r1161Src(){return 1;}const e=s=>String(s??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]));const r560N=x=>String(x);function r1138Sp(m){return String(m&&m.sport||"")+(/NBA/.test(String(m&&m.league||""))?" NBA":"");}'+code+';return {r1116Pick,r1207Pick,r1207Box,r1207Pin};');
 const {r1116Pick,r1207Pick,r1207Box,r1207Pin}=f({r1049:{},r977:{'260150:1':{l:['승','무','패'],h:[[29700000,.66,.24,.15],[29700060,.70,.22,.13]]}}});
 const T=Date.parse('2026-12-18T05:00:00Z');
@@ -31,4 +31,15 @@ const other=R.M[0].ch.find(z=>z.l==='패');h=r1207Box(m,other);assert(h.includes
 h=r1207Box(m,null);assert(h.includes('배당만 보면')&&h.includes('쉬어 갑니다'));
 // no Betman odds yet
 h=r1207Box({home:'a',away:'b',sport:'축구',marketRows:[]},null);assert(r1207Box(m,R.c).split('🌍 피나클 (해외)').length===2,'one 피나클 table (only the moneyline has history)');assert(h.includes('베트맨 배당이 나오면'));
+// R1214: a game under the strict ⭐ bar gets a weak lean instead of 쉬어 가기 (KBL-like 2-way 일반승 59% at 1.50)
+const k={gmTs:'260151',no:1,home:'KCC',away:'모비스',sport:'농구',date:'2026-12-19',marketRows:[
+ {no:1,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.50},{label:'패',odds:2.13}]},
+ {no:2,marketFamily:'TOTAL',line:172.5,choices:[{label:'언더',odds:1.76},{label:'오버',odds:1.76}]}],
+ r1079:{ml:{pin:[1.62,2.3],avg:[1.64,2.25],n:8},tot:{'172.5':{pin:[1.95,1.87],avg:[1.95,1.87],n:8}}}};
+const RK=r1207Pick(k);assert(RK.P.lean&&RK.c&&RK.c.l==='승','lean to the likelier side');
+h=r1207Box(k,null);console.log(txt(h).slice(0,700));
+assert(!h.includes('👉 <b>쉬어 가기</b>'),'no 쉬어 가기');assert(h.includes('약한')&&h.includes('추천 기준에는 못 미치는'),'weak lean wording');assert(h.includes('자신감 낮음'),'low confidence');assert(h.includes('배당전문가 쪽 (약한 우세)'),'market row');
+// coin flip everywhere -> still 쉬어 가기
+const fz={gmTs:'260152',no:1,home:'A',away:'B',sport:'농구',date:'2026-12-19',marketRows:[{no:1,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.80},{label:'패',odds:1.80}]}],r1079:{ml:{pin:[1.95,1.95],avg:[1.95,1.95],n:8}}};
+assert(!r1207Pick(fz).c,'50:50 stays 쉬어 가기');assert(r1207Box(fz,null).includes('쉬어 가기'));
 console.log('r1207 ok');
