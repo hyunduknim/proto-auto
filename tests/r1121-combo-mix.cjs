@@ -1,7 +1,7 @@
 // R1121 (owner 12/11 16:27 "2폴더 3폴더 섞어서 만들어줘 그리고 너무 일반승 위주로는 하지말고 배당은 2.00배이상 만들어줘")
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
-vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
+vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
 run('currentRoundMarket=()=>true;r704Model=()=>null');
 // the picker alone
 const L=(seed,fam,o,p,pick='승')=>({seed,fam,o,p,pick,m:{sport:'농구'}});
