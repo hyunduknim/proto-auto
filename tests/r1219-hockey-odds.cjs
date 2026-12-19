@@ -19,7 +19,7 @@ const pub=S.r1219Pub(st);assert(pub.games['캐롤라이나|콜럼버스']);
 const state={r1219:pub,r841:{posts:[{picks:[{hk:'캐롤라이나',ak:'콜럼버스',fam:'MONEYLINE',side:'h',pick:'홈승',line:null}]}]}};
 const C=new Function('state',"const R1219H={on:true};const r560N=x=>String(x);const r983Esc=v=>String(v==null?'':v);function r1006Fam(f,l){return '['+f+']';}function r1006Tbl(t,lb,rows){return rows.length>=2?'<table>'+t+'</table>':'';}"+['r1219G','r1219Mk','r1219Pk','r1219Fav','r1219Steam','r1219Flow','r1219Expert','r1219Top','r1219Bot'].map(grab).join('')+';return {r1219Top,r1219Bot};')(state);
 const m={home:'캐롤라이나',away:'콜럼버스'};
-const top=C.r1219Top(m);assert(top.includes('일반승')&&top.includes('핸디캡')&&top.includes('언오버'),'3 markets');assert(top.includes('자동마킹이 없습니다')&&top.includes('캐롤라이나 승'),'no automark line + hockey pick');
+const top=C.r1219Top(m);assert(top.includes('일반승')&&top.includes('핸디캡')&&top.includes('언오버'),'3 markets');assert(top.includes('자동마킹이 없습니다')&&top.includes('추천픽은 <b>캐롤라이나 승'),'no automark line + hockey pick');
 assert(top.includes('배당급변'),'1.60->1.30 moved 4%p+ '+top);
 const bot=C.r1219Bot(m);assert(bot.includes('📈 배당흐름')&&bot.includes('<table>'),'flow table');assert(bot.includes('🧠 배당전문가 판단')&&bot.includes('① 배당이 말하는 확률')&&bot.includes('② 가격')&&bot.includes('③ 배당 흐름'),'expert lines');assert(bot.includes('하키 추천픽'),'compare line');
 assert.strictEqual(C.r1219Bot({home:'x',away:'y'}),'','no odds -> no bottom');assert(C.r1219Top({home:'x',away:'y'}).includes('배당 대기 중'),'waiting line');
@@ -30,4 +30,7 @@ const fdrop=()=>({choices:[{label:'승',first:1.9,current:1.7},{label:'패',firs
 assert(B({M:[{ch:[{}]}]},fdrop)(mm).includes('베트맨 배당이 처음보다 크게 내려갔습니다'),'betman drop badge');
 assert.strictEqual(B({M:[{ch:[{pp:.5}]}]},fdrop)(mm),'','pinnacle game -> no betman badge');
 assert.strictEqual(B({M:[{ch:[{}]}]},()=>({choices:[{label:'승',first:1.9,current:1.85}]}))(mm),'','small move -> none');
+// hockey post for another day not made yet -> says when it comes
+const C2=new Function('state',"const R1219H={on:true};const r560N=x=>String(x);const r983Esc=v=>String(v==null?'':v);function r1006Fam(f,l){return '['+f+']';}function r1006Tbl(t,lb,rows){return '';}"+['r1219G','r1219Mk','r1219Pk','r1219Fav','r1219Steam','r1219Flow','r1219Expert','r1219Top','r1219Bot'].map(grab).join('')+';return {r1219Top,r1219Bot};')({r1219:pub,r841:{posts:[{day:'2026-12-19',picks:[]}]}});
+const m2={home:'캐롤라이나',away:'콜럼버스',date:'2026-12-20'};assert(C2.r1219Top(m2).includes('첫 경기 1시간쯤 전에')&&C2.r1219Bot(m2).includes('첫 경기 1시간쯤 전에'),'post not yet made');
 console.log('r1219 ok');})().catch(e=>{console.error(e);process.exit(1);});
