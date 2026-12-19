@@ -9,5 +9,5 @@ let h=f(bb,K);assert(h.includes('자동마킹은')&&h.includes('모비스 승')&
 h=f(Object.assign({},bb,{pick:'승'}),K);assert(h.includes('두 분석이 일치'),'basketball same');
 h=f(Object.assign({},bb,{sport:'배구'}),K);assert(h.includes('자동마킹은')&&h.includes('참고용'),'volleyball both lines');
 h=f(Object.assign({},bb,{sport:'축구'}),K);assert(h.includes('자동마킹 쪽을 추천'),'soccer unchanged');
-h=f(Object.assign({},bb,{market:'미선정'}),K);assert(h==='','no auto pick -> nothing');
+h=f(Object.assign({},bb,{market:'미선정'}),K);assert(h.includes('자동마킹은 이 경기를 고르지 않았습니다'),'no auto pick -> says so');h=f(bb,null);assert(h.includes('자동마킹은')&&h.includes('모비스 승')&&h.includes('나오면'),'no star pick yet');
 console.log('r1218 ok');
