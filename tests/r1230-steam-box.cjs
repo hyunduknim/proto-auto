@@ -19,3 +19,8 @@ h=mk({pass:1})({home:'MIL',away:'GSW'},G);assert(!h.includes('최종 픽'),'no f
 h=mk({f:'MONEYLINE',l:'승',ln:null,lab:'MIL 승'})({home:'MIL',away:'GSW'},G);assert(!h.includes('같은 쪽')&&!h.includes('반대쪽'),'different bet -> no side note');
 assert(s.includes("if(R1230.on)return r1230Badge(m,L);"));
 console.log('r1230 ok');
+// R1230c: 💡 경기 팁 — one 🔥 line per pick, no false "먼저 움직인 쪽"
+assert(s.includes("if(R1230.on&&F.length)return F.slice(0,2).map(z=>"),'tip: one line per pick');
+assert(s.includes("크게 움직이진 않음"),'tip: says when Pinnacle did not move');
+assert(s.includes("피나클이 베트맨보다 더 높게 보는 픽"),'steam list header no longer claims every pick moved');
+console.log('r1230c ok');
