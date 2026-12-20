@@ -3,13 +3,13 @@
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const m=s.match(/const R1125=\{[^\n]*?\};[^\n]*?function r1125Ok\(c\)\{[^\n]*?\n/);assert(m,'R1125 block');
 const {R1134,r1134Ou,r1125Ok}=new Function(m[0]+';return {R1134,r1134Ou,r1125Ok};')();
-assert.strictEqual(R1134.ou,.57);
+assert.strictEqual(R1134.ou,.60);/* R1231 12/21: 57% → 60% */
 const c=(league,sport,fam,p,pin,date='2026-12-14',pick='언더')=>({x:{league,sport,marketFamily:fam,date},p,pin,pick});
 // weekday: overseas needed, 57%
-assert(r1125Ok(c('EFL챔','축구','TOTAL',.57,.57)));assert(!r1125Ok(c('EFL챔','축구','TOTAL',.565,.565)));
+assert(r1125Ok(c('EFL챔','축구','TOTAL',.60,.60)));assert(!r1125Ok(c('EFL챔','축구','TOTAL',.59,.59)));
 assert(!r1125Ok(c('EFL챔','축구','TOTAL',.70,null)),'Betman-only weekday still out');
 // weekend: 57% with overseas, Betman-only stays 60%
-assert(r1125Ok(c('세리에A','축구','TOTAL',.57,.57,'2026-12-13')));assert(!r1125Ok(c('세리에A','축구','TOTAL',.59,null,'2026-12-13')));assert(r1125Ok(c('세리에A','축구','TOTAL',.60,null,'2026-12-13')));
+assert(r1125Ok(c('세리에A','축구','TOTAL',.60,.60,'2026-12-13')));assert(!r1125Ok(c('세리에A','축구','TOTAL',.58,.58,'2026-12-13')));assert(!r1125Ok(c('세리에A','축구','TOTAL',.59,null,'2026-12-13')));assert(r1125Ok(c('세리에A','축구','TOTAL',.60,null,'2026-12-13')));
 // other markets and sports unchanged
 assert(!r1125Ok(c('EFL챔','축구','MONEYLINE',.61,.61)));assert(!r1125Ok(c('EFL챔','축구','HANDICAP',.59,.59)));
 assert(!r1134Ou({sport:'농구',marketFamily:'TOTAL'},'언더'));assert(r1134Ou({sport:'축구',marketFamily:'TOTAL'},'언더'));assert(!r1134Ou({sport:'축구',marketFamily:'TOTAL'},'오버'));
@@ -20,9 +20,9 @@ assert(s.includes("if(f==='TOTAL'&&String(c.pick)==='언더'&&L>=3.5&&c.p<(R1134
 assert(s.includes("const t893=/NBA/.test(String(m.league||''))?.55:r1134Ou(m,m.finalPick)?R1134.ou:.58;"));
 // r991Ok / r1005Bad behaviour
 const g=s.match(/function r1005Bad\(c\)\{[^\n]*?\n/)[0]+s.match(/function r991Ok\(c\)\{[^\n]*?\n/)[0];
-const {r1005Bad,r991Ok}=new Function('const R991_DOM=new Set(["K리그1"]),R991_WEAK=new Set(["UCL","에레디비"]);const R1134={on:true,ou:.57};'+g+';return {r1005Bad,r991Ok};')();
+const {r1005Bad,r991Ok}=new Function('const R991_DOM=new Set(["K리그1"]),R991_WEAK=new Set(["UCL","에레디비"]);const R1134={on:true,ou:.60};'+g+';return {r1005Bad,r991Ok};')();
 const u=(p,L,pick='언더',fam='TOTAL',lg='EFL챔')=>({x:{sport:'축구',league:lg,marketFamily:fam,line:L},pick,p});
-assert(r991Ok(u(.58,3.5)));assert(!r991Ok(u(.56,3.5)));assert(!r1005Bad(u(.58,3.5)));assert(r1005Bad(u(.56,3.5)));
+assert(r991Ok(u(.60,3.5)));assert(!r991Ok(u(.59,3.5)));assert(!r1005Bad(u(.60,3.5)));assert(r1005Bad(u(.59,3.5)));
 assert(!r991Ok(u(.62,2,'승','HANDICAP')),'플핸 +2 keeps 64%');assert(r1005Bad(u(.62,2,'승','HANDICAP')));
 // blocks kept
 assert(s.includes('const R696_OVER_BAD=/EPL|'));assert(s.includes('function r642LowUnder(m,pick,line){return m?.sport==="축구"&&m?.marketFamily==="TOTAL"&&String(pick)==="언더"&&Number(line)<2.5;}'));
@@ -30,5 +30,5 @@ console.log('r1134 ok');
 
 // R1134b (owner 12/13 01:28 "언더만 57%"): 오버 back to old bars — weekday 60% with overseas, weekend 58% with overseas
 assert(!r1125Ok(c('EFL챔','축구','TOTAL',.59,.59,'2026-12-14','오버')));assert(r1125Ok(c('EFL챔','축구','TOTAL',.60,.60,'2026-12-14','오버')));
-assert(!r1125Ok(c('세리에A','축구','TOTAL',.59,.59,'2026-12-13','오버')),'R1145 weekend 오버 60%');assert(r1125Ok(c('세리에A','축구','TOTAL',.60,.60,'2026-12-13','오버')));assert(r1125Ok(c('세리에A','축구','TOTAL',.57,.57,'2026-12-13','언더')),'weekend 언더 57% kept');
+assert(!r1125Ok(c('세리에A','축구','TOTAL',.59,.59,'2026-12-13','오버')),'R1145 weekend 오버 60%');assert(r1125Ok(c('세리에A','축구','TOTAL',.60,.60,'2026-12-13','오버')));assert(!r1125Ok(c('세리에A','축구','TOTAL',.57,.57,'2026-12-13','언더')),'R1231 weekend 언더 60%');
 console.log('r1134b ok');

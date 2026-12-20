@@ -5,7 +5,7 @@ const ok=vm.runInContext('r1125Ok',ctx),x=(lg,f)=>({sport:'축구',league:lg,mar
 assert.equal(ok({x:x('잉리그컵','MONEYLINE'),p:.75,pin:.75,pick:'승'}),false);
 assert.equal(ok({x:x('일본FA컵','MONEYLINE'),p:.7,pin:.7,pick:'승'}),false);
 assert.equal(ok({x:x('잉리그컵','HANDICAP'),p:.62,pin:.62,pick:'패'}),true);
-assert.equal(ok({x:x('잉리그컵','TOTAL'),p:.58,pin:.58,pick:'언더'}),true);
+assert.equal(ok({x:x('잉리그컵','TOTAL'),p:.60,pin:.60,pick:'언더'}),true);/* R1231: 언더 60% */assert.equal(ok({x:x('잉리그컵','TOTAL'),p:.58,pin:.58,pick:'언더'}),false);
 assert.equal(ok({x:x('EPL','MONEYLINE'),p:.63,pin:.63,pick:'승'}),true);
 assert.equal(ok({x:x('UCL','MONEYLINE'),p:.63,pin:.63,pick:'승'}),true);
 assert.equal(ok({x:{sport:'농구',league:'NBA컵',marketFamily:'MONEYLINE'},p:.6,pin:.6,pick:'승'}),true);
