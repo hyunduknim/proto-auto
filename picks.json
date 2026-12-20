@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updatedAt": "2026-12-20T14:20:57.135Z",
+ "updatedAt": "2026-12-20T14:32:07.113Z",
  "posts": [
   {
    "id": "2026-12-20-n-soccer",
@@ -3338,7 +3338,9 @@
    ],
    "b": 2,
    "why": "숫자 계산: 예상 스코어 1.6 : 2.05 (아틀레티코 득점 1·2위 알바레스·쇠를로트 결장으로 -0.15골) · 오버 2.5 71% (배당 기준 47%, +24%p) · 아틀레티코 최근 5경기 2.8득 2.2실, 셀타 1.8실 · 최근 5경기 30% 반영",
-   "at": "2026-12-20T14:20:35.407Z"
+   "at": "2026-12-20T14:20:35.407Z",
+   "bt": 0.504,
+   "btv": 3
   },
   "260150:9726": {
    "nos": [
@@ -3568,7 +3570,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 1.3 : 2.1 · AFC아약스 승 계산 54% · 베트맨 배당과 합쳐 59% (베트맨 기준 62%, -3%p) · 최근 5경기 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.659,
+   "bt": 0.658,
    "btv": 3,
    "at": "2026-12-19T05:09:55.534Z"
   },
@@ -3603,7 +3605,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 2.1 : 1.4 · 언더 3.5 계산 53% · 베트맨 배당과 합쳐 55% (베트맨 기준 57%, -2%p) · 최근 5경기 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.489,
+   "bt": 0.478,
    "btv": 3,
    "at": "2026-12-19T05:09:55.554Z"
   },
@@ -3727,7 +3729,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 2.4 : 1.1 · 알라베스 승 계산 65% · 베트맨 배당과 합쳐 56% (베트맨 기준 56%, +1%p) · 최근 5경기 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.52,
+   "bt": 0.511,
    "btv": 3,
    "at": "2026-12-19T05:09:55.614Z"
   },
@@ -3768,7 +3770,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 1.6 : 1.2 · 레반테 +1 승 계산 53% · 베트맨 배당과 합쳐 59% (베트맨 기준 62%, -3%p) · 최근 5경기 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.517,
+   "bt": 0.516,
    "btv": 3,
    "at": "2026-12-19T05:09:55.634Z"
   },
@@ -3810,7 +3812,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 1.8 : 1.8 · 언더 3.5 계산 53% · 베트맨 배당과 합쳐 61% (베트맨 기준 63%, -1%p) · 최근 5경기 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.617,
+   "bt": 0.627,
    "btv": 3,
    "at": "2026-12-19T05:09:55.654Z"
   },
@@ -4618,38 +4620,38 @@
   }
  },
  "nbaElo": {
-  "at": "2026-12-20T00:56:18.685Z",
-  "games": 3060,
+  "at": "2026-12-20T14:32:15.018Z",
+  "games": 3064,
   "hca": 100,
   "teams": {
    "Boston Celtics": 1701,
    "New York Knicks": 1618,
-   "Los Angeles Lakers": 1641,
+   "Los Angeles Lakers": 1650,
    "Minnesota Timberwolves": 1608,
    "Detroit Pistons": 1595,
    "Indiana Pacers": 1454,
-   "Atlanta Hawks": 1579,
+   "Atlanta Hawks": 1584,
    "Brooklyn Nets": 1372,
    "Miami Heat": 1577,
-   "Orlando Magic": 1549,
+   "Orlando Magic": 1543,
    "Philadelphia 76ers": 1524,
    "Milwaukee Bucks": 1319,
    "Toronto Raptors": 1491,
    "Cleveland Cavaliers": 1494,
    "Houston Rockets": 1651,
-   "Charlotte Hornets": 1466,
+   "Charlotte Hornets": 1454,
    "New Orleans Pelicans": 1339,
-   "Chicago Bulls": 1440,
+   "Chicago Bulls": 1431,
    "Utah Jazz": 1346,
    "Memphis Grizzlies": 1512,
    "LA Clippers": 1401,
    "Phoenix Suns": 1509,
-   "Portland Trail Blazers": 1538,
+   "Portland Trail Blazers": 1550,
    "Golden State Warriors": 1477,
    "Washington Wizards": 1336,
-   "Dallas Mavericks": 1497,
+   "Dallas Mavericks": 1505,
    "San Antonio Spurs": 1706,
-   "Denver Nuggets": 1535,
+   "Denver Nuggets": 1526,
    "Oklahoma City Thunder": 1579,
    "Sacramento Kings": 1295,
    "Team Chuck": 1498,
