@@ -3,8 +3,8 @@ const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require(
 function grab(n){const i=s.lastIndexOf('function '+n+'(');let d=0;for(let k=s.indexOf('{',i);k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(i,k+1);}}}
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={};const names=['r1216Lab','r1228Lab','r1228Star','r1228Auto','r1228Ex','r1228HkEx','r1228Same','r1228Final','r1228Say','r1228Fold','r1228Box','r1228Nhl'];
-const F=new Function('R1228','r983Esc','r560N','r1174Pick','r1184Wait','r1207Pick','r1219Pk','r1219Mk','r1219G','r1049Html',names.map(grab).join('')+';return {'+names.join(',')+'};')(
- {on:true},esc,String,m=>S.star||null,m=>S.wait||0,m=>S.ex||{P:{none:'cut'},M:[]},m=>S.hk||{},()=>S.X||[],()=>null,m=>S.nhlHtml||'');
+const F=new Function('R1228','R1229','r983Esc','r560N','r1174Pick','r1184Wait','r1207Pick','r1219Pk','r1219Mk','r1219G','r1049Html',names.map(grab).join('')+';return {'+names.join(',')+'};')(
+ {on:true},{on:true},esc,String,m=>S.star||null,m=>S.wait||0,m=>S.ex||{P:{none:'cut'},M:[]},m=>S.hk||{},()=>S.X||[],()=>null,m=>S.nhlHtml||'');
 const base={home:'홈팀',away:'원정팀',gmTs:'1',no:'1'};
 const star=(f,l,ln,lab,o)=>({x:{f,ln},c:{l,lab,o}});
 // soccer: auto pick wins, ⭐ different, 배당전문가 same as auto
@@ -23,6 +23,9 @@ m=Object.assign({sport:'농구',league:'NBA',market:'일반',marketFamily:'MONEY
 assert(b.includes('⭐ 경기력 분석')&&b.includes('홈팀 +3.5 승')&&b.includes('🎯 자동마킹 다름')&&b.includes('🧠 배당전문가 다름'),'NBA final = ⭐: '+b);
 // domestic / volleyball: 쉬어 가기
 for(const [sp,lg] of [['배구','KOVO'],['농구','KBL'],['농구','WKBL']]){b=F.r1228Box(Object.assign({sport:sp,league:lg},base));assert(b.includes('쉬어 가기')&&b.includes('40%'),lg+': '+b);}
+// R1229: domestic game that 🎯 자동마킹 picked shows that pick
+b=F.r1228Box(Object.assign({sport:'배구',league:'KOVO남',market:'핸디',marketFamily:'HANDICAP',pick:'승',line:-1.5,odds:1.7},base));assert(b.includes('🎯 자동마킹')&&b.includes('핸디 -1.5 승')&&b.includes('1.70배')&&!b.includes('쉬어 가기'),'domestic auto: '+b);
+b=F.r1228Box(Object.assign({sport:'농구',league:'KBL',market:'미선정'},base));assert(b.includes('쉬어 가기')&&b.includes('고르지 않은'),'domestic no auto: '+b);
 // hockey: 하키 추천픽, expert compared by label
 S.hk={lab:'오버 5'};S.X=[{f:'HANDICAP',ln:1.5,ch:[{lab:'홈팀 +1.5',o:1.47,p:.66,s:'h'},{lab:'원정팀 -1.5',o:2.6,p:.34,s:'a'}]}];
 m=Object.assign({_nhl:{},sport:'하키'},base);b=F.r1228Box(m);assert(b.includes('⭐ 하키 추천픽')&&b.includes('오버 5')&&b.includes('🧠 배당전문가 다름'),'hockey: '+b);
