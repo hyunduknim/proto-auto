@@ -24,3 +24,8 @@ assert(s.includes("if(R1230.on&&F.length)return F.slice(0,2).map(z=>"),'tip: one
 assert(s.includes("크게 움직이진 않음"),'tip: says when Pinnacle did not move');
 assert(s.includes("피나클이 베트맨보다 더 높게 보는 픽"),'steam list header no longer claims every pick moved');
 console.log('r1230c ok');
+// R1230d: 없음 box names the closest side and the bar
+{const F=new Function('r983Esc',grab('r1230Near')+';return r1230Near;')(String);
+const R={M:[{ch:[{l:'승',lab:'아스널 -1 승',o:1.85,pp:.49,b:.48},{l:'패',lab:'맨유 +1 승',o:1.85,pp:.51,b:.52}]},{ch:[{l:'승',lab:'아스널 승',o:1.29,pp:.69,b:.70}]}]};
+const h=F(R);assert(h.includes('가장 가까운 쪽: 아스널 -1 승')&&h.includes('피나클 49% vs 베트맨 48% (+1%p)')&&h.includes('+5%p'),h);
+assert(F({M:[{ch:[{l:'승',lab:'x',o:1.2,pp:.8,b:.8}]}]}).includes('볼 픽이 없습니다'));console.log('r1230d ok');}
