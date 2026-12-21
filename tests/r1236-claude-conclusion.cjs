@@ -19,3 +19,6 @@ else{assert(!c0.includes('테스트문장A')&&c0.includes('① 전력 비교: ')
 {const {r1160Note,set}=mkF(true);set({M:[ml,tt],P:{p:.6,pm:.58,need:.6},c:ml.ch[1],lk:null},pf,'');const h=r1160Note({},{...m,sport:'축구'},cx,{});const c0=(h.split('✅ 클로드 결론')[1]||'').split('</p>')[0];assert(!c0.includes('테스트문장A'),'soccer unchanged');}
 assert(src.includes('sum:S(v.sum,3200)'),'longer 결론 kept');
 console.log('r1236 ok');
+// R1236b: scores like '84-74 승' stay as scores
+{const i=src.indexOf('function r1234Fix');const j=src.indexOf('\n',i);const f=new Function(src.slice(i,j)+';return r1234Fix;')();
+assert(f('KCC 원정 84-74 승')==='KCC 원정 84-74 승','score kept');assert(f('휴스턴 -7.5 승')==='휴스턴 마핸 -7.5','handicap still renamed');console.log('r1236b ok');}
