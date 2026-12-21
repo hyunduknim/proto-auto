@@ -13,4 +13,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: tools/claude-picks
-      - run: node tools/claude-picks/mark_rule_backtest.cjs
+      - run: node tools/claude-picks/shin_backtest.cjs
