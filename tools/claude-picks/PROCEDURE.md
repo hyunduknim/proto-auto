@@ -244,6 +244,34 @@ Every Betman game gets a Claude-written 경기력 분석 that replaces the autom
 - `how`: 3 items `[["일반승","…"],["핸디","…"],["언오버","…"]]` — one stance line per market with the Betman line (e.g. "베트맨 -1.5 패 쪽, 원정이 한 골 차로 버틸 확률 높음").
 - `fit`: the final one-line recommendation (or "패스 — 이유").
 
+### R1236 집중 분석 — NBA·NHL·국내 농구·배구 (owner 12/21 13:31 "이번주는 해외축구가 별로없으니 NBA NHL 국내경기 위주로 빡시게 분석쫌 부탁한다")
+For NBA, NHL, KBL, WKBL and V-리그(남·여) games this section wins over the lean limits (about 2 lookups per game, 5–7 rows,
+9–12 sentences). Soccer keeps the old rules. R1161 (`pk` rules), `fit`, `how`, the `lu` add-on and R1215 timing are unchanged.
+The site (R1236) now shows this `sum` itself as the ✅ 클로드 결론 on 농구·배구 cards (the 배당 전문가 시각 paragraph goes to 🧠),
+and keeps up to 3,200 characters and 12 rows.
+- Lookups: up to 5 per game (one page may cover a whole slate). Use the slate first, then:
+  - NBA: slate `nbaOff`/`inj`/`rot`/`rest`/`sh`; the official injury report PDF (rule in "NBA 결장 체크"); ESPN injuries page;
+    ESPN public API through `snap.sh "no=1" "<paths>" .` (team schedule = results with scores and dates, standings = home/road
+    and last 10, team stats).
+  - NHL: NHL.com "NHL On Tap", ESPN standings (GF/GA, home/road, last 10, streak), Daily Faceoff starting goalies.
+  - KBL/WKBL: `aps_kr.json` "ctx" on the apifootball branch (season total/home/away points for/against, last 5 with scores and
+    dates, h2h, table) + one WebSearch for foreign-player and injury news. KOVO: one or two WebSearch lookups (set record, last
+    results with set scores, foreign/아시아쿼터 player status). Never the KBL/WKBL/KOVO official sites or Naver/Daum relay.
+- `rows`: 8–10 rows, one line each (about 90 Korean characters max), numbers and names only. Cover, when the data exists:
+  📊 시즌 (record, rank, points for/against or 승점률) · 📈 최근 5~10경기 (W-L, scores, average margin, streak) · 🏟 홈·원정 split ·
+  🛡/⚡ 공수 지표 (NBA ORtg·DRtg·pace or net; NHL PP%·PK%; volleyball 세트 득실·공격 성공률) · 🚑 결장·선발 (each Out/Doubtful
+  player with his season points/minutes or role; NHL starting goalies with SV%/GAA; 국내 외국 선수 상태) · 🗓 일정·체력 (rest days
+  for BOTH teams, back-to-back, 3 games in 4 nights, travel) · 🤝 상대 전적 (this season's meetings with scores) · ⚔️ 매치업 ·
+  🔢 예상 점수 (from home/away splits, adjusted for absences) · 💹 배당.
+- `sum`: 1,600–2,400 characters, 4 paragraphs separated by "\n":
+  ① 전력 비교 — 3–4 sentences with season AND recent numbers, and where they disagree (e.g. a 4-game win streak built at home).
+  ② 결정 요소 — four items (첫째~넷째), each with names and numbers: absences and what the player gives, rest/back-to-back,
+     home/away split, head-to-head, matchup.
+  ③ 경기 흐름 — expected score (show how: home team's home numbers vs away team's road numbers, absences), tempo, when it is likely
+     decided (quarter/period/set), the main risk that breaks the call, and "경기력만 보면 100번 중 N번" for the side you favour.
+  "배당 전문가 시각:" paragraph — as before (Betman vs Pinnacle/HL average, generous or stingy, best option, confidence).
+- Never make up a number or a name; leave a row out when its data is missing. When season and recent form disagree, say so.
+
 ## R1056 검증 (12/2, owner "깃허브 인기소스 … 진행")
 football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games with Pinnacle closing odds:
 - Margin removal: power method stays best (log-loss 1X2 .98530 vs Shin .98540 vs proportional .98581; Bet365 .99030 / .99048 / .99123; a Betman-like 15.7% margin .99026 / .99052 / .99239). Keep the power method (R1011); never the plain proportional one.
