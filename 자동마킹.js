@@ -12160,7 +12160,7 @@ function r522ForeignFlowHtml(m,r){
  const st=market?.status||data?.fetchStatus||data?.status;
  return head('기록 없음')+'<p class="r506Muted">'+e(r506Messages[st]||'해외배당이 아직 수집되지 않았습니다. 경기 시작 6시간 전부터 수집합니다.')+'</p></section>';
 }
-function r523DomesticWrap(m,r){const h=r485FlowHtml(m,r);if(!h)return '';const d=r485FlowData(r,m);return '<details class="r523Dom" open><summary>국내배당 흐름 · 실제 변동 '+(d?d.changeCount:0)+'회</summary>'+h+'</details>';}
+function r523DomesticWrap(m,r){if(typeof R1250!=='undefined'&&R1250.on)return '<button type="button" class="r1249B" onclick="setView(&quot;flow&quot;)">📈 배당차트는 <b>배당흐름 메뉴</b>에서 보기 →</button>';const h=r485FlowHtml(m,r);if(!h)return '';const d=r485FlowData(r,m);return '<details class="r523Dom" open><summary>국내배당 흐름 · 실제 변동 '+(d?d.changeCount:0)+'회</summary>'+h+'</details>';}
 function r474FlowData(r){
 const p=r?.precision||{},quoted=Array.isArray(r?.choices)?r.choices:[],
 labels=quoted.filter(c=>Number.isFinite(Number(c.odds))&&Number(c.odds)>1).map(c=>String(c.label)),history=Array.isArray(p.history)?p.history:[];
@@ -12348,8 +12348,9 @@ function r518HistoryTable(title,labels,points,overseas){
  }).join('')+(overseas?'<td>'+e(p.bookCount??'—')+'</td>':'')+'</tr>').join('');
  return '<section class="r518Timeline"><b>'+e(title)+'</b><div class="r506TableWrap"><table><thead><tr><th>확인 시간 · KST</th>'+labels.map(l=>'<th>'+e(l)+'</th>').join('')+(overseas?'<th>업체</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table></div></section>';
 }
+/* R1250 (owner 12/21 20:50 "배당차트는 전부 배당흐름쪽 으로 나오게 해줘"): odds charts and odds-history tables outside the 📈 배당흐름 menu become one button that opens it */const R1250={on:true};
 function r518OddsTables(m,r,market){
- const d=r521ForeignSeries(m,r,market);if(d.points.length<2)return '';
+ const d=r521ForeignSeries(m,r,market);if(d.points.length<2)return '';if(R1250.on)return '<button type="button" class="r1249B" onclick="setView(&quot;flow&quot;)">📈 배당차트는 <b>배당흐름 메뉴</b>에서 보기 →</button>';
  return '<div class="r518Dual"><div class="r518Fresh"><span>'+e(d.source)+' · '+(d.fresh?'최근 10분 이내 원천 갱신':'저장 이력 · 최신 가격 아님')+'</span></div>'+
  r527Chart(d.points,d.labels,'해외배당 · '+d.source)+r518HistoryTable('해외배당 · '+d.source,d.labels,d.points,d.source!=='피나클')+
  '<p class="r506Muted">최근 변동 최대 5줄 · ↑ 상승 / ↓ 하락 · KST · 직전 가격과 비교 · 출처 The Odds API</p></div>';
