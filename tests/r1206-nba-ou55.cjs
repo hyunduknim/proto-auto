@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
-run('currentRoundMarket=()=>true');
+run('currentRoundMarket=()=>true');run('R1205.minP=.58;R1205.hP=.55;R1205.ouP=.58');/* R1240 lowers the live bars by 1%p; this test checks the R1206/R1210/R1223 logic at the old bars */
 const g={sport:'농구',league:'NBA',date:'2026-12-19',time:'10:00'};
 const ml=(gm,home,away,p1,no)=>({...g,gmTs:gm,home,away,no,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.7},{label:'패',odds:2.0}],r507Overseas:{probs:{승:p1,패:1-p1}}});
 const tot=(gm,home,away,pu,no)=>({...g,gmTs:gm,home,away,no,marketFamily:'TOTAL',line:225.5,choices:[{label:'언더',odds:1.75},{label:'오버',odds:1.75}],r507Overseas:{probs:{언더:pu,오버:1-pu}}});
@@ -15,5 +15,5 @@ const now=Date.parse('2026-12-19T08:30:00+09:00');run('Date.now=()=>'+now);
 const P=run('r1205Pub(ST,'+now+')');
 assert.equal(P.next.map(x=>x.home+x.fam).join(','),'CHANDICAP,ETOTAL');assert.equal(P.pass,1,'A-B 패스');
 assert.equal(P.minP,.58);assert.equal(P.hP,.55);assert.equal(P.ouP,.58);
-assert.ok(src.includes('일반승·언오버는 58% 이상, 핸디는 55% 이상'));
+assert.ok(src.includes('일반승·언오버는 57% 이상, 핸디는 54% 이상'))/* R1240 */;
 console.log('r1206/r1223 ok');
