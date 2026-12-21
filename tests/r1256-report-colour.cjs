@@ -1,0 +1,16 @@
+const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
+const i=s.indexOf('/* R1256 (형님'),j=s.indexOf('/* R1242 (owner',i);assert.ok(i>0&&j>i);const b=s.slice(i,j);assert.ok(!b.includes('\\')&&!b.includes('`')&&!b.includes('$'+'{'),'template safe');
+const f=new Function('r560N','r983Esc',b+';return {r1256Read,r1256Html};')(x=>x,x=>x);const N=x=>x.replace(/ /g,'');
+const t=(l,x,h,a)=>{const r=f.r1256Read(l,x,N(h),N(a));return r?r.k+':'+r.t:null;};
+const C='클리블랜드 캐벌리어스',K='뉴욕 닉스',P='필라델피아 76s',Q='샬럿 호네츠',W='밀워키 벅스',S='샌안토니오 스퍼스';
+assert.equal(t('📊 시즌 순위','클리블랜드 동부 11위 12승 17패 · 뉴욕 동부 6위 15승 13패',C,K),'a:뉴욕 동부 6위 15승 13패');
+assert.equal(t('🏟 홈·원정','클리블랜드 홈 8승8패 · 뉴욕 원정 8승7패',C,K),null,'close numbers stay plain');
+assert.equal(t('🗓 일정·체력','클리블랜드 백투백 둘째 날(전날 유타전) · 뉴욕 이틀 쉼',C,K),'a:뉴욕 이틀 쉼');
+assert.equal(t('🤝 상대 전적','올 시즌 1번 — 10/31 샬럿 홈 104-109 필라 승',Q,P),'a:필라 승');
+assert.equal(t('🤝 상대 전적','올 시즌 1번 — 12/1 밀워키 홈 132-125 승(유일한 이변)',S,W),'a:밀워키 홈 132-125 승');
+assert.equal(t('🤝 상대 전적','올 시즌 1승1패 — 멤피스 홈 134-135 뉴올리언스 승','뉴올리언스 펠리컨스','멤피스 그리즐리스'),null);
+assert.equal(t('🔢 예상 점수','클리블랜드 113 : 108 뉴욕 · 합계 약 221점',C,K),'h:클리블랜드 113');
+assert.equal(t('🚑 결장','뉴욕 5명 결장 · 클리블랜드 1명 결장',C,K),null,'injuries are not judged');
+assert.equal(t('📈 최근 흐름','두 팀 모두 최근 10경기 3승7패 · 클리블랜드 직전 승 · 뉴욕 직전 패',C,K),null);
+const h='<div class="r953"><div class="r953R"><em>🔢 예상 점수</em><p>클리블랜드 113 : 108 뉴욕</p></div><div class="r1049C">x</div></div>',o=f.r1256Html(h,{home:C,away:K});
+assert.ok(o.includes('<b class="r1256">클리블랜드 113</b> : 108 뉴욕')&&o.includes('우세 1</b> : 0'));assert.equal(f.r1256Html(o,{home:C,away:K}),o,'only once');console.log('r1256 ok');
