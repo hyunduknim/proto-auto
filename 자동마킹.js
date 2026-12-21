@@ -13730,7 +13730,7 @@ const pF=F.filter(z=>!oF.test(String(z[1]))),pp=pF.filter(z=>z[0]>0).sort(by),pn
 const rw=rows.filter(z=>!oR.test(String(z[0]).replace(/<[^>]+>/g,'')));
 const sc=cx&&cx.score?[Number(cx.score[0]),Number(cx.score[1])]:null,sd=sc&&isFinite(sc[0])&&isFinite(sc[1])?sc[0]-sc[1]:null;
 const lead=sd==null?'':Math.abs(sd)>=10?E(sd>0?H:A)+' 쪽이 전력에서 확실히 앞섭니다':Math.abs(sd)>=4?E(sd>0?H:A)+' 쪽이 전력에서 조금 앞섭니다':'두 팀 전력은 비슷합니다';
-const mt=((cx&&cx.metrics)||[]).filter(z=>z&&z.name&&z.ht!=null&&z.at!=null&&String(z.ht)!==''&&String(z.at)!=='').slice(0,5).map(z=>E(z.name)+' '+E(z.ht)+' : '+E(z.at));
+const mt=((cx&&cx.metrics)||[]).filter(z=>z&&z.name&&z.ht!=null&&z.at!=null&&String(z.ht)!==''&&String(z.at)!=='').slice(0,5).map(z=>E(/홈팀 홈/.test(String(z.name))?'홈/원정 성적':z.name)+' '+E(z.ht)+' : '+E(z.at));
 const L=[],a1=[];if(sd!=null)a1.push('경기력 점수 '+E(H)+' '+sc[0]+' : '+sc[1]+' '+E(A));if(mt.length)a1.push(mt.join(' · '));if(pm!=null&&fam&&fam!=='TOTAL'&&me)a1.push('두 팀 기록으로 따로 낸 경기력 계산은 '+E(me)+' 쪽 '+pc(pm));
 if(a1.length||lead)L.push('① 전력 비교: '+(lead?lead+'. ':'')+a1.join(' · ')+(a1.length?'.':''));
 const od=['첫째','둘째','셋째','넷째'],ks=pp.slice(0,3).concat(pn.slice(0,2).map(z=>[z[0],'다만 '+z[1],z[2]]));for(const z of pz){if(ks.length>=3)break;ks.push(z);}
@@ -13738,7 +13738,7 @@ if(ks.length)L.push('② 결정 요소: '+ks.slice(0,4).map((z,i)=>od[i]+', '+z[
 let EH=null,EA=null;if(hG!=null&&aG!=null&&hC!=null&&aC!=null){EH=(hG+aC)/2;EA=(aG+hC)/2;}const uu=soc?'골':'점',dg=soc?1:0;
 let a3='';if(EH!=null)a3='두 팀 평균 득점·실점으로 맞춰 보면 '+E(H)+' '+EH.toFixed(dg)+' : '+EA.toFixed(dg)+' '+E(A)+' 정도, 합계 약 '+(EH+EA).toFixed(dg)+uu+'입니다. ';
 else{const ms=String((v&&v.sum)||'').split(NL).map(t=>t.trim()).filter(Boolean)[0]||'';if(ms)a3='클로드 현장 메모로 보면 '+E(ms.length>150?ms.slice(0,150)+'…':ms)+' ';}
-const rk=pn[0]?String(pn[0][1]):(soc?'경기 1시간 전 선발 명단에 주전이 빠지는 경우입니다.':'경기 전 주전 결장 소식이 바뀌는 경우입니다.');L.push('③ 경기 흐름: '+a3+'조심할 점은 '+rk);
+const rk=cr['🚑']?'결장·선발 — '+E(cr['🚑'])+(soc?' (1시간 전 선발 명단에서 다시 확인)':' (경기 전 결장 소식 다시 확인)'):(soc?'경기 1시간 전 선발 명단에 주전이 빠지는 경우':'경기 전 주전 결장 소식이 바뀌는 경우');L.push('③ 경기 흐름: '+a3+'조심할 점: '+rk+'.');
 const cf=pp.length>=3&&!pn.length?'높음':pn.length<=1&&pp.length>=2?'보통':'보통~낮음';
 const q1P=rec?'⭐ '+E(lab)+' 쪽입니다. '+(pp.length>=3&&!pn.length?'경기력으로 분명히 앞서는 쪽입니다.':pn.length>=2?'앞서는 쪽이지만 경기력으로 걸리는 점도 있습니다.':'경기력으로 앞서지만 압도적이지는 않습니다.')+' 자신감 '+cf+'.':'이 경기는 쉬어 가는 게 낫습니다. 이유: '+E(whyT[why]||whyT.cut)+'.'+(lead?' 경기력으로 보면 '+lead+'.':'');
 const vh=v&&Array.isArray(v.how)?v.how:[],vt=i=>{const t=String((vh[i]||[])[1]||'').trim();return t&&!/미발표/.test(t)?E(t):'';},isP=mx=>rec&&c&&mx&&c.x===mx;
