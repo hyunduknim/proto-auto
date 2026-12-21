@@ -14,10 +14,10 @@ assert(r1125Ok(c('세리에A','축구','TOTAL',.60,.60,'2026-12-13')));assert(!r
 assert(!r1125Ok(c('EFL챔','축구','MONEYLINE',.61,.61)));assert(!r1125Ok(c('EFL챔','축구','HANDICAP',.59,.59)));
 assert(!r1134Ou({sport:'농구',marketFamily:'TOTAL'},'언더'));assert(r1134Ou({sport:'축구',marketFamily:'TOTAL'},'언더'));assert(!r1134Ou({sport:'축구',marketFamily:'TOTAL'},'오버'));
 // base cut, 언더 3.5 rule, analysis veto, pre-kick-off cut use R1134
-assert(s.includes("const t1134=c=>c&&c.x&&c.x.league!=='NBA'&&r1134Ou(c.x,c.pick)?R1134.ou:t825;"));
+/* R1237: bars wrapped, R1237 left out here so the R1231 values are still checked */assert(s.includes("const t1134=c=>c&&c.x&&c.x.league!=='NBA'&&r1134Ou(c.x,c.pick)?(typeof R1237!=='undefined'&&R1237.on?Math.min(R1237.p,R1134.ou):R1134.ou):t825;"));
 assert(s.includes("&&best.p<t1134(best)-1e-9){const o=all771.filter(c=>!c.veto&&c.p>=(best.x.league==='NBA'?t825:t1134(c))-1e-9&&"));
-assert(s.includes("if(f==='TOTAL'&&String(c.pick)==='언더'&&L>=3.5&&c.p<(R1134.on?R1134.ou:.64)-1e-9)return false;"));
-assert(s.includes("const t893=/NBA/.test(String(m.league||''))?.55:r1134Ou(m,m.finalPick)?R1134.ou:.58;"));
+assert(s.includes("if(f==='TOTAL'&&String(c.pick)==='언더'&&L>=3.5&&c.p<(typeof R1237!=='undefined'&&R1237.on?Math.min(R1237.p,(R1134.on?R1134.ou:.64)):(R1134.on?R1134.ou:.64))-1e-9)return false;"));
+assert(s.includes("const t893=/NBA/.test(String(m.league||''))?.55:r1134Ou(m,m.finalPick)?(typeof R1237!=='undefined'&&R1237.on?Math.min(R1237.p,R1134.ou):R1134.ou):(typeof R1237!=='undefined'&&R1237.on?Math.min(R1237.p,.58):.58);"));
 // r991Ok / r1005Bad behaviour
 const g=s.match(/function r1005Bad\(c\)\{[^\n]*?\n/)[0]+s.match(/function r991Ok\(c\)\{[^\n]*?\n/)[0];
 const {r1005Bad,r991Ok}=new Function('const R991_DOM=new Set(["K리그1"]),R991_WEAK=new Set(["UCL","에레디비"]);const R1134={on:true,ou:.60};'+g+';return {r1005Bad,r991Ok};')();
