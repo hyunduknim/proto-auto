@@ -25,5 +25,5 @@ assert(h.includes('📋 분석 근거 자세히')&&h.includes('🎲 예상 스�
 const S=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 assert(S.includes("<details class=\"r985D r1221F\"><summary>📈 배당흐름 · "),'📈 folded');
 assert(S.includes("'<br>⚠️ '")&&S.includes('주의할 점 · 시장별 가격'),'🧠 ⚠️ and market rows fold');
-assert(S.includes("(open?' open':'')+'><summary>자세히</summary>'+bf+"),'벳페어 line in 자세히');
+assert(S.includes("(open?' open':'')+'><summary>자세히</summary>'+((typeof R1238!=='undefined'&&R1238.on)?'':bf)+"),'벳페어 line in 자세히 (R1238 hides it while on)');
 console.log('r1221 ok');
