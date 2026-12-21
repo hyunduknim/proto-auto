@@ -39,6 +39,8 @@ fs.writeFileSync('/tmp/r1251t/out.html','<meta charset=utf8><body style="backgro
 // 🏀 농구 menu and 🎯 자동마킹 line on cards
 {const f=new Function('r1251On','r1251Hc',fn('r1205Pk')+';return r1205Pk;')(()=>true,M.r1251Hc);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:-2.5,home:'클리블랜드',away:'뉴욕 닉스'}),['핸디','뉴욕 닉스 플핸 +2.5']);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:8.5,home:'클리퍼스',away:'덴버'}),['핸디','덴버 마핸 -8.5']);}
 {const f=new Function('r1251On','r1251Hc','r560N',fn('r1216Lab')+';return r1216Lab;')(()=>true,M.r1251Hc,x=>x);assert.strictEqual(f({marketFamily:'HANDICAP',pick:'승',line:1.5,home:'샬럿',away:'필라'}),'샬럿 플핸 +1.5');}
+// the block sits outside r983FlowRender's body (R1251b)
+assert(js.indexOf('function r1251On()')>js.indexOf("하나씩 생깁니다</div>');}"),'block after r983FlowRender');
 // switch
 assert(js.includes('function r1251On(){return true;}'));
 console.log('ok');
