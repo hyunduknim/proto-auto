@@ -263,7 +263,7 @@ and keeps up to 3,200 characters and 12 rows.
   player with his season points/minutes or role; NHL starting goalies with SV%/GAA; 국내 외국 선수 상태) · 🗓 일정·체력 (rest days
   for BOTH teams, back-to-back, 3 games in 4 nights, travel) · 🤝 상대 전적 (this season's meetings with scores) · ⚔️ 매치업 ·
   🔢 예상 점수 (from home/away splits, adjusted for absences) · 💹 배당.
-- `sum`: 1,600–2,400 characters, 4 paragraphs separated by "\n":
+- `sum`: about 1,000–2,000 characters (about twice the old length), 4 paragraphs separated by "\n":
   ① 전력 비교 — 3–4 sentences with season AND recent numbers, and where they disagree (e.g. a 4-game win streak built at home).
   ② 결정 요소 — four items (첫째~넷째), each with names and numbers: absences and what the player gives, rest/back-to-back,
      home/away split, head-to-head, matchup.
