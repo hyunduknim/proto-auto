@@ -244,6 +244,14 @@ This block wins over the "about 2 web lookups per new game" line of the task pro
 - `p` stays honest: never raise it because of a winning run, and never describe a pick as sure. A streak says nothing about the next game.
 - No game is dropped because of this block.
 
+### R1271 전 종목 경기력·배당 자세히 (owner 12/22 23:39 "전종목 전부 다 경기력분석 배당분석 꼼꼼하고 디테일하게 만들어줘") — soccer, NBA, KBL/WKBL, V-리그, NHL and every other sport, new entries from 12/23 on. perf.sh refuses thinner ones.
+This block wins over the length limits of the task prompt (`sum` may run to about 2,000 characters).
+- 경기력 (①②③): at least 600 characters (NHL 400) and 8 rows (NHL 7) — names, numbers, who is out and what that changes, how the last meeting was won, schedule, expected score, the main risk.
+- 배당 ("배당 전문가 시각:" paragraph, at least 330 characters): go through 일반승, 핸디 and 언오버 one by one. For each option give Betman's odds, how many times out of 100 it must hit to break even ("본전 57번" = 100 ÷ odds), the overseas chance (slate `mk[...][4]`; if there is none, say so and use your own), and 후한 편 / 거의 제값 / 짠 편. Then how the price moved since the last look and why, whether the market and the analysis agree, the single best option, the confidence and what would change it. Plain words only.
+- NHL: rows must include "🥅 선발 골리" (Daily Faceoff: name, record, 막는 비율, 확정/예상) and "💹 배당" (overseas 일반승, ±1.5, 골 수 converted to decimal odds). A back-up goalie is not automatically worse: check his numbers.
+- Facts only. If something cannot be found, leave it out; never pad with general sentences.
+- `lu`, refresh and backfill updates of older entries are not checked for length.
+
 ### R1265 외국인·아시아쿼터 선수 확인 (owner 12/22 11:42 "3가지 다") — KBL · WKBL · V-리그 (남·여), every run
 - Why: on 12/21 our 하나은행–신한은행 analysis and its 18:15 re-check both said "새 소식 없음" and took 하나 +2.5, but 신한 had signed Asian-quarter player 델라로사, who made her debut that night; 신한 won 72-47. One foreign player decides these games.
 - For EACH team of every KBL/WKBL/V-리그 game, run a search with the team name (not one search for the whole league): "<팀명> 외국인 선수 교체 부상 복귀", "<팀명> 아시아쿼터 합류 데뷔". Read news of the last 7 days. This wins over "one WebSearch per league" in the task prompts. Never the KBL/WKBL/KOVO official sites or Naver/Daum relay.
