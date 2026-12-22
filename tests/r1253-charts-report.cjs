@@ -5,5 +5,5 @@ const flat=f([{t:n-3600e3,v:[1.9,1.64]}],n-60000,1);assert(flat.includes('1.90')
 const mv=f([{t:n-7200e3,v:[1.79,1.73]},{t:n-3600e3,v:[1.85,1.68]}],n-60000,-1);assert((mv.match(/<circle/g)||[]).length===2);
 assert(f([{t:n,v:[1.76,1.76,8]}],n,-1).split('<path').length===4);
 const a=s.indexOf('const R1254={on:true};'),b=s.indexOf('function r1160Note(',a);assert(!s.slice(a,b).includes('\\'));
-const g=new Function('r983Esc','r560N','r485FlowData','r1251Lab','r1235Sum',s.slice(a,b)+';return r1254Rep;')(x=>x,x=>x,()=>null,(f,l,n)=>l+n,()=>'글');
+const g=new Function('r983Esc','r560N','r485FlowData','r1251Lab','r1235Sum','r1272Br',s.slice(a,b)+';return r1254Rep;')(x=>x,x=>x,()=>null,(f,l,n)=>l+n,()=>'글',x=>x);
 const h=g({home:'가',away:'나',marketRows:[]},[{f:'MONEYLINE',no:1,ch:[{l:'승',o:1.9,pp:.47},{l:'패',o:1.64,pp:.53}]}],{sum:'x'});assert(h.includes('나 승')&&h.includes('53%')&&h.includes('class="w"')&&h.includes('<p>글</p>'));console.log('r1253 ok');
