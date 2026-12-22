@@ -237,6 +237,13 @@ Every Betman game gets a Claude-written 경기력 분석 that replaces the autom
 - Korean, plain everyday words, specific numbers and names; no "피나클이…" as a reason. No pick ⭐/grade — this is analysis; the `fit` line says what the data supports.
 - Publish with `tools/claude-picks/perf.sh perf.json` (merges; entries older than yesterday dropped).
 
+### R1265 외국인·아시아쿼터 선수 확인 (owner 12/22 11:42 "3가지 다") — KBL · WKBL · V-리그 (남·여), every run
+- Why: on 12/21 our 하나은행–신한은행 analysis and its 18:15 re-check both said "새 소식 없음" and took 하나 +2.5, but 신한 had signed Asian-quarter player 델라로사, who made her debut that night; 신한 won 72-47. One foreign player decides these games.
+- For EACH team of every KBL/WKBL/V-리그 game, run a search with the team name (not one search for the whole league): "<팀명> 외국인 선수 교체 부상 복귀", "<팀명> 아시아쿼터 합류 데뷔". Read news of the last 7 days. This wins over "one WebSearch per league" in the task prompts. Never the KBL/WKBL/KOVO official sites or Naver/Daum relay.
+- New analysis: add one row ["🧩 외국인 선수", "<홈> 이름(상태) · <원정> 이름(상태)"] — who plays, who was replaced, joined, returns or is out. A new or returning player goes into `sum` ② and into the pick; when it cannot be confirmed, write "확인 안 됨" and mark the pick 약.
+- Pre-game check (`lu`, 경기력 분석 · 경기 직전 다시 확인 · 선발 재확인): `lu.txt` must say what this check found, e.g. "외국인 선수 변동 없음(마레이·굿윈 정상 출전)". A foreign or Asian-quarter player who joins, returns or is out and is not in the 미리 분석 → `ch` = true and judge the pick again.
+- perf.sh refuses new entries without the row and new `lu` texts without this check.
+
 ### R1049b (owner 11/29 21:22 "경기력에 모든종목에 다 해주고 데이터분석 추가 글을 조금간단하게 하되 결론은 아주 자세하게")
 - Every sport Betman lists (축구·농구·배구·야구·하키·미식축구…).
 - `rows`: 5–7 rows, each ONE short line (about 60 Korean characters max) — the key number or name only.
