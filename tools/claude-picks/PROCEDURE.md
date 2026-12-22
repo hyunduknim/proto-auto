@@ -237,6 +237,13 @@ Every Betman game gets a Claude-written 경기력 분석 that replaces the autom
 - Korean, plain everyday words, specific numbers and names; no "피나클이…" as a reason. No pick ⭐/grade — this is analysis; the `fit` line says what the data supports.
 - Publish with `tools/claude-picks/perf.sh perf.json` (merges; entries older than yesterday dropped).
 
+### R1270 깊은 분석 (owner 12/22 23:13 "내일새벽부터라도 빡시게 분석만들어줘") — every Betman game, from the 12/23 01:12 run on
+This block wins over the "about 2 web lookups per new game" line of the task prompt.
+- Lookups: up to 4 per new game (3 when more than 10 games are waiting): ① latest injuries and expected starters, ② one local or beat preview (last meeting: WHO was missing that day, and why it was won), ③ schedule spots (back-to-back today or TOMORROW → stars may rest; travel; rest days), ④ one outside view. One page may serve several games.
+- Before writing `pk`, answer these four checks and let them decide: (a) do the season numbers still hold with today's absences? (b) which single piece of news would flip the pick — name it in `fit` and `how`; (c) which way did the overseas price move since the last look, and does the analysis explain it? If it moved 3 points or more against the pick without a reason you can name, lower `p` toward the price; (d) is another option of the same game better — NBA home 일반승 under 60% and sides with a key player out are weak kinds (R1269).
+- `p` stays honest: never raise it because of a winning run, and never describe a pick as sure. A streak says nothing about the next game.
+- No game is dropped because of this block.
+
 ### R1265 외국인·아시아쿼터 선수 확인 (owner 12/22 11:42 "3가지 다") — KBL · WKBL · V-리그 (남·여), every run
 - Why: on 12/21 our 하나은행–신한은행 analysis and its 18:15 re-check both said "새 소식 없음" and took 하나 +2.5, but 신한 had signed Asian-quarter player 델라로사, who made her debut that night; 신한 won 72-47. One foreign player decides these games.
 - For EACH team of every KBL/WKBL/V-리그 game, run a search with the team name (not one search for the whole league): "<팀명> 외국인 선수 교체 부상 복귀", "<팀명> 아시아쿼터 합류 데뷔". Read news of the last 7 days. This wins over "one WebSearch per league" in the task prompts. Never the KBL/WKBL/KOVO official sites or Naver/Daum relay.
