@@ -16,7 +16,7 @@ assert(F.r1228Say(m,F.r1228Ex(m)).includes('같음'),'expert fold says 같음');
 // soccer, auto did not pick: ⭐ with low confidence
 m=Object.assign({sport:'축구',league:'EPL',market:'미선정'},base);b=F.r1228Box(m);assert(b.includes('⭐ 경기력 분석')&&b.includes('홈팀 승')&&b.includes('자신감 낮음')&&b.includes('🎯 자동마킹 고른 쪽 없음'),'soccer no auto: '+b);
 // soccer before 1h, nothing yet
-S.star=null;S.wait=1;b=F.r1228Box(m);assert(b.includes('쉬어 가기')&&b.includes('1시간 전'),'soccer waiting: '+b);S.wait=0;
+S.star=null;S.wait=1;b=F.r1228Box(m);assert(b.includes('픽 대기 중')&&b.includes('1시간 전'),'soccer waiting: '+b);S.wait=0;
 // NBA: ⭐ wins over auto
 S.star=star('HANDICAP','승',3.5,'홈팀 +3.5 승',1.81);S.ex={P:{xi:0,l:'패'},M:[{f:'MONEYLINE',ln:null}],c:{o:1.43}};
 m=Object.assign({sport:'농구',league:'NBA',market:'일반',marketFamily:'MONEYLINE',pick:'패',line:null,odds:1.43},base);b=F.r1228Box(m);
@@ -30,7 +30,7 @@ b=F.r1228Box(Object.assign({sport:'농구',league:'KBL',market:'미선정'},base
 // hockey: 하키 추천픽, expert compared by label
 S.hk={lab:'오버 5'};S.X=[{f:'HANDICAP',ln:1.5,ch:[{lab:'홈팀 +1.5',o:1.47,p:.66,s:'h'},{lab:'원정팀 -1.5',o:2.6,p:.34,s:'a'}]}];
 m=Object.assign({_nhl:{},sport:'하키'},base);b=F.r1228Box(m);assert(b.includes('⭐ 하키 추천픽')&&b.includes('오버 5')&&b.includes('🧠 배당전문가 다름'),'hockey: '+b);
-S.hk={wait:1};b=F.r1228Box(m);assert(b.includes('쉬어 가기')&&b.includes('1시간쯤 전'),'hockey wait: '+b);
+S.hk={wait:1};b=F.r1228Box(m);assert(b.includes('픽 대기 중')&&b.includes('1시간쯤 전'),'hockey wait: '+b);
 // hockey Claude conclusion folded
 S.nhlHtml='<div class="r953 r1049"><div class="r953H">x</div><div class="r953R">row</div><div class="r1049C"><div class="r1049T">✅ 클로드 결론</div><p>탬파베이 승</p></div></div>';
 b=F.r1228Nhl(m);assert(b.includes('<details')&&b.includes('픽은 위 👉 최종 픽')&&b.includes('row')&&b.indexOf('row')<b.indexOf('<details')&&b.endsWith('</div>'),'hockey 결론 folded: '+b);
