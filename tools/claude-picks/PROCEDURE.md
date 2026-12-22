@@ -237,20 +237,16 @@ Every Betman game gets a Claude-written 경기력 분석 that replaces the autom
 - Korean, plain everyday words, specific numbers and names; no "피나클이…" as a reason. No pick ⭐/grade — this is analysis; the `fit` line says what the data supports.
 - Publish with `tools/claude-picks/perf.sh perf.json` (merges; entries older than yesterday dropped).
 
-### R1270 깊은 분석 (owner 12/22 23:13 "내일새벽부터라도 빡시게 분석만들어줘") — every Betman game, from the 12/23 01:12 run on
-This block wins over the "about 2 web lookups per new game" line of the task prompt.
-- Lookups: up to 4 per new game (3 when more than 10 games are waiting): ① latest injuries and expected starters, ② one local or beat preview (last meeting: WHO was missing that day, and why it was won), ③ schedule spots (back-to-back today or TOMORROW → stars may rest; travel; rest days), ④ one outside view. One page may serve several games.
-- Before writing `pk`, answer these four checks and let them decide: (a) do the season numbers still hold with today's absences? (b) which single piece of news would flip the pick — name it in `fit` and `how`; (c) which way did the overseas price move since the last look, and does the analysis explain it? If it moved 3 points or more against the pick without a reason you can name, lower `p` toward the price; (d) is another option of the same game better — NBA home 일반승 under 60% and sides with a key player out are weak kinds (R1269).
-- `p` stays honest: never raise it because of a winning run, and never describe a pick as sure. A streak says nothing about the next game.
-- No game is dropped because of this block.
-
-### R1271 전 종목 경기력·배당 자세히 (owner 12/22 23:39 "전종목 전부 다 경기력분석 배당분석 꼼꼼하고 디테일하게 만들어줘") — soccer, NBA, KBL/WKBL, V-리그, NHL and every other sport, new entries from 12/23 on. perf.sh refuses thinner ones.
-This block wins over the length limits of the task prompt (`sum` may run to about 2,000 characters).
-- 경기력 (①②③): at least 600 characters (NHL 400) and 8 rows (NHL 7) — names, numbers, who is out and what that changes, how the last meeting was won, schedule, expected score, the main risk.
-- 배당 ("배당 전문가 시각:" paragraph, at least 330 characters): go through 일반승, 핸디 and 언오버 one by one. For each option give Betman's odds, how many times out of 100 it must hit to break even ("본전 57번" = 100 ÷ odds), the overseas chance (slate `mk[...][4]`; if there is none, say so and use your own), and 후한 편 / 거의 제값 / 짠 편. Then how the price moved since the last look and why, whether the market and the analysis agree, the single best option, the confidence and what would change it. Plain words only.
-- NHL: rows must include "🥅 선발 골리" (Daily Faceoff: name, record, 막는 비율, 확정/예상) and "💹 배당" (overseas 일반승, ±1.5, 골 수 converted to decimal odds). A back-up goalie is not automatically worse: check his numbers.
-- Facts only. If something cannot be found, leave it out; never pad with general sentences.
-- `lu`, refresh and backfill updates of older entries are not checked for length.
+### R1270–R1273 핵심만, 적당한 분량, 사용량 적게 (owner 12/22 23:13 "빡시게 분석" → 23:39 "전종목 경기력분석 배당분석 꼼꼼하고 디테일하게" → 23:49 "사용량 너무많이 안나오게 만들어줘봐 그리고 분석글 핵심만 나오게 너무 줄이진 말고 적당량글로"; the last one decides) — every sport
+This block wins over the length and lookup numbers of the task prompt. perf.sh checks new entries from 12/23 on.
+USAGE
+- At most 2 lookups per new game (1 when more than 10 games are waiting). One page or search serves as many games as it can: one injuries page per league, one standings page per league. NHL: 3 lookups for the whole slate (standings, starting goalies, one odds/injury page). KBL/WKBL/V-리그 (R1265): ONE search per team, "<팀명> 외국인 선수 아시아쿼터 부상 복귀 합류". A third lookup only when a star's status is unclear and would flip the pick.
+- Slate data first (form, stats, sh, nbaOff, mk). Never look up what the slate already has. Never re-read a page. Do not rewrite an entry whose facts did not change. Write all entries of a run in one perf.json and publish once (twice only when a start time forces it).
+TEXT — `sum` about 550–800 characters, never over 900 (NHL about 450–650)
+- ① 전력 비교: 2 sentences. ② 결정 요소: the 3 that decide this game, 1 sentence each (2 for the biggest). ③ 경기 흐름: expected score, the main risk, your chance. ④ "배당 전문가 시각:" 3–4 sentences: the pick's odds, "본전 N번" (100 ÷ odds) against the overseas chance (or your own when there is none), which option is 후한/제값/짠, a clear price move if there was one, then "가장 나은 선택은 … — 확신 …(what would change it)". The site already shows every price in a table, so do not list them all.
+- 6–8 rows, one short line each, always with "📊 시즌 순위" and "💹 배당"; NHL also "🥅 선발 골리" (name, record, 막는 비율, 확정/예상; a back-up is not automatically worse).
+- No general sentences, no repeating a row in the text, plain words.
+BEFORE `pk` (thinking only, no extra lookups): do the season numbers still hold with today's absences? · is another option of the same game better (NBA home 일반승 under 60% and sides with a key player out are weak, R1269)? · if the overseas price moved 3 points or more against the pick without a reason you can name, lower `p` toward it. Never raise `p` because of a winning run. No game is dropped because of this block.
 
 ### R1265 외국인·아시아쿼터 선수 확인 (owner 12/22 11:42 "3가지 다") — KBL · WKBL · V-리그 (남·여), every run
 - Why: on 12/21 our 하나은행–신한은행 analysis and its 18:15 re-check both said "새 소식 없음" and took 하나 +2.5, but 신한 had signed Asian-quarter player 델라로사, who made her debut that night; 신한 won 72-47. One foreign player decides these games.
