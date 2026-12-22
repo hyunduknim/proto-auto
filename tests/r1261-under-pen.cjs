@@ -4,4 +4,4 @@ const i=s.indexOf('const R1261={'),j=s.indexOf('/* R1237 (',i);const f=new Funct
 const m=(no,o={})=>({gmTs:'260151',no,sport:'축구',marketFamily:'TOTAL',...o});const st={markets:[m(1,{marked:true,representativeSelected:true,finalPick:'언더'}),m(2)]};
 assert.equal(f(st,m(1),'언더'),0,'already marked keeps its chance');assert.equal(f(st,m(2),'언더'),-.02);assert.equal(f(st,m(2),'오버'),0);assert.equal(f(st,m(3,{sport:'농구'}),'언더'),0);assert.equal(f(st,m(3,{marketFamily:'HANDICAP'}),'승'),0);
 st.markets[1]={...m(2),marked:true,representativeSelected:true,finalPick:'언더'};assert.equal(f(st,m(2),'언더'),-.02,'later marks are not added to the keep list');
-assert.ok(s.includes('nb+lu+fp+bp+un'));console.log('r1261 ok');
+assert.ok(s.includes('nb+lu+fp+bp+un+rv'));console.log('r1261 ok');
