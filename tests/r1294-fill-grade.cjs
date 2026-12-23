@@ -6,7 +6,7 @@ const fut=new Date(Date.now()+9*3600e3+3*3600e3),d=fut.toISOString().slice(0,10)
 const mk=(no,h,a,f,pk,ps,g='일반')=>({gmTs:'260152',no,date:d,time:t,home:h,away:a,sport:'농구',league:'NBA',marketFamily:f,line:f==='MONEYLINE'?null:5.5,finalPick:pk,finalOdds:1.7,marked:true,representativeSelected:true,displayGrade:g,r554:{ps}});
 const perf={'260152|ORL|CHA':{pk:{f:'MONEYLINE',l:'승'}},'260152|ATL|DET':{pk:{f:'MONEYLINE',l:'승'}},'260152|PHI|HOU':{pk:{f:'HANDICAP',ln:6.5,l:'패'}},'260152|WSH|CLE':{pk:{f:'HANDICAP',ln:7.5,l:'패'}},'260152|NO|OKC':{pk:{f:'MONEYLINE',l:'패'}}};
 const st={r1049Perf:perf,markets:[mk(1,'ORL','CHA','MONEYLINE','승',.605),mk(2,'ATL','DET','MONEYLINE','승',.559),mk(3,'PHI','HOU','HANDICAP','승',.62),mk(4,'WSH','CLE','TOTAL','언더',.57),mk(5,'NO','OKC','TOTAL','오버',.554)]};
-c.st=st;vm.runInContext('r1294Fill(st)',c);
+c.st=st;vm.runInContext('R1294.on=true;r1294Fill(st)',c);
 const g=Object.values(st.r1294.cur).map(x=>x.home+':'+x.g).sort();
 assert.deepEqual(g,['ATL:추천','NO:추천','ORL:가장추천','WSH:추천'],'4 usable games → 가장추천 1 + 추천 3; same side first, opposite (PHI) never');
 assert.equal(st.markets[0].displayGrade,'일반','marks/grades untouched');
