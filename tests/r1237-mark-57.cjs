@@ -10,7 +10,7 @@ const c=(league,sport,fam,p,pin,o={})=>({x:{league,sport,marketFamily:fam,date:'
 assert(N.r1125Ok(c('EPL','축구','MONEYLINE',.57,.57)));assert(!N.r1125Ok(c('EPL','축구','MONEYLINE',.569,.569)));assert(!O.r1125Ok(c('EPL','축구','MONEYLINE',.61,.61)));
 assert(N.r1125Ok(c('EPL','축구','HANDICAP',.57,.57)));assert(N.r1125Ok(c('A리그','축구','TOTAL',.571,.571,{pick:'오버'})));assert(N.r1125Ok(c('라리가','축구','TOTAL',.574,.574,{pick:'언더'})));
 assert(!N.r1125Ok(c('EPL','축구','TOTAL',.70,null,{pick:'언더'})),'weekday Betman-only still out');
-assert(N.r1125Ok(c('KBL','농구','MONEYLINE',.574,null)),'KBL 60% → 57%');assert(!O.r1125Ok(c('KBL','농구','MONEYLINE',.574,null)));
+/* R1289: KBL 일반승 is 60% again (tested in r1289), so the 57% step is checked on a KBL 핸디 */assert(N.r1125Ok(c('KBL','농구','HANDICAP',.574,null,{line:-1.5})),'KBL 60% → 57%');assert(!O.r1125Ok(c('KBL','농구','HANDICAP',.574,null,{line:-1.5})));
 assert(!N.r1125Ok({...c('EPL','축구','MONEYLINE',.70,.70),x:{league:'FA컵',sport:'축구',marketFamily:'MONEYLINE',date:'2026-12-22'}}),'cup 일반승 block stays');
 // r991Ok / r1005Bad: 언더 3.5+ and 플핸 +2 64% → 57%, soccer 핸디 58% → 57%, 오버 56% stays
 const u=(p,L,pick='언더',fam='TOTAL',lg='EFL챔')=>({x:{sport:'축구',league:lg,marketFamily:fam,line:L},pick,p});
