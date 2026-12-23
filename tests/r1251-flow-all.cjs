@@ -5,7 +5,7 @@ const a=src.indexOf('const INDEX=`');let i=a+13;while(true){const c=src[i];if(c=
 const H=new Function('return '+src.slice(a+12,i+1))();const js=/<script>([\s\S]*?)<\/script>/.exec(H)[1];
 const fn=n=>{const k=js.indexOf('function '+n+'(');assert(k>=0,n);let d=0,j=js.indexOf('{',k);for(;j<js.length;j++){if(js[j]==='{')d++;else if(js[j]==='}'){d--;if(!d)break;}}return js.slice(k,j+1);};
 const b0=js.indexOf('function r1251On()'),b1=js.indexOf('const r1251Old=r983FlowRender;');assert(b0>0&&b1>b0,'block');
-const code=['r485FlowData','r1006When','r983Esc'].map(fn).join('\n')+'\n'+js.slice(b0,b1)+'\nreturn {r1251Hc,r1251Lab,r1251Ctx,r1251Render,setState:s=>{state=s}};';
+const code=['r485FlowData','r1006When','r983Esc'].map(fn).join('\n')+'\n'+js.slice(b0,b1)+'\nreturn {r1251Hc,r1251Lab,r1251Ctx,r1251Render,setState:s=>{state=s},r1287Src:v=>{r1287Src=v}};';
 let state=null;const doc={getElementById:()=>({}),createElement:()=>({}),head:{appendChild(){}}};
 const now=Date.now(),iso=t=>new Date(t).toISOString(),kd=t=>new Date(t+9*3600e3).toISOString();
 const M=new Function('document','r560N','r474FlowHtml','r983Games','r1219Pk','R1181b','r1181Ok','state',code.replace('let r1251Sp','var r1251Sp'))(doc,x=>x,()=>'',()=>state.markingGames,()=>null,{on:false},()=>true,null);
@@ -27,14 +27,14 @@ const soc={gmTs:'g1',no:'1',sport:'축구',league:'EPL',home:'첼시',away:'애�
 const kbl={gmTs:'g1',no:'9',sport:'농구',league:'KBL',home:'정관장',away:'KCC',date:z1.slice(0,10),time:z1.slice(11,16),marketRows:[row('9','HANDICAP',1.5,[['승',1.8],['패',1.75]])]};
 const tH=now+5*3600e3;
 state={markingGames:[soc,kbl],r977:{},r1219:{games:{'토론토|워싱턴':{t:tH,h:[[Math.round((now-3600e3)/60000),2.2,1.69,1.5,1.52,2.5,6.5,1.95,1.9],[Math.round(now/60000),2.25,1.68,1.5,1.53,2.45,6.5,1.96,1.9]]}}},r1049:{}};
-M.setState(state);const el={innerHTML:''};M.r1251Render(el);const h=el.innerHTML;
+M.setState(state);const el={innerHTML:''};M.r1251Render(el);let h=el.innerHTML;/* R1287: hockey sits on the 🌍 피나클 page */assert(!h.includes('🏒')&&!h.includes('<svg'));M.r1287Src('P');M.r1251Render(el);assert(!el.innerHTML.includes('정관장'));h+=el.innerHTML;
 assert(h.includes('애스턴 빌라 플핸 +1')&&h.includes('첼시 마핸 -1'),'soccer handicap words');
 assert(h.includes('★ 애스턴 빌라 플핸 +1'),'our pick starred');
 assert(h.includes('일반승')&&h.includes('언오버 3.5')&&h.includes('핸디캡 -1 (홈 기준)'),'all three markets');
 assert(h.includes('정관장 플핸 +1.5')&&h.includes('KCC 마핸 -1.5')&&h.includes('아직 안 움직임'),'국내농구 shown without movement');
 assert(h.includes('토론토 플핸 +1.5')&&h.includes('워싱턴 마핸 -1.5')&&h.includes('오버 6.5'),'hockey from Pinnacle');
 assert(h.includes('🏒')&&h.includes('⚽')&&h.includes('🏀'),'sport buttons');
-assert(!/>승</.test(h.split('핸디캡')[1]||''),'no bare 승 column under handicap');
+assert(!/>승</.test(h.split('핸디캡 -1 (홈 기준)')[1].split('r1251N')[0]),'no bare 승 column under handicap');
 fs.writeFileSync('/tmp/r1251t/out.html','<meta charset=utf8><body style="background:#000;color:#eee">'+h);
 // 🏀 농구 menu and 🎯 자동마킹 line on cards
 {const f=new Function('r1251On','r1251Hc',fn('r1205Pk')+';return r1205Pk;')(()=>true,M.r1251Hc);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:-2.5,home:'클리블랜드',away:'뉴욕 닉스'}),['핸디','뉴욕 닉스 플핸 +2.5']);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:8.5,home:'클리퍼스',away:'덴버'}),['핸디','덴버 마핸 -8.5']);}
