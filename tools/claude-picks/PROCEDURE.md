@@ -248,6 +248,11 @@ TEXT — `sum` about 550–800 characters, never over 900 (NHL about 450–650)
 - No general sentences, no repeating a row in the text, plain words.
 BEFORE `pk` (thinking only, no extra lookups): do the season numbers still hold with today's absences? · is another option of the same game better (NBA home 일반승 under 60% and sides with a key player out are weak, R1269)? · if the overseas price moved 3 points or more against the pick without a reason you can name, lower `p` toward it. Never raise `p` because of a winning run. No game is dropped because of this block.
 
+### R1291 NBA 데이터 한 번에 (12/23 형님 "그냥 클로드가 분석 빡시게 해줘 쫌 적중좀하게")
+- Before writing NBA analyses, run `tools/claude-picks/nba_espn.sh <US date YYYYMMDD>` once (the US date of the games: KST 12/24 morning games = 20261223). It counts as ONE lookup for the whole slate and gives, per game: records (total/home/road), PPG and points allowed, last 10, last 5 with scores, days of rest (1.0 = back-to-back), this season's series with scores, injuries with return dates, ESPN BPI and line, team leaders, plus a conference table of the teams playing.
+- Use it for the 📊 시즌 순위, 📈 최근 흐름, 🏟 홈·원정, 🚑 결장, 🗓 일정·체력 (always say who plays on a back-to-back), 🤝 상대 전적 rows. Then spend the per-game web lookups only on what it cannot settle (a star listed Day-To-Day or Out with today's return date, rest days of stars on back-to-backs).
+- Cross-check the slate `nbaOff` official report: a player Out there but missing in ESPN (12/24: 멤피스 Ty Jerome) is Out.
+
 ### R1265 외국인·아시아쿼터 선수 확인 (owner 12/22 11:42 "3가지 다") — KBL · WKBL · V-리그 (남·여), every run
 - Why: on 12/21 our 하나은행–신한은행 analysis and its 18:15 re-check both said "새 소식 없음" and took 하나 +2.5, but 신한 had signed Asian-quarter player 델라로사, who made her debut that night; 신한 won 72-47. One foreign player decides these games.
 - For EACH team of every KBL/WKBL/V-리그 game, run a search with the team name (not one search for the whole league): "<팀명> 외국인 선수 교체 부상 복귀", "<팀명> 아시아쿼터 합류 데뷔". Read news of the last 7 days. This wins over "one WebSearch per league" in the task prompts. Never the KBL/WKBL/KOVO official sites or Naver/Daum relay.
