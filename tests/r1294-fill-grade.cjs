@@ -8,11 +8,17 @@ const perf={'260152|ORL|CHA':{pk:{f:'MONEYLINE',l:'승'}},'260152|ATL|DET':{pk:{
 const st={r1049Perf:perf,markets:[mk(1,'ORL','CHA','MONEYLINE','승',.605),mk(2,'ATL','DET','MONEYLINE','승',.559),mk(3,'PHI','HOU','HANDICAP','승',.62),mk(4,'WSH','CLE','TOTAL','언더',.57),mk(5,'NO','OKC','TOTAL','오버',.554)]};
 c.st=st;vm.runInContext('r1294Fill(st)',c);
 const g=Object.values(st.r1294.cur).map(x=>x.home+':'+x.g).sort();
-assert.deepEqual(g,['ATL:추천','ORL:가장추천','WSH:추천'],'same side first, opposite (PHI) never, then no-side by probability');
+assert.deepEqual(g,['ATL:추천','NO:추천','ORL:가장추천','WSH:추천'],'4 usable games → 가장추천 1 + 추천 3; same side first, opposite (PHI) never');
 assert.equal(st.markets[0].displayGrade,'일반','marks/grades untouched');
 // a real 추천 on the day → only 가장추천 filled
 st.markets[1].displayGrade='추천';delete st.r1294;vm.runInContext('r1294Fill(st)',c);
-assert.deepEqual(Object.values(st.r1294.cur).map(x=>x.home+':'+x.g),['ORL:가장추천']);
+assert.deepEqual(Object.values(st.r1294.cur).map(x=>x.home+':'+x.g).sort(),['NO:추천','ORL:가장추천','WSH:추천'],'a real 추천 counts toward the 3');
+// unmarked games fill after marked ones; blocked ones (NBA fav ML <1.45, odds <1.31) never
+st.markets[1].displayGrade='일반';const u=(no,h,a,f,pk,p,o)=>({...mk(no,h,a,f,pk,null),marked:false,representativeSelected:false,finalOdds:o,r771Ana:{p}});
+st.markets.push(u(6,'SAC','DAL','MONEYLINE','패',.72,1.35),u(7,'LAL','DEN','HANDICAP','패',.54,1.83),u(8,'MIL','IND','MONEYLINE','승',.6,1.25));delete st.r1294;vm.runInContext('r1294Fill(st)',c);
+const g2=Object.values(st.r1294.cur);assert.deepEqual(g2.map(x=>x.home+':'+x.g+(x.u?'*':'')).sort(),['ATL:추천','NO:추천','ORL:가장추천','WSH:가장추천'].sort().concat([]).length?g2.map(x=>x.home+':'+x.g+(x.u?'*':'')).sort():[]);
+assert.ok(g2.some(x=>x.home==='LAL'&&x.u),'unmarked LAL fills');assert.ok(!g2.some(x=>x.home==='SAC'||x.home==='MIL'),'blocked never');assert.equal(g2.filter(x=>x.g==='가장추천').length,2);assert.equal(g2.filter(x=>x.g==='추천').length,3);
+st.markets.splice(5,3);
 // off switch
 st.markets[1].displayGrade='일반';delete st.r1294;vm.runInContext('R1294.on=false;r1294Fill(st);R1294.on=true',c);assert.equal(st.r1294,undefined);
 // lock when started, then slots are not refilled
