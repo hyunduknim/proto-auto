@@ -7,6 +7,6 @@ assert.equal(ok('KBL','MONEYLINE','패',.582),false,'today 58% now blocked');
 assert.equal(ok('KBL','MONEYLINE','승',.59),false);assert.equal(ok('KBL','MONEYLINE','승',.60),true);assert.equal(ok('KBL','MONEYLINE','승',.65),true);
 assert.equal(ok('WKBL','MONEYLINE','승',.59,null,'농구',.59),false);
 assert.equal(ok('KBL','HANDICAP','승',.58,-1.5),true,'KBL 핸디 keeps 57%');assert.equal(ok('KBL','TOTAL','언더',.58,165.5),true,'KBL 언오버 keeps 57%');
-assert.equal(ok('KOVO남','MONEYLINE','승',.58,null,'배구'),true,'volleyball keeps 57%');
+assert.equal(ok('KOVO남','HANDICAP','승',.58,1.5,'배구'),true,'volleyball 세트 핸디 keeps 57% (일반승 follows R1292)');
 vm.runInContext('R1289.on=false',c);assert.equal(ok('KBL','MONEYLINE','패',.582),true,'undo');
 console.log('r1289 ok');
