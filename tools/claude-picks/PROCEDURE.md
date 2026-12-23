@@ -11,6 +11,13 @@ analysis, no perf entry, no `lu` re-check, no picks, no ana.json, no web lookups
 not go looking for them elsewhere. This wins over any "every game" wording in a task prompt. V-리그, soccer, NBA and NHL go
 on as usual. From 2027-01-01 the KBL/WKBL rules apply again by themselves.
 
+## R1297 every game shows a 경기력 확률 (owner 12/24 05:36 "경기력 전경기 확률표시 · 전경기 경기력 배당분석 똑같이 분석")
+Every perf entry carries `pk` with `p`, also when Betman's lines are not out yet (미발표): then use the side's 일반승 —
+`{"f":"MONEYLINE","ln":null,"l":"승|패","p":<the 경기력 chance written in sum>,"s":...}` (a 반반 game still gets its lean side, honest `p`
+near .50~.55). When the lines come out, re-check and switch `pk` to the best market (R1161/R1292) on the next run. Without `pk`
+the 경기분석 card shows "경기력 분석 고른 쪽 없음" and no %. Each game gets the same parts: 경기력 (rows + sum ①②③) and the
+배당 전문가 시각 paragraph (with 본전 when lines are out). R1293 (KBL·WKBL December pass) still wins: no KBL/WKBL entries.
+
 ## Rules
 - Never ask for or print API keys or tokens. Everything here is read-only except the push to `claude-picks`.
 - Don't scrape sites against their terms (rotowire, flashscore, KBL/KOVO official sites, Naver). WebSearch / WebFetch of
