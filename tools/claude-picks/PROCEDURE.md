@@ -254,6 +254,8 @@ BEFORE `pk` (thinking only, no extra lookups): do the season numbers still hold 
 - New analysis: add one row ["🧩 외국인 선수", "<홈> 이름(상태) · <원정> 이름(상태)"] — who plays, who was replaced, joined, returns or is out. A new or returning player goes into `sum` ② and into the pick; when it cannot be confirmed, write "확인 안 됨" and mark the pick 약.
 - Pre-game check (`lu`, 경기력 분석 · 경기 직전 다시 확인 · 선발 재확인): `lu.txt` must say what this check found, e.g. "외국인 선수 변동 없음(마레이·굿윈 정상 출전)". A foreign or Asian-quarter player who joins, returns or is out and is not in the 미리 분석 → `ch` = true and judge the pick again.
 - perf.sh refuses new entries without the row and new `lu` texts without this check.
+- R1290b (12/23 소노–가스공사 review): only write a player under a team when the article you read names that player AS that team's player this season. Never take names from an article about the team's last opponent (the 12/23 row said "가스공사 존 무니" — 무니 plays for 정관장, 가스공사's opponent on 12/20; 가스공사's foreign players are 알루마·라건아). Also check the head-to-head of THIS season and say it in `sum` ① or ② (소노 had beaten 가스공사 2-0 and 5 straight at home).
+- R1290 (owner 12/23 "후보 넣기"): when a KBL/WKBL game has no overseas price, the site does not auto-mark that game's 일반승 if this analysis' `pk` (or `lu.pk`) backs the other team. So `pk` must be an honest side: on a 반반 game prefer a 언오버 `pk` or a 플러스 핸디 for the side you really think covers, and never pick a side only to match the market.
 
 ### R1049b (owner 11/29 21:22 "경기력에 모든종목에 다 해주고 데이터분석 추가 글을 조금간단하게 하되 결론은 아주 자세하게")
 - Every sport Betman lists (축구·농구·배구·야구·하키·미식축구…).
