@@ -13,4 +13,8 @@ const P=F.r1178Pub(st);assert.equal(P.tot.n,1);assert.equal(P.tot.hit,1);assert.
 // R1284: the same game under the next round number is not recorded again (either side)
 steam=[{...steam[0],gmTs:'260151',label:'패'}];F.r1178Step({...st,markets:[{...mk,gmTs:'260151'}]},Date.parse('2026-12-16T06:00:00Z'));assert.equal(Object.keys(st.r1178.L).length,1);
 st.r1178.L.x={...Object.values(st.r1178.L)[0],l:'패',st:'miss',first:'2026-12-16T09:00:00Z',leg:{gmTs:'260151'}};assert.equal(F.r1178Pub(st).tot.n,1,'saved copy not counted');
+// R1285: never two opposite sides of one game (any market), and other games are untouched
+const z=(id,f,l,first,h)=>({k:id,d:'2026-12-22',h:h||'C',a:'D',f,l,o:1.8,first,st:'hit',leg:{gmTs:'260151'}});
+const S2={r1178:{L:{a:z('a','TOTAL','오버','1'),b:z('b','TOTAL','언더','2'),c:z('c','HANDICAP','승','3'),d:z('d','MONEYLINE','패','4'),e:z('e','MONEYLINE','승','5'),f:z('f','MONEYLINE','패','6','E')}}};
+assert.equal(F.r1178Pub(S2).recent.map(r=>r.h+r.f[0]+r.l).sort().join(','),'CH승,CM승,CT오버,EM패');
 console.log('r1178 ok');
