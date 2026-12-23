@@ -14,6 +14,8 @@ let P=run('r1205Pub(ST,'+now+')');assert.equal(P.next.length,2,'미리 보기 2�
 assert.equal(P.next.map(x=>x.home+x.pick).join(','),'보스턴승,마이애미패');
 now=Date.parse('2026-12-19T09:05:00+09:00');run('Date.now=()=>'+now);run('r1205Step(ST,'+now+')');
 const L=Object.values(c.ST.r1205.L);assert.equal(L.length,2);assert.ok(L.every(r=>r.p>=.58));
+// R1284: round change → same game, other side: not fixed again; a saved copy is not shown
+{const mk=c.ST.markets;c.ST.markets=[{...ml('보스턴','뉴욕',2.6,1.4,.30,.70,1),gmTs:'260151'}];run('r1205Step(ST,'+now+')');assert.equal(Object.keys(c.ST.r1205.L).length,2);const o=L.find(r=>r.home==='보스턴');c.ST.r1205.L.dup={...o,gmTs:'260151',pick:'패',lock:'2026-12-19T00:30:00.000Z'};const q=run('r1205Pub(ST,'+now+')');assert.equal(q.list.length,2);assert.equal(q.list.find(x=>x.home==='보스턴').pick,'승');delete c.ST.r1205.L.dup;c.ST.markets=mk;}
 P=run('r1205Pub(ST,'+now+')');assert.equal(P.next.length,0);assert.equal(P.list.length,2);
 Object.assign(c.ST.markets[0],{resultFinal:true,result:'승',resultScoreText:'110:100'});Object.assign(c.ST.markets[4],{resultFinal:true,result:'승',resultScoreText:'101:99'});
 now=Date.parse('2026-12-19T13:00:00+09:00');run('Date.now=()=>'+now);run('r1205Step(ST,'+now+')');P=run('r1205Pub(ST,'+now+')');
