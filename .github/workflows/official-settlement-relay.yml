@@ -36,6 +36,7 @@ jobs:
           AISCORE_FINAL_FEED_URL: ${{ vars.AISCORE_FINAL_FEED_URL }}
           FLASHSCORE_FINAL_FEED_TOKEN: ${{ secrets.FLASHSCORE_FINAL_FEED_TOKEN }}
           AISCORE_FINAL_FEED_TOKEN: ${{ secrets.AISCORE_FINAL_FEED_TOKEN }}
+        id: relay
         run: |
           node <<'NODE'
           const base=process.env.PROTONUMBER_URL, aud=process.env.GITHUB_OIDC_AUD;
@@ -339,7 +340,10 @@ jobs:
             // Do not chain every ~minute. Wait approximately four minutes so the next
             // official refresh occurs about five minutes after the current one. GitHub scheduling remains best-effort.
             // The independent watchdog covers abrupt job/runner termination.
-            await new Promise(resolve=>setTimeout(resolve,4*60*1000));
+            // R1288: when Betman could not be reached at all in this run, try again after one minute instead of four
+            // (about 1 run in 5 failed, leaving 10-minute gaps in the odds).
+            if("${{ steps.relay.outcome }}"==="failure")await new Promise(resolve=>setTimeout(resolve,60*1000));
+            else await new Promise(resolve=>setTimeout(resolve,4*60*1000));
             const current=await load();
             activity=relevant(current);
 

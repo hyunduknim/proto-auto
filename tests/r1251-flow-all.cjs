@@ -33,6 +33,7 @@ assert(h.includes('★ 애스턴 빌라 플핸 +1'),'our pick starred');
 assert(h.includes('일반승')&&h.includes('언오버 3.5')&&h.includes('핸디캡 -1 (홈 기준)'),'all three markets');
 assert(h.includes('정관장 플핸 +1.5')&&h.includes('KCC 마핸 -1.5')&&h.includes('아직 안 움직임'),'국내농구 shown without movement');
 assert(h.includes('토론토 플핸 +1.5')&&h.includes('워싱턴 마핸 -1.5')&&h.includes('오버 6.5'),'hockey from Pinnacle');
+assert(h.includes('🔔 바뀐 베트맨 배당 1번')&&/1[.]69 → <b>1[.]73<.b><i class=.up.>▲/.test(h),'change list');
 assert(h.includes('🏒')&&h.includes('⚽')&&h.includes('🏀'),'sport buttons');
 assert(!/>승</.test(h.split('핸디캡 -1 (홈 기준)')[1].split('r1251N')[0]),'no bare 승 column under handicap');
 fs.writeFileSync('/tmp/r1251t/out.html','<meta charset=utf8><body style="background:#000;color:#eee">'+h);
