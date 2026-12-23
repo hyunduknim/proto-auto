@@ -11,6 +11,23 @@ analysis, no perf entry, no `lu` re-check, no picks, no ana.json, no web lookups
 not go looking for them elsewhere. This wins over any "every game" wording in a task prompt. V-리그, soccer, NBA and NHL go
 on as usual. From 2027-01-01 the KBL/WKBL rules apply again by themselves.
 
+## R1298 second, deeper pass for weak picks — never drop a game (owner 12/24 05:41 "줄어드는거 원치않음 클로드가 빡시게 분석해주면 된다")
+Record 12/11~12/23: 경기력 picks with `p` under .55 hit 27 of 55 (49%); .55 and up 111 of 186 (60%). The owner wants 60%+ WITHOUT
+fewer picks. So whenever a game's `pk.p` comes out under .55 (new entry, or a re-check run), do a second pass before publishing — no
+extra web lookups beyond the slate/ESPN digest/injury report you already have:
+1. 결장: the newest official injury report / lineup news (NBA `nbaOff` with its time, NHL goalies, KOVO/KBL articles) — a top scorer or
+   starter newly out changes the margin and the total.
+2. 연속 경기·휴식 (B2B, days since last game), 3. 최근 흐름 (last 5/10, streak), 4. 상대 전적 this season, 5. 피나클 movement (slate
+   `mk` pin probs vs when you wrote).
+6. Compare ALL three markets of the game (일반승 ≥1.31, 핸디, 언오버) with the two score models (slate `stats.proj` and `sh`) and the
+   Pinnacle chance at Betman's line. Take the market where the most of these point the same way; a side only the market likes is not
+   enough (R1290), but when the models AND Pinnacle agree on another market, switch to it.
+7. If nothing is better, keep the pick and the honest `p` (never raise `p` to clear .55). Keep every game — no 쉬어 가기 because of this.
+When the pick or `p` changes: set the new `pk`, `fit` and that market's `how` row, append one line to `sum` starting
+"🔁 HH:MM 재분석 (…확인한 것): " saying what changed and why, and add `"r1298":{"at":"YYYY-MM-DD HH:MM","from":<old pk>,"why":"…"}`.
+The site counts picks with `r1298` apart ("🔁 다시 깊게 분석한 픽" line in the 경기분석 record) so the owner can see whether this
+gets past 60%. Don't touch games that have started.
+
 ## R1297 every game shows a 경기력 확률 (owner 12/24 05:36 "경기력 전경기 확률표시 · 전경기 경기력 배당분석 똑같이 분석")
 Every perf entry carries `pk` with `p`, also when Betman's lines are not out yet (미발표): then use the side's 일반승 —
 `{"f":"MONEYLINE","ln":null,"l":"승|패","p":<the 경기력 chance written in sum>,"s":...}` (a 반반 game still gets its lean side, honest `p`
