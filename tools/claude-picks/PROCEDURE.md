@@ -5,6 +5,12 @@ The owner (call him 형님, always 존댓말) asked for Claude's own daily analy
 automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` from the `claude-picks` branch every
 5 minutes, shows it on the 🤖 클로드추천 tab, and settles every pick automatically from the official score.
 
+## R1293 국내농구(KBL·WKBL) 12월은 전부 패스 — 국내경기는 배구만
+Owner 12/23 21:51 "국내농구는 이번달 올패스 배구만 하는걸로". For KBL and WKBL games dated 2026-12-24 to 2026-12-31: no
+analysis, no perf entry, no `lu` re-check, no picks, no ana.json, no web lookups. The slate leaves these games out, so do
+not go looking for them elsewhere. This wins over any "every game" wording in a task prompt. V-리그, soccer, NBA and NHL go
+on as usual. From 2027-01-01 the KBL/WKBL rules apply again by themselves.
+
 ## Rules
 - Never ask for or print API keys or tokens. Everything here is read-only except the push to `claude-picks`.
 - Don't scrape sites against their terms (rotowire, flashscore, KBL/KOVO official sites, Naver). WebSearch / WebFetch of
