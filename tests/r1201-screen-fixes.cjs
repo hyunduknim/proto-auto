@@ -24,5 +24,5 @@ const L={a:{date:'2026-12-18',time:'09:00',home:'H',away:'A',nw:{leg:{pick:'오�
 const P=r1201Pub({r1201:{L}});assert.deepStrictEqual(P.tot,{n:2,nw:1,on:1,old:0,pend:1});assert.strictEqual(P.list.length,3);assert.strictEqual(P.list[0].h,'H3');
 assert(s.includes("try{r1201Step(state,Date.now());}catch(e){state.r1201Err="),'step runs');
 assert(s.includes('r1201:(()=>{try{return r1201Pub(state);}catch(_){return null;}})(),'),'published');
-assert(s.indexOf("'+r1201Rec()+(L.length?")>page,'record shown in the 🔄 box');
+assert(s.indexOf("바로 올라옵니다</div>')+r1201Rec();")>page,'record shown in the 🔄 box');
 console.log('r1201 ok');

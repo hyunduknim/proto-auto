@@ -21,7 +21,7 @@ const thin=[];for(const [k,v] of Object.entries(a)){if(!v||!(v.d>="2026-12-25")|
 if(thin.length){console.error("분석 글을 고쳐 주세요 (R1306, PROCEDURE.md): "+thin.join(" / ")+" — short, plain, checked facts only.");process.exit(1);}
 /* R1307 (형님 12/25 03:27 "선발명단바뀐뒤 추천픽이바뀌면 바꼈다고 글로 만들어줘"): a NEW lineup check that changes the pick says why in one plain line */
 const nw=[];for(const [k,v] of Object.entries(a)){const L=v&&v.lu,q=L&&L.pk,o=((c.perf||{})[k]||{}).lu;if(!L||!L.ch||!q||!v.pk||!(v.d>="2026-12-25")||(o&&o.at===L.at&&o.txt===L.txt))continue;if(q.f===v.pk.f&&String(q.l)===String(v.pk.l)&&Number(q.ln||0)===Number(v.pk.ln||0))continue;const y=String(L.why||"");if(y.length<10||y.length>110||/본전|제값|짭|후한|마진|커버|백투백|%p/.test(y))nw.push(k+" → lu.why ("+y.length+"자)");}
-if(nw.length){console.error("픽이 바뀐 이유를 쉬운 한 줄로 적어 주세요 (R1307, PROCEDURE.md): "+nw.join(", ")+' — "why":"누가 빠지거나 돌아와서 / 배당이 어떻게 움직여서 바꿨는지", 10~110자.');process.exit(1);}
+if(nw.length){console.error("픽이 바뀐 이유를 쉬운 한 줄로 적어 주세요 (R1307, PROCEDURE.md): "+nw.join(", ")+" — lu.why: 누가 빠지거나 돌아와서, 또는 배당이 어떻게 움직여서 바꿨는지 쉬운 한 문장(10~110자)");process.exit(1);}
 if(bad.length){console.error("bad entries: "+bad.join(", "));process.exit(1);}
 const y=new Date(Date.now()+9*3600e3-86400e3).toISOString().slice(0,10);const o=Object.assign({},c.perf||{},a);for(const k of Object.keys(o))if(o[k].d&&o[k].d<y)delete o[k];c.perf=o;c.updatedAt=new Date().toISOString();
 fs.writeFileSync(cf,JSON.stringify(c,null,1)+"\n");console.log("perf entries: "+Object.keys(o).length);' "$P" "$W/b/picks.json"
