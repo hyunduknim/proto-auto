@@ -10,9 +10,9 @@ const perf={'260149|A|B':{d:'2026-12-16',pk:{f:'MONEYLINE',l:'승',p:.64,s:'강'
 const g={gmTs:'260150',home:'A',away:'B',date:'2026-12-16',nos:[10,11,12]};
 const mk=[{f:'MONEYLINE',ln:null,ch:[{l:'승',o:1.5},{l:'패',o:2.4}],no:10},{f:'TOTAL',ln:220.5,ch:[{l:'언더',o:1.8},{l:'오버',o:1.8}],no:11}];
 const no=i=>mk[i].no;
-const B=f.r1161Apply(mk,f.r1161Src(posts,perf,g,'b'),no);assert.equal(B.xi,1);assert.equal(B.l,'언더');assert.equal(B.p,.57);assert.equal(B.cl,'post');assert.equal(B.g,'y');
+const B=f.r1161Apply(mk,f.r1161Src(posts,{},g,'b'),no);assert.equal(B.xi,1);assert.equal(B.l,'언더');assert.equal(B.p,.57);assert.equal(B.cl,'post');assert.equal(B.g,'y');
 const A=f.r1161Apply(mk,f.r1161Src(posts,perf,g,'a'),no);assert.equal(A.xi,0);assert.equal(A.l,'승');assert.equal(A.p,.64);assert.equal(A.cl,'perf');assert.equal(A.g,'g','relisted round found by teams+date');
-assert.equal(f.r1161Src([],{},g,'b'),null);
+assert.equal(f.r1161Src([],{},g,'b'),null);assert.equal(f.r1161Src(posts,perf,g,'b').src,'perf','R1308: one game one pick');
 const B2=f.r1161Apply(mk,f.r1161Src([],perf,g,'b'),no);assert.equal(B2.cl,'perf','배당분석 falls back to the 경기력 분석 pick');
 assert.equal(f.r1161Apply(mk,{f:'HANDICAP',ln:-4.5,l:'승'},no),null,'line not on offer -> no pick');
 console.log('r1161 ok');

@@ -286,6 +286,13 @@ Add `"fc":["source and date", …]` (1–3 short items: where the key facts were
 `rows` as before (6–8, one short line each, 🚨 변수 included); `fit` = "<pick> (배당) — 언제 맞는지".
 Example: "① 소노(7위)가 꼴찌 현대모비스(10위)보다 4경기 반 앞섭니다. 모비스는 원정에서 3승9패로 약합니다.\n② 이번 시즌 두 번 만나 소노가 13점, 7점 차로 모두 이겼습니다.\n③ 소노가 5점쯤 앞설 것으로 봅니다. 3점 이상 이길 확률은 58%입니다.\n배당 전문가 시각: 소노 -2.5가 1.72배입니다. 100번 중 59번 맞으면 손해가 없는데 58번쯤으로 봐서 배당이 알맞습니다. 그래서 소노 -2.5를 고릅니다."
 
+### R1308 한 경기에 픽 하나 (owner 12/25 04:36 "추천픽은 가스공사승 클로드는 LG플핸인데 이런 이상한 픽말고 제대로 만들어줘 또 날 헷깔리게 만드는 픽말고") — every sport
+- One pick per game, and the whole text argues for that pick only. Never name a second option of the same game ("… 도 좋음", "둘 다 맞습니다"), never a plus handicap for one team while the text says the other team is better.
+- Look at the slate's site pick first. Take another side only with a checked fact AND a price reason; otherwise use the same pick (same market and line) as `pk`.
+- No overseas price: your `p` may differ from Betman's own chance (100 ÷ odds with both sides scaled to 100%) by at most 3 points unless a checked line-up fact explains more. (12/25 LG +4.5 was given 56% against 49% with no such fact.)
+- `how` = plain chance of each market, no second recommendation.
+- A 클로드추천 post (post.json) of the same game carries exactly the same market, line, side and % as the entry's `pk`. If `pk` changes before kick-off, republish the post with the same id.
+
 ### R1307 픽이 바뀌면 이유를 한 줄로 (owner 12/25 03:27 "선발명단바뀐뒤 추천픽이바뀌면 바꼈다고 글로 만들어줘") — every sport, every `lu`
 The site tells a changed pick in words: "추천픽이 바뀌었습니다 · 처음 A → 지금 B · 이유: …". For that:
 - never overwrite the entry's original `pk`; the changed pick goes only into `lu.pk` (the site compares the two).
