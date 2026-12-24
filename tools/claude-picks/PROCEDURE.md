@@ -271,7 +271,22 @@ Every Betman game gets a Claude-written 경기력 분석 that replaces the autom
 - Korean, plain everyday words, specific numbers and names; no "피나클이…" as a reason. No pick ⭐/grade — this is analysis; the `fit` line says what the data supports.
 - Publish with `tools/claude-picks/perf.sh perf.json` (merges; entries older than yesterday dropped).
 
-### R1270–R1273 핵심만, 적당한 분량, 사용량 적게 (owner 12/22 23:13 "빡시게 분석" → 23:39 "전종목 경기력분석 배당분석 꼼꼼하고 디테일하게" → 23:49 "사용량 너무많이 안나오게 만들어줘봐 그리고 분석글 핵심만 나오게 너무 줄이진 말고 적당량글로"; the last one decides) — every sport
+### R1306 짧게 · 쉽게 · 사실만 (owner 12/25 03:15 "분석글이 제대로 쫌 팩트있게 … 가끔가다보면 이해못한 글이 있어가 나도 혓깔려 / 팩트체크하고 너무긴글말고 핵심글로만") — every sport, every run
+This block wins over R1270–R1273, R1049b, R1236, R1297, R1303 and the task prompts wherever they ask for a longer text or other words ("9~12 sentences", "본전", "후한/제값/짠"). The number of lookups stays as in R1270–R1273.
+`sum` = 4 short paragraphs joined with \n, 200–420 characters in all (never over 450):
+- ① who is better: this season's rank and record. ② the one or two facts that decide this game (a missing or new player, the head-to-head). ③ how it should go and the chance of YOUR pick in %. ④ starts with "배당 전문가 시각:" — "<pick>가 1.72배입니다. 100번 중 59번 맞으면 손해가 없는데 58번쯤으로 봐서 배당이 알맞습니다." then the choice; when chance × odds is under 0.92 say "배당이 낮습니다. 쉬는 게 낫습니다."
+- Lines not out yet → ④ is one sentence: "배당이 아직 안 나왔습니다."
+WORDS the owner can read at once: sentences under about 50 characters, full team names, the line said as a result ("3점 이상 이기면 적중"). Do not use 본전, 제값, 짜다/짠/짭, 후한, 마진, 역배, 커버, 페이스, 백투백 (write 이틀 연속 경기), %p, EV, 오즈.
+FACT CHECK before publishing — read the finished text once more against its sources:
+- every number and name must be in the slate or in an article you opened this run or that the entry names in `fc`; if not, delete the sentence. Never "아마", never a guess about line-ups. Not known yet → say it once: "출전은 아직 모름".
+- season rank and record as of the last game played; head-to-head of THIS season with the right winner and place; a new or replaced foreign player looked up again even if yesterday's entry had it.
+- `sum`, `rows`, `fit`, `how` and `pk` all say the same pick and the same %. `p` = the % in ③.
+- 100 ÷ odds, rounded up, is the "100번 중 N번" number. Compute it.
+Add `"fc":["source and date", …]` (1–3 short items: where the key facts were checked). perf.sh refuses new entries without it, longer texts and the words above.
+`rows` as before (6–8, one short line each, 🚨 변수 included); `fit` = "<pick> (배당) — 언제 맞는지".
+Example: "① 소노(7위)가 꼴찌 현대모비스(10위)보다 4경기 반 앞섭니다. 모비스는 원정에서 3승9패로 약합니다.\n② 이번 시즌 두 번 만나 소노가 13점, 7점 차로 모두 이겼습니다.\n③ 소노가 5점쯤 앞설 것으로 봅니다. 3점 이상 이길 확률은 58%입니다.\n배당 전문가 시각: 소노 -2.5가 1.72배입니다. 100번 중 59번 맞으면 손해가 없는데 58번쯤으로 봐서 배당이 알맞습니다. 그래서 소노 -2.5를 고릅니다."
+
+### R1270–R1273 (text length and words replaced by R1306 above) 핵심만, 적당한 분량, 사용량 적게 (owner 12/22 23:13 "빡시게 분석" → 23:39 "전종목 경기력분석 배당분석 꼼꼼하고 디테일하게" → 23:49 "사용량 너무많이 안나오게 만들어줘봐 그리고 분석글 핵심만 나오게 너무 줄이진 말고 적당량글로"; the last one decides) — every sport
 This block wins over the length and lookup numbers of the task prompt. perf.sh checks new entries from 12/23 on.
 USAGE
 - At most 2 lookups per new game (1 when more than 10 games are waiting). One page or search serves as many games as it can: one injuries page per league, one standings page per league. NHL: 3 lookups for the whole slate (standings, starting goalies, one odds/injury page). KBL/WKBL/V-리그 (R1265): ONE search per team, "<팀명> 외국인 선수 아시아쿼터 부상 복귀 합류". A third lookup only when a star's status is unclear and would flip the pick.
