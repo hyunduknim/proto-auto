@@ -35,7 +35,7 @@ S.hk={wait:1};b=F.r1228Box(m);assert(b.includes('픽 대기 중')&&b.includes('1
 S.nhlHtml='<div class="r953 r1049"><div class="r953H">x</div><div class="r953R">row</div><div class="r1049C"><div class="r1049T">✅ 클로드 결론</div><p>탬파베이 승</p></div></div>';
 b=F.r1228Nhl(m);assert(b.includes('<details')&&b.includes('픽은 위 👉 최종 픽')&&b.includes('row')&&b.indexOf('row')<b.indexOf('<details')&&b.endsWith('</div>'),'hockey 결론 folded: '+b);
 // wiring
-assert(s.includes("(R1228.on?r1228Box(m):'')+r1089Fav(m)")&&s.includes("return h+(R1228.on?r1228Box(m):'')+r1219Top(m)"),'final box on both card types');
+assert(s.includes("(R1228.on?r1228Box(m)+(typeof r1303Html==='function'?r1303Html(m):''):'')+r1089Fav(m)")&&s.includes("return h+(R1228.on?r1228Box(m)+(typeof r1303Html==='function'?r1303Html(m):''):'')+r1219Top(m)"),'final box on both card types');
 assert(s.includes("r1089R'+(r===ok&&!R1228.on?' top':'')")&&s.includes("(R1228.on?'':r1216Note(m,K74))")&&s.includes("(R1228.on?'':nt)"),'% 표 ⭐ marks and notes off');
 assert(s.includes("r1228Fold('⭐ 경기력 분석 픽'")&&s.includes("r1228Fold('🧠 배당전문가 판단',r1228Say(m,r1228Ex(m))")&&s.includes("r1228Fold('✅ 클로드 결론'")&&s.includes("r1228Fold('🧠 배당전문가 판단',r1228Say(m,r1228HkEx(X))"),'other opinions folded');
 // R1278: every card gets a pick, weak ones marked; waiting stays

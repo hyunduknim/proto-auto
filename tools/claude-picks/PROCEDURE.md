@@ -278,6 +278,17 @@ TEXT — `sum` about 550–800 characters, never over 900 (NHL about 450–650)
 - No general sentences, no repeating a row in the text, plain words.
 BEFORE `pk` (thinking only, no extra lookups): do the season numbers still hold with today's absences? · is another option of the same game better (NBA home 일반승 under 60% and sides with a key player out are weak, R1269)? · if the overseas price moved 3 points or more against the pick without a reason you can name, lower `p` toward it. Never raise `p` because of a winning run. No game is dropped because of this block.
 
+### R1303 🚨 변수 줄 — every sport (owner 12/24 13:37 "변수추가해서 이상한낌새있음 넣어주는거야" → 13:41 "NBA말고 전종목에다가 … 변수추가를 확대분석 만들어줘")
+Every NEW entry (all sports, NHL too, games from 12/25) has a row `["🚨 변수", "…"]`, one line of at most about 90 characters: the one or
+two concrete things most likely to break YOUR pick, with a name or number. Think against the pick, by sport:
+soccer — rotation around a cup or European game, a new coach, relegation or title pressure, a missing keeper or centre-back, many draws, pitch or weather;
+volleyball — foreign or Asian-quarter player form or change, setter change, three games in a week, a long run of five-set matches;
+basketball — a star undecided, back-to-back or travel, weak home or road record of the picked side, a hot opponent, garbage-time minutes;
+hockey — goalie not confirmed or a backup, back-to-back, overtime habit, a top scorer out.
+Use what you already looked up; no extra lookup only for this row. Nothing real found → write "뚜렷한 변수 없음 (확인한 것: …)", never invent one.
+If the variable is serious enough that you would not bet on the pick yourself, lower `p` honestly or choose another market; keep the game.
+The site shows this row in the 🚨 이상한 낌새 box under the 최종 픽. perf.sh refuses a new entry without it.
+
 ### R1291 NBA 데이터 한 번에 (12/23 형님 "그냥 클로드가 분석 빡시게 해줘 쫌 적중좀하게")
 - Before writing NBA analyses, run `tools/claude-picks/nba_espn.sh <US date YYYYMMDD>` once (the US date of the games: KST 12/24 morning games = 20261223). It counts as ONE lookup for the whole slate and gives, per game: records (total/home/road), PPG and points allowed, last 10, last 5 with scores, days of rest (1.0 = back-to-back), this season's series with scores, injuries with return dates, ESPN BPI and line, team leaders, plus a conference table of the teams playing.
 - Use it for the 📊 시즌 순위, 📈 최근 흐름, 🏟 홈·원정, 🚑 결장, 🗓 일정·체력 (always say who plays on a back-to-back), 🤝 상대 전적 rows. Then spend the per-game web lookups only on what it cannot settle (a star listed Day-To-Day or Out with today's return date, rest days of stars on back-to-backs).
