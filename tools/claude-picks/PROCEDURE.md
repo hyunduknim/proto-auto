@@ -286,6 +286,13 @@ Add `"fc":["source and date", …]` (1–3 short items: where the key facts were
 `rows` as before (6–8, one short line each, 🚨 변수 included); `fit` = "<pick> (배당) — 언제 맞는지".
 Example: "① 소노(7위)가 꼴찌 현대모비스(10위)보다 4경기 반 앞섭니다. 모비스는 원정에서 3승9패로 약합니다.\n② 이번 시즌 두 번 만나 소노가 13점, 7점 차로 모두 이겼습니다.\n③ 소노가 5점쯤 앞설 것으로 봅니다. 3점 이상 이길 확률은 58%입니다.\n배당 전문가 시각: 소노 -2.5가 1.72배입니다. 100번 중 59번 맞으면 손해가 없는데 58번쯤으로 봐서 배당이 알맞습니다. 그래서 소노 -2.5를 고릅니다."
 
+### R1307 픽이 바뀌면 이유를 한 줄로 (owner 12/25 03:27 "선발명단바뀐뒤 추천픽이바뀌면 바꼈다고 글로 만들어줘") — every sport, every `lu`
+The site tells a changed pick in words: "추천픽이 바뀌었습니다 · 처음 A → 지금 B · 이유: …". For that:
+- never overwrite the entry's original `pk`; the changed pick goes only into `lu.pk` (the site compares the two).
+- when `lu.pk` differs from `pk`, add `"why"` to `lu`: ONE plain sentence, 10–110 characters, the checked fact that changed the pick, e.g. "토론토 센터 푀틀이 결장으로 확정돼 멤피스 쪽으로 바꿨습니다." Words as in R1306. perf.sh refuses a changed pick without it.
+- news but the same pick → `ch` true, `lu.pk` equal to `pk` (its `p` may move); `why` = that news in one line.
+- change the pick only for a real reason (someone out or back, the line moved), never to look busy.
+
 ### R1270–R1273 (text length and words replaced by R1306 above) 핵심만, 적당한 분량, 사용량 적게 (owner 12/22 23:13 "빡시게 분석" → 23:39 "전종목 경기력분석 배당분석 꼼꼼하고 디테일하게" → 23:49 "사용량 너무많이 안나오게 만들어줘봐 그리고 분석글 핵심만 나오게 너무 줄이진 말고 적당량글로"; the last one decides) — every sport
 This block wins over the length and lookup numbers of the task prompt. perf.sh checks new entries from 12/23 on.
 USAGE
