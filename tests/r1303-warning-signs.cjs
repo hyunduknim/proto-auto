@@ -10,4 +10,5 @@ assert.equal(c({v:{rows:[['🚑 결장','커리 미정']],pk:{f:'TOTAL',l:'오�
 assert.equal(c({...B,v:null,f:'MONEYLINE',l:'승',hm:W(3,{date:'2026-12-23'}),am:W(3)}),'T','back to back');assert.equal(c({...B,sp:'축구',v:null,f:'MONEYLINE',l:'승',hm:W(3),am:W(3),dr:3.0}),'D');
 assert.equal(c({...B,sp:'축구',v:null,f:'TOTAL',ln:2.5,l:'언더',hm:W(3,{gf:2,ga:2}),am:W(3,{gf:2,ga:2})}),'G');assert.equal(c({...B,sp:'하키',hn:'탬파베이',an:'세인트루이스',v:{rows:[['🗓 일정','세인트루이스 21일 뒤 백투백 · 탬파베이 휴식']]},f:'MONEYLINE',l:'패'}),'T');
 assert.equal(c({v:{rows:[['🚨 변수','주전 로테이션 가능'],['🎯 동기','감독 교체 뒤 첫 경기']]},f:'MONEYLINE',l:'승'}),'WM');
+{const v={rows:[['🚨 변수','GS가 3-0으로 이기면 실패']],pk:{f:'HANDICAP',l:'승'}};assert.equal(c({v,f:'MONEYLINE',l:'패'}),'','the row of another pick is left out');assert.equal(c({v,f:'HANDICAP',ln:1.5,l:'승'}),'W');}
 console.log('r1303 ok');
