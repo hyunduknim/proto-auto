@@ -13942,7 +13942,7 @@ let a3='';if(EH!=null)a3='두 팀 평균 득점·실점으로 맞춰 보면 '+E(
 else{const ms=String((v&&v.sum)||'').split(NL).map(t=>t.trim()).filter(Boolean)[0]||'';if(ms)a3='클로드 현장 메모로 보면 '+E(ms.length>150?ms.slice(0,150)+'…':ms)+' ';}
 const rk=cr['🚑']?'결장·선발 — '+E(cr['🚑'])+(soc?' (1시간 전 선발 명단에서 다시 확인)':' (경기 전 결장 소식 다시 확인)'):(soc?'경기 1시간 전 선발 명단에 주전이 빠지는 경우':'경기 전 주전 결장 소식이 바뀌는 경우');L.push('③ 경기 흐름: '+a3+'조심할 점: '+rk+'.');
 const cf=pp.length>=3&&!pn.length?'높음':pn.length<=1&&pp.length>=2?'보통':'보통~낮음';
-const q1P=rec?'⭐ '+E(lab)+' 쪽입니다. '+(pp.length>=3&&!pn.length?'경기력으로 분명히 앞서는 쪽입니다.':pn.length>=2?'앞서는 쪽이지만 경기력으로 걸리는 점도 있습니다.':'경기력으로 앞서지만 압도적이지는 않습니다.')+' 자신감 '+cf+'.':'이 경기는 쉬어 가는 게 낫습니다. 이유: '+E(whyT[why]||whyT.cut)+'.'+(lead?' 경기력으로 보면 '+lead+'.':'');
+const q1P=rec?'⭐ '+E(lab)+' 쪽입니다. '+(pp.length>=3&&!pn.length?'경기력으로 분명히 앞서는 쪽입니다.':pn.length>=2?'앞서는 쪽이지만 경기력으로 걸리는 점도 있습니다.':'확실한 경기는 아닙니다.')+' 자신감 '+cf+'.':'이 경기는 쉬어 가는 게 낫습니다. 이유: '+E(whyT[why]||whyT.cut)+'.'+(lead?' 경기력으로 보면 '+lead+'.':'');
 const vh=v&&Array.isArray(v.how)?v.how:[],vt=i=>{const t=String((vh[i]||[])[1]||'').trim();return t&&!/미발표/.test(t)?E(t):'';},isP=mx=>rec&&c&&mx&&c.x===mx;
 const hm=[];if(ml)hm.push(['일반승',isP(ml)?'⭐ '+E(lab)+' — 위 결론 쪽':vt(0)||lead||'경기력 자료 부족']);
 if(hc){const ln=Number(hc.ln);let t=isP(hc)?'⭐ '+E(lab)+' — 위 결론 쪽':vt(1);if(!t&&EH!=null&&isFinite(ln)){const mg=EH-EA+ln;t='평균으로 맞춘 점수 차에 핸디를 넣으면 '+E(mg>=0?H:A)+' 쪽이 '+Math.abs(mg).toFixed(dg)+uu+' 여유'+(Math.abs(mg)<(soc?.3:2)?' — 거의 반반':'');}hm.push(['핸디 '+(ln>0?'+':'')+hc.ln,t||'경기력 자료 부족']);}
