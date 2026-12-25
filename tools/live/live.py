@@ -531,6 +531,16 @@ try:
                     if bx.get('h') or bx.get('a'): g['bx'] = bx
                 except Exception as e:
                     log.append('nba box ' + str(e)[:60])
+                if g.get('live'):  # R1324 probe (temporary): which ESPN address is freshest
+                    _pr = []
+                    for _n, _u in (('plain', f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev['id']}"), ('cb', f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev['id']}&_={int(time.time()*1000)}"), ('web', f"https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?region=us&lang=en&contentorigin=espn&event={ev['id']}&_={int(time.time()*1000)}"), ('core', f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{ev['id']}/competitions/{ev['id']}/plays?limit=1000&_={int(time.time()*1000)}")):
+                        try:
+                            _t = time.time(); _rq = urllib.request.Request(_u, headers={'accept': 'application/json', 'user-agent': 'proto-live/1.0'})
+                            with urllib.request.urlopen(_rq, timeout=10) as _r: _h = _r.headers; _j = json.loads(_r.read())
+                            _P = _j.get('plays') or _j.get('items') or []; _l = _P[-1] if _P else {}
+                            _pr.append(f"{_n} n{len(_P)} {_l.get('homeScore')}:{_l.get('awayScore')} {(_l.get('clock') or {}).get('displayValue')} w{str(_l.get('wallclock'))[11:19]} cc[{_h.get('cache-control')}] age{_h.get('age')} {time.time()-_t:.1f}s")
+                        except Exception as _e: _pr.append(_n + ' ' + str(_e)[:60])
+                    log.append(dt.datetime.utcnow().strftime('%H:%M:%S') + f" board {g['hs']}:{g['as']} {g['clock']} | " + ' | '.join(_pr))
                 try: g['gx'] = gx_nba(sm, H['team'].get('id')) or g.get('gx')
                 except Exception as e: log.append('gx nba ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-120:]:
