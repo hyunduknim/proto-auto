@@ -1,7 +1,7 @@
 // R1058 (owner 12/2 11:12 "모든종목 자동조합도 만들어줘 · 2조합 3조합으로"): 🌐 전종목 2폴더·3폴더 — sports mixed, no hockey
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
-vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
+vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);vm.runInContext('R1314.on=false',c);const run=x=>vm.runInContext(x,c);
 run('currentRoundMarket=()=>true;r704Model=()=>null');
 const now=Date.parse('2026-12-02T11:20:00+09:00');c.NOW=now;run('Date.now=()=>NOW');
 const mk=[];let no=1;const add=(sport,league,time,i,pML)=>{const g={gmTs:'260143',sport,league,date:'2026-12-02',time,home:league+'H'+i,away:league+'A'+i};

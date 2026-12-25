@@ -2,7 +2,7 @@
 // chance = 해외 + 베트맨 평균, Claude·site only drop a leg when they pick the other side, Betman odds 1.32~1.70
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
-vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
+vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);vm.runInContext('R1314.on=false',c);const run=x=>vm.runInContext(x,c);
 run('currentRoundMarket=()=>true;r704Model=()=>null');
 c.NOW=Date.parse('2026-12-12T11:20:00+09:00');run('Date.now=()=>NOW');
 const mk=[];let no=1;const add=(sport,league,time,tag,ml,ov)=>{const g={gmTs:'260148',sport,league,date:'2026-12-12',time,home:tag+'H',away:tag+'A'};
