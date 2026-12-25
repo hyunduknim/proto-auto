@@ -12,8 +12,12 @@ not go looking for them elsewhere. This wins over any "every game" wording in a 
 on as usual. From 2027-01-01 the KBL/WKBL rules apply again by themselves.
 **R1305 exception — 2026-12-25 only** (owner 12/25 00:36 "오늘 NBA 경기가 없어서 국내경기 위주로 … 에외로 국내농구도 분석해주고 국내배구 전 경기 다 분석해주고 추천픽도 만들어줘"):
 KBL and WKBL games dated 2026-12-25 are back in the slate, the screens and the scheduled runs, like any other game: 경기력 분석 (R1265,
-R1303 🚨 변수, R1298), `lu` pre-game checks and re-checks. Do NOT skip or remove them. 12/26~12/31 stay passed as above (no change needed:
-the site's R1293.ex list holds only 2026-12-25).
+R1303 🚨 변수, R1298), `lu` pre-game checks and re-checks. Do NOT skip or remove them. 12/27~12/31 stay passed as above.
+**R1312 — 2026-12-26 too** (owner 12/25 18:01 "내일도 낮에 국내경기있네 내일도 오늘처럼 그대로 간다"): KBL and WKBL games dated 2026-12-26 are treated exactly
+like those of 12/25: 경기력 분석, one pick per game (R1308), short checked text (R1306). For this date the 12:35 주말 국내경기 run also includes KBL and WKBL in its
+post, with exactly each entry's `pk` (this wins over "KBL/WKBL are picked only by the separate run", which is switched off), and games at 14:00 go in as well.
+`lu`: on 12/26 the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the
+start even when they have NO `lu` yet. (The site's R1293.ex list holds 2026-12-25 and 2026-12-26.)
 
 ## R1298 second, deeper pass for weak picks — never drop a game (owner 12/24 05:41 "줄어드는거 원치않음 클로드가 빡시게 분석해주면 된다")
 Record 12/11~12/23: 경기력 picks with `p` under .55 hit 27 of 55 (49%); .55 and up 111 of 186 (60%). The owner wants 60%+ WITHOUT
@@ -37,7 +41,7 @@ Every perf entry carries `pk` with `p`, also when Betman's lines are not out yet
 `{"f":"MONEYLINE","ln":null,"l":"승|패","p":<the 경기력 chance written in sum>,"s":...}` (a 반반 game still gets its lean side, honest `p`
 near .50~.55). When the lines come out, re-check and switch `pk` to the best market (R1161/R1292) on the next run. Without `pk`
 the 경기분석 card shows "경기력 분석 고른 쪽 없음" and no %. Each game gets the same parts: 경기력 (rows + sum ①②③) and the
-배당 전문가 시각 paragraph (with 본전 when lines are out). R1293 (KBL·WKBL December pass) still wins: no KBL/WKBL entries (except 12/25, R1305).
+배당 전문가 시각 paragraph (with 본전 when lines are out). R1293 (KBL·WKBL December pass) still wins: no KBL/WKBL entries (except 12/25 and 12/26, R1305·R1312).
 
 ## Rules
 - Never ask for or print API keys or tokens. Everything here is read-only except the push to `claude-picks`.
