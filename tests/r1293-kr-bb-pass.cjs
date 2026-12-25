@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const sr
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);
 const off=(league,date)=>{c.m={league,date};return vm.runInContext('r1293Off(m)',c);};
-assert.equal(off('KBL','2026-12-24'),true);assert.equal(off('WKBL','2026-12-31'),true);assert.equal(off('KBL','2026-12-23'),false,'tonight keeps its record');assert.equal(off('KBL','2027-01-01'),false,'back on 1/1');
+assert.equal(off('KBL','2026-12-24'),true);assert.equal(off('KBL','2026-12-23'),false,'tonight keeps its record');assert.equal(off('KBL','2027-01-01'),false,'back on 1/1');
 for(const l of ['KOVO남','KOVO여','NBA','남농EASL','EPL'])assert.equal(off(l,'2026-12-25'),false,l);
 // R1305 (형님 12/25 00:36): 12/25 alone is open again for KBL·WKBL
 assert.equal(off('KBL','2026-12-25'),false);assert.equal(off('WKBL','2026-12-25'),false);assert.equal(off('KBL','2026-12-26'),false);assert.equal(off('WKBL','2026-12-26'),false);for(const d of ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31'])assert.equal(off('KBL',d)||off('WKBL',d),false,d);assert.equal(off('KBL','2026-12-24'),true);
