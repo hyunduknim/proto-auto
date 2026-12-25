@@ -335,6 +335,128 @@ try:
 except Exception as e:
     log.append('espn soc ' + str(e)[:120])
 
+# ---------------- R1319 그래픽 중계 (형님 12/26 07:50 "고퀄리티로 만들어봐" · "축구 농구 배구 하키 다 해봐") ----------------
+# g['gx'] = where things happened, taken from ESPN's public play lists. Home always attacks to the right on the site.
+def _nid(L, n):
+    n = str(n or '')
+    if n not in L: L.append(n)
+    return L.index(n)
+def gx_nba(sm, hid):
+    s, m, ft, nm, last = [], [], [[0, 0], [0, 0]], [], None
+    for p in sm.get('plays') or []:
+        q = int((p.get('period') or {}).get('number') or 0); c = str((p.get('clock') or {}).get('displayValue') or '0')
+        try: left = int(c.split(':')[0]) * 60 + float(c.split(':')[1]) if ':' in c else float(c)
+        except Exception: left = 0
+        el = int((q - 1) * 720 + 720 - left) if q <= 4 else int(2880 + (q - 5) * 300 + 300 - left)
+        if p.get('scoringPlay'): m.append([el, int(p.get('homeScore') or 0), int(p.get('awayScore') or 0)])
+        if not p.get('shootingPlay'): continue
+        side = 0 if str((p.get('team') or {}).get('id')) == str(hid) else 1
+        ok = 1 if p.get('scoringPlay') else 0; pts = int(p.get('pointsAttempted') or p.get('scoreValue') or 0); t = p.get('text') or ''
+        if pts == 1 or 'free throw' in t:
+            ft[side][1] += 1; ft[side][0] += ok; continue
+        b = re.search(r"blocks (.+?)\s*'s ", t); who = b.group(1) if b else re.split(r' (?:makes|misses) ', t)[0]
+        x, y = (p.get('coordinate') or {}).get('x'), (p.get('coordinate') or {}).get('y')
+        if x is None or not (-5 <= x <= 55 and -6 <= y <= 90): continue
+        k = '덩크' if 'dunk' in t else '레이업' if 'layup' in t else '3점슛' if pts == 3 else '훅슛' if 'hook' in t else '2점슛'
+        s.append([x, y, side, ok, pts, q, _nid(nm, who)])
+        last = {'id': str(p.get('id')), 's': side, 'k': k, 'ok': ok, 'p': pts, 'n': who, 'q': q, 'c': c, 'b': 1 if b else 0, 'x': x, 'y': y}
+    return {'k': 'nba', 's': s, 'm': m, 'ft': ft, 'nm': nm, 'l': last} if s else None
+def gx_nhl(sm, hid):
+    TY = {'Goal': 'G', 'Shot': 'S', 'Missed': 'M', 'Blocked': 'B'}
+    P = [p for p in sm.get('plays') or [] if (p.get('type') or {}).get('text') in TY and int((p.get('period') or {}).get('number') or 0) <= 4 and (p.get('coordinate') or {}).get('x') is not None]
+    # a blocked shot is filed under the team that blocked it, so its side is turned round
+    side = lambda p: (0 if str((p.get('team') or {}).get('id')) == str(hid) else 1) ^ (1 if (p.get('type') or {}).get('text') == 'Blocked' else 0)
+    dirn = {}
+    for p in P:
+        q = p['period']['number']; x = p['coordinate']['x']
+        if abs(x) > 25: dirn[q] = dirn.get(q, 0) + (1 if x > 0 else -1) * (1 if side(p) == 0 else -1)
+    s, nm, last, ct = [], [], None, {'hit': [0, 0], 'fo': [0, 0], 'pen': [0, 0]}
+    for p in sm.get('plays') or []:
+        t = (p.get('type') or {}).get('text')
+        if t == 'Hit': ct['hit'][side(p)] += 1
+        elif t == 'Face Off': ct['fo'][side(p)] += 1
+    for p in P:
+        q = p['period']['number']; f = 1 if dirn.get(q, 0) >= 0 else -1; c = str((p.get('clock') or {}).get('displayValue') or '0:00')
+        try: el = (q - 1) * 1200 + int(c.split(':')[0]) * 60 + int(c.split(':')[1])
+        except Exception: el = (q - 1) * 1200
+        a = [z for z in p.get('participants') or [] if z.get('type') in ('scorer', 'shooter')] or (p.get('participants') or [])
+        who = ((a[0].get('athlete') or {}).get('displayName') if a else '') or ''
+        if ' shot blocked by ' in (p.get('text') or ''): who = p['text'].split(' shot blocked by ')[0]
+        k = TY[p['type']['text']]; x, y = p['coordinate']['x'] * f, p['coordinate']['y'] * f
+        s.append([x, y, side(p), k, q, el, _nid(nm, who)])
+        last = {'id': str(p.get('id')), 's': side(p), 'k': k, 'n': who, 'q': q, 'c': c, 'x': x, 'y': y}
+    return {'k': 'nhl', 's': s, 'nm': nm, 'l': last, 'ct': ct} if s else None
+def gx_soc(sm):
+    cs = (((sm.get('header') or {}).get('competitions') or [{}])[0]).get('competitors') or []
+    hc = next((c for c in cs if c.get('homeAway') == 'home'), None)
+    if not hc: return None
+    hn, hid = hc['team'].get('displayName'), str(hc['team'].get('id'))
+    TY = {'shot-on-target': 'S', 'shot-off-target': 'M', 'shot-hit-woodwork': 'W', 'shot-blocked': 'B', 'corner-awarded': 'C', 'foul': 'F', 'handball': 'F', 'offside': 'O', 'yellow-card': 'Y', 'red-card': 'R', 'penalty---missed': 'P', 'penalty---saved': 'P'}
+    ev, seen, nm = [], set(), []
+    for q in sm.get('commentary') or []:
+        p = q.get('play') or {}; t = (p.get('type') or {}).get('type') or ''
+        k = 'G' if t == 'goal' or t.startswith('goal--') or t == 'penalty---scored' else 'N' if t == 'own-goal' else TY.get(t)
+        if not k or p.get('id') in seen or not p.get('team') or int((p.get('period') or {}).get('number') or 0) > 4: continue
+        seen.add(p.get('id'))
+        a = p.get('participants') or []; who = ((a[0].get('athlete') or {}).get('displayName') if a else '') or ''
+        ev.append([str(p.get('id')), int((p.get('clock') or {}).get('value') or 0), str((p.get('clock') or {}).get('displayValue') or ''), 0 if (p['team'].get('displayName') == hn) else 1, k, p.get('fieldPositionX'), p.get('fieldPositionY'), _nid(nm, who)])
+    st = {}
+    for tm in (sm.get('boxscore') or {}).get('teams') or []:
+        i = 0 if str((tm.get('team') or {}).get('id')) == hid else 1
+        for z in tm.get('statistics') or []:
+            if z.get('name') in ('possessionPct', 'totalShots', 'shotsOnTarget', 'wonCorners', 'foulsCommitted', 'offsides', 'saves'):
+                try: st.setdefault(z['name'], [0, 0])[i] = float(z.get('displayValue') or 0)
+                except Exception: pass
+    if not ev and not st: return None
+    late = {e[0] for e in ev[-6:]}
+    return {'k': 'soc', 'e': [e for e in ev if e[4] not in 'FO' or e[0] in late], 'nm': nm, 'st': st}
+# league names as API-Football writes them → ESPN boards that carry positions (used for the picture only)
+GX_SOC = {'Premier League': 'eng.1', 'Championship': 'eng.2', 'League One': 'eng.3', 'League Two': 'eng.4', 'FA Cup': 'eng.fa', 'League Cup': 'eng.league_cup', 'La Liga': 'esp.1', 'Segunda División': 'esp.2', 'Copa del Rey': 'esp.copa_del_rey', 'Super Cup': 'esp.super_cup',
+          'Bundesliga': 'ger.1', '2. Bundesliga': 'ger.2', 'DFB Pokal': 'ger.dfb_pokal', 'Serie A': 'ita.1', 'Serie B': 'ita.2', 'Coppa Italia': 'ita.coppa_italia', 'Ligue 1': 'fra.1', 'Ligue 2': 'fra.2', 'Coupe de France': 'fra.coupe_de_france', 'Eredivisie': 'ned.1',
+          'Jupiler Pro League': 'bel.1', 'Süper Lig': 'tur.1', 'Premiership': 'sco.1', 'Super League 1': 'gre.1', 'Primeira Liga': 'por.1', 'Major League Soccer': 'usa.1', 'J1 League': 'jpn.1', 'A-League': 'aus.1', 'K League 1': 'kor.1',
+          'UEFA Champions League': 'uefa.champions', 'UEFA Europa League': 'uefa.europa', 'UEFA Europa Conference League': 'uefa.europa.conf', 'UEFA Conference League': 'uefa.europa.conf'}
+def gx_flow(g):
+    # Korean basketball and volleyball have no positions: the score at every change is kept, for the flow line
+    try:
+        if g.get('hs') is None or not (g.get('live') or g.get('fin')): return
+        P = g.get('per') or []; f = g.setdefault('gf', [])
+        r = [len(P), int(P[-1][0] or 0), int(P[-1][1] or 0)] if g.get('sp') == '배구' and P else [len(P), int(g['hs']), int(g['as'])] if g.get('sp') == '농구' else None
+        if r and (not f or f[-1][:3] != r): f.append(r + [int(NOW)]); del f[:-260]
+    except Exception as e: log.append('gf ' + str(e)[:50])
+# ---------------- R1319 end ----------------
+# R1319: positions for live soccer games, every 30 s, several games at once
+try:
+    from concurrent.futures import ThreadPoolExecutor
+    _want = [g for g in G.values() if g.get('sp') == '축구' and (g.get('live') or (g.get('fin') and g.get('gx') and not g.get('_gxFin'))) and GX_SOC.get(g.get('lg'))]
+    _need = [g for g in _want if not g.get('_es') and NOW - g.get('_esAt', 0) > 240]
+    def _brd(a):
+        try: return a, get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{a[0]}/scoreboard?dates={a[1]}', timeout=10).get('events', [])
+        except Exception: return a, []
+    if _need:
+        _ks = sorted({(GX_SOC[g['lg']], dt.datetime.utcfromtimestamp(g['t'] / 1000 - h * 3600).strftime('%Y%m%d')) for g in _need for h in (0, 6)})
+        with ThreadPoolExecutor(6) as ex: _bd = list(ex.map(_brd, _ks))
+        for g in _need:
+            g['_esAt'] = NOW
+            for (code, _d), evs in _bd:
+                if code != GX_SOC[g['lg']]: continue
+                for ev in evs:
+                    cs = ((ev.get('competitions') or [{}])[0]).get('competitors') or []
+                    hc = next((c for c in cs if c.get('homeAway') == 'home'), None); ac = next((c for c in cs if c.get('homeAway') == 'away'), None)
+                    if not hc or not ac or abs(dt.datetime.fromisoformat(ev['date'].replace('Z', '+00:00')).timestamp() - g['t'] / 1000) > 5400: continue
+                    if _same(hc['team'].get('displayName'), g['h']) and _same(ac['team'].get('displayName'), g['a']): g['_es'] = [code, str(ev['id'])]
+    _go = sorted([g for g in _want if g.get('_es') and NOW - g.get('_gxAt', 0) >= 26], key=lambda g: g.get('_gxAt', 0))[:16]
+    def _sum(g):
+        try: return g, gx_soc(get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{g['_es'][0]}/summary?event={g['_es'][1]}", timeout=12))
+        except Exception as e: return g, None
+    if _go:
+        with ThreadPoolExecutor(8) as ex:
+            for g, r in ex.map(_sum, _go):
+                g['_gxAt'] = NOW
+                if r: g['gx'] = r
+                if g.get('fin') and r: g['_gxFin'] = 1
+except Exception as e:
+    log.append('gx soc ' + str(e)[:80])
+
 # ---------------- NBA (ESPN) ----------------
 def nba_kr(text):
     t = text
@@ -403,6 +525,8 @@ try:
                     if bx.get('h') or bx.get('a'): g['bx'] = bx
                 except Exception as e:
                     log.append('nba box ' + str(e)[:60])
+                try: g['gx'] = gx_nba(sm, H['team'].get('id')) or g.get('gx')
+                except Exception as e: log.append('gx nba ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-120:]:
                     if not (p.get('scoringPlay') or re.match(r'End of', p.get('text') or '')):
                         continue
@@ -443,6 +567,8 @@ try:
             try:
                 sm = get(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={ev['id']}")
                 hid = str(H['team'].get('id'))
+                try: g['gx'] = gx_nhl(sm, hid) or g.get('gx')
+                except Exception as e: log.append('gx nhl ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-200:]:
                     txt = p.get('text') or ''
                     pn = (p.get('period') or {}).get('number'); clk = (p.get('clock') or {}).get('displayValue') or ''
@@ -768,6 +894,10 @@ if KEY:
 LGK = {'Volleyball League': 'V리그 남자', 'Volleyball League Women': 'V리그 여자', 'WKBL W': 'WKBL', 'KBL': 'KBL', 'KBO': 'KBO'}
 for g in G.values():
     g['lg'] = LGK.get(g.get('lg'), g.get('lg'))
+for g in G.values():
+    if g.get('src') == 'as': gx_flow(g)
+    # R1319: the picture of a game that ended more than 14 h ago is dropped, so the board stays small
+    if g.get('fin') and NOW - (g.get('finAt') or NOW) > 14 * 3600: g.pop('gx', None); g.pop('gf', None)
 games = [g for g in G.values() if keep(g)]
 games.sort(key=lambda g: (not g.get('live'), g.get('fin', False), g.get('t', 0)))
 out = {'at': dt.datetime.utcfromtimestamp(NOW).isoformat() + 'Z', 'games': games, 'calls': calls, 'last': last, 'sched': sched, 'log': log[-10:], 'hlx': hlx[-40:], 'hlq': hlq, 'afq': AFQ, 'afdown': bool(globals().get('AF_DOWN'))}
