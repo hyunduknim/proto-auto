@@ -343,6 +343,7 @@ def _nid(L, n):
     return L.index(n)
 def gx_nba(sm, hid):
     s, m, ft, nm, last = [], [], [[0, 0], [0, 0]], [], None
+    tw, fq = [[0, 0, 0, 0], [0, 0, 0, 0]], []  # R1323: 2점 넣음·쏨, 3점 넣음·쏨 per team (every shot, also those without a position); free throws by quarter
     for p in sm.get('plays') or []:
         q = int((p.get('period') or {}).get('number') or 0); c = str((p.get('clock') or {}).get('displayValue') or '0')
         try: left = int(c.split(':')[0]) * 60 + float(c.split(':')[1]) if ':' in c else float(c)
@@ -353,14 +354,19 @@ def gx_nba(sm, hid):
         side = 0 if str((p.get('team') or {}).get('id')) == str(hid) else 1
         ok = 1 if p.get('scoringPlay') else 0; pts = int(p.get('pointsAttempted') or p.get('scoreValue') or 0); t = p.get('text') or ''
         if pts == 1 or 'free throw' in t:
-            ft[side][1] += 1; ft[side][0] += ok; continue
+            ft[side][1] += 1; ft[side][0] += ok; fq.append([side, ok, q])
+            n = re.search(r'free throw (?:technical )?(\d) of (\d)', t)
+            last = {'id': str(p.get('id')), 's': side, 'k': '자유투' + (f' {n.group(2)}개 중 {n.group(1)}번째' if n and n.group(2) != '1' else ''), 'ok': ok, 'p': 1, 'n': re.split(r' (?:makes|misses) ', t)[0], 'q': q, 'c': c, 'b': 0, 'x': 25, 'y': 13.75, 'f': 1}
+            continue
+        i3 = 2 if pts == 3 else 0
+        tw[side][i3 + 1] += 1; tw[side][i3] += ok
         b = re.search(r"blocks (.+?)\s*'s ", t); who = b.group(1) if b else re.split(r' (?:makes|misses) ', t)[0]
         x, y = (p.get('coordinate') or {}).get('x'), (p.get('coordinate') or {}).get('y')
         if x is None or not (-5 <= x <= 55 and -6 <= y <= 90): continue
         k = '덩크' if 'dunk' in t else '레이업' if 'layup' in t else '3점슛' if pts == 3 else '훅슛' if 'hook' in t else '2점슛'
         s.append([x, y, side, ok, pts, q, _nid(nm, who)])
         last = {'id': str(p.get('id')), 's': side, 'k': k, 'ok': ok, 'p': pts, 'n': who, 'q': q, 'c': c, 'b': 1 if b else 0, 'x': x, 'y': y}
-    return {'k': 'nba', 's': s, 'm': m, 'ft': ft, 'nm': nm, 'l': last} if s else None
+    return {'k': 'nba', 's': s, 'm': m, 'ft': ft, 't': tw, 'fq': fq, 'nm': nm, 'l': last} if s else None
 def gx_nhl(sm, hid):
     TY = {'Goal': 'G', 'Shot': 'S', 'Missed': 'M', 'Blocked': 'B'}
     P = [p for p in sm.get('plays') or [] if (p.get('type') or {}).get('text') in TY and int((p.get('period') or {}).get('number') or 0) <= 4 and (p.get('coordinate') or {}).get('x') is not None]
@@ -511,7 +517,7 @@ try:
                     for tm in ((sm.get('boxscore') or {}).get('players') or []):
                         side = 'h' if str((tm.get('team') or {}).get('id')) == str(H['team'].get('id')) else 'a'
                         st0 = (tm.get('statistics') or [{}])[0]; lab = st0.get('labels') or st0.get('names') or []
-                        ix = {k: lab.index(k) for k in ('PTS', 'REB', 'AST', 'MIN') if k in lab}
+                        ix = {k: lab.index(k) for k in ('PTS', 'REB', 'AST', 'MIN', 'FG', '3PT', 'FT') if k in lab}
                         if 'PTS' not in ix: continue
                         rows = []
                         for at in st0.get('athletes') or []:
@@ -520,7 +526,7 @@ try:
                             def num(k):
                                 try: return int(sv[ix[k]])
                                 except Exception: return 0
-                            rows.append([(at.get('athlete') or {}).get('shortName') or (at.get('athlete') or {}).get('displayName') or '', num('PTS'), num('REB') if 'REB' in ix else 0, num('AST') if 'AST' in ix else 0])
+                            rows.append([(at.get('athlete') or {}).get('shortName') or (at.get('athlete') or {}).get('displayName') or '', num('PTS'), num('REB') if 'REB' in ix else 0, num('AST') if 'AST' in ix else 0] + [str(sv[ix[k]]) if k in ix else '' for k in ('FG', '3PT', 'FT')])
                         rows.sort(key=lambda r: -r[1]); bx[side] = [r for r in rows if r[1] > 0][:6]
                     if bx.get('h') or bx.get('a'): g['bx'] = bx
                 except Exception as e:
