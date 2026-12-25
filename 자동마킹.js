@@ -14896,7 +14896,7 @@ return '<div class="r645Hd"><b>🤝 무승부 후보</b><small>피나클 배당 
 '<div class="ccNote">무 배당은 3배 이상이라 3~4경기 중 1경기 정도 맞으면 평균입니다.</div>'}
 /* R804 client: 📡 실시간 중계 tab — refreshes every 20 s while open */
 let r804Data=null,r804Timer=null,r804F='all',r804Open={},r822T='live';
-let r804Busy=false,r804Got=0;async function r804Load(){r804Busy=true;const b=$('r804Btn');if(b)b.classList.add('spin');try{const r=await fetch('/api/live?t='+Date.now(),{cache:'no-store'});r804Data=await r.json();r804Got=Date.now();}catch(_){}r804Busy=false;if(activeView==='live')r804Render();}
+let r804Busy=false,r804Got=0;async function r804Load(){r804Busy=true;const b=$('r804Btn');if(b)b.classList.add('spin');try{const r=await fetch('/api/live',{cache:'no-store'});r804Data=await r.json();r804Got=Date.now();}catch(_){}r804Busy=false;if(activeView==='live')r804Render();}
 function r804Start(){r804Load();/* R1120 (owner 12/11 16:19 "실시간문자중계 딜레이가 너무 느린것같다 … 바로바로 나오게"): the board asks every 10 s (was 20 s); the feed itself now refreshes every 15 s */if(!r804Timer)r804Timer=setInterval(()=>{if(activeView==='live'&&!r804Busy)r804Load();else if(activeView!=='live'){clearInterval(r804Timer);r804Timer=null;}},10000);/* R827 (owner: "실시간 문자중계 2분마다 새로고침 안되나?"): phones pause timers while the screen is off or the app is in the background, so coming back reloads at once */if(!window.r827Vis){window.r827Vis=1;try{document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeView==='live')r804Load();});window.addEventListener('focus',()=>{if(activeView==='live')r804Load();});window.addEventListener('pageshow',()=>{if(activeView==='live')r804Load();});}catch(_){}}}
 const R804E={'축구':'⚽','농구':'🏀','배구':'🏐','야구':'⚾','하키':'🏒'};
 function r804Kt(ms){const d=new Date(Number(ms)+9*3600000);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');}
@@ -20256,9 +20256,10 @@ export class R958Cache{constructor(state){this.st=state;this.m={};}
 async fetch(req){const u=new URL(req.url),p=u.searchParams.get('p')||'';
 if(req.method==='POST'&&u.pathname==='/put'){const at=Number(req.headers.get('x-at'))||Date.now();const o=this.m[p];if(o&&o.at>at)return new Response('old');this.m[p]={body:await req.text(),etag:req.headers.get('etag')||'',at,ct:req.headers.get('content-type')||'application/json; charset=utf-8'};try{const o=this.m[p],N=30000,parts={};const n=Math.ceil(o.body.length/N)||1;for(let i=0;i<n;i++)parts['c:'+p+':'+i]=o.body.slice(i*N,(i+1)*N);parts['c:'+p]={n,etag:o.etag,at:o.at,ct:o.ct};await this.st.storage.put(parts);}catch(_){}return new Response('ok');}
 let c=this.m[p];if(!c){try{const meta=await this.st.storage.get('c:'+p);if(meta&&meta.n){const ks=[];for(let i=0;i<meta.n;i++)ks.push('c:'+p+':'+i);const got=await this.st.storage.get(ks);let body='';for(const k of ks){const v=got.get(k);if(v==null){body=null;break;}body+=v;}if(body!=null){c={body,etag:meta.etag,at:meta.at,ct:meta.ct};this.m[p]=c;}}}catch(_){}}if(!c)return new Response('none',{status:404});return new Response(c.body,{headers:{'etag':c.etag,'x-at':String(c.at),'content-type':c.ct}});}}
-async function r958Cached(req,env,ctx,stub,path){const fresh=path==='/api/state'?10000:5000,maxAge=path==='/api/state'?900000:120000;let c=R958[path];const now=Date.now();
+async function r958Cached(req,env,ctx,stub,path){const fresh=path==='/api/state'?10000:20000,maxAge=path==='/api/state'?900000:120000;let c=R958[path];const now=Date.now();
 const bg=()=>{if(c&&c.busy)return;if(c)c.busy=1;const w=r958Refresh(env,stub,path,req.url).catch(()=>{if(c)c.busy=0;});if(ctx?.waitUntil)ctx.waitUntil(w);};
 let src='mem';if(!(c&&now-c.at<maxAge)){const b=await r958BoxGet(env,path);src=b?'box':'box-miss';if(b&&now-b.at<maxAge){c=R958[path]=b;}else if(b)src='box-old';}
+/* R1320 */if(path==='/api/live'&&src==='mem'&&now-c.at>2000){const b=await r958BoxGet(env,path);if(b&&b.at>c.at){c=R958[path]=b;src='box';}}
 if(c&&now-c.at<maxAge){if(now-c.at>fresh)bg();}
 else{src+='+pull';try{c=await r958Refresh(env,stub,path,req.url);}catch(_){return stub.fetch(r564Fwd(req,env));}}
 const h={'cache-control':'no-store','etag':c.etag,'x-r958-age':String(Math.round((Date.now()-c.at)/1000)),'x-r958-src':src};
@@ -20284,7 +20285,9 @@ return g.marketRows.map(r=>({gmTs:g.gmTs,date:g.date,time:g.time,home:g.home,awa
 return {gmTs:view.gmTs,markets};
 });}catch{return json({error:'HISTORY_STATE_UNAVAILABLE'},503);}
 }
-if(stub&&req.method==='GET'&&(u.pathname==='/api/state'||u.pathname==='/api/live')&&!u.search)return r958Cached(req,env,ctx,stub,u.pathname);
+/* R1320 (형님 12/26 08:01 "사이트 딜레이가 길어졌다"): the live board asked the busy main object every 10 s and waited for its background work (4-10 s). Now each push from the live loop puts the finished board into the small cache at once, and pages read it from there. */
+if(stub&&req.method==='POST'&&u.pathname==='/api/live-push'){const res=await stub.fetch(r564Fwd(req,env));if(res.ok){const w=r958Refresh(env,stub,'/api/live',new URL('/api/live',req.url).href).then(c=>{if(c)R958['/api/live']=c;}).catch(()=>{});if(ctx?.waitUntil)ctx.waitUntil(w);}return res;}
+if(stub&&req.method==='GET'&&((u.pathname==='/api/state'&&!u.search)||(u.pathname==='/api/live'&&(!u.search||/^\?t=\d{10,}$/.test(u.search)))))return r958Cached(req,env,ctx,stub,u.pathname);
 if(stub&&u.pathname!=="/")return stub.fetch(r564Fwd(req,env));
 if(u.pathname.startsWith("/api/admin/"))return await r398HandleProtocolAdmin(req,env)||await r398HandleOperational(req,env);
 return handleApp(req,env,ctx);
