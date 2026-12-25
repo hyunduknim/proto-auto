@@ -53,7 +53,8 @@ jobs:
               fi
             fi
             # R1120 (owner 12/11 "실시간문자중계 딜레이가 너무 느린것같다 … 바로바로"): a pass every 15 s (was 60 s)
-            s=$(( 15 - ($(date +%s) - t0) )); [ $s -gt 0 ] && sleep $s
+            gapS=15; grep -q '"live":true' keep/live.json 2>/dev/null && gapS=8  # R1324: every 8 s while a game is on
+            s=$(( gapS - ($(date +%s) - t0) )); [ $s -gt 0 ] && sleep $s
           done
           # R819: hand over to the next run straight away (GitHub's schedule can skip for hours) — retried, queued behind this one
           for i in 1 2 3 4 5; do gh workflow run live.yml -R "$REPO" --ref main && break; sleep $((i*15)); done

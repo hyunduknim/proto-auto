@@ -337,6 +337,24 @@ except Exception as e:
 
 # ---------------- R1319 그래픽 중계 (형님 12/26 07:50 "고퀄리티로 만들어봐" · "축구 농구 배구 하키 다 해봐") ----------------
 # g['gx'] = where things happened, taken from ESPN's public play lists. Home always attacks to the right on the site.
+def core_plays(lg, eid, sm):
+    # R1324 (형님 12/26 08:48 "그래픽이 점수보다 딜레이가 조금 늦네"): ESPN's core list gets a play some 15-30 s before the summary does,
+    # together with the scoreboard. Measured 12/26 08:53: board 79:74, summary 79:72, core 79:74.
+    old = sm.get('plays') or []
+    try:
+        j = get(f'https://sports.core.api.espn.com/v2/sports/{lg}/events/{eid}/competitions/{eid}/plays?limit=1000&_={int(time.time() * 1000)}', timeout=10)
+        it = j.get('items') or []
+        if int(j.get('pageCount') or 1) > 1 or len(it) < len(old): return old
+        known = {str(p.get('id')): p for p in old}
+        for p in it:
+            q = known.get(str(p.get('id'))) or {}
+            m = re.search(r'/teams/(\d+)', str((p.get('team') or {}).get('$ref') or ''))
+            if m: p['team'] = {'id': m.group(1)}
+            p['participants'] = q.get('participants') or []
+            if not p.get('text'): p['text'] = q.get('text') or ''
+        return it
+    except Exception as e:
+        log.append('core ' + str(e)[:50]); return old
 def _nid(L, n):
     n = str(n or '')
     if n not in L: L.append(n)
@@ -387,6 +405,7 @@ def gx_nhl(sm, hid):
         except Exception: el = (q - 1) * 1200
         a = [z for z in p.get('participants') or [] if z.get('type') in ('scorer', 'shooter')] or (p.get('participants') or [])
         who = ((a[0].get('athlete') or {}).get('displayName') if a else '') or ''
+        if not who: who = re.split(r' (?:Goal|Snap|Wrist|Slap|Backhand|Tip|Deflected|Wrap|Batted|Poke|Between|Cradle|Shot)\b', p.get('text') or '')[0]
         if ' shot blocked by ' in (p.get('text') or ''): who = p['text'].split(' shot blocked by ')[0]
         k = TY[p['type']['text']]; x, y = p['coordinate']['x'] * f, p['coordinate']['y'] * f
         s.append([x, y, side(p), k, q, el, _nid(nm, who)])
@@ -531,16 +550,9 @@ try:
                     if bx.get('h') or bx.get('a'): g['bx'] = bx
                 except Exception as e:
                     log.append('nba box ' + str(e)[:60])
-                if g.get('live'):  # R1324 probe (temporary): which ESPN address is freshest
-                    _pr = []
-                    for _n, _u in (('plain', f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev['id']}"), ('cb', f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev['id']}&_={int(time.time()*1000)}"), ('web', f"https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?region=us&lang=en&contentorigin=espn&event={ev['id']}&_={int(time.time()*1000)}"), ('core', f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{ev['id']}/competitions/{ev['id']}/plays?limit=1000&_={int(time.time()*1000)}")):
-                        try:
-                            _t = time.time(); _rq = urllib.request.Request(_u, headers={'accept': 'application/json', 'user-agent': 'proto-live/1.0'})
-                            with urllib.request.urlopen(_rq, timeout=10) as _r: _h = _r.headers; _j = json.loads(_r.read())
-                            _P = _j.get('plays') or _j.get('items') or []; _l = _P[-1] if _P else {}
-                            _pr.append(f"{_n} n{len(_P)} {_l.get('homeScore')}:{_l.get('awayScore')} {(_l.get('clock') or {}).get('displayValue')} w{str(_l.get('wallclock'))[11:19]} cc[{_h.get('cache-control')}] age{_h.get('age')} {time.time()-_t:.1f}s")
-                        except Exception as _e: _pr.append(_n + ' ' + str(_e)[:60])
-                    log.append(dt.datetime.utcnow().strftime('%H:%M:%S') + f" board {g['hs']}:{g['as']} {g['clock']} | " + ' | '.join(_pr))
+                sm['plays'] = core_plays('basketball/leagues/nba', ev['id'], sm)
+                _l = next((p for p in reversed(sm['plays']) if p.get('homeScore') is not None), None)
+                if g.get('live') and _l and int(_l['homeScore']) >= g['hs'] and int(_l['awayScore'] or 0) >= g['as']: g['hs'], g['as'] = int(_l['homeScore']), int(_l['awayScore'] or 0)
                 try: g['gx'] = gx_nba(sm, H['team'].get('id')) or g.get('gx')
                 except Exception as e: log.append('gx nba ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-120:]:
@@ -583,6 +595,7 @@ try:
             try:
                 sm = get(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={ev['id']}")
                 hid = str(H['team'].get('id'))
+                sm['plays'] = core_plays('hockey/leagues/nhl', ev['id'], sm)
                 try: g['gx'] = gx_nhl(sm, hid) or g.get('gx')
                 except Exception as e: log.append('gx nhl ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-200:]:

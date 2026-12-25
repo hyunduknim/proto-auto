@@ -1,8 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');const s=fs.readFileSync('자동마킹.js','utf8');
 const f=s.slice(s.indexOf('function r804Start'),s.indexOf('function r804Start')+700);
-assert.ok(f.includes('},10000);'),'live board asks every 10 s');assert.ok(!f.includes('},20000);'));
+assert.ok(f.includes('},5000);'),'live board asks every 5 s (R1324)');assert.ok(!f.includes('},20000);'));
 const y=fs.readFileSync('.github/workflows/live.yml','utf8');
-assert.ok(y.includes('s=$(( 15 - ($(date +%s) - t0) ))'),'a pass every 15 s');assert.ok(y.includes('HL: ${{ secrets.HIGHLIGHTLY_KEY }}'),'Highlightly key for Korean games');
+assert.ok(y.includes('gapS=15')&&y.includes('gapS=8'),'a pass every 15 s, 8 s while a game is on (R1324)');assert.ok(y.includes('HL: ${{ secrets.HIGHLIGHTLY_KEY }}'),'Highlightly key for Korean games');
 assert.ok(y.includes('-ge 55 ]'),'live branch pushed about once a minute');
 const p=fs.readFileSync('tools/live/live.py','utf8');
 assert.ok(p.includes('def af_gap():')&&p.includes("NOW - last.get('fb', 0) >= af_gap() - 4"),'API-Football paced by quota');
