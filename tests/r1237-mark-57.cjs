@@ -28,7 +28,7 @@ assert(N.r782Ok(c('KBL','농구','MONEYLINE',.574,null)));assert(!O.r782Ok(c('KB
 assert(N.r782Ok(c('EPL','축구','HANDICAP',.57,.57,{kind:'플핸'})));assert(!O.r782Ok(c('EPL','축구','HANDICAP',.60,.60,{kind:'플핸'})));
 // marking cut and pre-kick-off cut use 57%
 const Q=x=>"(typeof R1237!=='undefined'&&R1237.on?Math.min(R1237.p,"+x+"):"+x+")";
-assert(s.includes("NBA'?.55/* R892 (owner 11/13 07:59 \"55미만은 안나오게 해야지\") */:"+Q('.58')+";"));
+assert(s.includes("NBA'?keep45?.40:.55/* R892 (owner 11/13 07:59 \"55미만은 안나오게 해야지\") */:"+Q('.58')+";"));
 assert(s.includes("?.55:r1134Ou(m,m.finalPick)?"+Q('R1134.ou')+":"+Q('.58')+";"));
 assert(s.includes("why:'적중확률 57% 미만 · 분석만'"));
 // blocks kept

@@ -14,6 +14,13 @@ picked only by the separate run", which is switched off). Weekend games at 14:00
 - `lu` at weekends: the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the start even
 when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and the 18:12 run re-checks them.
 
+## R1345 weak 일반승 kinds — look at 핸디·언오버 first (owner 12/27 08:00 "자동마킹도 일반승이 많네" → 08:02 "진행")
+This wins over "prefer the favoured side's 일반승" (R1161) in every task prompt, for new `pk` and for `lu.pk`.
+Auto-marking record 11/4~12/27: NBA 홈팀 일반승 36/71 (51%), NBA 원정팀 일반승 43/62 (69%), 축구 원정팀 일반승 17/42 (40%), 축구 홈팀 일반승 70/109 (64%), 핸디 134/205 (65%).
+- NBA home side's 일반승, or a soccer away side's 일반승: first compare the same game's 핸디 and 언오버 (models + Pinnacle at Betman's line). One at 52%+ with odds over 1.31 → that is the pick.
+- None at 52%+ → keep the 일반승 (never drop the game), write its honest chance (NBA home: 6%p lower than the price says) and add `"alt"`: one line why 핸디·언오버 were not better. perf.sh refuses a new pick of these kinds without `alt`.
+- Everything else (NBA away 일반승, soccer home 일반승, 배구, KBL) stays as before.
+
 ## R1298 second, deeper pass for weak picks — never drop a game (owner 12/24 05:41 "줄어드는거 원치않음 클로드가 빡시게 분석해주면 된다")
 Record 12/11~12/23: 경기력 picks with `p` under .55 hit 27 of 55 (49%); .55 and up 111 of 186 (60%). The owner wants 60%+ WITHOUT
 fewer picks. So whenever a game's `pk.p` comes out under .55 (new entry, or a re-check run), do a second pass before publishing — no
