@@ -33,3 +33,5 @@ r=ns['gx_evs']({'commentary':[{'text':'Lineups'},{'play':{'id':'1','type':{'type
 {const fl=new Function(/function r1335Fl[^\n]+/.exec(s)[0]+';return r1335Fl;')();const r=fl({per:[[23,14],[16,17]],clock:'8분',stx:'2쿼터',gf:[[2,23,14,1],[2,23,16,2],[2,37,24,3],[2,39,31,4]]});
 A.deepStrictEqual(r.V,[[0,'1쿼터'],[600,'2쿼터']]);A.strictEqual(r.mx,2400);A.deepStrictEqual(r.R[0],[0,0,0]);A.deepStrictEqual(r.R[1],[600,23,14,0,1]);A.deepStrictEqual(r.R[r.R.length-1],[1050,39,31]);for(let i=1;i<r.R.length;i++)A(r.R[i][0]>=r.R[i-1][0]);A.strictEqual(r.R.length,5);
 A.strictEqual(fl({per:[[20,20],[20,20],[20,20],[20,20],[5,7]],fin:1,gf:[]}).mx,2700);}
+/* the board fades in once and then stands still, also when a redraw starts a little earlier than the last one */
+{const go=new Function(/function r1335Go[^\n]+/.exec(s)[0]+';return r1335Go;')(),p={st:{k:'to'}};let n=1000;go(p,false,n);for(let i=0;i<40;i++)go(p,false,n+=17);A.strictEqual(p.sa,1);for(let i=0;i<50;i++){go(p,false,n+=i%7?83:-20);A.strictEqual(p.sa,1);}A.strictEqual(go(p,false,n),false);p.st=null;for(let i=0;i<40;i++)go(p,false,n+=17);A.strictEqual(p.sa,0);}
