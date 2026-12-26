@@ -521,6 +521,8 @@ def gx_flow(g):
         P = g.get('per') or []; f = g.setdefault('gf', [])
         r = [len(P), int(P[-1][0] or 0), int(P[-1][1] or 0)] if g.get('sp') == '배구' and P else [len(P), int(g['hs']), int(g['as'])] if g.get('sp') == '농구' else None
         if r and (not f or f[-1][:3] != r): f.append(r + [int(NOW)]); del f[:-260]
+        if g.get('sp') == '농구':  # R1335: a row noted under a quarter still to come
+            for i in range(len(f) - 2, -1, -1): f[i][0] = min(f[i][0], f[i + 1][0])
     except Exception as e: log.append('gf ' + str(e)[:50])
 # ---------------- R1319 end ----------------
 # R1319: positions for live soccer games, several games at once: every 30 s, every 12 s while few are on, and every pass while the score
