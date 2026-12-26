@@ -6,6 +6,6 @@ assert.ok(y.includes('gapS=15')&&y.includes('gapS=8'),'a pass every 15 s, 8 s wh
 assert.ok(y.includes('-ge 55 ]'),'live branch pushed about once a minute');
 const p=fs.readFileSync('tools/live/live.py','utf8');
 assert.ok(p.includes('def af_gap():')&&p.includes("NOW - last.get('fb', 0) >= af_gap() - 4"),'API-Football paced by quota');
-assert.ok(p.includes("calls.get('hl', 0) >= 700")&&p.includes("hlq['left'] < 2000"),'Highlightly capped');
+assert.ok(p.includes('calls.get("hl", 0) >= 2500')&&p.includes("hlq['left'] < 2000"),'Highlightly capped');
 assert.ok(p.includes('def kr_apply(sport, it, in_list):')&&p.includes("g.update(_old); G[gid] = g; return"),'slower source never moves the board back');
 console.log('r1120 ok');
