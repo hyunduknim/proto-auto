@@ -466,6 +466,25 @@ def gx_nhl(sm, hid):
         s.append([x, y, side(p), k, q, el, _nid(nm, who)])
         last = {'id': str(p.get('id')), 's': side(p), 'k': k, 'n': who, 'q': q, 'c': c, 'x': x, 'y': y}
     return {'k': 'nhl', 's': s, 'nm': nm, 'l': last, 'ct': ct, 'dir': {str(q): (1 if v >= 0 else -1) for q, v in dirn.items()}} if s else None
+# R1335 (형님 12/26 14:22 "작전타임 이런것도 넣어주지 / 계속 공만 보게되네"): the last plays as they are, so the page can show a time-out, a break, a review,
+# a substitution, a foul or a penalty, and see when play goes on: [id, type, side (0 home, 1 away, -1 none), text, period, clock, time]
+def _ms(w):
+    try: return int(dt.datetime.fromisoformat(str(w).replace('Z', '+00:00')).timestamp() * 1000)
+    except Exception: return 0
+def gx_ev(sm, hid):
+    out = []
+    for p in (sm.get('plays') or [])[-14:]:
+        t = str((p.get('team') or {}).get('id') or '')
+        out.append([str(p.get('id')), str((p.get('type') or {}).get('text') or ''), -1 if not t else 0 if t == str(hid) else 1, str(p.get('text') or '')[:110], int((p.get('period') or {}).get('number') or 0), str((p.get('clock') or {}).get('displayValue') or ''), _ms(p.get('wallclock'))])
+    return out
+def gx_evs(sm, hn):
+    out, seen = [], set()
+    for q in sm.get('commentary') or []:
+        p = q.get('play') or {}; ty = str((p.get('type') or {}).get('type') or '')
+        if not ty or p.get('id') in seen: continue
+        seen.add(p.get('id')); t = (p.get('team') or {}).get('displayName')
+        out.append([str(p.get('id')), ty, -1 if not t else 0 if t == hn else 1, str(p.get('text') or q.get('text') or '')[:150], int((p.get('period') or {}).get('number') or 0), str((p.get('clock') or {}).get('displayValue') or ''), _ms(p.get('wallclock'))])
+    return out[-14:]
 def gx_soc(sm):
     cs = (((sm.get('header') or {}).get('competitions') or [{}])[0]).get('competitors') or []
     hc = next((c for c in cs if c.get('homeAway') == 'home'), None)
@@ -489,7 +508,7 @@ def gx_soc(sm):
                 except Exception: pass
     if not ev and not st: return None
     late = {e[0] for e in ev[-6:]}
-    return {'k': 'soc', 'e': [e for e in ev if e[4] not in 'FO' or e[0] in late], 'nm': nm, 'st': st}
+    return {'k': 'soc', 'e': [e for e in ev if e[4] not in 'FO' or e[0] in late], 'nm': nm, 'st': st, 'ev': gx_evs(sm, hn)}
 # league names as API-Football writes them → ESPN boards that carry positions (used for the picture only)
 GX_SOC = {'Premier League': 'eng.1', 'Championship': 'eng.2', 'League One': 'eng.3', 'League Two': 'eng.4', 'FA Cup': 'eng.fa', 'League Cup': 'eng.league_cup', 'La Liga': 'esp.1', 'Segunda División': 'esp.2', 'Copa del Rey': 'esp.copa_del_rey', 'Super Cup': 'esp.super_cup',
           'Bundesliga': 'ger.1', '2. Bundesliga': 'ger.2', 'DFB Pokal': 'ger.dfb_pokal', 'Serie A': 'ita.1', 'Serie B': 'ita.2', 'Coppa Italia': 'ita.coppa_italia', 'Ligue 1': 'fra.1', 'Ligue 2': 'fra.2', 'Coupe de France': 'fra.coupe_de_france', 'Eredivisie': 'ned.1',
@@ -621,7 +640,7 @@ try:
                     except Exception as e: log.append('nba per ' + str(e)[:60])
                 try:
                     g['gx'] = gx_nba(sm, H['team'].get('id')) or g.get('gx')
-                    if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': str(H['team'].get('id'))} if sm.get('_core') else {})
+                    if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': str(H['team'].get('id'))} if sm.get('_core') else {}); g['gx']['ev'] = gx_ev(sm, H['team'].get('id'))
                 except Exception as e: log.append('gx nba ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-120:]:
                     if not (p.get('scoringPlay') or re.match(r'End of', p.get('text') or '')):
@@ -670,7 +689,7 @@ try:
                     except Exception as e: log.append('nhl per ' + str(e)[:60])
                 try:
                     g['gx'] = gx_nhl(sm, hid) or g.get('gx')
-                    if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': hid} if sm.get('_core') else {})
+                    if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': hid} if sm.get('_core') else {}); g['gx']['ev'] = gx_ev(sm, hid)
                 except Exception as e: log.append('gx nhl ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-200:]:
                     txt = p.get('text') or ''
@@ -745,6 +764,9 @@ def kr_apply(sport, it, in_list):
         S = it['scores']; hs, as_ = S['home']['total'], S['away']['total']
         qs = [[S['home'].get(k), S['away'].get(k)] for k in ('quarter_1', 'quarter_2', 'quarter_3', 'quarter_4', 'over_time')]
         per = [q for q in qs if q[0] is not None]
+        # R1335: the source fills the quarters still to come with 0:0 at a break (12/26: 'DB' stood in the 4th quarter after the first)
+        _q = {'Q1': 1, 'Q2': 2, 'Q3': 3, 'Q4': 4, 'HT': 2, 'BT': 1}.get(short, 9)
+        while not fin and _q < 9 and len(per) > _q and not (per[-1][0] or 0) + (per[-1][1] or 0): per = per[:-1]
         g.update({'per': per, 'clock': (f"{st.get('timer')}분" if st.get('timer') and short not in ('HT', 'BT') else ''), 'stx': {'Q1': '1쿼터', 'Q2': '2쿼터', 'Q3': '3쿼터', 'Q4': '4쿼터', 'OT': '연장', 'BT': '쿼터 휴식', 'HT': '하프타임'}.get(short, st.get('long'))})
     elif sport == 'volleyball':
         S = it['scores']; hs, as_ = S['home'], S['away']; P = it.get('periods') or {}
@@ -1011,6 +1033,7 @@ for g in G.values():
     g['lg'] = LGK.get(g.get('lg'), g.get('lg'))
 for g in G.values():
     if g.get('src') == 'as': gx_flow(g)
+    if g.get('fin') and g.get('gx'): g['gx'].pop('ev', None)
     # R1319: the picture of a game that ended more than 14 h ago is dropped, so the board stays small
     if g.get('fin') and NOW - (g.get('finAt') or NOW) > 14 * 3600: g.pop('gx', None); g.pop('gf', None)
 games = [g for g in G.values() if keep(g)]
