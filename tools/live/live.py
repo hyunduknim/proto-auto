@@ -710,7 +710,11 @@ SPK = {'basketball': '농구', 'volleyball': '배구', 'baseball': '야구'}
 def dom_due(sport):
     sch = (prev.get('sched') or {}).get(sport) or {}
     if sch.get('day') != TODAY:
-        return True  # first look of the day
+        # R1335: an answer that was no answer (calls for the day used up at 00:00) is asked again 10 minutes later, not every pass
+        return NOW - last.get(sport, 0) >= 600 or sch.get('no') != TODAY
+    # R1335 (12/26: 국내농구 was missing all day): a day that looked empty is looked at again every 3 hours
+    if not sch.get('ids') and NOW - last.get(sport, 0) >= 3 * 3600:
+        return True
     ts = sch.get('t') or []
     on = any(t / 1000 - 10 * 60 <= NOW <= t / 1000 + 4 * 3600 for t in ts) and any(not G.get(i, {}).get('fin') for i in sch.get('ids', [])) if ts else False
     left = (74 if sport == 'basketball' else 92) - calls.get(sport, 0)  # R861: basketball keeps ~22 calls a day for player records
@@ -841,6 +845,9 @@ for sport in ('basketball', 'volleyball', 'baseball'):
             j = get(f'https://{HOST[sport]}/games?date={TODAY}&timezone=Asia/Seoul', key=True)
             calls[sport] = calls.get(sport, 0) + 1; last[sport] = NOW
             items = [(it, True) for it in j.get('response', [])]
+            if j.get('errors') and not items:  # R1335: "request limit" comes back as an empty list with 'errors'
+                log.append(sport + ' ' + str(j['errors'])[:80]); listed = False
+                sched[sport] = {**((prev.get('sched') or {}).get(sport) or {}), 'no': TODAY}
         for g0 in stale:
             if calls.get(sport, 0) >= 98:
                 break
