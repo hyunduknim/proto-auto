@@ -898,7 +898,7 @@ for sport in ('basketball', 'volleyball', 'baseball'):
 # R1120 (owner 12/11 16:19 "실시간문자중계 딜레이가 너무 느린것같다 … 바로바로 나오게"): api-sports' free plan allows only ~100
 # calls a day per sport, so Korean games were refreshed every 2-5 min. While a KBL/WKBL/V리그 game is on, the paid Highlightly
 # plan is asked too (one call per sport covers all Korean games), about every 30 s; whichever source is further along wins.
-# Capped at 700 calls a day here, and it stops when Highlightly says fewer than 2,000 calls are left today.
+# Capped at 2500 calls a day here (was 700: used up at 17:19 on 12/26 with 6,261 of the paid calls left, and two games froze on the board), and it stops when Highlightly says fewer than 2,000 calls are left today.
 HLK = re.sub(r'[\s"\']', '', os.environ.get('HL', ''))
 HLQ = {'KBL': 'KBL', 'WKBL Women': 'WKBL', 'WKBL': 'WKBL', 'Volleyball League': 'V리그 남자', 'Volleyball League Women': 'V리그 여자', 'V-League': 'V리그 남자', 'V-League Women': 'V리그 여자'}
 LGK0 = {'Volleyball League': 'V리그 남자', 'Volleyball League Women': 'V리그 여자', 'WKBL W': 'WKBL', 'KBL': 'KBL', 'KBO': 'KBO'}
@@ -931,7 +931,7 @@ def _hl_short(sport, desc):
 hlx = list(prev.get('hlx') or [])[-40:]
 hlq = prev.get('hlq') or {}
 for sport in ('basketball', 'volleyball'):
-    if not HLK or calls.get('hl', 0) >= 700 or (hlq.get('day') == UTCDAY and hlq.get('left') is not None and hlq['left'] < 2000):
+    if not HLK or calls.get("hl", 0) >= 2500 or (hlq.get('day') == UTCDAY and hlq.get('left') is not None and hlq['left'] < 2000):
         break
     mine = [g for g in G.values() if g.get('src') == 'as' and g.get('sp') == SPK[sport] and not g.get('fin')
             and g.get('t', 0) / 1000 - 120 <= NOW <= g.get('t', 0) / 1000 + 4 * 3600]
