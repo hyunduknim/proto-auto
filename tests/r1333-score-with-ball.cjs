@@ -1,0 +1,20 @@
+// R1333: the score, the quarter score and the ball change together. Checks the code is in and the quarter maths of live.py.
+const fs=require('fs'),A=require('assert'),{execFileSync}=require('child_process'),path=require('path');
+const s=fs.readFileSync(path.join(__dirname,'../자동마킹.js'),'utf8');
+for(const x of ["R1333={wait:{nba:6000,nhl:6000,soc:9000}","function r1333Step","function r1333Sum","location.hash==='#synclog'"])A(s.includes(x),x);
+const step=new Function(/function r1333Step[^\n]+/.exec(s)[0]+';return r1333Step;')();
+let g=step({sp:'농구',hs:26,as:25,q:1,per:[[26,25]]},{q:2,c:'11:40',sc:[28,25]});A.deepStrictEqual([g.hs,g.per,g.q],[28,[[26,25],[2,0]],2]);
+const py=`
+import re
+s=open(${JSON.stringify(path.join(__dirname,'../tools/live/live.py'))},encoding='utf-8').read()
+ns={};exec(s[s.index('def per_plays'):s.index('def _nid')],ns)
+P=lambda q,h,a:{'period':{'number':q},'homeScore':h,'awayScore':a}
+def T(hs,as_,q,per,plays,want):
+    g={'live':True,'sp':'농구','hs':hs,'as':as_,'q':q,'per':[list(x) for x in per]}
+    if plays: g['per']=ns['per_plays'](plays,q,g['per'])
+    ns['per_fix'](g); assert g['per']==want,(g['per'],want)
+T(9,3,1,[[9,1]],None,[[9,3]])
+T(30,25,2,[[26,25]],[P(1,28,25),P(2,30,25)],[[28,25],[2,0]])
+T(28,25,2,[[26,25]],[P(1,28,25)],[[28,25],[0,0]])
+T(105,102,5,[[25,25]]*4,[P(1,25,25),P(2,50,50),P(3,75,75),P(4,100,100),P(5,103,102)],[[25,25]]*4+[[5,2]])
+`;execFileSync('python3',['-c',py],{stdio:'inherit'});console.log('r1333 ok');

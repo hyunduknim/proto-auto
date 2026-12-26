@@ -388,6 +388,26 @@ def core_plays(lg, eid, sm):
         return it
     except Exception as e:
         log.append('core ' + str(e)[:50]); return old
+# R1333 (형님 12/26 12:51 "쿼터 점수가 늦다"): ESPN's quarter scores (linescores) change later than the score in the same answer. Quarters that are over
+# are taken from the play list, and the quarter being played is always the total minus the quarters before it.
+def per_plays(plays, q, per):
+    top = {}
+    for p in plays or []:
+        n = int((p.get('period') or {}).get('number') or 0)
+        if n and p.get('homeScore') is not None:
+            a = top.setdefault(n, [0, 0]); a[0] = max(a[0], int(p.get('homeScore') or 0)); a[1] = max(a[1], int(p.get('awayScore') or 0))
+    q = max([int(q or 0), len(per or [])] + list(top))
+    if not top or set(range(1, max(top) + 1)) - set(top): return per
+    out, last = [], [0, 0]
+    for n in range(1, q + 1):
+        c = top.get(n, last); c = [max(c[0], last[0]), max(c[1], last[1])]; out.append([c[0] - last[0], c[1] - last[1]]); last = c
+    return out
+def per_fix(g):
+    P = g.get('per')
+    if not g.get('live') or g.get('sp') not in ('농구', '하키') or g.get('hs') is None or not P or any(x is None or len(x) < 2 or x[0] is None or x[1] is None for x in P): return
+    for i, k in ((0, 'hs'), (1, 'as')):
+        v = int(P[-1][i]) + int(g[k]) - sum(int(x[i]) for x in P)
+        if v >= 0: P[-1][i] = v
 def _nid(L, n):
     n = str(n or '')
     if n not in L: L.append(n)
@@ -408,16 +428,17 @@ def gx_nba(sm, hid):
         if pts == 1 or 'free throw' in t:
             ft[side][1] += 1; ft[side][0] += ok; fq.append([side, ok, q])
             n = re.search(r'free throw (?:technical )?(\d) of (\d)', t)
-            last = {'id': str(p.get('id')), 's': side, 'k': '자유투' + (f' {n.group(2)}개 중 {n.group(1)}번째' if n and n.group(2) != '1' else ''), 'ok': ok, 'p': 1, 'n': re.split(r' (?:makes|misses) ', t)[0], 'q': q, 'c': c, 'b': 0, 'x': 25, 'y': 13.75, 'f': 1}; LL.append(last)
+            last = {'id': str(p.get('id')), 's': side, 'k': '자유투' + (f' {n.group(2)}개 중 {n.group(1)}번째' if n and n.group(2) != '1' else ''), 'ok': ok, 'p': 1, 'n': re.split(r' (?:makes|misses) ', t)[0], 'q': q, 'c': c, 'b': 0, 'x': 25, 'y': 13.75, 'f': 1, 'h': int(p.get('homeScore') or 0), 'a': int(p.get('awayScore') or 0)}; LL.append(last)
             continue
         i3 = 2 if pts == 3 else 0
         tw[side][i3 + 1] += 1; tw[side][i3] += ok
         b = re.search(r"blocks (.+?)\s*'s ", t); who = b.group(1) if b else re.split(r' (?:makes|misses) ', t)[0]
         x, y = (p.get('coordinate') or {}).get('x'), (p.get('coordinate') or {}).get('y')
         if x is None or not (-5 <= x <= 55 and -6 <= y <= 90): continue
+        hh, aa = int(p.get('homeScore') or 0), int(p.get('awayScore') or 0)  # R1333: the score right after this play
         k = '덩크' if 'dunk' in t else '레이업' if 'layup' in t else '3점슛' if pts == 3 else '훅슛' if 'hook' in t else '2점슛'
         s.append([x, y, side, ok, pts, q, _nid(nm, who)])
-        last = {'id': str(p.get('id')), 's': side, 'k': k, 'ok': ok, 'p': pts, 'n': who, 'q': q, 'c': c, 'b': 1 if b else 0, 'x': x, 'y': y}; LL.append(last)
+        last = {'id': str(p.get('id')), 's': side, 'k': k, 'ok': ok, 'p': pts, 'n': who, 'q': q, 'c': c, 'b': 1 if b else 0, 'x': x, 'y': y, 'h': hh, 'a': aa}; LL.append(last)
     return {'k': 'nba', 'L': [v for i, v in enumerate(LL) if i >= len(LL) - 6 or i in (max([j for j, z in enumerate(LL) if z.get('f')] or [-1]), max([j for j, z in enumerate(LL) if z['ok'] and not z.get('f')] or [-1]))], 's': s, 'm': m, 'ft': ft, 't': tw, 'fq': fq, 'nm': nm, 'l': last} if s else None
 def gx_nhl(sm, hid):
     TY = {'Goal': 'G', 'Shot': 'S', 'Missed': 'M', 'Blocked': 'B'}
@@ -595,6 +616,9 @@ try:
                 sm['plays'] = core_plays('basketball/leagues/nba', ev['id'], sm)
                 _l = next((p for p in reversed(sm['plays']) if p.get('homeScore') is not None), None)
                 if g.get('live') and _l and int(_l['homeScore']) >= g['hs'] and int(_l['awayScore'] or 0) >= g['as']: g['hs'], g['as'] = int(_l['homeScore']), int(_l['awayScore'] or 0)
+                if g.get('live'):
+                    try: g['per'] = per_plays(sm['plays'], g.get('q'), g.get('per'))
+                    except Exception as e: log.append('nba per ' + str(e)[:60])
                 try:
                     g['gx'] = gx_nba(sm, H['team'].get('id')) or g.get('gx')
                     if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': str(H['team'].get('id'))} if sm.get('_core') else {})
@@ -641,6 +665,9 @@ try:
                 sm = get(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={ev['id']}")
                 hid = str(H['team'].get('id'))
                 sm['plays'] = core_plays('hockey/leagues/nhl', ev['id'], sm)
+                if g.get('live'):
+                    try: g['per'] = per_plays(sm['plays'], g.get('q'), g.get('per'))
+                    except Exception as e: log.append('nhl per ' + str(e)[:60])
                 try:
                     g['gx'] = gx_nhl(sm, hid) or g.get('gx')
                     if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': hid} if sm.get('_core') else {})
@@ -979,6 +1006,7 @@ for g in G.values():
     if g.get('fin') and NOW - (g.get('finAt') or NOW) > 14 * 3600: g.pop('gx', None); g.pop('gf', None)
 games = [g for g in G.values() if keep(g)]
 games.sort(key=lambda g: (not g.get('live'), g.get('fin', False), g.get('t', 0)))
+for g in games: per_fix(g)
 out = {'at': dt.datetime.utcfromtimestamp(NOW).isoformat() + 'Z', 'games': games, 'calls': calls, 'last': last, 'sched': sched, 'log': log[-10:], 'hlx': hlx[-40:], 'hlq': hlq, 'afq': AFQ, 'afdown': bool(globals().get('AF_DOWN'))}
 os.makedirs('out', exist_ok=True)
 json.dump(out, open('out/live.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
