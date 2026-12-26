@@ -11,6 +11,7 @@ let cr=0,o=null;for(const b of r.P){if(o&&Math.sign(o[2])!==Math.sign(b[2]))cr++
 /* basketball: the shot starts where it was taken; afterwards the ball lies under the basket */
 for(const n of [2,3])for(const s0 of [0,1]){const v={s:s0,p:[(s0?1:-1)*(12.16-(n===3?7.4:2.6)),1],t:'made',n,lv:1},r=run('nba',v,[-10,3,.44]);A(Math.hypot(r.P[0][2]-v.p[0],r.P[0][3]-v.p[1])<.01,'starts at the shot');A(r.S.some(z=>z.c&&z.hit>0),'goes in');const f=r.S[r.S.length-1].f(1,r.S[r.S.length-1].d);A(Math.hypot(...f.map((z,i)=>z-r.end[i]))<.12,'comes to rest '+f+' '+r.end);A(r.end[0]*(s0?1:-1)>9);}
 /* told in words: a free throw as it happens, several baskets at once; the ball does not move */
-for(const v of [{s:1,p:[7,0],t:'made',n:1,ft:1,lv:1},{s:0,p:[-7,0],t:'made',n:5,lv:1},{s:0,p:[-7,0],t:'made',n:3,mx:2}]){const r=run('nba',v,[5,1,.44]);A.strictEqual(r.S.length,1);A(r.P.every(b=>b[2]===5&&b[3]===1),'still');A(r.S[0].hit>=0,'the score changes with the words');}
+for(const v of [{s:1,p:[7,0],t:'made',n:1,ft:1,lv:1},{s:0,p:[-7,0],t:'made',n:5,lv:1},{s:0,p:[-7,0],t:'made',n:1,mx:1}]){const r=run('nba',v,[5,1,.44]);A.strictEqual(r.S.length,1);A(r.P.every(b=>b[2]===5&&b[3]===1),'still');A(r.S[0].hit>=0,'the score changes with the words');}
+{const r=run('nba',{s:0,p:[-7,0],t:'made',n:3,mx:2},[5,1,.44]);A(r.S.length>1,'both sides scored: the bigger basket is played');}
 A(run('nba',{s:1,p:[7,0],t:'made',n:1,ft:1},[5,1,.44]).S.length>2,'the button still plays the free throw');
 A(s.includes("!r1333Big(l)&&p.k!=='nba'&&!h.till"),'a missed basketball shot plays nothing');console.log('r1336 ok');
