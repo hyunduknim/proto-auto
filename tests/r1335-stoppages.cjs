@@ -29,3 +29,7 @@ r=ns['gx_evs']({'commentary':[{'text':'Lineups'},{'play':{'id':'1','type':{'type
 `],{stdio:'inherit'});console.log('r1335 ok');
 /* 국내농구: the ball moves over the court without a jump and never goes to the rim (3.05 m) */
 {const q=new Function('const r1325L=(a,b,u)=>a+(b-a)*u,r1329S=u=>u<=0?0:u>=1?1:u*u*(3-2*u);'+/function r1335Dr[^\n]+/.exec(s)[0]+';return r1335Dr;')();let o=q(0);for(let t=.01;t<90;t+=.01){const c=q(t);A(c.every(Number.isFinite)&&Math.abs(c[0])<14&&Math.abs(c[1])<7.3&&c[2]>.4&&c[2]<2.6,'on the court '+c);A(Math.hypot(c[0]-o[0],c[1]-o[1],c[2]-o[2])<.35,'no jump at '+t.toFixed(2)+' '+o+' → '+c);o=c;}}
+/* 국내농구 점수 차 흐름: from 0:0, quarters in their own places, never backwards */
+{const fl=new Function(/function r1335Fl[^\n]+/.exec(s)[0]+';return r1335Fl;')();const r=fl({per:[[23,14],[16,17]],clock:'8분',stx:'2쿼터',gf:[[2,23,14,1],[2,23,16,2],[2,37,24,3],[2,39,31,4]]});
+A.deepStrictEqual(r.V,[[0,'1쿼터'],[600,'2쿼터']]);A.strictEqual(r.mx,2400);A.deepStrictEqual(r.R[0],[0,0,0]);A.deepStrictEqual(r.R[1],[600,23,14,0,1]);A.deepStrictEqual(r.R[r.R.length-1],[1050,39,31]);for(let i=1;i<r.R.length;i++)A(r.R[i][0]>=r.R[i-1][0]);A.strictEqual(r.R.length,5);
+A.strictEqual(fl({per:[[20,20],[20,20],[20,20],[20,20],[5,7]],fin:1,gf:[]}).mx,2700);}
