@@ -57,7 +57,24 @@ def keep(g):
     # R883: a Korean game that has had no score update for 3 hours is not live any more (the final could not be fetched)
     if g.get('live') and g.get('src') == 'as' and g.get('up') and NOW - g['up'] / 1000 > 3 * 3600:
         return False
+    if g.get('src') in ('espn', 'af') and g.get('preAt') and not g.get('live') and NOW - g['preAt'] / 1000 > 1800:
+        return False  # R1332: nothing heard about a game that had not begun
     return NOW - g.get('t', NOW) / 1000 < 10 * 3600
+
+# R1332 (형님 12/26 12:45 "곳 시작 카드 남기기"): a game past its time that the source still calls "not started" stays on the board, marked with
+# preAt = when the source last said so. The page shows it as 곧 시작 and drops it when the source goes quiet.
+def pre_espn(ev, pfx, sp, lg):
+    gid = f"{pfx}{ev['id']}"; g = G.get(gid); c = ev['competitions'][0]
+    t = int(dt.datetime.fromisoformat(ev['date'].replace('Z', '+00:00')).timestamp() * 1000)
+    if g and (g.get('live') or g.get('fin') or g.get('hs') is not None): return
+    if not g and not 0 <= NOW - t / 1000 <= 3 * 3600: return
+    H = next(x for x in c['competitors'] if x['homeAway'] == 'home'); A = next(x for x in c['competitors'] if x['homeAway'] == 'away')
+    G[gid] = {'id': gid, 'sp': sp, 'src': 'espn', 'lg': lg, 't': t, 'h': H['team']['displayName'], 'a': A['team']['displayName'], 'hs': None, 'as': None, 'live': False, 'fin': False, 'feed': [], 'preAt': int(NOW * 1000)}
+def pre_gone(stt, gid):
+    # postponed or called off before it began: no card
+    if any(w in str(stt.get('name') or '').upper() for w in ('POSTPON', 'CANCEL')) and (G.get(gid) or {}).get('hs') is None:
+        G.pop(gid, None); return True
+    return False
 
 def feed_add(g, line, kind='info', key=None, replace=False):
     f = g.setdefault('feed', [])
@@ -184,6 +201,20 @@ if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
             if st.get('short') == 'HT':
                 feed_add(g, f'⏸ 전반 종료 {hs}:{as_}', 'period', key='HT')
             G[gid] = g
+        # R1332: Betman games past their time that are not in the live list — one call for up to 20 of them, every 2.5 min: still "not started"?
+        late = [fid for fid, x in fx.items() if 60 <= NOW - x.get('t', 0) / 1000 <= 3 * 3600 and fid not in live_ids and not (G.get(f'fb{fid}') or {}).get('live') and not (G.get(f'fb{fid}') or {}).get('fin')][:20]
+        if late and not AF_DOWN and NOW - last.get('fbpre', 0) >= 146:
+            last['fbpre'] = NOW
+            try:
+                r = get('https://v3.football.api-sports.io/fixtures?ids=' + '-'.join(map(str, late)), key=True); calls['fb'] = calls.get('fb', 0) + 1
+                for it in r.get('response') or []:
+                    fid = it['fixture']['id']; gid = f'fb{fid}'; s_ = it['fixture']['status'].get('short')
+                    if s_ in ('NS', 'TBD'):
+                        G[gid] = {'id': gid, 'sp': '축구', 'src': 'af', 'af': fid, 't': (fx.get(fid) or {}).get('t') or int(it['fixture']['timestamp']) * 1000, 'lg': it['league']['name'], 'h': it['teams']['home']['name'], 'a': it['teams']['away']['name'], 'hid': it['teams']['home']['id'], 'aid': it['teams']['away']['id'], 'hs': None, 'as': None, 'live': False, 'fin': False, 'feed': [], 'preAt': int(NOW * 1000)}
+                    elif s_ in ('PST', 'CANC', 'ABD', 'AWD', 'WO'):
+                        G.pop(gid, None)
+            except Exception as e:
+                log.append('fb pre ' + str(e)[:80])
         stat_n = 0
         # corners / cards / shots every 3 min (owner: "옐로카드 레드카드 · 코너킥 표시")
         for gid, g in G.items():
@@ -526,8 +557,9 @@ try:
         for ev in sb.get('events', []):
             c = ev['competitions'][0]; stt = c['status']['type']
             if stt['state'] == 'pre':
-                continue
+                pre_espn(ev, 'nba', '농구', 'NBA'); continue
             gid = f"nba{ev['id']}"
+            if pre_gone(stt, gid): continue
             g = G.get(gid)
             if stt['state'] == 'post' and (not g or g.get('fin')):
                 continue
@@ -588,8 +620,9 @@ try:
         for ev in sb.get('events', []):
             c = ev['competitions'][0]; stt = c['status']['type']
             if stt['state'] == 'pre':
-                continue
+                pre_espn(ev, 'nhl', '하키', 'NHL'); continue
             gid = f"nhl{ev['id']}"
+            if pre_gone(stt, gid): continue
             g = G.get(gid)
             if stt['state'] == 'post' and (not g or g.get('fin')):
                 continue
@@ -697,7 +730,10 @@ def kr_apply(sport, it, in_list):
             return
         g['_hlAt'] = int(NOW * 1000)
     if notstarted or hs is None:
-        g.update({'live': False, 'fin': False, 'hs': None, 'as': None}); G[gid] = g; return
+        g.update({'live': False, 'fin': False, 'hs': None, 'as': None}); G[gid] = g
+        if short in ('NS', 'TBD'): g['preAt'] = int(NOW * 1000)  # R1332
+        else: g.pop('preAt', None)
+        return
     g.update({'hs': hs, 'as': as_, 'live': not fin, 'fin': fin, 'up': int(NOW * 1000)})
     H, A = g['h'], g['a']
     # ---- 중계 문장 (점수 변화로 작성) ----
