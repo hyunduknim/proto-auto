@@ -361,6 +361,7 @@ def _nid(L, n):
     return L.index(n)
 def gx_nba(sm, hid):
     s, m, ft, nm, last = [], [], [[0, 0], [0, 0]], [], None
+    LL = []  # R1325: the last scenes in order, so the page can play each of them
     tw, fq = [[0, 0, 0, 0], [0, 0, 0, 0]], []  # R1323: 2점 넣음·쏨, 3점 넣음·쏨 per team (every shot, also those without a position); free throws by quarter
     for p in sm.get('plays') or []:
         q = int((p.get('period') or {}).get('number') or 0); c = str((p.get('clock') or {}).get('displayValue') or '0')
@@ -374,7 +375,7 @@ def gx_nba(sm, hid):
         if pts == 1 or 'free throw' in t:
             ft[side][1] += 1; ft[side][0] += ok; fq.append([side, ok, q])
             n = re.search(r'free throw (?:technical )?(\d) of (\d)', t)
-            last = {'id': str(p.get('id')), 's': side, 'k': '자유투' + (f' {n.group(2)}개 중 {n.group(1)}번째' if n and n.group(2) != '1' else ''), 'ok': ok, 'p': 1, 'n': re.split(r' (?:makes|misses) ', t)[0], 'q': q, 'c': c, 'b': 0, 'x': 25, 'y': 13.75, 'f': 1}
+            last = {'id': str(p.get('id')), 's': side, 'k': '자유투' + (f' {n.group(2)}개 중 {n.group(1)}번째' if n and n.group(2) != '1' else ''), 'ok': ok, 'p': 1, 'n': re.split(r' (?:makes|misses) ', t)[0], 'q': q, 'c': c, 'b': 0, 'x': 25, 'y': 13.75, 'f': 1}; LL.append(last)
             continue
         i3 = 2 if pts == 3 else 0
         tw[side][i3 + 1] += 1; tw[side][i3] += ok
@@ -383,8 +384,8 @@ def gx_nba(sm, hid):
         if x is None or not (-5 <= x <= 55 and -6 <= y <= 90): continue
         k = '덩크' if 'dunk' in t else '레이업' if 'layup' in t else '3점슛' if pts == 3 else '훅슛' if 'hook' in t else '2점슛'
         s.append([x, y, side, ok, pts, q, _nid(nm, who)])
-        last = {'id': str(p.get('id')), 's': side, 'k': k, 'ok': ok, 'p': pts, 'n': who, 'q': q, 'c': c, 'b': 1 if b else 0, 'x': x, 'y': y}
-    return {'k': 'nba', 's': s, 'm': m, 'ft': ft, 't': tw, 'fq': fq, 'nm': nm, 'l': last} if s else None
+        last = {'id': str(p.get('id')), 's': side, 'k': k, 'ok': ok, 'p': pts, 'n': who, 'q': q, 'c': c, 'b': 1 if b else 0, 'x': x, 'y': y}; LL.append(last)
+    return {'k': 'nba', 'L': LL[-6:], 's': s, 'm': m, 'ft': ft, 't': tw, 'fq': fq, 'nm': nm, 'l': last} if s else None
 def gx_nhl(sm, hid):
     TY = {'Goal': 'G', 'Shot': 'S', 'Missed': 'M', 'Blocked': 'B'}
     P = [p for p in sm.get('plays') or [] if (p.get('type') or {}).get('text') in TY and int((p.get('period') or {}).get('number') or 0) <= 4 and (p.get('coordinate') or {}).get('x') is not None]
