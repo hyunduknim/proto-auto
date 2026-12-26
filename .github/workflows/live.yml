@@ -46,8 +46,9 @@ jobs:
               # R807: push straight to the site (the raw GitHub address served copies several minutes old)
               tok=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=protonumber-official-settlement" | python3 -c "import json,sys;print(json.load(sys.stdin)['value'])" 2>/dev/null || true)
               [ -n "$tok" ] && curl -sS -m 20 -o /dev/null -w "push %{http_code}\n" -X POST -H "Authorization: Bearer $tok" -H "content-type: application/json" --data-binary @out/live.json https://protonumber.mystyle276.workers.dev/api/live-push || true
-              # R1120: the raw GitHub copy is only a fallback now, so the live branch is still pushed about once a minute
-              if [ $(( $(date +%s) - gp )) -ge 55 ]; then
+              # R1342 (owner 12/26 "15분 하면 안되나?"): the live branch is only a fallback copy; every push also starts a paid Cloudflare build
+              # (about 1,500 a day, $37.95 on the 12/26 bill), so it goes up every 15 minutes (was about once a minute)
+              if [ $(( $(date +%s) - gp )) -ge 900 ]; then
                 gp=$(date +%s)
                 ( cd out && git init -q -b live && git config user.name live-bot && git config user.email live-bot@users.noreply.github.com && git add live.json && git commit -qm live && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" live ) || echo push-failed
               fi
@@ -56,5 +57,7 @@ jobs:
             gapS=15; grep -q '"live":true' keep/live.json 2>/dev/null && gapS=8  # R1324: every 8 s while a game is on
             s=$(( gapS - ($(date +%s) - t0) )); [ $s -gt 0 ] && sleep $s
           done
+          # R1342: one last copy, so the next run starts from the newest board and counters
+          [ -s keep/live.json ] && ( rm -rf last && mkdir last && cp keep/live.json last/ && cd last && git init -q -b live && git config user.name live-bot && git config user.email live-bot@users.noreply.github.com && git add live.json && git commit -qm live && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" live ) || echo push-failed
           # R819: hand over to the next run straight away (GitHub's schedule can skip for hours) — retried, queued behind this one
           for i in 1 2 3 4 5; do gh workflow run live.yml -R "$REPO" --ref main && break; sleep $((i*15)); done

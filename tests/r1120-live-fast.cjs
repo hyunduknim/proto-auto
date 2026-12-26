@@ -3,7 +3,7 @@ const f=s.slice(s.indexOf('function r804Start'),s.indexOf('function r804Start')+
 assert.ok(f.includes('n>=r1330Nx)r804Load()')&&s.includes('r1330Nx=now+5000')&&s.includes('r1330Nx=now+Math.max(2000,r1330P-1200)'),'live board asks when the next pass is due, every 5 s when nothing is on (R1330)');assert.ok(!f.includes('},20000);'));
 const y=fs.readFileSync('.github/workflows/live.yml','utf8');
 assert.ok(y.includes('gapS=15')&&y.includes('gapS=8'),'a pass every 15 s, 8 s while a game is on (R1324)');assert.ok(y.includes('HL: ${{ secrets.HIGHLIGHTLY_KEY }}'),'Highlightly key for Korean games');
-assert.ok(y.includes('-ge 55 ]'),'live branch pushed about once a minute');
+assert.ok(y.includes('-ge 900 ]'),'R1342: fallback copy pushed every 15 minutes');assert.ok(y.indexOf('R1342: one last copy')<y.indexOf('R819: hand over'),'last copy before handover');
 const p=fs.readFileSync('tools/live/live.py','utf8');
 assert.ok(p.includes('def af_gap():')&&p.includes("NOW - last.get('fb', 0) >= af_gap() - 4"),'API-Football paced by quota');
 assert.ok(p.includes('calls.get("hl", 0) >= 2500')&&p.includes("hlq['left'] < 2000"),'Highlightly capped');
