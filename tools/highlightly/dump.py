@@ -15,3 +15,32 @@ for sp in ('basketball', 'volleyball'):
         if it:
             print('  KEYS', sorted(it[0].keys()))
             print('  FULL', json.dumps(it[-1], ensure_ascii=False)[:1500])
+# R1335: what each source says about a stopped game (time-outs, breaks, reviews, substitutions, cards)
+import re, collections
+def pub(u):
+    with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as r: return json.loads(r.read().decode('utf-8', 'replace'))
+for sp in ('volleyball', 'basketball'):
+    try:
+        j = get('/' + sp + '/matches', {'date': kst.strftime('%Y-%m-%d'), 'timezone': 'Asia/Seoul', 'limit': 100, 'countryName': 'South Korea'})
+        it = [m for m in j.get('data') or []]
+        it.sort(key=lambda m: 'not started' in str((m.get('state') or {}).get('description')).lower() or 'finish' in str((m.get('state') or {}).get('description')).lower())
+        if it: print('== DETAIL', sp, json.dumps(get('/%s/matches/%s' % (sp, it[0]['id']), {}), ensure_ascii=False)[:3500])
+    except Exception as e: print('detail', sp, str(e)[:200])
+B = 'https://site.api.espn.com/apis/site/v2/sports/'; day = lambda n: (kst - datetime.timedelta(days=n)).strftime('%Y%m%d')
+for lg in ('basketball/nba', 'hockey/nhl', 'soccer/eng.2', 'soccer/eng.1'):
+    try:
+        evs = []
+        for n in range(0, 9):
+            evs = [e for e in pub(B + lg + '/scoreboard?dates=' + day(n)).get('events', []) if e['status']['type']['state'] != 'pre']
+            if evs: break
+        for e in evs[:2]:
+            st = e['status']; print('== ESPN', lg, e['shortName'], json.dumps(st)[:300], 'situation', json.dumps(e['competitions'][0].get('situation'))[:500])
+            s = pub(B + lg + '/summary?event=' + e['id']); print('  summary keys', list(s.keys()))
+            L = s.get('plays') or [dict((c.get('play') or {}), text=(c.get('play') or {}).get('text') or c.get('text')) for c in s.get('commentary') or []]
+            T = collections.OrderedDict()
+            for p in L:
+                k = json.dumps(p.get('type')); T.setdefault(k, [0, []]); T[k][0] += 1
+                if len(T[k][1]) < 2: T[k][1].append([str(p.get('text'))[:150], (p.get('team') or {}).get('id') or (p.get('team') or {}).get('displayName'), (p.get('clock') or {}).get('displayValue'), (p.get('period') or {}).get('number'), p.get('wallclock')])
+            for k, v in T.items():
+                if not re.search(r'[Jj]ump ?[Ss]hot|[Ll]ayup|[Dd]unk|[Ff]ree ?[Tt]hrow', k): print('  ', v[0], k[:110], json.dumps(v[1], ensure_ascii=False)[:420])
+    except Exception as e: print('espn', lg, str(e)[:200])
