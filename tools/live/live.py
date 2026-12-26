@@ -46,7 +46,8 @@ def keep(g):
     if g.get('fin'):
         if fin_at < RESET or NOW - fin_at > 3 * 86400:
             return False
-        if not WEEKEND and fin_at < DAY0:
+        # R1328 (owner 12/26 09:40 "국내농구는 어제꺼 아님? 어제꺼는 삭제"): on weekends too, yesterday's games go — at 06:00, so a night's results can still be read
+        if fin_at < DAY0 and (not WEEKEND or NOW >= DAY0 + 6 * 3600):
             return False
         return True
     if not g.get('live') and g.get('t', 0) / 1000 < min(DAY0, NOW - 8 * 3600):
