@@ -385,7 +385,7 @@ def gx_nba(sm, hid):
         k = '덩크' if 'dunk' in t else '레이업' if 'layup' in t else '3점슛' if pts == 3 else '훅슛' if 'hook' in t else '2점슛'
         s.append([x, y, side, ok, pts, q, _nid(nm, who)])
         last = {'id': str(p.get('id')), 's': side, 'k': k, 'ok': ok, 'p': pts, 'n': who, 'q': q, 'c': c, 'b': 1 if b else 0, 'x': x, 'y': y}; LL.append(last)
-    return {'k': 'nba', 'L': ([v for v in LL[:-6] if v.get('f')][-1:] + LL[-6:]), 's': s, 'm': m, 'ft': ft, 't': tw, 'fq': fq, 'nm': nm, 'l': last} if s else None
+    return {'k': 'nba', 'L': [v for i, v in enumerate(LL) if i >= len(LL) - 6 or i in (max([j for j, z in enumerate(LL) if z.get('f')] or [-1]), max([j for j, z in enumerate(LL) if z['ok'] and not z.get('f')] or [-1]))], 's': s, 'm': m, 'ft': ft, 't': tw, 'fq': fq, 'nm': nm, 'l': last} if s else None
 def gx_nhl(sm, hid):
     TY = {'Goal': 'G', 'Shot': 'S', 'Missed': 'M', 'Blocked': 'B'}
     P = [p for p in sm.get('plays') or [] if (p.get('type') or {}).get('text') in TY and int((p.get('period') or {}).get('number') or 0) <= 4 and (p.get('coordinate') or {}).get('x') is not None]
