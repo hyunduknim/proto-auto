@@ -353,6 +353,7 @@ def core_plays(lg, eid, sm):
             if m: p['team'] = {'id': m.group(1)}
             p['participants'] = q.get('participants') or []
             if not p.get('text'): p['text'] = q.get('text') or ''
+        sm['_core'] = len(it)  # R1330: how many plays this copy holds, so the page can read on from there
         return it
     except Exception as e:
         log.append('core ' + str(e)[:50]); return old
@@ -412,7 +413,7 @@ def gx_nhl(sm, hid):
         k = TY[p['type']['text']]; x, y = p['coordinate']['x'] * f, p['coordinate']['y'] * f
         s.append([x, y, side(p), k, q, el, _nid(nm, who)])
         last = {'id': str(p.get('id')), 's': side(p), 'k': k, 'n': who, 'q': q, 'c': c, 'x': x, 'y': y}
-    return {'k': 'nhl', 's': s, 'nm': nm, 'l': last, 'ct': ct} if s else None
+    return {'k': 'nhl', 's': s, 'nm': nm, 'l': last, 'ct': ct, 'dir': {str(q): (1 if v >= 0 else -1) for q, v in dirn.items()}} if s else None
 def gx_soc(sm):
     cs = (((sm.get('header') or {}).get('competitions') or [{}])[0]).get('competitors') or []
     hc = next((c for c in cs if c.get('homeAway') == 'home'), None)
@@ -451,7 +452,11 @@ def gx_flow(g):
         if r and (not f or f[-1][:3] != r): f.append(r + [int(NOW)]); del f[:-260]
     except Exception as e: log.append('gf ' + str(e)[:50])
 # ---------------- R1319 end ----------------
-# R1319: positions for live soccer games, every 30 s, several games at once
+# R1319: positions for live soccer games, several games at once: every 30 s, every 12 s while few are on, and every pass while the score
+# is ahead of the goals in the picture (R1330, 형님 12/26 12:00 "싱크도 맞게 해주고 딜레이도 없게만들어줘")
+def _behind(g):
+    x = g.get('gx') or {}
+    return x.get('k') == 'soc' and g.get('hs') is not None and g.get('as') is not None and sum(1 for e in x.get('e') or [] if e[4] in 'GN') < int(g['hs']) + int(g['as']) and NOW - g.get('_bhAt', NOW) < 180
 try:
     from concurrent.futures import ThreadPoolExecutor
     _want = [g for g in G.values() if g.get('sp') == '축구' and (g.get('live') or (g.get('fin') and g.get('gx') and not g.get('_gxFin'))) and GX_SOC.get(g.get('lg'))]
@@ -471,7 +476,10 @@ try:
                     hc = next((c for c in cs if c.get('homeAway') == 'home'), None); ac = next((c for c in cs if c.get('homeAway') == 'away'), None)
                     if not hc or not ac or abs(dt.datetime.fromisoformat(ev['date'].replace('Z', '+00:00')).timestamp() - g['t'] / 1000) > 5400: continue
                     if _same(hc['team'].get('displayName'), g['h']) and _same(ac['team'].get('displayName'), g['a']): g['_es'] = [code, str(ev['id'])]
-    _go = sorted([g for g in _want if g.get('_es') and NOW - g.get('_gxAt', 0) >= 26], key=lambda g: g.get('_gxAt', 0))[:16]
+    for g in _want:
+        if (g.get('hs'), g.get('as')) != tuple(g.get('_bhS') or ()): g['_bhS'] = [g.get('hs'), g.get('as')]; g['_bhAt'] = NOW
+    _few = 11 if len(_want) <= 6 else 26
+    _go = sorted([g for g in _want if g.get('_es') and NOW - g.get('_gxAt', 0) >= (5 if _behind(g) else _few)], key=lambda g: (not _behind(g), g.get('_gxAt', 0)))[:16]
     def _sum(g):
         try: return g, gx_soc(get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{g['_es'][0]}/summary?event={g['_es'][1]}", timeout=12))
         except Exception as e: return g, None
@@ -555,7 +563,9 @@ try:
                 sm['plays'] = core_plays('basketball/leagues/nba', ev['id'], sm)
                 _l = next((p for p in reversed(sm['plays']) if p.get('homeScore') is not None), None)
                 if g.get('live') and _l and int(_l['homeScore']) >= g['hs'] and int(_l['awayScore'] or 0) >= g['as']: g['hs'], g['as'] = int(_l['homeScore']), int(_l['awayScore'] or 0)
-                try: g['gx'] = gx_nba(sm, H['team'].get('id')) or g.get('gx')
+                try:
+                    g['gx'] = gx_nba(sm, H['team'].get('id')) or g.get('gx')
+                    if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': str(H['team'].get('id'))} if sm.get('_core') else {})
                 except Exception as e: log.append('gx nba ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-120:]:
                     if not (p.get('scoringPlay') or re.match(r'End of', p.get('text') or '')):
@@ -598,7 +608,9 @@ try:
                 sm = get(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={ev['id']}")
                 hid = str(H['team'].get('id'))
                 sm['plays'] = core_plays('hockey/leagues/nhl', ev['id'], sm)
-                try: g['gx'] = gx_nhl(sm, hid) or g.get('gx')
+                try:
+                    g['gx'] = gx_nhl(sm, hid) or g.get('gx')
+                    if g.get('gx'): g['gx'].pop('N', None); g['gx'].update({'N': sm['_core'], 'hid': hid} if sm.get('_core') else {})
                 except Exception as e: log.append('gx nhl ' + str(e)[:60])
                 for p in (sm.get('plays') or [])[-200:]:
                     txt = p.get('text') or ''
