@@ -1,7 +1,7 @@
 // R1333: the score, the quarter score and the ball change together. Checks the code is in and the quarter maths of live.py.
 const fs=require('fs'),A=require('assert'),{execFileSync}=require('child_process'),path=require('path');
 const s=fs.readFileSync(path.join(__dirname,'../자동마킹.js'),'utf8');
-for(const x of ["R1333={wait:{nba:10000,nhl:10000,soc:10000}","function r1333Step","function r1333Sum","location.hash==='#synclog'"])A(s.includes(x),x);
+for(const x of ["R1333={wait:{nba:15000,nhl:15000,soc:15000}","function r1333Step","function r1333Sum","location.hash==='#synclog'"])A(s.includes(x),x);
 const step=new Function(/function r1333Step[^\n]+/.exec(s)[0]+';return r1333Step;')();
 let g=step({sp:'농구',hs:26,as:25,q:1,per:[[26,25]]},{q:2,c:'11:40',sc:[28,25]});A.deepStrictEqual([g.hs,g.per,g.q],[28,[[26,25],[2,0]],2]);
 g=step({sp:'배구',hs:1,as:1,per:[[25,20],[20,25],[7,7]],gf:[[3,7,7,1]]},{gf:[3,8,7,2]});A.deepStrictEqual([g.hs,g.per[2],g.gf.length],[1,[8,7],2]);

@@ -14923,9 +14923,9 @@ const ty=(p.type||{}).text,k=({Goal:'G',Shot:'S',Missed:'M',Blocked:'B'})[ty];if
 function r1330Kr(t){const a=/[(](.+?) assists[)]/.exec(t),z=t.replace(/ *[(].+? assists[)]/,''),m=/^(.+?) makes (.*)$/.exec(z);if(m){const w=m[2].toLowerCase(),k=/free throw ([0-9]) of ([0-9])/.exec(w),f=/([0-9]+)-foot/.exec(w);return m[1]+' '+(w.includes('free throw')?'자유투 성공'+(k?' ('+k[1]+'/'+k[2]+')':''):w.includes('three point')?'3점슛 성공'+(f?' ('+f[1]+'ft)':''):w.includes('dunk')?'덩크 성공':w.includes('layup')?'레이업 성공':w.includes('hook')?'훅슛 성공':'2점슛 성공')+(a?' · 도움 '+a[1]:'');}const q=/^End of the ([0-9])[a-z][a-z] Quarter/.exec(z);return q?q[1]+'쿼터 종료':z.startsWith('End of Game')?'경기 종료':'';}
 /* R1333 (형님 12/26 12:46 "점수가 먼저 나오고 그 다음 그래픽이 처리하는 이런식이네 자꾸"): the card. A score never shows before its ball:
    - new baskets are played one after the other (the last two at most) and the card moves to each one's own score when that ball is in (p.rel, called by r1325T);
-   - a score that is ahead of the play list waits for its play (10 s at most: in a real game on 12/26 13:02 the free throw came 7.5 s after its score), then shows without a scene;
+   - a score that is ahead of the play list waits for its play (15 s at most: in a real game on 12/26 free throws came 7.5 and 8.5 s after their score), then shows without a scene;
    - a basket whose score is on the card already, and anything that came while the picture was not on the screen, is not played afterwards */
-const R1333={wait:{nba:10000,nhl:10000,soc:10000},log:null};
+const R1333={wait:{nba:15000,nhl:15000,soc:15000},log:null};
 function r1333Big(v){return v.t==='made'||v.t==='goal'||v.t==='spike';}
 /* points in the play list; null when the score and the list always come together */
 function r1333Sum(g){const x=g.gx;if(!x)return null;if(x.k==='nba'){const m=x.m&&x.m[x.m.length-1];return m?m[1]+m[2]:0;}if(x.k==='nhl')return (x.s||[]).filter(v=>v[3]==='G').length;return x.k==='soc'&&x.e?x.e.filter(v=>v[4]==='G'||v[4]==='N').length:null;}
