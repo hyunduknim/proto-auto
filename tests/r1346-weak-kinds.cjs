@@ -2,7 +2,7 @@
 const fs=require('fs'),os=require('os'),path=require('path'),{spawnSync}=require('child_process'),assert=require('assert/strict');
 const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf("node -e '"),j=sh.indexOf('picks.json"',i);const gate=sh.slice(i,j+11);
 const W=fs.mkdtempSync(path.join(os.tmpdir(),'g'));fs.mkdirSync(W+'/b');
-const run=(k,v,old)=>{fs.writeFileSync(W+'/a.json',JSON.stringify({['260153|'+k]:v}));fs.writeFileSync(W+'/b/picks.json',JSON.stringify({perf:old?{['260153|'+k]:old}:{}}));const r=spawnSync('bash',['-c','P='+W+'/a.json;W='+W+'\n'+gate],{encoding:'utf8'});return (r.status===0?'ok ':'no ')+r.stderr;};
+const run=(k,v,old)=>{fs.writeFileSync(W+'/a.json',JSON.stringify({['260153|'+k]:v}));fs.writeFileSync(W+'/b/picks.json',JSON.stringify({perf:old?{['260153|'+k]:old}:{}}));const r=spawnSync('bash',['-c','P='+W+'/a.json;W='+W+'\n'+gate],{encoding:'utf8',env:{...process.env,R1366_NOW:'1'}});return (r.status===0?'ok ':'no ')+r.stderr;};
 const S='가나다라마바사아자차'.repeat(20)+' 배당 전문가 시각 60% ',N='보스턴 셀틱스|마이애미 히트',E='에버턴|풀럼',K='고양소노 스카이거너스|서울SK 나이츠';
 const E1=(st,pk,o={})=>({d:'2026-12-28',rows:[['📊 시즌 순위',st],['b','b'],['c','c'],['d','d'],['e','e'],['🚨 변수','x'],['🧩 외국인 선수','외국인 변동 없음'],['🛡 픽 점검','흐름 ✓ · 결장 ✓ · 배당 ✓'],['📈 최근 흐름','x'],['🤝 상대 전적','x'],['🚑 결장·선발','x'],['🔍 일반승 검토','못 이기는 경우: 후반에 밀릴 때 · 언더/오버는 반반이라 승이 나음']],sum:S+Math.round(pk.p*100)+'%',how:[],fit:'x',fc:['ESPN','b','c','d'],pk,...o});
 const B='가 1위 10승 3패',F='가 1위 10승2무3패',q=(f,l,p,ln=null)=>({f,ln,l,p});const no=/^no [\s\S]*R1346/,ok=/^ok/;
