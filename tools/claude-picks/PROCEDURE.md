@@ -14,6 +14,15 @@ picked only by the separate run", which is switched off). Weekend games at 14:00
 - `lu` at weekends: the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the start even
 when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and the 18:12 run re-checks them.
 
+## R1360 lessons of the 낙첨 복기 (134 misses of ⭐ picks, 12/11~12/27; owner 12/27 21:20 asked for the review)
+From round 260154, every sport on Betman. The site shows the review in 경기분석 → ❌ 낙첨 복기; new misses are added by themselves.
+1. `"ex":[홈,원정]` = your honest expected score (soccer decimals like [1.6,0.9], 배구 sets), written BEFORE the pick. The pick must win at that score. 8 misses contradicted their own expected score (2:0 expected with a -2 핸디 패). perf.sh checks it.
+2. Line-up checks (`lu.pk`): never turn the pick to the other team. 9 such changes hit 2, the first pick would have hit 7. Changes to 언더/오버 hit 8 of 9. So: keep the pick, or go to 언더/오버 at Betman's line. A changed pick needs an `ex` that fits (update it).
+3. One-goal margins: 핸디 -1 패 / +1 승 is lost when the team loses by exactly one goal. When you expect 1:0 or 2:1 against it, take a total or another line. Same for 3:2 sets in 배구 (-1.5).
+4. Soccer 일반승 with an expected 1:0 or 2:1 loses often to a draw (13 misses).
+5. A key absence does not mean 언더: NBA 언더 picks made because a scorer was out missed with 227~256 points. Look at pace and what both teams conceded lately.
+6. A risk you wrote yourself (home record, run of draws, bad last five) that speaks against the pick is a reason to change the pick, not a footnote (24 misses).
+
 ## R1357 no chance numbers in the text — analysis and odds decide (owner 12/27 20:36 "너무 적중확률 위주는 인제 안가는걸로 철저히 분석력 과 배당위주로 간다")
 From round 260154 (12/28 08:00), every sport. Wins over "글에 픽 확률" and "N번 맞아야" in R1306 and in every task prompt.
 - Choose the pick from the analysis (strength, form, absences, match-up, rest, expected score) and then from which option of that game Betman pays best for it. Never from the highest chance number. The bars in R1345·R1346·R1354 stay as a safety floor only.

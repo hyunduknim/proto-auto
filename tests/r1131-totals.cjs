@@ -2,7 +2,7 @@
 const fs=require('fs'),assert=require('assert');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 // server history helper
 const a=src.indexOf('function r1131Hist('),b=src.indexOf('function r1129Td(',a);assert(a>0&&b>a);
-const H=new Function(src.slice(a,b)+';return {r1131Hist,r1131F0};')();
+const H=new Function('const r1360Of=()=>null,r1360Sc=()=>null;'+src.slice(a,b)+';return {r1131Hist,r1131F0};')();
 const L={x:{date:'2026-12-10',time:'20:00',home:'A',away:'B',n:{st:'hit',leg:{pick:'승',marketFamily:'MONEYLINE',odds:1.6}}},y:{date:'2026-12-11',time:'21:00',home:'C',away:'D',top:1,n:{st:'miss',leg:{pick:'패',marketFamily:'MONEYLINE',odds:1.8}}},z:{date:'2026-12-12',time:'22:00',home:'E',away:'F',n:{leg:{pick:'승',marketFamily:'MONEYLINE',odds:1.5}}}};
 const hs=H.r1131Hist({L});assert.strictEqual(hs.length,2);assert.strictEqual(hs[0].d,'2026-12-11');assert.strictEqual(hs[0].top,1);
 assert.strictEqual(H.r1131F0({L}),'2026-12-10');
