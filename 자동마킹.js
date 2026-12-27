@@ -1355,6 +1355,8 @@ const gmTs=pickActiveGmTs(listed,currentGmTs);
 if(!gmTs)return {active:false,gmId:BETMAN.gameId,gmTs:null,round:null,rawCount:games.length,listed:[]};
 return {active:true,gmId:BETMAN.gameId,gmTs,round:roundFromGmTs(gmTs),rawCount:games.length,listed:[...new Set(listed)]};
 }
+/* R1364: rounds restart at 1 in the new year (2026 155회차 = 260155 → 2027 1회차 = 270001), so "+1" never reaches it. From 12/29 to 1/10 KST the relay also asks Betman for YY+1 0001 and the site may move there (10+ future priced markets needed, as before). */
+function r1364NewYear(cur,next,now=Date.now()){const c=String(cur||''),n=String(next||'');if(!/^\d{6}$/.test(c)||!/^\d{6}$/.test(n))return false;const k=new Date(now+9*3600e3),m=k.getUTCMonth()+1,d=k.getUTCDate();if(!((m===12&&d>=29)||(m===1&&d<=10)))return false;return Number(n.slice(0,2))===Number(c.slice(0,2))+1&&n.slice(2)==='0001'&&Number(n.slice(0,2))===((k.getUTCFullYear()+(m===12?1:0))%100);}
 function r487SaleRolloverDue(state,now=Date.now()){
 const gm=String(state?.gmTs||"");
 if(!/^\d{6}$/.test(gm))return false;
@@ -9188,6 +9190,7 @@ if(n)state.r643ApplyAudit={at:nowIso(),cut:n};return n;}
 
 async function r483PublicFetch(url,kind,fetcher=fetch){
 const u=new URL(url);if(u.protocol!=='https:'||!['v1.zentoto.com','spogod.com'].includes(u.hostname)||u.username||u.password)throw Error('TEAM_SOURCE_URL_REJECTED');
+if(u.hostname==='v1.zentoto.com'&&r1363Off(MEM.state))throw Error('OFF_R1363');
 const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),4500);
 try{
 const r=await fetcher(u.href,{headers:{accept:kind==='json'?'application/json':'text/html','user-agent':'Mozilla/5.0 (compatible; ProtoPublicTeamForm/1.0)'},redirect:'manual',signal:ac.signal});
@@ -12234,7 +12237,7 @@ const url='/api/odds-history?gmTs='+encodeURIComponent(panel.dataset.historyRoun
 const res=await fetch(url,{signal:controller.signal}),data=await res.json();
 if(!res.ok)throw Error(data.error||'HISTORY_UNAVAILABLE');
 expHistoryCache.set(key,{data,loading:false});
-}catch(err){expHistoryCache.set(key,{data:previous?.data,loading:false,error:String(err.message).includes('PRICE')?'배당이 변경되었습니다. 최신 화면에서 다시 조회해 주세요.':'동일배당 자료를 확인하지 못했습니다. 잠시 후 다시 조회해 주세요.'});}
+}catch(err){expHistoryCache.set(key,{data:previous?.data,loading:false,error:String(err.message).includes('HISTORY_OFF')?'이 자료는 이제 쓰지 않습니다. 📈 배당흐름의 배당패턴을 봐 주세요.':String(err.message).includes('PRICE')?'배당이 변경되었습니다. 최신 화면에서 다시 조회해 주세요.':'동일배당 자료를 확인하지 못했습니다. 잠시 후 다시 조회해 주세요.'});}
 finally{clearTimeout(timer);update();}
 }
 function expEasyBars(r,data,past=false){
@@ -16278,6 +16281,7 @@ return {...m,choices:x.choices,publicOddsHistory:x.history,domesticOddsFetchedAt
 domesticOddsSource:'zentoto_public',oddsSnapshotStatus:closed?'LAST_KNOWN':'OPEN'};
 }
 async function r485RefreshLiveQuotes(state,env,options={}){
+if(r1363Off(state,options.nowMs??Date.now())){state.r485LiveQuotes={};return state.r485QuoteAudit={at:nowIso(),status:'OFF_R1363',updated:0,source:'NONE',error:null};}
 const now=options.nowMs??Date.now(),last=Date.parse(state.r485QuoteAudit?.at||'');
 if(Number.isFinite(last)&&now-last<60000&&!options.force)return state.r485QuoteAudit;
 const markets=(state.markets||[]).filter(m=>String(m.gmTs)===String(state.gmTs)&&
@@ -16525,7 +16529,11 @@ audit.markedNow=Math.max(0,after-before);
 audit.reason=audit.updated?'PUBLIC_ROUND_ODDS_IMPORTED_AND_MARKED':'NO_MATCHING_VALID_PREGAME_ODDS';
 state.r410PregameAudit=audit;return audit;
 }
+/* R1363 (형님 12/28 01:19 "진행" to "아침에 154회차가 열린 걸 확인한 뒤 젠토토 배당 읽기도 끊을까요?"): nothing is read from 젠토토 any more once round 154 is open and it is past 12/28 08:30 KST — it switches itself off, no message. Until then the old reading helps the 08:00 round change. After that odds, new rounds and results come from Betman through the relay (about every 5 min). Undo: R1363.on=false */
+const R1363={on:true,from:Date.parse('2026-12-28T08:30:00+09:00'),gm:260154};
+function r1363Off(state,now=Date.now()){return !!(R1363.on&&now>=R1363.from&&Number(state&&state.gmTs)>=R1363.gm);}
 async function r410RefreshZenPregame(state,env,options={}){
+if(r1363Off(state)){if(state.r410PregameAudit?.status!=='OFF_R1363')state.r410PregameAudit={at:nowIso(),source:'NONE',status:'OFF_R1363',reason:'OFF_R1363',updated:0,markedNow:0};return {status:'OFF_R1363',settled:0};}
 const now=Date.now(),last=Date.parse(state.r410PregameAudit?.at||'');
 const initialEvidence=!state.r419EvidenceBootstrapAttemptAt&&!(state.markets||[]).some(m=>m.sameOddsEvidence);
 if(Number.isFinite(last)&&now-last<(options.priorityRollover?60000:300000)&&!initialEvidence)return {status:'THROTTLED',settled:0};
@@ -17673,7 +17681,7 @@ if(officialRows.length)jbAdded=ingestJeongbaedangOfficialRows(state,officialRows
 let priceRelay={accepted:false,fresh:0,priced:0,preserved:0,reason:"NO_VALID_CURRENT_ROUND_GAMEINFO"};
 /* R713 (owner: "128회차 왜 안되지?"): Betman blocks the Worker and 젠토토 had no 128 odds yet, so the round never advanced. The relay now sends
    the next round's official GameInfo; when it lists 10+ future priced markets, move to that round (prior markets and the ledger are kept). */
-if(validGameInfo&&/^\d{6}$/.test(String(state.gmTs||""))&&Number(gmTs)===Number(state.gmTs)+1){try{const nm=parseBetmanMarkets(gameInfo,gmTs),now=Date.now();
+if(validGameInfo&&/^\d{6}$/.test(String(state.gmTs||""))&&(Number(gmTs)===Number(state.gmTs)+1||r1364NewYear(state.gmTs,gmTs))){try{const nm=parseBetmanMarkets(gameInfo,gmTs),now=Date.now();
 const fut=nm.filter(m=>validChoices(m).length>=2&&gameTimeMs(m)!=null&&gameTimeMs(m)>now).length;
 if(fut>=10){const from=state.gmTs;state.gmTs=gmTs;state.round=roundFromGmTs(gmTs);state.r481RoundTransitionAudit={at:nowIso(),from,to:gmTs,source:'BETMAN_OFFICIAL_GAMEINFO_VIA_RELAY',verifiedQuotes:fut,policy:'R713_RELAY_NEXT_ROUND_ALL_PRIOR_MARKETS_AND_LEDGER_PRESERVED'};MEM.publicCacheKey=null;MEM.publicCache=null;}}catch(_){}}
 if(validGameInfo&&String(state.gmTs||"")===gmTs){
@@ -18236,6 +18244,7 @@ const s=await (readState?readState():loadState(env)),stored=(s?.markets||[]).fin
 if(!stored)return json({error:'HISTORY_MARKET_NOT_FOUND'},404);
 const m={...stored,gmTs:round},key=JSON.stringify([round,no,stage,m.date,m.time,m.home,m.away,m.marketFamily,m.line,validChoices(m)]),cached=r462HistoryCache.get(key);
 if(cached&&Date.now()-cached.at<600000)return json(cached.data);
+if(r1363Off(s))return json({error:'HISTORY_OFF'},410);
 try{
 if(!r462HistoryPending.has(key)){
 if(r462HistoryPending.size>=12)return json({error:'HISTORY_BUSY'},429);
@@ -20451,7 +20460,7 @@ function r553Add(store,rows){for(const r of rows)for(const c of r.choices){const
 b.n++;if(c.label===r.win)b.hits++;b.sumP+=c.p;b.sumOdds+=c.odds;}}
 async function r553Fetch(url){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);try{const r=await fetch(url,{headers:{accept:"text/html","user-agent":"Mozilla/5.0 (compatible; ProtoPublicPregameOdds/1.0)"},redirect:"manual",signal:ac.signal});
 if(!r.ok)return null;return await r.text();}catch(_){return null;}finally{clearTimeout(tm);}}
-async function r553Step(state,now=Date.now()){const ds=doStorage();if(!ds)return {status:"NO_STORAGE"};const fresh=!MEM.r553;
+async function r553Step(state,now=Date.now()){if(r1363Off(state,now))return {status:"OFF_R1363"};const ds=doStorage();if(!ds)return {status:"NO_STORAGE"};const fresh=!MEM.r553;
 const st=MEM.r553||(MEM.r553=(await ds.get("r553:hist"))||{done:{},buckets:{},pattern:null,games:0,rounds:0,fails:{}});
 if(fresh&&state&&typeof state==="object"){try{r686Rules(state);}catch(_){}}
 if(now-Number(st.at||0)<R553.gapMs)return {status:"WAIT"};st.at=now;

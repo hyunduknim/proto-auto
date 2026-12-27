@@ -163,12 +163,12 @@ jobs:
             ).slice(0,120);
             const rounds=[...new Set([
               ...[...nos,...started,...scoreBackfill].map(m=>String(m.gmTs||"")),
-              ...(/^\d{6}$/.test(activeGmTs)?[activeGmTs,String(Number(activeGmTs)-1)]:[])
+              ...(/^\d{6}$/.test(activeGmTs)?[activeGmTs,...(/0001$/.test(activeGmTs)?[]:[String(Number(activeGmTs)-1)])]:[])
             ].filter(x=>/^\d{6}$/.test(x)))].sort((a,b)=>Number(b)-Number(a)).slice(0,4);
             if(!rounds.length){console.log("No known G101 round and no pending settlements; skipping relay.");return;}
             // R713: Betman blocks the Worker, so the next sale round can only be discovered here. Probe active+1 quietly
             // (no failure if it is not on sale yet); when Betman lists it, it goes first and the Worker rolls over.
-            if(/^\d{6}$/.test(activeGmTs)){const nx=String(Number(activeGmTs)+1);try{const gi=await officialGameInfo(nx);const n=(gi?.compSchedules?.datas||[]).length;console.log("NEXT_ROUND_PROBE="+JSON.stringify({gmTs:nx,rows:n}));if(n>0&&!rounds.includes(nx))rounds.unshift(nx);}catch(e){console.log("NEXT_ROUND_PROBE="+JSON.stringify({gmTs:nx,error:String(e.message||e).slice(0,80)}));}}
+            if(/^\d{6}$/.test(activeGmTs)){const k9=new Date(Date.now()+9*3600e3),m9=k9.getUTCMonth()+1,d9=k9.getUTCDate(),ny=((m9===12&&d9>=29)||(m9===1&&d9<=10))?String(Number(activeGmTs.slice(0,2))+1)+"0001":null;/* R1364: rounds restart at 1 in the new year */for(const nx of [String(Number(activeGmTs)+1),...(ny?[ny]:[])]){try{const gi=await officialGameInfo(nx);const n=(gi?.compSchedules?.datas||[]).length;console.log("NEXT_ROUND_PROBE="+JSON.stringify({gmTs:nx,rows:n}));if(n>0&&!rounds.includes(nx))rounds.unshift(nx);}catch(e){console.log("NEXT_ROUND_PROBE="+JSON.stringify({gmTs:nx,error:String(e.message||e).slice(0,80)}));}}}
             const token=await signedToken();
             // R1362 (owner 12/28): results are no longer read from Zentoto; Betman official + ESPN only.
             const zenStatus=[{status:"fulfilled",value:[]}];
