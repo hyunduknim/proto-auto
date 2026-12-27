@@ -14,7 +14,7 @@ const big=C('NBA','MONEYLINE','승',.66,1.38);assert.deepEqual(S(big,[big,ou]),[
 // 실제 마킹 함수
 run('currentRoundMarket=()=>true;r555Form=()=>({flag:"neutral"});r797Ctx=()=>null;r1261Pen=()=>0');
 const T=new Date(Math.max(Date.now(),Date.parse('2026-12-27T13:00:00+09:00'))+20*3600e3+9*3600e3).toISOString(),b={gmTs:'260154',round:154,date:T.slice(0,10),time:T.slice(11,16),home:'가',away:'나',line:null};
-const go=(ms,pr,on)=>{c.ms=ms;c.pr=pr;c.st={gmTs:'260154',round:154,markets:ms,settlementLedger:[]};run('R1345.on='+on+';R1064C=null;R1269C=null;r760Cands=()=>pr;r771Pick(st,Date.now())');const m=ms.find(x=>x.marked&&x.representativeSelected);return m?[m.marketFamily,m.finalPick,m.r771.p]:null;};
+const go=(ms,pr,on)=>{c.ms=ms;c.pr=pr;c.st={gmTs:'260154',round:154,markets:ms,settlementLedger:[]};run('R1345.on='+on+';if(typeof R1350!=="undefined")R1350.on=false;R1064C=null;R1269C=null;r760Cands=()=>pr;r771Pick(st,Date.now())');const m=ms.find(x=>x.marked&&x.representativeSelected);return m?[m.marketFamily,m.finalPick,m.r771.p]:null;};
 const N={...b,sport:'농구',league:'NBA'},nb=()=>[{...N,no:1,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.5},{label:'패',odds:2.1}]},{...N,no:2,marketFamily:'TOTAL',line:225.5,choices:[{label:'언더',odds:1.76},{label:'오버',odds:1.76}]}];
 const np=(h,u)=>[['1','승',h],['1','패',1-h],['2','언더',u],['2','오버',1-u]].map(z=>({gmTs:'260154',no:+z[0],pick:z[1],p:z[2]}));
 const a1=go(nb(),np(.61,.53),false),a2=go(nb(),np(.61,.53),true),a3=go(nb(),np(.61,.5),true);console.log(a1,a2,a3);
