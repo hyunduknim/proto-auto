@@ -4,7 +4,7 @@ const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh
 const W=fs.mkdtempSync(path.join(os.tmpdir(),'g'));fs.mkdirSync(W+'/b');
 const run=(k,v,old)=>{fs.writeFileSync(W+'/a.json',JSON.stringify({['260154|'+k]:v}));fs.writeFileSync(W+'/b/picks.json',JSON.stringify({perf:old?{['260154|'+k]:old}:{}}));const r=spawnSync('bash',['-c','P='+W+'/a.json;W='+W+'\n'+gate],{encoding:'utf8'});return (r.status===0?'ok ':'no ')+r.stderr;};
 const S='가나다라마바사아자차'.repeat(20)+' 배당 전문가 시각 60% ',N='보스턴 셀틱스|마이애미 히트',E='에버턴|풀럼',K='고양소노 스카이거너스|서울SK 나이츠';
-const E1=(st,pk,o={})=>({d:'2026-12-28',rows:[['📊 시즌 순위',st],['b','b'],['c','c'],['d','d'],['e','e'],['🚨 변수','x'],['🧩 외국인 선수','외국인 변동 없음']],sum:S+Math.round(pk.p*100)+'%',how:[],fit:'x',fc:['ESPN'],pk,...o});
+const E1=(st,pk,o={})=>({d:'2026-12-28',rows:[['📊 시즌 순위',st],['b','b'],['c','c'],['d','d'],['e','e'],['🚨 변수','x'],['🧩 외국인 선수','외국인 변동 없음'],['🛡 픽 점검','흐름 ✓ · 결장 ✓ · 배당 ✓'],['📈 최근 흐름','x'],['🤝 상대 전적','x'],['🚑 결장·선발','x']],sum:S+Math.round(pk.p*100)+'%',how:[],fit:'x',fc:['ESPN','b','c','d'],pk,...o});
 const B='가 1위 10승 3패',F='가 1위 10승2무3패',q=(f,l,p,ln=null)=>({f,ln,l,p});const no=/^no [\s\S]*R1346/,ok=/^ok/;
 const T=[[N,B,q('MONEYLINE','승',.6),no],[N,B,q('MONEYLINE','패',.6),ok],[N,B,q('HANDICAP','승',.54,-3.5),no],[N,B,q('HANDICAP','승',.58,-3.5),ok],[N,B,q('TOTAL','언더',.53,220.5),ok],[E,F,q('MONEYLINE','패',.6),no],[E,F,q('MONEYLINE','승',.57),no],[E,F,q('MONEYLINE','승',.62),ok],[E,F,q('HANDICAP','승',.58,1),no],[E,F,q('HANDICAP','승',.64,1),ok],[E,F,q('TOTAL','오버',.55,2.5),ok],[E,F,q('TOTAL','오버',.52,2.5),no],[K,B,q('MONEYLINE','승',.56),ok]];
 for(const [k,st,pk,want] of T)assert.match(run(k,E1(st,pk)),want,k+JSON.stringify(pk));

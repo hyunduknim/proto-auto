@@ -14,6 +14,16 @@ picked only by the separate run", which is switched off). Weekend games at 14:00
 - `lu` at weekends: the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the start even
 when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and the 18:12 run re-checks them.
 
+## R1353 국내경기 (KBL · WKBL · V-리그 남·여) — Claude's own searched analysis, no overseas average (owner 12/27 16:26 "저걸 빼고 클로드 자체분석해서 검색해서 찾아보는게 수월할듯")
+From games of 2026-12-28, every task. The slate no longer carries "HL평균" chances for these leagues; never look for or quote overseas odds for them. Wins over the 2-lookup limit (R1306) for domestic games only.
+Why: ⭐ picks 12/12~12/27 with the average: 농구 18/32, 배구 12/19, and many entries said "외국인 확인 안 됨" with only two sources.
+1. Search 4~6 times per game (Korean newspapers, 점프볼, 바스켓코리아, 루키, 뉴시스, 스포츠경향, 연합뉴스 …; never KBL/KOVO/WKBL official sites or Naver/Daum relay): ① each team by name, last 3 games: score, who scored, who sat out; ② each team's 외국인·아시아쿼터: playing, hurt, replaced, debut (R1265); ③ today's preview or injury article; ④ this season's meetings of the two teams with scores.
+2. Before looking at Betman's odds write your own expected score (농구: margin and total; 배구: set score) from: strength (standing, season scoring margin), last 5, home/away, rest days and back-to-backs, who is out, how the two teams' meetings went and why. Count a player out by the points or minutes the team loses.
+3. Then turn it into chances for Betman's lines and choose with the 🛡 픽 점검 (R1348). The pick must follow from the expected score: a side the expected score does not back is never picked for its price.
+4. `rows` include 📈 최근 흐름, 🤝 상대 전적, 🚑 결장·선발, 🧩 외국인 선수 (names; never "확인 안 됨"); `fc` lists 4+ sources with dates. Nothing found after real searching → say exactly what was searched, never invent it. perf.sh checks new entries.
+5. V-리그 posts of the domestic runs use the entry's `pk`. Betman's own price stays allowed for the 1.31 rule and the 배당 warning.
+6. Record: keep domestic picks from 12/28 apart ("자체분석") and report them on 12/31, when the owner decides about January.
+
 ## R1348 🛡 픽 점검 — the analysis decides, not the chance number (owner 12/27 09:34 "너무 적중확률 위주로 나가는 픽은 인제그만하자 … 경기력 배당 이런것도 보고 분석을 좀 더 신경써서", 09:36 "자동마킹도 바꾸기", 09:37 "낙첨이 없게 해달라는게 아니라 안생기게 해달란말임")
 From 2026-12-27 10:30 KST, every sport, every NEW `pk` and every changed `lu.pk`. Apply it after the R1345·R1346 order; where they disagree this wins. Example that started it: 12/27 애틀랜타 승 1.36 at 68~69% while the rows said 샬럿 최근 10경기 6승4패 2연승 vs 애틀랜타 5승5패 and the price needed 74% — 샬럿 won.
 Record (counted after the results were known, small sample): ⭐ picks 12/22~12/27 37/66 (56%); their 일반승 under 1.45배 4/8 while saying 64% (the price needs about 72%); picks where the picked team's last 10 was worse than the opponent's 3/8 (only 15 picks had both records in the rows). 자동마킹 since 12/11: 일반승 under 1.45배 116/180 (64%, the price needs 73%).
