@@ -14,6 +14,13 @@ picked only by the separate run", which is switched off). Weekend games at 14:00
 - `lu` at weekends: the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the start even
 when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and the 18:12 run re-checks them.
 
+## R1357 no chance numbers in the text — analysis and odds decide (owner 12/27 20:36 "너무 적중확률 위주는 인제 안가는걸로 철저히 분석력 과 배당위주로 간다")
+From round 260154 (12/28 08:00), every sport. Wins over "글에 픽 확률" and "N번 맞아야" in R1306 and in every task prompt.
+- Choose the pick from the analysis (strength, form, absences, match-up, rest, expected score) and then from which option of that game Betman pays best for it. Never from the highest chance number. The bars in R1345·R1346·R1354 stay as a safety floor only.
+- `rows`, `sum`, `how`, `fit`: no "확률 57%", no "100번 중", no "해외 57%". Say it in words: why this side, the expected score, and the odds as "배당이 알맞습니다 / 조금 짭니다 / 잘 줍니다". 🛡 row: "배당 ⚠ 조금 짬" instead of figures. The site hides sentences that still carry them.
+- `pk.p` is still filled in honestly; it is kept inside for the records and never shown. `alt` keeps its figure (not shown).
+- 조합 and the ⭐ 추천 list take only picks with "흐름 ✓" and "결장 ✓" in the 🛡 row, so write those marks exactly and honestly.
+
 ## R1354 일반승 second look (owner 12/27 09:59 and 17:22 "일반승 자동마킹은 한번 더 검토해보고 가보는걸로 내가 일반승 갔다가 낙첨 겁나 많이 당해서 신중하게 본뒤에 만들어봐")
 From round 260154 (12/28 08:00), every sport but NHL, every new `pk` and changed `lu.pk`. The site's 🎯 mark is this pick (R1351), so a careless 일반승 here becomes the mark. Wins over every rule that prefers a 일반승.
 Record 12/11~12/27: ⭐ 일반승 66/111 (59%); 축구 원정팀 5/13, chance under 55% 14/31. 자동마킹 since 11/04: 일반승 200/338; 축구 원정 17/42, NBA 홈 39/74, 1.45~1.59배 70/138 (needs 66%).
