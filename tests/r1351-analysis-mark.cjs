@@ -13,3 +13,7 @@ assert.ok(src.includes("if(typeof r1352On==='function'&&r1352On())return '';"),'
 assert.equal(src.split("function r1352On(){").length-1,2,'server and page');
 vm.runInContext('R1351.on=false',c);assert.equal(pk('A','B',T),null,'undo');
 console.log('r1351 ok');
+// R1356 (형님 "전부 보이게 하기"): every marked pick shows once the numbers are off, weak ones say ⚠ 약한 픽
+assert.ok(src.includes("if(r1356On())return true;"),'list shows all marks');assert.ok(src.includes('⚠ 약한 픽 · 분석 근거가 약한 편입니다'),'weak label');
+{const m=src.match(/const R1356=\{on:true\};function r1356On\(\)\{[^}]*\}/);assert.ok(m);const f=new Function('r1352On',m[0]+';return {R1356,r1356On};');let g=f(()=>true);assert.equal(g.r1356On(),true);g.R1356.on=false;assert.equal(g.r1356On(),false,'undo');assert.equal(f(()=>false).r1356On(),false,'before 12/28 08:00');}
+console.log('r1356 ok');
