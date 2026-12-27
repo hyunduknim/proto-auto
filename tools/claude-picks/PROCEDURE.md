@@ -23,9 +23,24 @@ From round 260154, every sport on Betman. The site shows the review in 경기분
 5. A key absence does not mean 언더: NBA 언더 picks made because a scorer was out missed with 227~256 points. Look at pace and what both teams conceded lately.
 6. A risk you wrote yourself (home record, run of draws, bad last five) that speaks against the pick is a reason to change the pick, not a footnote (24 misses).
 
+## R1366 배당 6 : 경기력 4 — how the pick of a game is chosen (owner 12/28 03:07 "배당분석과 경기력분석 몇 대 몇으로 하는게 좋을까?" → 03:13 "4시부터 진행")
+From 12/28 04:00 KST, every Betman game (all sports; not the NHL-only `000000|` entries). This replaces the "analysis first, odds second" order of R1357 and R1348; their checks, R1345, R1353, R1354, R1360 and the 1.31 rule all stay.
+1. List the options Betman sells for the game at 1.31+: 일반승, 핸디 both sides, 언더, 오버 (soccer: each handicap line). At least 3 when that many exist.
+2. For each option write in `mx`: `{"f":"HANDICAP","ln":2.5,"l":"승","p":0.535,"od":1.75,"g":6}`
+   - `p` = the slate's market chance of that option (Pinnacle first, Betfair next). None there (KBL, WKBL, V-리그, small leagues): Betman's own odds without the margin, p = (1/od) ÷ (sum of 1/od of that market). Never your own chance.
+   - `od` = Betman's odds now.
+   - `g` = 경기력 점수 0–10 from your analysis only: 5 = nothing speaks for it, 7 = two checked facts for it, 9 = everything (form, absences, rest, match-up, expected score). A 흐름 or 결장 warning caps it at 4. Score it BEFORE looking at the total.
+3. perf.sh works out the rest: 배당 점수 = half how likely (35%→0, 70%→10), half how well Betman pays (p×od .80→0, 1.00→10); total = 배당 ×0.6 + 경기력 ×0.4. The pick must be the option with the best total. If it refuses, take the option it names or correct a wrong number; never bend `g` to keep a favourite.
+4. An option that another rule forbids (R1354 일반승, R1360 expected score, a line-up check may not turn to the other team) keeps its line with `"x":"왜 안 되는지"` and is left out.
+5. Odds not out yet: `"mx":"배당 전"`; the next run fills it in when the odds are there.
+6. A line-up check (`lu`) of a game whose entry has no `mx` yet adds it once, and changes the pick when another allowed option comes out best.
+   This section wins over a scheduled task's own wording about picks ("prefer 일반승", "언오버 only with two reasons", "keep every other field exactly as it is", "the analysis decides"): such a run may add `mx` and the ⚖️ row, and sets `lu.ch` = true with `fit`, `pk` and `why` when the 6:4 total picks another option. `sum` of an entry already written stays as it is; the change is told in `lu.txt`/`lu.why`. A game that starts in under 10 minutes is left alone.
+   The text of a NEW entry (`sum`, `fit`) tells the same story as the total: what the odds favour, what the analysis favours, and why the two together give this pick (owner 03:14 "그럼 분석글도 바뀌나?"). Same length and plain words as R1306, no scores and no chance figures.
+7. Add a row in plain words, no figures: ["⚖️ 배당 6 · 경기력 4","배당은 뉴욕 쪽, 경기력은 언더 쪽 → 둘을 합쳐 언더"].
+
 ## R1357 no chance numbers in the text — analysis and odds decide (owner 12/27 20:36 "너무 적중확률 위주는 인제 안가는걸로 철저히 분석력 과 배당위주로 간다")
 From round 260154 (12/28 08:00), every sport. Wins over "글에 픽 확률" and "N번 맞아야" in R1306 and in every task prompt.
-- Choose the pick from the analysis (strength, form, absences, match-up, rest, expected score) and then from which option of that game Betman pays best for it. Never from the highest chance number. The bars in R1345·R1346·R1354 stay as a safety floor only.
+- Choose the pick by R1366 above (배당 6 : 경기력 4). Never from the highest chance number alone. The bars in R1345·R1346·R1354 stay as a safety floor only.
 - `rows`, `sum`, `how`, `fit`: no "확률 57%", no "100번 중", no "해외 57%". Say it in words: why this side, the expected score, and the odds as "배당이 알맞습니다 / 조금 짭니다 / 잘 줍니다". 🛡 row: "배당 ⚠ 조금 짬" instead of figures. The site hides sentences that still carry them.
 - Odds to read (owner 12/27 20:41 "배당은 해외 피나클 국내 젠토토 베트맨"): overseas = Pinnacle and Betfair together (his 20:44 "벳페어 피나클 둘 다 가야지 그럼"; see R1358 below), domestic = Betman's proto price and its move. No other bookmaker averages as a basis when one of the two has the game. Where both are missing (KBL, WKBL, V-리그, small leagues) use Betman's price and the analysis, and say "피나클 배당 없음". 젠토토 shows the same Betman proto prices, so Betman's own numbers are read directly; never open or scrape 젠토토 pages (site terms).
 - R1359 (his 20:44 "나머지 해외배당은 다 삭제"): every other bookmaker and every "해외 평균" is gone from the site and the slate. Never quote or search for another bookmaker's odds.
