@@ -1826,12 +1826,24 @@ return clamp(s,0,1);}
 function r507Phi(z){const x=Math.abs(z)/Math.SQRT2,t=1/(1+.3275911*x),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return .5*(1+Math.sign(z)*y);}
 function r507InvPhi(p){p=clamp(p,1e-6,1-1e-6);let lo=-8,hi=8;for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(r507Phi(mid)<p)lo=mid;else hi=mid;}return (lo+hi)/2;}
 function r507UsableLine(pt){const v=Number(pt);return Number.isFinite(v)&&Math.abs(v*2-Math.round(v*2))<1e-9;} // .0 or .5 only (no quarter lines)
+/* R1365 (형님 12/28 03:04 "배당분석이 잘 되고있는지 난 좀 의심이된다"): the check found two gaps. (1) Soccer totals that Pinnacle posts on a
+   quarter line (2.25, 2.75) were thrown away, so the card had no overseas chance for 언오버. A quarter line is half a stake on each neighbour
+   line, so the fit now reads it that way. (2) Basketball 핸디 chances came from the 승패 odds only; Pinnacle's own handicap line now sets the
+   expected margin. Spreads are not in every fetch, so the difference to the 승패 margin is kept per game and reused until the next one. */
+const R1365={on:true,maxShift:4};
+function r1365Line(pt){const v=Number(pt);return Number.isFinite(v)&&Math.abs(v*4-Math.round(v*4))<1e-9;}
+function r1365Over(ph,pa,pt){const L=r507UsableLine(pt)?[pt]:[pt-.25,pt+.25];let w=0,l=0;for(let i=0;i<ph.length;i++)for(let j=0;j<pa.length;j++){const p=ph[i]*pa[j];for(const x of L){if(i+j>x)w+=p;else if(i+j<x)l+=p;}}return w/Math.max(1e-9,w+l);}
+function r1365Shift(store,g,ev,fit,now){const S=store.r1365||(store.r1365={});for(const k of Object.keys(S))if(!(Number(S[k].kick)>now))delete S[k];
+const b=(ev?.bookmakers||[]).find(x=>x.key==='pinnacle'),sp=b&&(b.markets||[]).find(x=>x.key==='spreads');
+if(sp){const h=(sp.outcomes||[]).find(o=>o.name===ev.home_team),a=(sp.outcomes||[]).find(o=>o.name===ev.away_team);
+if(h&&a&&Number(h.price)>1&&Number(a.price)>1&&Number.isFinite(Number(h.point))&&Number(h.point)===-Number(a.point)){const md=-Number(h.point)+fit.sd*r507InvPhi(r1011Pow([Number(h.price),Number(a.price)])[0]),d=md-fit.md;if(Math.abs(d)<=R1365.maxShift)S[g.key]={d,kick:g.kick,at:now};else delete S[g.key];}}
+const e=S[g.key];return e&&Number(e.kick)===g.kick?Number(e.d)||0:0;}
 /* ---- score models ---- */
 function r507Pois(l,G=11){const p=[Math.exp(-l)];for(let k=1;k<G;k++)p[k]=p[k-1]*l/k;return p;}
 function r507SoccerFit(o){
 const G=11,f=(lh,la)=>{const ph=r507Pois(lh,G),pa=r507Pois(la,G);let H=0,D=0,A=0,ov=0,push=0;const pt=o.total?.pt;
 for(let i=0;i<G;i++)for(let j=0;j<G;j++){const p=ph[i]*pa[j];if(i>j)H+=p;else if(i===j)D+=p;else A+=p;if(pt!=null){if(i+j>pt)ov+=p;else if(i+j===pt)push+=p;}}
-let e=(H-o.h)**2+(D-o.d)**2+(A-o.a)**2;if(pt!=null)e+=(ov/Math.max(1e-9,1-push)-o.total.over)**2;return e;};
+let e=(H-o.h)**2+(D-o.d)**2+(A-o.a)**2;if(pt!=null)e+=((r507UsableLine(pt)?ov/Math.max(1e-9,1-push):r1365Over(ph,pa,pt))-o.total.over)**2;return e;};
 let best={lh:1.3,la:1.1,e:Infinity};
 for(let lh=.1;lh<=4.5;lh+=.1)for(let la=.1;la<=4.5;la+=.1){const e=f(lh,la);if(e<best.e)best={lh,la,e};}
 const c={...best};for(let lh=Math.max(.02,c.lh-.1);lh<=c.lh+.1;lh+=.01)for(let la=Math.max(.02,c.la-.1);la<=c.la+.1;la+=.01){const e=f(lh,la);if(e<best.e)best={lh,la,e};}
@@ -1993,11 +2005,11 @@ if((Number.isFinite(bh)&&Math.abs(bh-oh)>gapMax)||(Number.isFinite(ba)&&Math.abs
 else if(x.match.score<.75||x.match.method==="TIME_UNIQUE"){rejected++;rejects.push({game:`${g.home} vs ${g.away}`,reason:"NO_BETMAN_MONEYLINE_TO_VERIFY"});continue;}
 const btot=g.markets.find(m=>m.marketFamily==="TOTAL"),bnv=btot?noVig(validChoices(btot)):null;
 const domTotal=btot&&Number.isFinite(Number(bnv?.["오버"]))?{pt:Number(btot.line),over:Number(bnv["오버"])}:null;
-const ovTotal=bp.total&&r507UsableLine(bp.total.pt)?bp.total:null;
+const ovTotal=bp.total&&(r507UsableLine(bp.total.pt)||(R1365.on&&soccer&&r1365Line(bp.total.pt)))?bp.total:null;
 let fit;
 if(soccer)fit=r507SoccerFit({h:bp.ml.h,d:bp.ml.d,a:bp.ml.a,total:ovTotal||domTotal});
 else if(g.sport==="야구")fit=r507BaseballFit({h:ml2.h,total:ovTotal||domTotal});
-else fit=r507BasketFit({h:ml2.h,total:ovTotal},g.league);
+else{fit=r507BasketFit({h:ml2.h,total:ovTotal},g.league);if(R1365.on)try{fit.md+=r1365Shift(store,g,ev,fit,now);}catch(_){}}
 for(const m of g.markets){const labels=validChoices(m).map(c=>c.label);let probs=null,method="MODEL";
 if(m.marketFamily==="MONEYLINE"){probs=soccer?{승:bp.ml.h,무:bp.ml.d,패:bp.ml.a}:{승:ml2.h,패:ml2.a};method="DIRECT";}
 else if(m.marketFamily==="TOTAL"&&!ovTotal)continue; // no overseas totals information → keep domestic
