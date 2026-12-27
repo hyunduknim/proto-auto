@@ -10,4 +10,5 @@ assert.equal(run(E(ov),null,Date.UTC(2026,11,27,18)),'OK','4시 전에는 예전
 const m2=mx.map(x=>({...x}));m2[1].x='명단 확인 뒤 불가';assert.equal(run(E(hc,m2)),'OK');
 const m3=mx.map(x=>({...x}));m3[0].g=9;assert.equal(run(E(hc,m3)),'OK','경기력이 크게 앞서면 뒤집힘');
 assert.equal(run(E(ov),{[K]:{pk:ov}}),'OK','그대로인 옛 픽은 통과');
+{const z=E(ov,mx);z[K].sum='배당이 낮습니다. 쉬는 게 낫습니다. 그래도 고르면 오버입니다.';assert.match(run(z),/쉬는 게 낫습니다/);}
 console.log('r1366 ok');

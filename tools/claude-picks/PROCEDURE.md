@@ -36,6 +36,7 @@ From 12/28 04:00 KST, every Betman game (all sports; not the NHL-only `000000|` 
 6. A line-up check (`lu`) of a game whose entry has no `mx` yet adds it once, and changes the pick when another allowed option comes out best.
    This section wins over a scheduled task's own wording about picks ("prefer 일반승", "언오버 only with two reasons", "keep every other field exactly as it is", "the analysis decides"): such a run may add `mx` and the ⚖️ row, and sets `lu.ch` = true with `fit`, `pk` and `why` when the 6:4 total picks another option. `sum` of an entry already written stays as it is; the change is told in `lu.txt`/`lu.why`. A game that starts in under 10 minutes is left alone.
    The text of a NEW entry (`sum`, `fit`) tells the same story as the total: what the odds favour, what the analysis favours, and why the two together give this pick (owner 03:14 "그럼 분석글도 바뀌나?"). Same length and plain words as R1306, no scores and no chance figures.
+   One conclusion per game (owner 12/28 04:10 "최종픽 과 배당전문가 결론이 틀린게 쫌 있네"): the "배당 전문가 시각:" paragraph ends on the SAME pick as `pk`. When the odds alone lean elsewhere, say in one sentence why the analysis turned it, without naming a second pick. Never write "쉬는 게 낫습니다" or "그래도 고르면"; perf.sh refuses it.
 7. Add a row in plain words, no figures: ["⚖️ 배당 6 · 경기력 4","배당은 뉴욕 쪽, 경기력은 언더 쪽 → 둘을 합쳐 언더"].
 
 ## R1367 🏒 NHL — write the expected score, goalies first (owner 12/28 03:20 "요즘 하키도 한두개씩 틀리던데 쫌 잘해봐")
