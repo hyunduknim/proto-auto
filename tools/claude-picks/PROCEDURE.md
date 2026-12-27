@@ -21,7 +21,7 @@ NBA 언오버 12/18, NBA 핸디 16/30, NBA 홈 일반승 7/14, NBA 원정 일반
 - Order of choice. 축구: 언더/오버 at 55%+ → 홈 일반승 at 60%+ → 핸디 at 62%+ (the chance at Betman's 3-way line, a one-goal loss counted right) → else the best left. NBA: 원정 일반승 as before; otherwise 언더/오버 at 52%+ → 핸디 at 57%+ → else the best left.
 - Weak kinds (축구 원정 일반승, 축구 홈 일반승 under 60%, 축구 핸디 under 62%, NBA 홈 일반승, NBA 핸디 under 57%) need `"alt"`: one line with the 언오버 chance and why it was not taken. perf.sh refuses them without it. NBA home 일반승: write `p` 6%p lower than the price says.
 - 언더 and 오버 both count: choose the side the numbers point to, never 언더 by habit.
-- Never drop a game and never raise `p` to get past a bar. A soccer pick under 55% stays on the card with "✋ 반반 경기 · 쉬어가세요".
+- Never drop a game and never raise `p` to get past a bar. A soccer pick under 55% stays on the card with "✋ 패스 · 반반 경기".
 - NBA key player undecided and the newest injury report could not be read: try again, then set `lu.unc` = the undecided key players and lower `p` by .05 in `lu.pk` (12/27 워싱턴–포틀랜드 went out at 69% with 데이비스 unchecked and missed). The card shows "❓ 출전 확인 안 됨".
 - Everything else (배구, KBL, WKBL, NHL) stays as before.
 

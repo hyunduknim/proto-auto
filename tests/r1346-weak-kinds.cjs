@@ -15,4 +15,4 @@ const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8'),vm=require('vm
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);
 c.v={d:'2026-12-28',rows:[['a','b']],lu:{at:'01:52',txt:'x',unc:'워싱턴 데이비스'}};assert.equal(vm.runInContext("r1049Clean({'260154|가|나':v})['260154|가|나'].lu.unc",c),'워싱턴 데이비스');
 assert.ok(vm.runInContext("r1303Flags({v,f:'MONEYLINE',l:'패',ln:null,sp:'농구',d:'2026-12-28',hn:'가',an:'나'})",c).some(z=>z[0]==='U'&&/워싱턴 데이비스/.test(z[1])));
-assert.ok(src.includes('쉬어가세요')&&src.includes("L.some(z=>z[0]==='U')"));fs.rmSync(W,{recursive:true});console.log('r1346 ok');
+assert.ok(src.includes('✋ 패스 · 반반 경기')&&src.includes("L.some(z=>z[0]==='U')"));fs.rmSync(W,{recursive:true});console.log('r1346 ok');
