@@ -14,4 +14,5 @@ run('go([mk(1,"14:00",.68,1.5),mk(2,"14:30",.57,1.7)],12)');assert.equal(L().len
 run(`go(${five},12)`);run('r732Step(ST,TT(13.7))');const k=L().find(x=>x.locked);assert.ok(k);run('ST.markets.push(mk(6,"17:30",.7,1.5));r732Step(ST,TT(13.8))');const n=L().flatMap(x=>x.legs.map(l=>l.no));assert.equal(new Set(n).size,n.length,'확정된 조합과도 안 겹침');assert.deepEqual(L().find(x=>x.id===k.id).legs,k.legs);assert.ok(n.includes(6));
 run(`go([mk(1,"14:00",.68,1.5),mk(2,"14:30",.65,1.5)],12,{['260153|H1|A1']:{d:D,pk:{f:'MONEYLINE',l:'승',ln:null,p:.56}}})`);assert.equal(L().length,0,'같은 픽이면 낮은 확률로 봄');
 run("R1355.from=TT(15);go([mk(1,'14:00',.68,1.5),mk(2,'16:00',.65,1.5),mk(3,'16:30',.63,1.55)],12)");assert.deepEqual(L().flatMap(x=>x.legs.map(l=>l.no)).sort(),[2,3],'시작 시각 뒤 경기만');
+run("R1355.from=TT(-1);E=new Date(TT(-1)+9*3600e3).toISOString().slice(0,10);go([{...mk(1,'23:00',.65,1.43),date:E},mk(2,'04:00',.61,1.48),mk(3,'01:30',.59,1.6)],-3)");assert.equal(run('B.r1314Err'),undefined);assert.deepEqual(L().map(x=>x.legs.map(l=>l.no)),[[1,2]],'23시 경기와 새벽 경기를 묶음');assert.ok(L()[0].odds>=2.1);
 console.log('r1355 ok');
