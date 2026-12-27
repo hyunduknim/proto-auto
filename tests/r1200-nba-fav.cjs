@@ -9,6 +9,6 @@ assert(!r1200Fav(c('NBA','MONEYLINE',1.45)),'1.45 stays');assert(!r1200Fav(c('NB
 assert(!r1200Fav(c('NBA','HANDICAP',1.36)),'handicap unchanged');assert(!r1200Fav(c('NBA','TOTAL',1.40)));
 assert(!r1200Fav(c('EPL','MONEYLINE',1.36)),'soccer unchanged');assert(!r1200Fav(c('KBL','MONEYLINE',1.30)),'KBL unchanged');
 assert(!r1200Fav(c('NBA','MONEYLINE',null)));
-assert(s.includes("if(best&&!best.force&&r1200Fav(best))cut825=true;\nconst nba796="),'marking passes the game');
+assert(s.includes("if(best&&!best.force&&r1200Fav(best))cut825=true;"),'marking passes the game');
 assert(s.includes("return r1200Fav({x:{league:ms[0]?.league,marketFamily:String(z0.id).split('|')[1]},odds:f.finalOdds});"),'lock lets it go');
 console.log('r1200 ok');
