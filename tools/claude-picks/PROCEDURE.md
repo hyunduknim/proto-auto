@@ -38,6 +38,14 @@ From 12/28 04:00 KST, every Betman game (all sports; not the NHL-only `000000|` 
    The text of a NEW entry (`sum`, `fit`) tells the same story as the total: what the odds favour, what the analysis favours, and why the two together give this pick (owner 03:14 "그럼 분석글도 바뀌나?"). Same length and plain words as R1306, no scores and no chance figures.
 7. Add a row in plain words, no figures: ["⚖️ 배당 6 · 경기력 4","배당은 뉴욕 쪽, 경기력은 언더 쪽 → 둘을 합쳐 언더"].
 
+## R1367 🏒 NHL — write the expected score, goalies first (owner 12/28 03:20 "요즘 하키도 한두개씩 틀리던데 쫌 잘해봐")
+The site's hockey picks are now ranked 배당 6 (Pinnacle) : 경기력 4, and the 4 is read from your entry. Every NEW `000000|` entry (perf.sh checks games from 12/29) carries `"ex":[홈 골, 원정 골]` with one decimal, e.g. [2.7,3.3]:
+1. Start: 홈 = (home goals for × away goals against) ÷ 3.18 + 0.1, 원정 = (away goals for × home goals against) ÷ 3.18 − 0.1 (per-game season averages).
+2. Goalie: name the expected starter with his 막는 비율. A back-up clearly under .895 → the opponent +0.2~0.4; a number one at .915+ → the opponent −0.2~0.3. Second game in two days: that team −0.1, its opponent +0.2.
+3. A top scorer (0.9+ points a game) out → his team −0.2~0.3.
+4. Never bend it toward the odds, and do not round to whole goals. The score told in `sum` must fit it.
+Keep the 🥅 득실 row in the form "<홈> 경기당 2.50득점 3.83실점 · <원정> 2.77득점 3.15실점" (the site falls back to it). Odds in the 💹 row: Pinnacle/Betfair only (R1359) or "배당이 아직 안 나왔습니다" — no DraftKings.
+
 ## R1357 no chance numbers in the text — analysis and odds decide (owner 12/27 20:36 "너무 적중확률 위주는 인제 안가는걸로 철저히 분석력 과 배당위주로 간다")
 From round 260154 (12/28 08:00), every sport. Wins over "글에 픽 확률" and "N번 맞아야" in R1306 and in every task prompt.
 - Choose the pick by R1366 above (배당 6 : 경기력 4). Never from the highest chance number alone. The bars in R1345·R1346·R1354 stay as a safety floor only.
