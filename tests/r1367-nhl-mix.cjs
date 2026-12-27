@@ -11,3 +11,11 @@ const a=P({fam:'HANDICAP',pick:'원정 +1.5',side:'a',line:1.5,p:.7}),h=P({fam:'
 c.S.r1049Perf['000000|시카고|필라델피아'].ex=[4.5,4.2];assert.ok(P({fam:'TOTAL',pick:'언더',line:7.5,p:.70})<u75);
 c.S={};assert.equal(P({fam:'TOTAL',pick:'언더',line:7.5,p:.70}),.70,'분석이 없으면 배당만');
 console.log('r1367 ok');
+// 추천픽 만드는 길 전체를 가짜 배당으로 한 번 돌려 봄
+(async()=>{const RD=Date,NOW=RD.parse('2026-12-27T19:00:00Z');c.NOW=NOW;run("Date.now=()=>NOW");
+const M=[['Chicago Blackhawks','Philadelphia Flyers'],['St Louis Blues','New York Rangers'],['Columbus Blue Jackets','Edmonton Oilers'],['Montreal Canadiens','Dallas Stars']];
+const ev=M.map((m,i)=>({id:'e'+i,home_team:m[0],away_team:m[1],commence_time:new RD(NOW+70*60000+i*36e5).toISOString(),bookmakers:[{key:'pinnacle',markets:[{key:'h2h',outcomes:[{name:m[0],price:2.4},{name:m[1],price:1.63}]},{key:'spreads',outcomes:[{name:m[0],point:-1.5,price:3},{name:m[1],point:1.5,price:1.42}]},{key:'totals',outcomes:[{name:'Over',point:6,price:1.95},{name:'Under',point:6,price:1.92}]}]}]}));
+const alt={bookmakers:[{key:'pinnacle',markets:[{key:'alternate_totals',outcomes:[{name:'Over',point:5,price:1.4},{name:'Under',point:5,price:3},{name:'Over',point:7.5,price:3.1},{name:'Under',point:7.5,price:1.38}]}]}]};
+c.EV=ev;c.ALT=alt;run("r507Get=async(k,p)=>({data:/events$/.test(p)?EV:/events/.test(p)?ALT:EV,usage:{remaining:9999}});r841Settle=async()=>0;r507Opts=()=>({key:'x'});");
+c.S2={r1049Perf:{'000000|시카고|필라델피아':{t:'2026-12-27T20:00:00Z',rows:[['🥅 득실','시카고 경기당 2.50득점 3.83실점 · 필라델피아 2.77득점 3.15실점']]}}};const A=await run('r841Refresh(S2,{})');
+const p=(c.S2.r841Posts||[])[0];console.log(A.status,p&&p.picks.map(x=>x.hk+' '+x.pick+' '+x.line+' '+x.p));assert.equal(A.status,'POSTED');assert.ok(p.picks.length>=3);console.log('r1367 흐름 ok');})().catch(e=>{console.error(e);process.exit(1);});

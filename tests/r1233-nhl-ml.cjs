@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');const s=fs.readFileSync('자동마킹.js','utf8');
 assert.ok(s.includes('const R1233={on:true};'));assert.ok(s.includes("c.side==='a'&&!R1233.on)return false"));
 const a=s.indexOf('/* R1233: seed the best'),b=s.indexOf('\n',s.indexOf('out.push({eid:ev.id,t:best.g.t',a));
-const run=new Function('R1286','R1233','R1180','R1211','R841','R841KR','all','cap','out','seen','cnt','kd','pl',s.slice(a,b)+';return out;');
+const r1367P=(s,g,c)=>Number(c.p);const run=(...z)=>run0(r1367P,null,...z);const run0=new Function('r1367P','state','R1286','R1233','R1180','R1211','R841','R841KR','all','cap','out','seen','cnt','kd','pl',s.slice(a,b)+';return out;');
 const g=(id,C)=>({g:{ev:{id,home_team:'H'+id,away_team:'A'+id},t:id},c:C});
 const all=[g(1,{fam:'TOTAL',pick:'언더 7.5',p:.72}),g(2,{fam:'TOTAL',pick:'오버 5',p:.715}),g(3,{fam:'MONEYLINE',side:'a',pick:'원정승',p:.66}),g(4,{fam:'TOTAL',pick:'언더 7',p:.70}),g(5,{fam:'HANDICAP',side:'a',line:1.5,p:.69}),g(6,{fam:'MONEYLINE',side:'h',pick:'홈승',p:.64})];
 const kd=c=>c.fam==='TOTAL'?(String(c.pick).includes('오버')?'O':'U'):c.fam;
