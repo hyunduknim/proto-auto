@@ -14,6 +14,18 @@ picked only by the separate run", which is switched off). Weekend games at 14:00
 - `lu` at weekends: the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the start even
 when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and the 18:12 run re-checks them.
 
+## R1348 🛡 픽 점검 — the analysis decides, not the chance number (owner 12/27 09:34 "너무 적중확률 위주로 나가는 픽은 인제그만하자 … 경기력 배당 이런것도 보고 분석을 좀 더 신경써서", 09:36 "자동마킹도 바꾸기", 09:37 "낙첨이 없게 해달라는게 아니라 안생기게 해달란말임")
+From 2026-12-27 10:30 KST, every sport, every NEW `pk` and every changed `lu.pk`. Apply it after the R1345·R1346 order; where they disagree this wins. Example that started it: 12/27 애틀랜타 승 1.36 at 68~69% while the rows said 샬럿 최근 10경기 6승4패 2연승 vs 애틀랜타 5승5패 and the price needed 74% — 샬럿 won.
+Record (counted after the results were known, small sample): ⭐ picks 12/22~12/27 37/66 (56%); their 일반승 under 1.45배 4/8 while saying 64% (the price needs about 72%); picks where the picked team's last 10 was worse than the opponent's 3/8 (only 15 picks had both records in the rows). 자동마킹 since 12/11: 일반승 under 1.45배 116/180 (64%, the price needs 73%).
+1. Check three warnings for the side you lean to:
+   - 흐름: its last 10 (or last 5) is worse than the opponent's, or it lost its last 2+ while the opponent won its last 2+.
+   - 결장: a starter or top scorer of that side is out, doubtful or not confirmed (R1346 `lu.unc`).
+   - 배당: a 일반승 under 1.45배, or your honest chance is more than 5 points under what the odds need (100 ÷ odds).
+2. If any warning hits, compare the same game's other picks — that team's 핸디, the other team's 플핸, 언더/오버 at Betman's line (all over 1.31) — and take the one with no warning, or the fewest. Never pick a team the analysis warns about only because its chance number is higher. Keep every game: no 패스, no 쉬어가기, and `p` stays your honest chance.
+3. Write the row ["🛡 픽 점검","흐름 ✓ · 결장 ✓ · 배당 ⚠ 1.36배는 74% 필요 → 샬럿 +5.5로 바꿈"] (✓ fine, ⚠ warning, short plain words), and make `fit` and the last paragraph of `sum` say why this pick in plain words, recent form and price included. perf.sh refuses a new or changed pick from 12/27 without the row.
+4. The site's 🎯 자동마킹 now follows this side: a 일반승 or 핸디 mark that backs the other team from `pk` (or a changed `lu.pk`) is not made, and the game takes its next best pick (R1348 in 자동마킹.js, games from 12/27 10:30 KST). So a side pick must be the side you really back; when you only like a total, pick the 언더/오버.
+5. Counting: picks with the 🛡 row are the new method, from 2026-12-27 10:30 KST; keep them apart when reporting hit rates.
+
 ## R1345 · R1346 picks that keep missing — 언오버 first (owner 12/27 08:02 "진행", 09:11 "그냥 너가 알아서 제대로 고쳐 낙첨 좀 그만 나오게 하고")
 This wins over "prefer the favoured side's 일반승" and "soccer prefers draw-proof lines" (R1161) in every task prompt, for new `pk` and for `lu.pk`.
 ⭐ 경기력 picks 12/16~12/27 (settled): 축구 언오버 19/31 (61%), 축구 핸디 16/36 (44% while saying 59%; +1 on the weaker side 9/23), 축구 홈 일반승 23/41 (56%), 축구 원정 일반승 4/12;
