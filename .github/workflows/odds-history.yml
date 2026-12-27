@@ -1,16 +1,33 @@
-name: Odds history (one-off)
+name: 배당 성적 자료 (베트맨 공식 지난 회차)
+# R1371: finished rounds only, one request each 1.2s, Mon and Thu; result goes to the odds-history branch (odds.json)
 on:
   workflow_dispatch:
     inputs:
-      mode: {default: probe}
-      from: {default: "260100"}
-      to: {default: "260100"}
+      from: {default: "260001"}
+      to: {default: "260199"}
+  schedule:
+    - cron: "23 4 * * 1,4"
 permissions:
   contents: write
+concurrency:
+  group: odds-history
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/odds-history.cjs "${{ inputs.mode }}" "${{ inputs.from }}" "${{ inputs.to }}"
+      - name: Read finished rounds
+        env:
+          A: ${{ inputs.from }}
+          B: ${{ inputs.to }}
+        run: |
+          git fetch -q origin odds-history && git show FETCH_HEAD:odds.json > /tmp/odds.json || true
+          Y=$(TZ=Asia/Seoul date +%y)
+          node tools/odds-history.cjs /tmp/odds.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
+      - name: Save
+        run: |
+          [ -s /tmp/odds.json ] || exit 0
+          rm -rf /tmp/o && mkdir /tmp/o && cp /tmp/odds.json /tmp/o/ && cd /tmp/o && git init -q -b odds-history && git add odds.json
+          git -c user.name=bot -c user.email=noreply@github.com commit -qm "배당 성적 자료"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" odds-history
