@@ -2,6 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
+run('R1355.on=false');/* the first method; R1355 has its own test */
 run(`D=new Date(Date.now()+9*3600e3+86400e3).toISOString().slice(0,10);TT=h=>Date.parse(D+'T00:00:00+09:00')+h*3600e3;
 mk=(no,h,lg,sp,p,o,mrk)=>({gmTs:'260153',sourceRound:153,no,date:D,time:h,sport:sp,league:lg,home:'H'+no,away:'A'+no,marketFamily:'MONEYLINE',line:null,choices:[{label:'승',odds:o},{label:'패',odds:2.4}],marked:!!mrk,representativeSelected:!!mrk,finalPick:mrk?'승':null,finalOdds:mrk?o:null,r554:mrk?{ps:p}:null});
 ST=createState();ST.round=153;ST.gmTs='260153';ST.markets=[mk(1,'14:00','KBL','농구',.68,1.5,1),mk(2,'14:00','KOVO남','배구',.65,1.5,1),mk(3,'16:00','WKBL','농구',.62,1.55,1),mk(4,'16:30','KBL','농구',.61,1.3,1),mk(5,'16:00','NBA','농구',.7,1.6,1)];ST.r1049Perf={['260153|H5|A5']:{d:D,pk:{f:'MONEYLINE',l:'패',ln:null,p:.66},lu:{at:'13:00'}}};
