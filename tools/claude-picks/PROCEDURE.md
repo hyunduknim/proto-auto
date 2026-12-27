@@ -14,6 +14,14 @@ picked only by the separate run", which is switched off). Weekend games at 14:00
 - `lu` at weekends: the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the start even
 when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and the 18:12 run re-checks them.
 
+## R1354 일반승 second look (owner 12/27 09:59 and 17:22 "일반승 자동마킹은 한번 더 검토해보고 가보는걸로 내가 일반승 갔다가 낙첨 겁나 많이 당해서 신중하게 본뒤에 만들어봐")
+From round 260154 (12/28 08:00), every sport but NHL, every new `pk` and changed `lu.pk`. The site's 🎯 mark is this pick (R1351), so a careless 일반승 here becomes the mark. Wins over every rule that prefers a 일반승.
+Record 12/11~12/27: ⭐ 일반승 66/111 (59%); 축구 원정팀 5/13, chance under 55% 14/31. 자동마킹 since 11/04: 일반승 200/338; 축구 원정 17/42, NBA 홈 39/74, 1.45~1.59배 70/138 (needs 66%).
+1. Never a 일반승 when: 흐름 or 결장 has a ⚠ in 🛡 픽 점검; a soccer away team; honest chance under 55%. Take the same game's 핸디 or 언더/오버. Never raise `p` or hide a ⚠ to keep a 일반승.
+2. If it passes, look a second time as if you wanted to beat the pick: how does this team fail to win (draw, close game, tired legs, opponent's star back, bench collapse)? Would its 핸디, the other team's 플핸 or a total survive that case? If one of them stands better, take it. Be extra strict with NBA home teams and odds of 1.45~1.59.
+3. A 일반승 that stays needs the row ["🔍 일반승 검토","못 이기는 경우: … · 핸디·언더/오버와 비교: …"], short plain words. perf.sh refuses it without the row.
+4. Line-up checks: when the backed team loses a starter or its status is unknown, a 일반승 is looked at again and changed with `lu.ch`/`lu.pk`. Every game keeps a pick.
+
 ## R1353 국내경기 (KBL · WKBL · V-리그 남·여) — Claude's own searched analysis, no overseas average (owner 12/27 16:26 "저걸 빼고 클로드 자체분석해서 검색해서 찾아보는게 수월할듯")
 From games of 2026-12-28, every task. The slate no longer carries "HL평균" chances for these leagues; never look for or quote overseas odds for them. Wins over the 2-lookup limit (R1306) for domestic games only.
 Why: ⭐ picks 12/12~12/27 with the average: 농구 18/32, 배구 12/19, and many entries said "외국인 확인 안 됨" with only two sources.
