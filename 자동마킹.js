@@ -17244,7 +17244,10 @@ return rows.filter(r=>selectedNos.has(Number(r.no))||
 (r.marketFamily==="MONEYLINE"&&fixtures.has(
 [String(r.gmTs),String(r.date),String(r.time).slice(0,5),norm(r.home),norm(r.away)].join("|"))));
 }
+/* R1362 (형님 12/28 01:13 "진행" to "젠토토 결과는 끊고 베트맨 공식 결과와 ESPN 같은 다른 곳 점수로만 채점"): 젠토토 results are no longer read or used for grading (fake 0:0 at the final whistle: 웨스트햄, 코번트리, 노르셸란 …). Grading = Betman's official result (relay, about every 5–10 min), ESPN, API-Sports for 국내경기. Undo: R1362.on=false and the relay workflow's zentotoFinished call */
+const R1362={on:true};
 async function r381RefreshCloudflareZentoto(state,env,force=false){
+if(R1362.on)return {source:"CLOUDFLARE_ZENTOTO_PUBLIC_FINAL",status:"OFF_R1362",settled:0};
 const pending=pendingSettlementMarkets(state),now=Date.now();
 if(!pending.length)return {source:"CLOUDFLARE_ZENTOTO_PUBLIC_FINAL",status:"NO_STARTED_PENDING",settled:0};
 const previous=state.cloudflareSettlementAudit||{},previousMs=Date.parse(previous.at||"");
@@ -17558,7 +17561,7 @@ sourceFresh:cloudflareFresh,matchingRows:Number(cf.candidates||0),
 settledLastCheck:Number(cf.settled||0),pendingAfter:Number(cf.pendingAfter??pending),
 overdueDetails:(cf.pendingDetails||[]).filter(x=>Number(x.ageMinutes)>=240).slice(0,20),
 error:cf.error||null},
-settlementSourcePriority:["ZENTOTO","SPOGOD_VERIFIED_FINAL","ESPN_PUBLIC_MLB_VERIFIED_FINAL","NPB_OFFICIAL_FULLTIME","ESPN_VERIFIED_MLS_FALLBACK","ESPN_VERIFIED_SOCCER_FALLBACK","ODDSAPI_MATCHED_EVENT_SCORES","WISETOTO_OPTIONAL_LICENSED","BETMAN_LAST"],
+settlementSourcePriority:["SPOGOD_VERIFIED_FINAL","ESPN_PUBLIC_MLB_VERIFIED_FINAL","NPB_OFFICIAL_FULLTIME","ESPN_VERIFIED_MLS_FALLBACK","ESPN_VERIFIED_SOCCER_FALLBACK","ODDSAPI_MATCHED_EVENT_SCORES","WISETOTO_OPTIONAL_LICENSED","BETMAN_LAST"],
 afternoonRecovery:{at:state?.r389AfternoonAudit?.at||null,
 verifiedFixtures:Number(state?.r389AfternoonAudit?.verifiedFixtures||0),
 settledTotal:Number(state?.r389AfternoonAudit?.totalSettled||0),
@@ -17602,7 +17605,7 @@ if(size>1500000)return json({error:"relay payload too large"},413);
 let input;
 try{input=await req.json();}catch{return json({error:"invalid relay JSON"},400);}
 const gmTs=String(input?.gmTs||""),gameInfo=input?.gameInfo,officialResult=input?.officialResult,
-zentotoRows=Array.isArray(input?.zentotoRows)?input.zentotoRows:[],
+zentotoRows=!R1362.on&&Array.isArray(input?.zentotoRows)?input.zentotoRows:[],
 espnRows=Array.isArray(input?.espnRows)?input.espnRows:[],
 flashscoreRows=Array.isArray(input?.flashscoreRows)?input.flashscoreRows:[],
 aiscoreRows=Array.isArray(input?.aiscoreRows)?input.aiscoreRows:[];

@@ -170,7 +170,8 @@ jobs:
             // (no failure if it is not on sale yet); when Betman lists it, it goes first and the Worker rolls over.
             if(/^\d{6}$/.test(activeGmTs)){const nx=String(Number(activeGmTs)+1);try{const gi=await officialGameInfo(nx);const n=(gi?.compSchedules?.datas||[]).length;console.log("NEXT_ROUND_PROBE="+JSON.stringify({gmTs:nx,rows:n}));if(n>0&&!rounds.includes(nx))rounds.unshift(nx);}catch(e){console.log("NEXT_ROUND_PROBE="+JSON.stringify({gmTs:nx,error:String(e.message||e).slice(0,80)}));}}
             const token=await signedToken();
-            const zenStatus=await Promise.allSettled([zentotoFinished()]);
+            // R1362 (owner 12/28): results are no longer read from Zentoto; Betman official + ESPN only.
+            const zenStatus=[{status:"fulfilled",value:[]}];
             const zen=zenStatus[0].status==="fulfilled"?zenStatus[0].value:[];
             // R367: only exact-fixture ESPN FULL_TIME results; separate from live scores.
             const espnTask=await fetchFinishedLeagueScores(started);

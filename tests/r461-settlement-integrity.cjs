@@ -25,9 +25,9 @@ for(const [name,parse] of [['worker',api.r381ParseZentoto],['relay',parseZentoto
  test(name+' never settles live 90+ scores',()=>assert.equal(parse(html(9102,'4',' <span>(U/O2.5)</span>',false)).length,0));
 }
 test('negative adjusted result settles once and records labeled score',()=>{
- const m=market('HANDICAP',-1,'패'),s=state(m);assert.equal(api.r365ApplyZentotoResults(s,[row({no:9102,marketFamily:'HANDICAP',line:-1,score:'-1:0'})],'260121').settled,1);
- assert.equal(m.hit,true);assert.equal(m.resultScoreText,'핸디적용 -1:0');assert.equal(s.settlementLedger[0].score,m.resultScoreText);assert.equal(s.settledCards.rows[0].score,m.resultScoreText);
- assert.equal(api.r365ApplyZentotoResults(s,[row({no:9102,marketFamily:'HANDICAP',line:-1,score:'-1:0'})],'260121').settled,0);
+ const m=market('HANDICAP',-1,'패'),s=state(m);assert.equal(api.r365ApplyZentotoResults(s,[row({no:9102,marketFamily:'HANDICAP',line:-1,score:'-1:1'})],'260121').settled,1);
+ assert.equal(m.hit,true);assert.equal(m.resultScoreText,'핸디적용 -1:1');assert.equal(s.settlementLedger[0].score,m.resultScoreText);assert.equal(s.settledCards.rows[0].score,m.resultScoreText);
+ assert.equal(api.r365ApplyZentotoResults(s,[row({no:9102,marketFamily:'HANDICAP',line:-1,score:'-1:1'})],'260121').settled,0);
 });
 test('contradictory total and raw final stay pending in both paths',()=>{
  const s=state(market()),rows=[row(),row({no:9102,marketFamily:'TOTAL',line:2.5,score:'0'})];
