@@ -17,3 +17,4 @@ console.log('r1351 ok');
 assert.ok(src.includes("if(r1356On())return true;"),'list shows all marks');assert.ok(src.includes('⚠ 약한 픽 · 분석 근거가 약한 편입니다'),'weak label');
 {const m=src.match(/const R1356=\{on:true\};function r1356On\(\)\{[^}]*\}/);assert.ok(m);const f=new Function('r1352On',m[0]+';return {R1356,r1356On};');let g=f(()=>true);assert.equal(g.r1356On(),true);g.R1356.on=false;assert.equal(g.r1356On(),false,'undo');assert.equal(f(()=>false).r1356On(),false,'before 12/28 08:00');}
 console.log('r1356 ok');
+assert.ok(src.includes("R1356b: a marked pick under 54.5%"),"no 마킹 안 함 on marks");console.log("r1356b ok");
