@@ -18,6 +18,7 @@ when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and t
 From round 260154 (12/28 08:00), every sport. Wins over "글에 픽 확률" and "N번 맞아야" in R1306 and in every task prompt.
 - Choose the pick from the analysis (strength, form, absences, match-up, rest, expected score) and then from which option of that game Betman pays best for it. Never from the highest chance number. The bars in R1345·R1346·R1354 stay as a safety floor only.
 - `rows`, `sum`, `how`, `fit`: no "확률 57%", no "100번 중", no "해외 57%". Say it in words: why this side, the expected score, and the odds as "배당이 알맞습니다 / 조금 짭니다 / 잘 줍니다". 🛡 row: "배당 ⚠ 조금 짬" instead of figures. The site hides sentences that still carry them.
+- Odds to read (owner 12/27 20:41 "배당은 해외 피나클 국내 젠토토 베트맨"): overseas = Pinnacle only (its price and its move), domestic = Betman's proto price and its move. No other bookmaker averages as a basis when Pinnacle has the game. Where Pinnacle is missing (KBL, WKBL, V-리그, small leagues) use Betman's price and the analysis, and say "피나클 배당 없음". 젠토토 shows the same Betman proto prices, so Betman's own numbers are read directly; never open or scrape 젠토토 pages (site terms).
 - `pk.p` is still filled in honestly; it is kept inside for the records and never shown. `alt` keeps its figure (not shown).
 - 조합 and the ⭐ 추천 list take only picks with "흐름 ✓" and "결장 ✓" in the 🛡 row, so write those marks exactly and honestly.
 
