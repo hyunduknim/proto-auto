@@ -14,12 +14,16 @@ picked only by the separate run", which is switched off). Weekend games at 14:00
 - `lu` at weekends: the 13:12 run checks the 14:00 games; the 14:47 run checks the 16:00 and 16:30 domestic games (V-리그, KBL, WKBL) up to 110 minutes before the start even
 when they have NO `lu` yet. Weekdays: the 17:12 run checks the 19:00 games and the 18:12 run re-checks them.
 
-## R1345 weak 일반승 kinds — look at 핸디·언오버 first (owner 12/27 08:00 "자동마킹도 일반승이 많네" → 08:02 "진행")
-This wins over "prefer the favoured side's 일반승" (R1161) in every task prompt, for new `pk` and for `lu.pk`.
-Auto-marking record 11/4~12/27: NBA 홈팀 일반승 36/71 (51%), NBA 원정팀 일반승 43/62 (69%), 축구 원정팀 일반승 17/42 (40%), 축구 홈팀 일반승 70/109 (64%), 핸디 134/205 (65%).
-- NBA home side's 일반승, or a soccer away side's 일반승: first compare the same game's 핸디 and 언오버 (models + Pinnacle at Betman's line). One at 52%+ with odds over 1.31 → that is the pick.
-- None at 52%+ → keep the 일반승 (never drop the game), write its honest chance (NBA home: 6%p lower than the price says) and add `"alt"`: one line why 핸디·언오버 were not better. perf.sh refuses a new pick of these kinds without `alt`.
-- Everything else (NBA away 일반승, soccer home 일반승, 배구, KBL) stays as before.
+## R1345 · R1346 picks that keep missing — 언오버 first (owner 12/27 08:02 "진행", 09:11 "그냥 너가 알아서 제대로 고쳐 낙첨 좀 그만 나오게 하고")
+This wins over "prefer the favoured side's 일반승" and "soccer prefers draw-proof lines" (R1161) in every task prompt, for new `pk` and for `lu.pk`.
+⭐ 경기력 picks 12/16~12/27 (settled): 축구 언오버 19/31 (61%), 축구 핸디 16/36 (44% while saying 59%; +1 on the weaker side 9/23), 축구 홈 일반승 23/41 (56%), 축구 원정 일반승 4/12;
+NBA 언오버 12/18, NBA 핸디 16/30, NBA 홈 일반승 7/14, NBA 원정 일반승 7/10. Soccer picks under 55% hit 14/36.
+- Order of choice. 축구: 언더/오버 at 55%+ → 홈 일반승 at 60%+ → 핸디 at 62%+ (the chance at Betman's 3-way line, a one-goal loss counted right) → else the best left. NBA: 원정 일반승 as before; otherwise 언더/오버 at 52%+ → 핸디 at 57%+ → else the best left.
+- Weak kinds (축구 원정 일반승, 축구 홈 일반승 under 60%, 축구 핸디 under 62%, NBA 홈 일반승, NBA 핸디 under 57%) need `"alt"`: one line with the 언오버 chance and why it was not taken. perf.sh refuses them without it. NBA home 일반승: write `p` 6%p lower than the price says.
+- 언더 and 오버 both count: choose the side the numbers point to, never 언더 by habit.
+- Never drop a game and never raise `p` to get past a bar. A soccer pick under 55% stays on the card with "✋ 반반 경기 · 쉬어가세요".
+- NBA key player undecided and the newest injury report could not be read: try again, then set `lu.unc` = the undecided key players and lower `p` by .05 in `lu.pk` (12/27 워싱턴–포틀랜드 went out at 69% with 데이비스 unchecked and missed). The card shows "❓ 출전 확인 안 됨".
+- Everything else (배구, KBL, WKBL, NHL) stays as before.
 
 ## R1298 second, deeper pass for weak picks — never drop a game (owner 12/24 05:41 "줄어드는거 원치않음 클로드가 빡시게 분석해주면 된다")
 Record 12/11~12/23: 경기력 picks with `p` under .55 hit 27 of 55 (49%); .55 and up 111 of 186 (60%). The owner wants 60%+ WITHOUT
