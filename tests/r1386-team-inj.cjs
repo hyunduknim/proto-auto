@@ -7,10 +7,10 @@ vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').re
 const T=require('../tools/team-history.cjs'),b={LEAG_CD_NM:'BK:NBA',MCH_DTM:'26.12.28(월) 11:00',HOME_TEAM:'LA 레이커스',AWAY_TEAM:'멤피스 그리즐리스'};
 const rows=T.rowsOf([{...b,BETTYP_TYP_ID:'2',BETTYP_NM:'농구 승패',GAME_RESULT:'0',MCH_SCORE:'110:98',ODDS_WIN:1.8,ODDS_LOSE:1.9},{...b,BETTYP_TYP_ID:'4',BETTYP_NM:'농구 핸디캡',GAME_RESULT:'2',WIN_HANDI:-14.5,ODDS_WIN:2.8,ODDS_LOSE:1.3},{...b,BETTYP_TYP_ID:'4',BETTYP_NM:'농구 핸디캡',GAME_RESULT:'0',WIN_HANDI:-1.5,ODDS_WIN:1.78,ODDS_LOSE:1.78},{...b,BETTYP_TYP_ID:'7',BETTYP_NM:'농구 언더오버',GAME_RESULT:'0',WIN_HANDI:230.5,ODDS_WIN:1.78,ODDS_LOSE:1.78}]).map(x=>x[1]);
 assert.deepEqual(rows,[['2026-12-28','11:00','NBA','NBA','LA 레이커스','멤피스 그리즐리스',110,98,0,[-1.5,0],[230.5,0]]]);assert.equal(T.check(rows).bad,0);
-c.R=rows;c.G={dup:{d:'2026-12-28',t:'11:00',s:'농구',l:'NBA',h:'LA 레이커스',a:'멤피스 그리즐리스',sc:'110:98',mk:[['M',null,{승:1.8,패:1.9},'승']]},n:{d:'2026-12-29',t:'12:30',s:'농구',l:'NBA',h:'덴버 너게츠',a:'LA 레이커스',sc:'225:0',mk:[['M',null,{승:1.5,패:2.4},'패'],['H',-4.5,{승:1.8,패:1.76},'패'],['H',-9.5,{승:2.6,패:1.3},'패'],['T',228.5,{언더:1.8,오버:1.76},'언더']]}};
-const v=J('(()=>{const v=r1386Build(R,G);return {n:v.n,own:v.own,p:r1386Pub(v,""),q:r1386Pub(v,"NBA|la레이커스")}})()');
-assert.equal(v.n,2);assert.equal(v.own,1);// the game in both sources counts once
-assert.deepEqual(v.q.g,[['2026-12-29',0,'덴버 너게츠',null,null,1,4.5,1,228.5,0],['2026-12-28',1,'멤피스 그리즐리스',110,98,1,-1.5,1,230.5,0]]);// away side reads the line from its own side; a total shown as "225:0" is no score
+c.R=[...rows,['2026-12-28','11:00','NBA','NBA','LA레이커스','멤피스 그리즐리스',110,98,0,[-1.5,0],[230.5,0]],['2026-12-29','12:30','NBA','NBA','덴버 너게츠','LA 레이커스',null,null,2,[-4.5,2],[228.5,0]]];
+const v=J('(()=>{const v=r1386Build(R);return {n:v.n,p:r1386Pub(v,""),q:r1386Pub(v,"NBA|la레이커스")}})()');
+assert.equal(v.n,2);// the same game listed twice counts once
+assert.deepEqual(v.q.g,[['2026-12-29',0,'덴버 너게츠',null,null,1,4.5,1,228.5,0],['2026-12-28',1,'멤피스 그리즐리스',110,98,1,-1.5,1,230.5,0]]);// the away side reads the line from its own side
 const t=v.p.T.find(x=>x[2]==='LA 레이커스');assert.deepEqual(t[4],[2,2,0,0,2,0,0,2,0,0]);const m=v.p.T.find(x=>x[2]==='멤피스 그리즐리스');assert.deepEqual(m[4],[1,0,0,1,1,0,0,0,0,1]);
 // the page
 (async()=>{const f=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'w-')),'w.mjs');fs.writeFileSync(f,src);const W=(await import(f)).default,h=await (await W.fetch(new Request('https://x.test/'),{},{waitUntil(){}})).text();
