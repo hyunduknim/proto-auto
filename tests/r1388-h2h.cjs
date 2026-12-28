@@ -37,7 +37,7 @@ assert.match(A,/남은 3경기 중 2경기에 기록 있음/);assert.match(A,/4�
 const one=A.replace(/\s+/g,' ');
 assert.match(one,/승패 안양정관장[^승]* 2승 창원 엘지[^승]* 2승/);assert.match(one,/핸디 안양정관장[^번]* 1번 창원 엘지[^번]* 2번/);assert.match(one,/언더·오버 같음 1 언더 1번 오버 1번/);
 assert.match(one,/핸디 창원 엘지[^·]*마핸 -1.5 적중 · 오버 \(기준 160.5\)/);assert.match(one,/핸디 창원 엘지[^·]*플핸 \+2.5 적중 · 언더/);assert.match(one,/핸디 안양정관장[^·]*플핸 \+3.5 적중 · 기준과 같음/);
-assert.match(one,/그 전 1경기 더 보기/);assert.match(one,/승패 무승부 1 에버턴 0승 맨체스터 시티 0승/);assert.match(one,/만난 기록이 없는 경기 1개 .*렉섬 vs 블랙번/);assert.ok(!/패스|쉬어/.test(one));
+assert.match(one,/두 팀이 최근 1년 동안 만난 결과/);assert.match(one,/그 전 1경기 더 보기/);assert.match(one,/승패 무승부 1 에버턴 0승 맨체스터 시티 0승/);assert.match(one,/만난 기록이 없는 경기 1개 .*렉섬 vs 블랙번/);assert.ok(!/패스|쉬어/.test(one));
 // no way left into the old menu
 for(const v of ['flow','pat']){pr('setView("'+v+'")');assert.equal(pr('activeView'),'steam');}
 w.M={home:'가',away:'나',marketRows:[]};assert.equal(pr('r1207Flow(M,null)'),'');assert.equal(pr('r523DomesticWrap(M,{})'),'');
