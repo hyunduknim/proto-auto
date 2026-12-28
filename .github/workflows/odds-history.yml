@@ -1,12 +1,13 @@
 name: 배당 성적 자료 (베트맨 공식 지난 회차)
-# R1371: finished rounds only, one request each 1.2s, Mon and Thu; result goes to the odds-history branch (odds.json)
+# R1371: finished rounds only, one request each 1.2s; result goes to the odds-history branch (odds.json)
+# R1386: teams.json (📋 팀 성적표, one line per game) from the same rounds; every day 13:23 KST so the table stays current
 on:
   workflow_dispatch:
     inputs:
       from: {default: "260001"}
       to: {default: "260199"}
   schedule:
-    - cron: "23 4 * * 1,4"
+    - cron: "23 4 * * *"
 permissions:
   contents: write
 concurrency:
@@ -23,11 +24,14 @@ jobs:
           B: ${{ inputs.to }}
         run: |
           git fetch -q origin odds-history && git show FETCH_HEAD:odds.json > /tmp/odds.json || true
+          git show FETCH_HEAD:teams.json > /tmp/teams.json || true
           Y=$(TZ=Asia/Seoul date +%y)
           node tools/odds-history.cjs /tmp/odds.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
+          [ -n "$A" ] || node tools/team-history.cjs /tmp/teams.json "$((Y-1))0001" "$((Y-1))0199" || [ $? = 3 ] # last rounds of the old year
+          node tools/team-history.cjs /tmp/teams.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
       - name: Save
         run: |
           [ -s /tmp/odds.json ] || exit 0
-          rm -rf /tmp/o && mkdir /tmp/o && cp /tmp/odds.json /tmp/o/ && cd /tmp/o && git init -q -b odds-history && git add odds.json
+          rm -rf /tmp/o && mkdir /tmp/o && cp /tmp/odds.json /tmp/o/ && { [ ! -s /tmp/teams.json ] || cp /tmp/teams.json /tmp/o/; } && cd /tmp/o && git init -q -b odds-history && git add .
           git -c user.name=bot -c user.email=noreply@github.com commit -qm "배당 성적 자료"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" odds-history
