@@ -39,6 +39,16 @@ From 12/28 04:00 KST, every Betman game (all sports; not the NHL-only `000000|` 
    One conclusion per game (owner 12/28 04:10 "최종픽 과 배당전문가 결론이 틀린게 쫌 있네"): the "배당 전문가 시각:" paragraph ends on the SAME pick as `pk`. When the odds alone lean elsewhere, say in one sentence why the analysis turned it, without naming a second pick. Never write "쉬는 게 낫습니다" or "그래도 고르면"; perf.sh refuses it.
 7. Add a row in plain words, no figures: ["⚖️ 배당 6 · 경기력 4","배당은 뉴욕 쪽, 경기력은 언더 쪽 → 둘을 합쳐 언더"].
 
+## R1384 from games starting 12/30 08:00 KST — the analysis filters, the price decides (owner 12/29 01:18 "수요일 회차 바뀌면 바꾸는걸로")
+Wins over R1366, R1378 and every task's own wording for games that start on or after 2026-12-30 08:00 KST, whenever the entry is written, and in every line-up check of them. Earlier games keep R1366/R1378. NHL (`000000|`) unchanged. No changes for a month after this, errors only.
+Why: 544 marked picks — chance × Betman odds under .90 paid back .82, .90~.95 .91, .95+ .99; per-game analysis picks under .95 paid .79~.89, .95+ about 1.00. Weak in both halves: soccer away 일반승 17/42, NBA home 일반승.
+1. Fill `mx` as in R1366 (all options at 1.31+, `p` = Pinnacle at Betman's line, `od`, `g`). Entries of 2026-12-30 also carry `"t":"HH:MM"` (start time, KST).
+2. The analysis takes options OUT: `g` under 5 (흐름 ⚠, 결장 ⚠, 3+ losing run, expected score against it), NBA home 일반승, soccer away 일반승, any `x`.
+3. Of what is left with a 50%+ chance, the pick is the highest p × od. Two within .01: take the one the analysis likes more. Nothing left at 50% → the best of the rest; every game keeps a pick.
+4. No overseas price (KBL, WKBL, V-리그, small leagues): choose by 6:4 (R1366) with the R1380 rules.
+5. The expected score must still back the pick (R1360): an option it does not back gets `x` or `g` under 5. Never bend `p`, `g` or the score. R1345's "언오버 52%+ → take it" is off for these games; write `alt` as asked by perf.sh.
+6. Row instead of ⚖️ 배당 6 · 경기력 4: ["⚖️ 이렇게 골랐습니다","토론토 승은 결장 때문에 뺌 → 남은 것 중 뉴올리언스 +5.5 배당이 제일 후함"]. `sum` tells the same story in plain words.
+
 ## R1378 🏀 NBA on 12/29 only — 피나클 5 : 베트맨 1 : 경기력 4 (owner 12/28 11:56 "내일은 NBA 피나클 6 해봐 하키처럼" → 11:57 "아니다 피나클 5 베트맨 1 이게 나을듯")
 For NBA games with d = 2026-12-29 (first analysis and every line-up check): total = Pinnacle chance (35%→0, 70%→10) ×0.5 + how well Betman pays (p×od .80→0, 1.00→10) ×0.1 + 경기력 ×0.4. `p` = Pinnacle's chance at BETMAN's line (Betfair only when Pinnacle has none). `od` = Betman's odds now; the 1.31 minimum and the safety floors stay. perf.sh does the sum. In `sum` and the ⚖️ row the 해외 배당 leads; Betman's price is only a side remark. Games from 12/30 go back to R1366 unless the owner says otherwise.
 
