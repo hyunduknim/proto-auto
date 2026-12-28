@@ -45,6 +45,7 @@ The site's hockey picks are now ranked 배당 6 (Pinnacle) : 경기력 4, and th
 2. Goalie: name the expected starter with his 막는 비율. A back-up clearly under .895 → the opponent +0.2~0.4; a number one at .915+ → the opponent −0.2~0.3. Second game in two days: that team −0.1, its opponent +0.2.
 3. A top scorer (0.9+ points a game) out → his team −0.2~0.3.
 4. Never bend it toward the odds, and do not round to whole goals. The score told in `sum` must fit it.
+5. Hockey counts 60 minutes only (owner 12/28 11:47~11:48 "정규시간으로 하지 연장가면 낙첨임" · "하키 축구는 연장 미포함"): about 23% of games are level after 60 minutes. Think of 언오버 without the overtime goal, never recommend a 일반승, and say "정규시간 기준" in `sum` when a level game is likely. Soccer is 90 minutes too.
 Keep the 🥅 득실 row in the form "<홈> 경기당 2.50득점 3.83실점 · <원정> 2.77득점 3.15실점" (the site falls back to it). Odds in the 💹 row: Pinnacle/Betfair only (R1359) or "배당이 아직 안 나왔습니다" — no DraftKings.
 
 ## R1357 no chance numbers in the text — analysis and odds decide (owner 12/27 20:36 "너무 적중확률 위주는 인제 안가는걸로 철저히 분석력 과 배당위주로 간다")
