@@ -24,9 +24,11 @@ jobs:
         run: |
           git fetch -q origin odds-history && git show FETCH_HEAD:odds.json > /tmp/odds.json || true
           Y=$(TZ=Asia/Seoul date +%y)
+          if [ "$A" = probe ]; then node tools/team-history.cjs /tmp/teams.json; exit 0; fi
           node tools/odds-history.cjs /tmp/odds.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
       - name: Save
         run: |
+          [ "${{ inputs.from }}" != probe ] || exit 0
           [ -s /tmp/odds.json ] || exit 0
           rm -rf /tmp/o && mkdir /tmp/o && cp /tmp/odds.json /tmp/o/ && cd /tmp/o && git init -q -b odds-history && git add odds.json
           git -c user.name=bot -c user.email=noreply@github.com commit -qm "배당 성적 자료"
