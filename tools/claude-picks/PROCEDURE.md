@@ -5,6 +5,19 @@ The owner (call him 형님, always 존댓말) asked for Claude's own daily analy
 automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` from the `claude-picks` branch every
 5 minutes, shows it on the 🤖 클로드추천 tab, and settles every pick automatically from the official score.
 
+## R1389 📰 리그 분석 — NBA, NHL, EPL, 챔피언십 articles, renewed twice a week (owner 12/29 06:05 "NBA면 보스턴이압승하는 이유와 리그분석 EPL 아스널 최근 부진한이유", 06:07 "NBA NHL EPL 챔피언쉽 이정도만")
+Only these four leagues. It is reading material: it never changes a pick or a 자동마킹 rule. No site deploy is needed, only step 5.
+1. `bash tools/claude-picks/league_data.sh > /tmp/league.txt` (about 30 seconds; needs `gh`). It reads every finished game of the season, writes /tmp/league/tables.json and prints per league the table, last 10 (soccer 6) games,
+   goals or points for and against, streak, home and away, last five games with ids, the league's numbers and the next game. A "⚠ 계산 … / ESPN …" line means a record does not add up: find out why first.
+2. Points taken away are in CUT in league_data.cjs (2026-27: 사우샘프턴 -4). Look at the season's Wikipedia page each time for new ones in both English leagues.
+3. Pick 3 teams doing well and 3 doing badly per league by the last games, not by the table (a leader that stopped winning counts as 부진). Change teams when the news changed; do not repeat last time's text.
+   Reasons: `league_data.sh recap /tmp/league nba:<id> nhl:<id> eng.1:<id> eng.2:<id>` (up to 20) prints the ESPN/AP report of their last games. Many 챔피언십 games have none: search the team by name (club site, Sky, Yahoo).
+   Read the article itself. Write a reason only when a source says it or the numbers show it. Dates in Korean time. Check who is still injured on the day.
+4. Write articles.json as the head of league.sh shows (h, flow, up, dn, tip, src). 존댓말, easy words, short, no 패스·쉬어가기, team names as in the table. Do not type records or streaks beside the team: they are filled in.
+   tip = things to watch when picking (home and away gap, share of draws or overtime, tired teams, an absence to check). A league with no game for 5 days needs `"brk":"올스타 휴식기 · 2월 13일부터 18일까지 경기가 없습니다"`; write what happened before the break and when it starts again.
+5. `bash tools/claude-picks/league.sh articles.json` checks and publishes to league.json on claude-picks; the screen shows it within about 5 minutes. A file with only some leagues replaces only those.
+An article older than 5 days says so on the screen by itself. When a season ends, leave that league out of the file and give it a `brk` line once.
+
 ## R1293·R1312 국내농구(KBL·WKBL) — 12/25부터 다시 전부 분석 (the December pass is over)
 Owner 12/23 21:51 passed KBL/WKBL for December; 12/25 00:36 and 18:01 opened 12/25 and 12/26; 12/25 18:12 "31일까지 계속나오게 해줘 오늘 성적 이만치 좋으면 계속 가야지" opened
 12/27~12/31, and January is open anyway. So every KBL and WKBL game is treated like any other game: 경기력 분석 (R1265, R1303 🚨 변수, R1298), one pick per game (R1308),
