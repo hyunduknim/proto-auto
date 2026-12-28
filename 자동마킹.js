@@ -14219,7 +14219,7 @@ if(sp==='축구'&&f){const I=f.inj||{},H=I.h||[],A=I.a||[];if(H.length||A.length
 if(sp==='NBA'&&(m.r644||m.r1173)){const q=m.r644||null,F=m.r1173||null,h=r1181Inj(q?(q.home||{}):null,F,'h'),a=r1181Inj(q?(q.away||{}):null,F,'a');if(h.indexOf('결장 정보 없음')!==0||a.indexOf('결장 정보 없음')!==0){ok=true;b+=line(m.home,h)+line(m.away,a);}}
 if(sp==='축구'&&((m.r643&&m.r643.done)||(f&&f.lu&&(f.lu.h||f.lu.a)))){ok=true;b+=r1225Lu(m);}
 if(m._nhl){const S=state&&state.r1224,G=S&&S.games&&S.games[m.home+'|'+m.away];if(G&&(G.h||G.a))b+=r1224Box(m);}
-const at=v&&v.at?new Date(Date.parse(v.at)+9*3600e3).toISOString():'',tx=t=>E(String(t||'').replace(/ — 미리 분석 그대로[^]*$/,''));
+const at=v&&v.at?new Date(Date.parse(v.at)+9*3600e3).toISOString():'',tx=t=>{/* absences only: sentences about lines, odds or the pick stay on the 경기분석 card */const T=String(t||'').replace(/ — 미리 분석 그대로[^]*$/,'').split(/[.] +/),K=T.filter(q=>!/언더|오버|핸디|배당|기준점|기준선|추천|픽/.test(q));return E((K.length?K:T).join('. '));};
 if(lu)b+='<div class="r1387N"><b>✅ '+E(lu.at)+' 다시 확인</b> '+tx(lu.txt)+'</div>';if(row&&row[1])b+='<div class="r1387N"><b>📝 기사 확인'+(at?' '+E(at.slice(5,10).replace('-','/')+' '+at.slice(11,16)):'')+'</b> '+E(row[1])+'</div>';
 const st=lu||ok||row?(lu?'✅ 확인함':row||ok?'📝 1차 확인':''):'⏳ 확인 전',wait=!lu&&!ok&&!row;if(wait)b+='<div class="r1387N w">아직 확인된 소식이 없습니다 (결장이 없다는 뜻이 아닙니다)'+(sp==='축구'&&f&&f.injNA?' · 이 대회는 결장 명단이 따로 나오지 않습니다':'')+'</div>';
 return {sp,wait,h:'<div class="r1108C'+(wait?' r1387W':'')+'"><em class="r1387S">'+st+'</em>'+r1108Head(m)+b+(src?'<small class="r1387Z">명단 '+src+'</small>':'')+'</div>'};}
