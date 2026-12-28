@@ -77,6 +77,11 @@ Why: ⭐ picks 12/12~12/27 with the average: 농구 18/32, 배구 12/19, and man
 3. Then turn it into chances for Betman's lines and choose with the 🛡 픽 점검 (R1348). The pick must follow from the expected score: a side the expected score does not back is never picked for its price.
 4. `rows` include 📈 최근 흐름, 🤝 상대 전적, 🚑 결장·선발, 🧩 외국인 선수 (names; never "확인 안 됨"); `fc` lists 4+ sources with dates. Nothing found after real searching → say exactly what was searched, never invent it. perf.sh checks new entries.
 5. V-리그 posts of the domestic runs use the entry's `pk`. Betman's own price stays allowed for the 1.31 rule and the 배당 warning.
+5b. R1380 (owner 12/29 00:41 "국내경기는 인제 클로드가 여러군데 검색해서 알아서 분석해야되 인제"; the paid Highlightly feed ends about 1/2, so its team numbers in aps_kr.json "ctx" may be missing or old — never wait for them, search instead). From games of 12/29:
+   - 5+ different sources per game, at least three different outlets. A fact the pick rests on (a star out or back, a streak, a head-to-head score) is seen in two of them, or the text says it is from one.
+   - The last 3 games weigh more than the season table or old meetings: write the scores and margins. 12/28 lesson: DB was picked for two wins over KT in October and November although it had lost 3 in a row (one by 17); it lost 75:104. A team on a 3+ losing run gets 흐름 ⚠ when picked for 일반승·핸디 (경기력 점수 at most 4), whatever its last-5 count says. When the losing run is the opponent's, write "연패는 상대" in 🛡 픽 점검. perf.sh checks this.
+   - 언더/오버: work it out from both teams' real totals in their last 5 games, not from "두 팀 다 점수가 낮다". 12/28 lesson: 하나은행 언더 with a guess of 131 ended 142.
+   - Meetings over a month old, or with other foreign players, count little; say who was missing then.
 6. Record: keep domestic picks from 12/28 apart ("자체분석") and report them on 12/31, when the owner decides about January.
 
 ## R1348 🛡 픽 점검 — the analysis decides, not the chance number (owner 12/27 09:34 "너무 적중확률 위주로 나가는 픽은 인제그만하자 … 경기력 배당 이런것도 보고 분석을 좀 더 신경써서", 09:36 "자동마킹도 바꾸기", 09:37 "낙첨이 없게 해달라는게 아니라 안생기게 해달란말임")
@@ -471,7 +476,7 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
 - NBA runs also read the official NBA injury report PDF once (ak-static.cms.nba.com/referee/injury/Injury-Report_YYYY-MM-DD_HH_MMPM.pdf, US Eastern time, newest one); it wins over ESPN when they differ.
 - Site auto-marking (자동마킹.js R1057): basketball never swaps a 일반승 for a 핸디/언오버, a 핸디 counts 6%p lower against the same game's 일반승, and the day balance never pushes 일반승 out.
 
-## R1074 — 국내 농구·배구 해외 배당 평균 (Highlightly, 12/5)
+## R1074 — 국내 농구·배구 해외 배당 평균 (Highlightly, 12/5) — ⛔ NOT USED since 12/28 (R1353·R1380)
 - KBL, WKBL and V-League (men/women) have no Pinnacle line. tools/apifootball/aps_kr.py now also stores Highlightly's prematch
   odds (up to ~40 bookmakers, margin removed per bookmaker, then averaged) in aps_kr.json "odds"; the site attaches them as the
   overseas chance (weight .6). In the slate, `mk[...][4]` then holds that average and `mk[...][6]` says "HL평균NN곳"
@@ -480,7 +485,7 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
 - One voice per game: KBL/WKBL are picked only by the 🏀 국내농구 run (q-nba); the 국내경기 runs skip them, and no Claude post
   (역배후보 included) may contradict a Claude pick already posted that day for the same game.
 
-## R1111 — 국내농구 1경기 1픽 (owner 12/11 08:11 "그렇게 해줘")
+## R1111 — 국내농구 1경기 1픽 (owner 12/11 08:11 "그렇게 해줘") — ⛔ the Highlightly 58% rule and passing are NOT USED since 12/28; pick by R1353·R1380·R1366
 - Why: Claude KBL/WKBL picks hit 19/58 (33%) vs NBA 66/105. Three near-coin-flip picks per game shared one read (one wrong
   read lost 2-3 picks), there was no market anchor before 12/5, and foreign-player news was often days old.
 - The 🏀 국내농구 run (q-nba) now gives each KBL/WKBL game AT MOST ONE pick, 일반승 or 언오버 only (no 핸디, no 참고 group).
