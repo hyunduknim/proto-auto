@@ -27,6 +27,7 @@ jobs:
           git show FETCH_HEAD:teams.json > /tmp/teams.json || true
           Y=$(TZ=Asia/Seoul date +%y)
           node tools/odds-history.cjs /tmp/odds.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
+          [ -n "$A" ] || node tools/team-history.cjs /tmp/teams.json "$((Y-1))0001" "$((Y-1))0199" || [ $? = 3 ] # last rounds of the old year
           node tools/team-history.cjs /tmp/teams.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
       - name: Save
         run: |
