@@ -52,6 +52,14 @@ From 12/28 04:00 KST, every Betman game (all sports; not the NHL-only `000000|` 
    One conclusion per game (owner 12/28 04:10 "최종픽 과 배당전문가 결론이 틀린게 쫌 있네"): the "배당 전문가 시각:" paragraph ends on the SAME pick as `pk`. When the odds alone lean elsewhere, say in one sentence why the analysis turned it, without naming a second pick. Never write "쉬는 게 낫습니다" or "그래도 고르면"; perf.sh refuses it.
 7. Add a row in plain words, no figures: ["⚖️ 배당 6 · 경기력 4","배당은 뉴욕 쪽, 경기력은 언더 쪽 → 둘을 합쳐 언더"].
 
+## R1390 — the game first, the chance last (owner 12/29 07:13 "확률은 너무 믿는것같네" · "확률이 무조건 적중이 아닌데 너무 거기에 기대는것 같다")
+For every sport, in every analysis, line-up check and post from now on:
+1. Work in this order: who is out or back → how each team really won or lost its last 3–5 games → how these two teams play against each other → the expected score → the price → only then the chance.
+2. `sum`, `fit`, `how`, `why` and the ⚖️ row give reasons from the game and the price. Never write that a pick was made because its chance is high, and do not put a % in these texts. `p` and `mx` stay filled in honestly (they are needed to see whether Betman pays well).
+3. A gap of a few points between two options (53% and 55%) decides nothing: the game reasons do, then the price.
+4. Before writing, read the last 3 graded misses of the same league (pub r1116.list, `n` with st "miss") and their analysis, ask what was misread (a losing run passed over, an absence, pace, an old head-to-head), and do not repeat it. Put a lesson in the text only when it matters for this game.
+The formulas of R1378 and R1384 still check the final choice; express the game reading through `g` and `x`, never by bending `p`.
+
 ## R1384 from games starting 12/30 08:00 KST — the analysis filters, the price decides (owner 12/29 01:18 "수요일 회차 바뀌면 바꾸는걸로")
 Wins over R1366, R1378 and every task's own wording for games that start on or after 2026-12-30 08:00 KST, whenever the entry is written, and in every line-up check of them. Earlier games keep R1366/R1378. NHL (`000000|`) unchanged. No changes for a month after this, errors only.
 Why: 544 marked picks — chance × Betman odds under .90 paid back .82, .90~.95 .91, .95+ .99; per-game analysis picks under .95 paid .79~.89, .95+ about 1.00. Weak in both halves: soccer away 일반승 17/42, NBA home 일반승.
