@@ -5,3 +5,7 @@ run(`ST={markets:[],r676:{log:[{d:"2026-12-27",gmTs:"260153",home:"대구한국�
 assert.equal(run('ST.r676.log[0].st'),'miss');assert.equal(run('ST.r676.log[0].score'),'75:63');
 assert.equal(run('ST.r676.log[1].st'),'hit');assert.equal(run('ST.r676.log[1].score'),'1:3');
 console.log('R1376 OK');
+run(`ST={markets:[],r1201:{L:{a:{gmTs:"260153",date:"2026-12-27",home:"대구한국가스공사 페가수스",away:"서울삼성 썬더스",nw:{leg:{k:"260153:353",marketFamily:"HANDICAP",line:-6.5,pick:"패"},st:"hit",sc:"79:86"},old:null}}},r1037:{L:{a:{gmTs:"260153",date:"2026-12-27",home:"대구한국가스공사 페가수스",away:"서울삼성 썬더스",n:null,s:{leg:{k:"260153:353",marketFamily:"HANDICAP",line:-6.5,pick:"패"},st:"hit",score:"79:86"}}}}};r1133Regrade(ST)`);
+assert.equal(run('ST.r1201.L.a.nw.st'),'miss');assert.equal(run('ST.r1201.L.a.nw.sc'),'75:63');
+assert.equal(run('ST.r1037.L.a.s.st'),'miss');assert.equal(run('ST.r1037.L.a.s.score'),'75:63');
+console.log('R1376c OK');
