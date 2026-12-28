@@ -1,13 +1,14 @@
 name: 배당 성적 자료 (베트맨 공식 지난 회차)
 # R1371: finished rounds only, one request each 1.2s; result goes to the odds-history branch (odds.json)
-# R1386: teams.json (📋 팀 성적표, one line per game) from the same rounds; every day 13:23 KST so the table stays current
+# R1386: teams.json (📋 팀 성적표, one line per game) from the same rounds; 15:23 and 00:23 KST so the table stays current
 on:
   workflow_dispatch:
     inputs:
       from: {default: "260001"}
       to: {default: "260199"}
   schedule:
-    - cron: "23 4 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 15 * * *"
 permissions:
   contents: write
 concurrency:
