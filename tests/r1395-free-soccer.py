@@ -25,6 +25,14 @@ assert not e['injNA'] and [r[0] for r in e['inj']['h']] == ['A', 'B'] and e['inj
 k = len(seen); E.build(C, NOW + 60); assert len(seen) - k <= 3 and all("summary" in u for u in seen[k:]), seen[k:]  # within the minute only the line-ups still awaited are asked again
 dead.append(1); assert E.build(C, NOW + 13 * 3600)['ok'] is False                    # everything unreachable for half a day → the file is not replaced
 o = E.build(json.loads(json.dumps(C)), NOW + 3600); assert all(x['id'] != 9 or not x['injNA'] for x in o['fx'])
+# R1395b: the free plan's own 결장 list fills leagues that have no other; refused → 정보 없음 stays, asked again 2 hours later
+sys.argv = ['x', 'c', 'o']; os.environ['AF_KEY'] = 'k'; import af_soccer as A
+def ans(path, **q): hits.append(q); A.calls += 1; return {'paging': {'total': 1}, 'response': [{'fixture': {'timestamp': 1798490700}, 'league': {'id': 94}, 'team': {'name': 'Nacional'}, 'player': {'id': 7, 'name': 'M. Man', 'type': 'Missing Fixture', 'reason': 'Knee Injury'}}] if q['date'] == '2026-12-29' else []}
+def no(path, **q): hits.append(q); A.bad.add(path); return {'response': []}
+hits = []; C2 = json.loads(json.dumps(C)); C2['espn']['ros']['por.1:3472']['key']['1'] = ['Missing Man', 14]; o = {'fx': [copy.deepcopy(g)]}; o['fx'][0].update({'injNA': True, 'inj': {'h': [], 'a': []}})
+C3 = json.loads(json.dumps(C2)); A.get = no; A.free_inj(C3, o, NOW); assert o['fx'][0]['injNA'] and len(hits) == 2; A.free_inj(C3, o, NOW + 3600); assert len(hits) == 2; A.free_inj(C3, o, NOW + 7300); assert len(hits) == 4; hits.clear()
+A.get = ans; A.free_inj(C2, o, NOW); z = o['fx'][0]; assert not z['injNA'] and z['inj']['a'] == [['M. Man', 'Missing Fixture', 'Knee Injury', 7, {'key': 1, 'st': 14}]] and z['injSrc'] == 'API-Football 무료' and C2['finj']['n'] == 2, z
+assert A.same_team('Sheffield Utd', 'Sheffield United') and A.same_team('West Brom', 'West Bromwich Albion') and not A.same_team('Sheffield Utd', 'Sheffield Wednesday') and not A.same_team('Manchester City', 'Manchester United')
 # Highlightly silent for 6 hours → its old answers are taken out
 os.chdir(tempfile.mkdtemp()); json.dump({'fx': [{'id': 1, 't': int(time.time() * 1000) + 3600000, 'h': 'A', 'a': 'B', 'hl': {'pr': [.5, .2, .3]}}], 'hlx': [1]}, open('a.json', 'w')); json.dump({'days': {}, 'm': {}, 'ok': int(time.time() * 1000) - 7 * 3600000}, open('h.json', 'w'))
 src = open(R + '/tools/apifootball/hl_soccer.py', encoding='utf-8').read(); os.environ['HL_KEY'] = 'k'; sys.argv = ['x', 'h.json', 'a.json']

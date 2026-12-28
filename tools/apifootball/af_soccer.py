@@ -44,10 +44,60 @@ def paid():
     except Exception as e:
         print('status', type(e).__name__); return None
 
+# R1395b (형님 12/29 08:17 "사이트검색이나 깃허브 이런데에 자료가 있지않나?"): API-Football's own guide says the free plan opens every endpoint, 100 calls a day. So its
+# 결장 list by date is still asked for the leagues without another free list: today and tomorrow every 2 hours (2~6 calls), 75 calls a day at most. If the free plan refuses
+# it, nothing breaks: those leagues keep saying 정보 없음 and it is asked again 2 hours later.
+def _tk(n):
+    import unicodedata
+    n = unicodedata.normalize('NFKD', str(n or '')).encode('ascii', 'ignore').decode().lower()
+    for x, y in (('utd', 'united'), ('qpr', 'queens park rangers'), ('wolves', 'wolverhampton')): n = n.replace(x, y) if x in n.split() else n
+    return [w for w in ''.join(c if c.isalnum() else ' ' for c in n).split() if w not in ('fc', 'afc', 'cf', 'sc', 'ac', 'the', 'de', 'and')]
+def same_team(a, b):
+    A, B = _tk(a), _tk(b)
+    if not A or not B: return False
+    if len(A) > len(B): A, B = B, A
+    return all(any(x == y or (len(x) >= 3 and y.startswith(x)) or (len(y) >= 3 and x.startswith(y)) for y in B) for x in A)
+def same_man(a, b):
+    A, B = _tk(a), _tk(b)
+    return bool(A and B) and A[-1] == B[-1] and A[0][0] == B[0][0]
+def free_inj(C, out, now):
+    F = C.setdefault('finj', {}); day = datetime.datetime.fromtimestamp(now, datetime.timezone.utc).strftime('%Y-%m-%d')
+    if F.get('day') != day: F.update({'day': day, 'n': 0})
+    if KEY and now - F.get('at', 0) >= 2 * 3600 and F['n'] <= 60:
+        F['at'] = now; rows, c0 = [], calls; today = datetime.datetime.fromtimestamp(now, KST).date()
+        for d in (str(today), str(today + datetime.timedelta(days=1))):
+            page = 1
+            while page <= 7:
+                bad.discard('/injuries'); j = get('/injuries', date=d, timezone='Asia/Seoul', **({'page': page} if page > 1 else {}))
+                if '/injuries' in bad: break
+                rows += [[int((x.get('fixture') or {}).get('timestamp') or 0), (x.get('league') or {}).get('id'), (x.get('team') or {}).get('name'), (x.get('player') or {}).get('name'), (x.get('player') or {}).get('type'), (x.get('player') or {}).get('reason'), (x.get('player') or {}).get('id')] for x in j.get('response', [])]
+                if page >= (((j.get('paging') or {}).get('total')) or 1): break
+                page += 1
+        F['n'] += max(1, calls - c0)
+        if rows: F['rows'] = rows; F['got'] = now
+        print('free 결장 list: rows', len(rows), 'calls today', F['n'])
+    if now - F.get('got', 0) > 12 * 3600: return
+    n = 0
+    for g in out['fx']:
+        if not g.get('injNA'): continue
+        R = {'h': [], 'a': []}
+        for t, lid, team, name, ty, why, pid in F.get('rows') or []:
+            if lid != g['lgid'] or abs(t - g['t'] / 1000) > 1800: continue
+            sd = 'h' if same_team(team, g['h']) else 'a' if same_team(team, g['a']) else None
+            if not sd or any(r[3] == pid for r in R[sd]): continue
+            row = [name, ty, why, pid]; k = next((v for v in (((C.get('espn') or {}).get('ros') or {}).get(g['slug'] + ':' + g[sd + 'id']) or {}).get('key', {}).values() if same_man(name, v[0])), None)
+            if k: row.append({'key': 1, 'st': k[1]})
+            R[sd].append(row)
+        if R['h'] or R['a']: g['inj'] = R; g['injNA'] = False; g['injSrc'] = 'API-Football 무료'; n += 1
+    print('free 결장 list: games filled', n)
+
 def free(cache, why):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import espn_soccer
-    out = espn_soccer.build(cache); json.dump(cache, open(CACHE, 'w'))
+    out = espn_soccer.build(cache)
+    try: free_inj(cache, out, time.time())
+    except Exception as e: print('free 결장 list', type(e).__name__, str(e)[:60])
+    json.dump(cache, open(CACHE, 'w'))
     if not out.pop('ok'):
         print('free sources mostly unreachable: the last file stays'); return 1
     out['why'] = why; json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))

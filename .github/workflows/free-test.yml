@@ -14,8 +14,8 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", KR: "${{ secrets.API_FOOTBALL_KEY }}" }
         run: |
           mkdir -p out af prev res
-          ( time AF_OFF=1 AF_KEY= python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee res/af.log
-          ( time AF_OFF=1 AF_KEY= python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee -a res/af.log
+          ( time AF_OFF=1 AF_KEY="$KR" python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee res/af.log
+          ( time AF_OFF=1 AF_KEY="$KR" python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee -a res/af.log
           HL_KEY= python3 tools/apifootball/hl_soccer.py h.json af/af_soccer.json 2>&1 | tee -a res/af.log
           HL_KEY= AF_KEY="$KR" python3 tools/apifootball/aps_kr.py k.json res/aps_kr.json 2>&1 | tee res/kr.log
           HL_KEY= AF_KEY="$KR" python3 tools/apifootball/aps_kr.py k.json res/aps_kr.json 2>&1 | tee -a res/kr.log

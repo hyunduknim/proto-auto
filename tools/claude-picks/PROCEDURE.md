@@ -210,7 +210,7 @@ Pick independently; a game GPT also picked is fine (the site marks agreement wit
      time KST; `h`/`a` each have `o` Out, `d` Doubtful, `q` Questionable (player names), `ns` true = the team has not
      submitted yet. Use it next to `inj`; it is newer than ESPN near tip-off. null = no report matched yet.
    - ⚠ R1395 (owner 12/29 08:13 "연장 안함 인제 유료 API는 한개로만"): API-Football and Highlightly end about 1/2~1/3. From then `af` comes from free sources by itself:
-     fixtures, line-ups, missing regulars, `xg` and `form` from ESPN, `h`/`a` (결장) for the EPL only, from the league's own list. `pred` is always null then.
+     fixtures, line-ups, missing regulars, `xg` and `form` from ESPN, `h`/`a` (결장) for the EPL from the league's own list and for other leagues only if API-Football's free plan lets us read it. `pred` is always null then.
      `af.na` = true (it can be true now too): this league has NO absence list — empty `h`/`a` means "not known", never "nobody out". Search the
      team news of both teams by name (last 3 days) before picking, and write what you found in the 🚑 row; found nothing → say 확인된 결장 소식 없음.
      `af` null = no soccer data for the game at all (일본 FA컵, K리그2, J2 have no free source): same search. Never look for the two old feeds.
