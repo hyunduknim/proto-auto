@@ -11,5 +11,5 @@ const m2=mx.map(x=>({...x}));m2[1].x='명단 확인 뒤 불가';assert.equal(run
 const m3=mx.map(x=>({...x}));m3[0].g=9;assert.equal(run(E(hc,m3)),'OK','경기력이 크게 앞서면 뒤집힘');
 assert.equal(run(E(ov),{[K]:{pk:ov}}),'OK','그대로인 옛 픽은 통과');
 {const z=E(ov,mx);z[K].sum='배당이 낮습니다. 쉬는 게 낫습니다. 그래도 고르면 오버입니다.';assert.match(run(z),/쉬는 게 낫습니다/);}
-{/* R1378: NBA 12/29 — Pinnacle chance only */const m=[o('HANDICAP',2.5,'승',.52,1.92,5),o('TOTAL',220.5,'언더',.56,1.6,5)],h={f:'HANDICAP',ln:2.5,l:'승'},u={f:'TOTAL',ln:220.5,l:'언더'};const G=(k,d,pk)=>({[k]:{d,pk,mx:m}}),N=['260154|토론토|뉴올리언스','260154|토론토 랩터스|뉴올리언스 펠리컨스'];for(const k of N){assert.equal(run(G(k,'2026-12-29',u)),'OK');assert.match(run(G(k,'2026-12-29',h)),/가장 높은 건 TOTAL/);assert.equal(run(G(k,'2026-12-30',h)),'OK');}assert.equal(run(G('260154|부산 KCC|서울 SK','2026-12-29',h)),'OK');}
+{/* R1378: NBA 12/29 — Pinnacle 5, Betman 1, 경기력 4 */const m=[o('HANDICAP',2.5,'승',.52,1.92,5),o('TOTAL',220.5,'언더',.56,1.6,5)],h={f:'HANDICAP',ln:2.5,l:'승'},u={f:'TOTAL',ln:220.5,l:'언더'};const G=(k,d,pk)=>({[k]:{d,pk,mx:m}}),N=['260154|토론토|뉴올리언스','260154|토론토 랩터스|뉴올리언스 펠리컨스'];for(const k of N){assert.equal(run(G(k,'2026-12-29',u)),'OK');assert.match(run(G(k,'2026-12-29',h)),/가장 높은 건 TOTAL/);assert.equal(run(G(k,'2026-12-30',h)),'OK');}assert.equal(run(G('260154|부산 KCC|서울 SK','2026-12-29',h)),'OK');}
 console.log('r1366 ok');

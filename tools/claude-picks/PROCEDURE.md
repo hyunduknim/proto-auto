@@ -39,8 +39,8 @@ From 12/28 04:00 KST, every Betman game (all sports; not the NHL-only `000000|` 
    One conclusion per game (owner 12/28 04:10 "최종픽 과 배당전문가 결론이 틀린게 쫌 있네"): the "배당 전문가 시각:" paragraph ends on the SAME pick as `pk`. When the odds alone lean elsewhere, say in one sentence why the analysis turned it, without naming a second pick. Never write "쉬는 게 낫습니다" or "그래도 고르면"; perf.sh refuses it.
 7. Add a row in plain words, no figures: ["⚖️ 배당 6 · 경기력 4","배당은 뉴욕 쪽, 경기력은 언더 쪽 → 둘을 합쳐 언더"].
 
-## R1378 🏀 NBA on 12/29 only — the 6 is Pinnacle alone, like hockey (owner 12/28 11:56 "내일은 NBA 피나클 6 해봐 하키처럼")
-For NBA games with d = 2026-12-29 (first analysis and every line-up check): 배당 점수 = the Pinnacle chance only (35%→0, 70%→10); how well Betman pays does not count. 경기력 4 stays. `p` = Pinnacle's chance at BETMAN's line (Betfair only when Pinnacle has none). Still fill in `od`; the 1.31 minimum and the safety floors stay. perf.sh does the sum. In `sum` and the ⚖️ row say 해외 배당, never that Betman pays well or badly. Games from 12/30 go back to R1366 unless the owner says otherwise.
+## R1378 🏀 NBA on 12/29 only — 피나클 5 : 베트맨 1 : 경기력 4 (owner 12/28 11:56 "내일은 NBA 피나클 6 해봐 하키처럼" → 11:57 "아니다 피나클 5 베트맨 1 이게 나을듯")
+For NBA games with d = 2026-12-29 (first analysis and every line-up check): total = Pinnacle chance (35%→0, 70%→10) ×0.5 + how well Betman pays (p×od .80→0, 1.00→10) ×0.1 + 경기력 ×0.4. `p` = Pinnacle's chance at BETMAN's line (Betfair only when Pinnacle has none). `od` = Betman's odds now; the 1.31 minimum and the safety floors stay. perf.sh does the sum. In `sum` and the ⚖️ row the 해외 배당 leads; Betman's price is only a side remark. Games from 12/30 go back to R1366 unless the owner says otherwise.
 
 ## R1367 🏒 NHL — write the expected score, goalies first (owner 12/28 03:20 "요즘 하키도 한두개씩 틀리던데 쫌 잘해봐")
 The site's hockey picks are now ranked 배당 6 (Pinnacle) : 경기력 4, and the 4 is read from your entry. Every NEW `000000|` entry (perf.sh checks games from 12/29) carries `"ex":[홈 골, 원정 골]` with one decimal, e.g. [2.7,3.3]:
