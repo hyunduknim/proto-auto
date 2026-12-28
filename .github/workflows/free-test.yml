@@ -1,0 +1,24 @@
+name: free-feeds-test
+# R1395: runs the free-only path of the soccer/Korean collectors (the two paid keys left out) and keeps the result on the diag-free branch. Never touches the site.
+on:
+  push: { branches: [api-free] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools/apifootball\ntools/live\ntests" }
+      - env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", KR: "${{ secrets.API_FOOTBALL_KEY }}" }
+        run: |
+          mkdir -p out af prev res
+          ( time AF_OFF=1 AF_KEY= python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee res/af.log
+          ( time AF_OFF=1 AF_KEY= python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee -a res/af.log
+          HL_KEY= python3 tools/apifootball/hl_soccer.py h.json af/af_soccer.json 2>&1 | tee -a res/af.log
+          HL_KEY= AF_KEY="$KR" python3 tools/apifootball/aps_kr.py k.json res/aps_kr.json 2>&1 | tee res/kr.log
+          HL_KEY= AF_KEY="$KR" python3 tools/apifootball/aps_kr.py k.json res/aps_kr.json 2>&1 | tee -a res/kr.log
+          cp af/af_soccer.json res/
+          for i in 1 2 3; do ( time K= HL= python3 tools/live/live.py ) 2>&1 | tee -a res/live.log; cp out/live.json prev/; cp out/live.json res/live_$i.json; sleep 12; done
+          cd res && git init -q -b diag-free && git config user.name diag-bot && git config user.email diag-bot@users.noreply.github.com && git add . && git commit -qm "free test ${{ github.sha }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" diag-free

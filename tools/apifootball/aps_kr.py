@@ -38,7 +38,7 @@ def call(sp, day):
         d = json.load(r)
     if d.get('errors'):
         print(sp, day, 'errors', d.get('errors'))
-        return 0
+        return None
     n = 0
     for g in d.get('response') or []:
         if not keep(sp, g):
@@ -63,23 +63,36 @@ def call(sp, day):
     return n
 
 
+# R1395: the free plan gives 100 calls a day per sport and the live board (live.py, up to about 90) draws on the same 100, so on 12/29 basketball was used up by
+# 00:08 and results stopped. This file now asks only when there is something to learn: the day's list once (again every 3 h if it was empty or refused every 29 min),
+# then every 29 min from 100 min after a tip-off until every game that has begun is over. About 8 calls a day instead of 48.
+def due(sp, day, key):
+    last = C['last'].get(key, 0)
+    if now - last < 29 * 60:
+        return False
+    if not C['ans'].get(key):
+        return True  # no answer yet today
+    G = [g for g in C['games'].values() if g.get('sp') == sp and g.get('src') != 'hl' and kday(g.get('t')) == day]
+    if any(g.get('st') not in OVER and now - stamp(g.get('t')) >= 100 * 60 for g in G):
+        return True
+    return now - last >= 3 * 3600 and not G
+OVER = ('FT', 'AOT', 'AP', 'CANC', 'PST', 'POST', 'ABD', 'AWD')
+def stamp(t):
+    try: return datetime.datetime.fromisoformat(str(t).replace('Z', '+00:00')).timestamp()
+    except Exception: return now
+def kday(t): return datetime.datetime.utcfromtimestamp(stamp(t) + 9 * 3600).strftime('%Y-%m-%d')
+C.setdefault('ans', {})
 if KEY:
     for sp in ('bb', 'vb'):
-        last = C['last'].get(sp + ':' + today, 0)
-        if now - last >= 29 * 60:
+        for day, key in [(today, sp + ':' + today)] + ([(yday, sp + ':y:' + yday)] if kst.hour < 12 else []):  # until noon: the 100 calls come back at 09:00 KST
+            if not due(sp, day, key): continue
             try:
-                print(sp, today, call(sp, today))
+                n = call(sp, day)
+                print(sp, day, n)
+                if n is not None: C['ans'][key] = now
             except Exception as e:
                 print(sp, 'fail', str(e)[:120])
-            C['last'][sp + ':' + today] = now
-        if kst.hour < 3:
-            last = C['last'].get(sp + ':y:' + yday, 0)
-            if now - last >= 59 * 60:
-                try:
-                    print(sp, yday, call(sp, yday))
-                except Exception as e:
-                    print(sp, 'fail', str(e)[:120])
-                C['last'][sp + ':y:' + yday] = now
+            C['last'][key] = now
 # R1065 (owner 12/3 16:15 "진행" — Highlightly paid plan): KBL, WKBL and V-League (men/women) results from Highlightly too,
 # every loop (15 min) for today, and for yesterday until 03:00 KST. Same record shape, src 'hl'; the site prefers these.
 HL = (os.environ.get('HL_KEY') or '').strip().strip('"').strip("'")
@@ -351,6 +364,10 @@ if HL:
             print('hl ctx fail', str(e)[:120])
 # keep four days
 cut = now - 4 * 86400
+C['ans'] = {k: v for k, v in C['ans'].items() if v >= cut}
+# R1395: when Highlightly stops, a game it left unfinished must not stand in the way of the final from the free source, and its odds and team numbers go after 12 hours
+C['games'] = {k: v for k, v in C['games'].items() if not (v.get('src') == 'hl' and v.get('st') not in OVER and now - v.get('u', 0) > 45 * 60 and now > stamp(v.get('t')))}
+for k in ('odds', 'ctx'): C[k] = {i: v for i, v in C[k].items() if now - v.get('u', 0) < 12 * 3600}
 C['games'] = {k: v for k, v in C['games'].items() if v.get('u', 0) >= cut}
 C['last'] = {k: v for k, v in C['last'].items() if v >= cut}
 C['odds'] = {k: v for k, v in C['odds'].items() if v.get('u', 0) >= cut}

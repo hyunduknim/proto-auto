@@ -9,5 +9,5 @@ const x=run('r768Info(ST,M)');assert.equal(x.id,1);assert.equal(x.inj.h[0].w,'�
 c.M2={...c.M,no:2,home:'비야레알',away:'파리 생제르맹',r507Overseas:{api:'Villarreal vs Paris Saint-Germain'}};assert.equal(run('r768Info(ST,M2)').id,2);
 c.M3={...c.M,no:3,home:'포항 스틸러스',away:'감바 오사카'};assert.equal(run('r768Info(ST,M3)'),null,'no wrong match');
 c.M4={...c.M,sport:'농구'};assert.equal(run('r768Info(ST,M4)'),null);
-assert.ok(vm.runInContext('INDEX',c).includes('결장 (API-Football)'));
+assert.ok(vm.runInContext('INDEX',c).includes("결장 ('+r1395S(af)+'): '"));
 console.log('r768 ok');

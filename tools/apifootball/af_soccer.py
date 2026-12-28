@@ -12,6 +12,7 @@ LEAGUES = {39, 40, 41, 140, 141, 135, 136, 78, 79, 61, 62, 88, 94, 144, 179, 203
            253, 262, 71, 128, 292, 293, 98, 99, 188, 169, 307, 2, 3, 848, 17, 4, 1, 5, 9, 10, 32, 34, 30, 29, 31}
 KST = datetime.timezone(datetime.timedelta(hours=9))
 calls = 0
+bad = set()  # R1395: paths that came back refused or not at all in this run
 
 def get(path, **q):
     global calls
@@ -23,17 +24,40 @@ def get(path, **q):
                 calls += 1
                 d = json.load(r)
                 if d.get('errors'):
+                    bad.add(path)
                     print('api errors', path, list(d['errors'])[:3] if isinstance(d['errors'], dict) else d['errors'])
                 return d
         except Exception as e:
             print('retry', path, type(e).__name__); time.sleep(2 + i * 3)
+    bad.add(path)
     return {'response': []}
 
+# R1395 (형님 12/29 08:13 "연장 안함 인제 유료 API는 한개로만 하는걸로"): the paid plan ends about 1/3. From then on (or whenever API-Football refuses or does
+# not answer) the same file is written from free sources — tools/apifootball/espn_soccer.py. Checked every run, so nothing has to be switched by hand.
+def paid():
+    """False = free plan (100 calls a day: too few for this file, and no current season), None = could not tell. /status is not counted."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(BASE + '/status', headers={'x-apisports-key': KEY}), timeout=20) as r:
+            q = ((json.load(r).get('response') or {}) or {}).get('requests') or {}
+        lim = int(q.get('limit_day') or 0)
+        return None if not lim else lim >= 1000
+    except Exception as e:
+        print('status', type(e).__name__); return None
+
+def free(cache, why):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import espn_soccer
+    out = espn_soccer.build(cache); json.dump(cache, open(CACHE, 'w'))
+    if not out.pop('ok'):
+        print('free sources mostly unreachable: the last file stays'); return 1
+    out['why'] = why; json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    return 0
+
 def main():
-    if not KEY:
-        print('no key'); return 1
     try: cache = json.load(open(CACHE))
     except Exception: cache = {}
+    if not KEY or os.environ.get('AF_OFF') or paid() is False:
+        return free(cache, 'no paid plan')
     lu_cache = cache.get('lu', {})
     now = time.time()
     today = datetime.datetime.now(KST).date()
@@ -50,6 +74,8 @@ def main():
                                       'hid': f['teams']['home']['id'], 'aid': f['teams']['away']['id'],
                                       'st': f['fixture'].get('status', {}).get('short'), 'inj': {'h': [], 'a': []}, 'lu': None,
                                       'season': lg.get('season')}
+    if not fx and '/fixtures' in bad:
+        return free(cache, 'API-Football refused or silent')
     # R888 (owner 11/13 "해외축구 결장자가 있는걸로 아는데 왜 사이트엔 없다고 나오는지"): API-Football does not publish injury
     # lists for every competition (Nations League, friendlies, Segunda, J2 … have coverage.injuries = false). Those fixtures
     # are marked injNA so the site says "결장 정보 없음" instead of "결장 없음". Coverage is cached for 7 days per league/season.
@@ -83,6 +109,10 @@ def main():
             tot = ((j.get('paging') or {}).get('total')) or 1
             if page >= tot: break
             page += 1
+    # R1395: an injury call that was refused is "정보 없음", never "없음"
+    if '/injuries' in bad:
+        for g in fx.values():
+            if not g['inj']['h'] and not g['inj']['a']: g['injNA'] = True
     # R832 (owner 11/7: "주전결장있는데 왜 없다고 나오는지? 유료 API 결장자 소식 안나오나?"): API-Football fills a fixture's
     # injury list only close to kick-off, so until then a team with an empty list takes the absentees of its latest
     # listed game this season (injuries/illness/suspensions; not a one-off coach's decision), marked as carried over.

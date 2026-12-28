@@ -17,7 +17,8 @@ def get(path, params=None):
     url = BASE + path + ('?' + urllib.parse.urlencode(params) if params else '')
     req = urllib.request.Request(url, headers={'x-rapidapi-key': K, 'Accept': 'application/json', 'User-Agent': 'proto-auto/1'})
     try:
-        with urllib.request.urlopen(req, timeout=40) as r: return json.loads(r.read().decode('utf-8', 'replace'))
+        with urllib.request.urlopen(req, timeout=40) as r: j = json.loads(r.read().decode('utf-8', 'replace'))
+        C['ok'] = int(time.time() * 1000); return j
     except urllib.error.HTTPError as e:
         print('hl http', e.code, path); return None
     except Exception as e:
@@ -63,6 +64,12 @@ for d in days:
             L.append([m.get('id'), iso_ms(m.get('date')), (m.get('homeTeam') or {}).get('name', ''), (m.get('awayTeam') or {}).get('name', ''), (m.get('league') or {}).get('name', '')])
         if len(it) < 100: break
     if L: C['days'][d] = {'at': now, 'L': L}
+# R1395: the paid Highlightly plan ends about 1/2 — once nothing has answered for 6 hours its old predictions, line-ups and news are left out, not shown as new
+if now - C.get('ok', 0) > 6 * 3600e3:
+    for f in D.get('fx') or []: f.pop('hl', None)
+    D['hlx'] = []
+    json.dump(C, open(CACHE, 'w'), ensure_ascii=False); json.dump(D, open(AF, 'w'), ensure_ascii=False)
+    print('hl_soccer: Highlightly silent, left out'); sys.exit(0)
 pool = [x for d in days for x in (C['days'].get(d) or {}).get('L', [])]
 n_match = n_pred = n_lu = 0
 for f in fx:

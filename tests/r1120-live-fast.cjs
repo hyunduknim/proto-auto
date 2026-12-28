@@ -5,7 +5,7 @@ const y=fs.readFileSync('.github/workflows/live.yml','utf8');
 assert.ok(y.includes('gapS=15')&&y.includes('gapS=8'),'a pass every 15 s, 8 s while a game is on (R1324)');assert.ok(y.includes('HL: ${{ secrets.HIGHLIGHTLY_KEY }}'),'Highlightly key for Korean games');
 assert.ok(y.includes('-ge 900 ]'),'R1342: fallback copy pushed every 15 minutes');assert.ok(y.indexOf('R1342: one last copy')<y.indexOf('R819: hand over'),'last copy before handover');
 const p=fs.readFileSync('tools/live/live.py','utf8');
-assert.ok(p.includes('def af_gap():')&&p.includes("NOW - last.get('fb', 0) >= af_gap() - 4"),'API-Football paced by quota');
+assert.ok(p.includes('def af_gap():')&&p.includes("NOW - last.get('fb', 0) >= (600 if AF_DOWN else af_gap()) - 4"),'API-Football paced by quota');
 assert.ok(p.includes('calls.get("hl", 0) >= 2500')&&p.includes("hlq['left'] < 2000"),'Highlightly capped');
 assert.ok(p.includes('def kr_apply(sport, it, in_list):')&&p.includes("g.update(_old); G[gid] = g; return"),'slower source never moves the board back');
 console.log('r1120 ok');

@@ -1,6 +1,6 @@
 """R804 실시간 중계 수집 (owner 11/6 "실시간 스코어 문자중계 · 고퀄리티하고 디테일하게").
 One pass: reads the previous live.json, refreshes what is live, writes live.json.
-  해외축구·K리그  API-Football Pro  /fixtures?live=all (events included), only fixtures in af_soccer.json   every pass (60 s)
+  해외축구·K리그  ESPN once API-Football's paid plan is over (R1395); until then API-Football Pro  /fixtures?live=all (events included), only fixtures in af_soccer.json   every pass (60 s)
   NBA             ESPN scoreboard + summary plays (scoring plays, period ends)                              every pass
   KBL·WKBL / V리그 / KBO   API-Sports basketball / volleyball / baseball  /games?date=  (free plan, 100 a day each)
                   every 3 min while a Korean game is on, capped at 90 calls a day per sport (10 held back for games that run long, and a
@@ -87,6 +87,21 @@ def feed_add(g, line, kind='info', key=None, replace=False):
     f.append({'at': int(NOW * 1000), 'k': k, 'x': line, 'kind': kind})
     del f[:-60]
 
+def _nm(x):
+    import re as _re, unicodedata as _u
+    x = _u.normalize('NFKD', str(x or '')).encode('ascii', 'ignore').decode().lower()
+    x = _re.sub(r'\b(fc|afc|cf|sc|ac|fk|sk|bk|club|de|the|cd|ud|sd|rc|vfb|vfl|tsg|bsc|1\.)\b', ' ', x)
+    x = ' '.join(_re.sub(r'[^a-z0-9 ]', ' ', x).split())
+    return {'qpr': 'queens park rangers', 'psg': 'paris saint germain', 'wolves': 'wolverhampton wanderers', 'spurs': 'tottenham hotspur', 'man utd': 'manchester united', 'man city': 'manchester city', 'nottm forest': 'nottingham forest', 'mk dons': 'milton keynes dons'}.get(x, x)
+def _same(a, b):
+    import difflib
+    a, b = _nm(a), _nm(b)
+    if not a or not b: return False
+    if a in b or b in a: return True
+    A, B = a.split(), b.split()
+    if A[0] == B[0] and len(A[0]) >= 4 and (len(A) == 1 or len(B) == 1 or A[1][:3] == B[1][:3]): return True
+    return difflib.SequenceMatcher(None, a, b).ratio() >= .82
+
 # ---------------- 해외축구 · K리그 (API-Football) ----------------
 af = load('af/af_soccer.json', {})
 fx = {int(x['id']): x for x in af.get('fx', []) if x.get('id')}
@@ -98,6 +113,27 @@ try:
 except Exception:
     LEAGUES = set()
 LEAGUES |= {int(x.get('lgid')) for x in fx.values() if x.get('lgid')}
+# R1395 (형님 12/29 08:13 "연장 안함 인제 유료 API는 한개로만 하는걸로"): API-Football's paid plan ends about 1/3. ESPN's public boards then carry the soccer
+# 문자중계 by themselves: goals, cards, substitutions, VAR, corners, shots, possession. The switch is automatic (af_ok below) and goes back if the plan does.
+# ESPN board -> [API-Football league id, the name API-Football gives it, country]; tools/apifootball/espn_soccer.py reads this table too.
+ESPN_LG = {'eng.1': [39, 'Premier League', 'England'], 'eng.2': [40, 'Championship', 'England'], 'eng.3': [41, 'League One', 'England'], 'eng.4': [42, 'League Two', 'England'],
+           'eng.fa': [45, 'FA Cup', 'England'], 'eng.league_cup': [48, 'League Cup', 'England'], 'esp.1': [140, 'La Liga', 'Spain'], 'esp.2': [141, 'Segunda División', 'Spain'],
+           'esp.copa_del_rey': [143, 'Copa del Rey', 'Spain'], 'esp.super_cup': [556, 'Super Cup', 'Spain'], 'ger.1': [78, 'Bundesliga', 'Germany'], 'ger.2': [79, '2. Bundesliga', 'Germany'],
+           'ger.dfb_pokal': [81, 'DFB Pokal', 'Germany'], 'ita.1': [135, 'Serie A', 'Italy'], 'ita.2': [136, 'Serie B', 'Italy'], 'ita.coppa_italia': [137, 'Coppa Italia', 'Italy'],
+           'ita.super_cup': [547, 'Super Cup', 'Italy'], 'fra.1': [61, 'Ligue 1', 'France'], 'fra.2': [62, 'Ligue 2', 'France'], 'fra.coupe_de_france': [66, 'Coupe de France', 'France'],
+           'ned.1': [88, 'Eredivisie', 'Netherlands'], 'ned.cup': [90, 'KNVB Beker', 'Netherlands'], 'por.1': [94, 'Primeira Liga', 'Portugal'], 'bel.1': [144, 'Jupiler Pro League', 'Belgium'],
+           'sco.1': [179, 'Premiership', 'Scotland'], 'tur.1': [203, 'Süper Lig', 'Turkey'], 'gre.1': [197, 'Super League 1', 'Greece'], 'aut.1': [218, 'Bundesliga', 'Austria'],
+           'sui.1': [207, 'Super League', 'Switzerland'], 'swe.1': [113, 'Allsvenskan', 'Sweden'], 'nor.1': [103, 'Eliteserien', 'Norway'], 'den.1': [119, 'Superliga', 'Denmark'],
+           'usa.1': [253, 'Major League Soccer', 'USA'], 'usa.open': [257, 'US Open Cup', 'USA'], 'mex.1': [262, 'Liga MX', 'Mexico'], 'bra.1': [71, 'Serie A', 'Brazil'], 'arg.1': [128, 'Liga Profesional Argentina', 'Argentina'],
+           'conmebol.libertadores': [13, 'CONMEBOL Libertadores', 'World'], 'conmebol.sudamericana': [11, 'CONMEBOL Sudamericana', 'World'], 'concacaf.champions': [16, 'CONCACAF Champions League', 'World'],
+           'kor.1': [292, 'K League 1', 'South-Korea'], 'jpn.1': [98, 'J1 League', 'Japan'], 'aus.1': [188, 'A-League', 'Australia'], 'chn.1': [169, 'Super League', 'China'], 'ksa.1': [307, 'Pro League', 'Saudi-Arabia'],
+           'afc.champions': [17, 'AFC Champions League Elite', 'World'], 'afc.cup': [18, 'AFC Champions League Two', 'World'],
+           'uefa.champions': [2, 'UEFA Champions League', 'World'], 'uefa.europa': [3, 'UEFA Europa League', 'World'], 'uefa.europa.conf': [848, 'UEFA Conference League', 'World'],
+           'uefa.nations': [5, 'UEFA Nations League', 'World'], 'fifa.world': [1, 'World Cup', 'World'], 'uefa.euro': [4, 'Euro Championship', 'World'], 'conmebol.america': [9, 'Copa America', 'World'],
+           'fifa.worldq.uefa': [32, 'World Cup - Qualification Europe', 'World'], 'fifa.worldq.afc': [30, 'World Cup - Qualification Asia', 'World'], 'fifa.worldq.conmebol': [34, 'World Cup - Qualification South America', 'World'],
+           'fifa.worldq.concacaf': [31, 'World Cup - Qualification CONCACAF', 'World'], 'fifa.worldq.caf': [29, 'World Cup - Qualification Africa', 'World'], 'fifa.friendly': [10, 'Friendlies', 'World']}
+LGID_ES = {v[0]: k for k, v in ESPN_LG.items()}
+
 win = [1] if KEY else []
 EVK = {'Goal': 'goal', 'Card': 'card', 'subst': 'sub', 'Var': 'var'}
 def ev_line(e, g):
@@ -158,6 +194,11 @@ if KEY and NOW - (AFQ or {}).get('at', 0) >= 600:
     except Exception as e:
         AFQ = {**(AFQ or {}), 'day': UTCDAY, 'at': int(NOW)}
         log.append('af status ' + str(e)[:60])
+# R1395: the free plan (100 calls a day) cannot follow a game every 15 s, so it is not used for soccer at all; an error or three failed reads in a row
+# also hands over to ESPN, and API-Football is then only tried again every 10 minutes.
+AF_PAID = not (AFQ or {}).get('lim') or int(AFQ['lim']) >= 1000
+if not KEY or not AF_PAID:
+    AF_DOWN = True
 def af_gap():
     hot = any(g.get('sp') == '축구' and g.get('live') for g in G.values()) or any(-600 <= NOW - x.get('t', 0) / 1000 <= 150 * 60 for x in fx.values())
     if not hot:
@@ -169,11 +210,12 @@ def af_gap():
     left = lim - used - 1500  # kept for the fixtures/line-up loop and finals
     secs = 86400 - (NOW % 86400)  # until the quota resets (00:00 UTC)
     return 15 if left >= secs / 15 else 30 if left >= secs / 30 else 60
-if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
+if win and KEY and AF_PAID and NOW - last.get('fb', 0) >= (600 if AF_DOWN else af_gap()) - 4:
     last['fb'] = NOW
     try:
         j = get('https://v3.football.api-sports.io/fixtures?live=all', key=True)
         AF_DOWN = bool(j.get('errors'))  # R840c: daily limit reached → ESPN takes over below
+        last['fbbad'] = 0
         calls['fb'] = calls.get('fb', 0) + 1
         live_ids = set()
         for it in j.get('response', []):
@@ -181,16 +223,18 @@ if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
             if fid not in fx and it['league']['id'] not in LEAGUES:
                 continue
             live_ids.add(fid)
+            if any(o.get('via') == 'espn' and str(o.get('id')).startswith('es') and abs(o.get('t', 0) - int(it['fixture']['timestamp']) * 1000) < 3600e3 and _same(o.get('h'), it['teams']['home']['name']) and _same(o.get('a'), it['teams']['away']['name']) for o in G.values()):
+                continue  # R1395: already followed on ESPN since before API-Football came back
             x = fx.get(fid) or {'t': int(it['fixture']['timestamp']) * 1000}; st = it['fixture']['status']
             gid = f'fb{fid}'
             g = G.get(gid) or {'id': gid, 'sp': '축구', 'src': 'af', 'af': fid, 't': x['t'], 'lg': it['league']['name'], 'h': it['teams']['home']['name'], 'a': it['teams']['away']['name'], 'hid': it['teams']['home']['id'], 'aid': it['teams']['away']['id']}
             hs, as_ = it['goals']['home'] or 0, it['goals']['away'] or 0
-            g.update({'hs': hs, 'as': as_, 'st': st.get('short'), 'clock': (f"{st.get('elapsed')}'" + (f"+{st['extra']}" if st.get('extra') else '')) if st.get('elapsed') is not None else '', 'stx': {'1H': '전반', 'HT': '하프타임', '2H': '후반', 'ET': '연장', 'BT': '연장 휴식', 'P': '승부차기', 'LIVE': '진행 중', 'INT': '중단', 'SUSP': '중단'}.get(st.get('short'), st.get('long')), 'live': True, 'fin': False, 'up': int(NOW * 1000)})
+            g.update({'hs': hs, 'as': as_, 'st': st.get('short'), 'clock': (f"{st.get('elapsed')}'" + (f"+{st['extra']}" if st.get('extra') else '')) if st.get('elapsed') is not None else '', 'stx': {'1H': '전반', 'HT': '하프타임', '2H': '후반', 'ET': '연장', 'BT': '연장 휴식', 'P': '승부차기', 'LIVE': '진행 중', 'INT': '중단', 'SUSP': '중단'}.get(st.get('short'), st.get('long')), 'live': True, 'fin': False, 'up': int(NOW * 1000)}); g.pop('via', None)
             ht = (it.get('score') or {}).get('halftime') or {}
             g['per'] = [[ht.get('home'), ht.get('away')]] if ht.get('home') is not None else []
             # R821: one line per event, keyed by its order among events of that type (the API fills in player/assist later)
             if it.get('events'):
-                g['feed'] = [x for x in g.get('feed', []) if not str(x.get('k', '')).startswith('[')]
+                g['feed'] = [x for x in g.get('feed', []) if not str(x.get('k', '')).startswith(('[', 'es'))]
             _n = {}
             for e in it.get('events') or []:
                 line, kind = ev_line(e, g)
@@ -218,7 +262,7 @@ if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
         stat_n = 0
         # corners / cards / shots every 3 min (owner: "옐로카드 레드카드 · 코너킥 표시")
         for gid, g in G.items():
-            if g.get('sp') != '축구' or not g.get('live') or g.get('af') not in live_ids or NOW - g.get('_statAt', 0) < 290:  # R840: every 5 min (daily API limit)
+            if g.get('sp') != '축구' or not g.get('live') or not str(gid).startswith('fb') or g.get('af') not in live_ids or NOW - g.get('_statAt', 0) < 290:  # R840: every 5 min (daily API limit)
                 continue
             if stat_n >= 3:  # R840: at most 3 statistics calls a pass (the 7,500/day limit was hit on 11/7)
                 continue
@@ -243,7 +287,7 @@ if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
                 log.append('fb stat ' + str(e)[:80])
         # tracked games that left the live list → fetch the final once
         for gid, g in list(G.items()):
-            if g.get('sp') == '축구' and g.get('live') and g.get('af') and g.get('af') not in live_ids and not AF_DOWN:
+            if g.get('sp') == '축구' and g.get('live') and g.get('af') and str(gid).startswith('fb') and g.get('af') not in live_ids and not AF_DOWN:
                 try:
                     r = get(f"https://v3.football.api-sports.io/fixtures?id={g['af']}", key=True)
                     calls['fb'] = calls.get('fb', 0) + 1
@@ -253,7 +297,7 @@ if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
                         g['hs'], g['as'] = it['goals']['home'] or 0, it['goals']['away'] or 0
                         # R821: one line per event, keyed by its order among events of that type (the API fills in player/assist later)
                         if it.get('events'):
-                            g['feed'] = [x for x in g.get('feed', []) if not str(x.get('k', '')).startswith('[')]
+                            g['feed'] = [x for x in g.get('feed', []) if not str(x.get('k', '')).startswith(('[', 'es'))]
                         _n = {}
                         for e in it.get('events') or []:
                             line, kind = ev_line(e, g)
@@ -268,104 +312,157 @@ if win and KEY and NOW - last.get('fb', 0) >= af_gap() - 4:
                     log.append('fb final ' + str(e)[:80])
     except Exception as e:
         log.append('fb ' + str(e)[:120])
+        last['fbbad'] = last.get('fbbad', 0) + 1
+        if last['fbbad'] >= 3: AF_DOWN = True
 
-# R840 (owner 11/8 02:06 "문자중계 자꾸 씽크가 안맞나 경기종료 된경기가 아직도 진행중"): when API-Football stops answering
-# (daily limit), soccer scores and the final whistle come from ESPN's public scoreboards instead
-ESPN_SOC = {'Premier League': ['eng.1'], 'Championship': ['eng.2'], 'League One': ['eng.3'], 'League Two': ['eng.4'], 'La Liga': ['esp.1'],
-            'Segunda División': ['esp.2'], 'Bundesliga': ['ger.1', 'aut.1'], '2. Bundesliga': ['ger.2'], 'Serie A': ['ita.1'], 'Serie B': ['ita.2'],
-            'Ligue 1': ['fra.1'], 'Ligue 2': ['fra.2'], 'Eredivisie': ['ned.1'], 'Jupiler Pro League': ['bel.1'], 'Süper Lig': ['tur.1'],
-            'Premiership': ['sco.1'], 'Super League 1': ['gre.1'], 'Primeira Liga': ['por.1'], 'Major League Soccer': ['usa.1'], 'J1 League': ['jpn.1'],
-            'A-League': ['aus.1'], 'K League 1': ['kor.1'], 'UEFA Champions League': ['uefa.champions'], 'UEFA Europa League': ['uefa.europa']}
-def _nm(x):
-    import re as _re, unicodedata as _u
-    x = _u.normalize('NFKD', str(x or '')).encode('ascii', 'ignore').decode().lower()
-    x = _re.sub(r'\b(fc|afc|cf|sc|ac|fk|sk|bk|club|de|the|cd|ud|sd|rc|vfb|vfl|tsg|bsc|1\.)\b', ' ', x)
-    x = ' '.join(_re.sub(r'[^a-z0-9 ]', ' ', x).split())
-    return {'qpr': 'queens park rangers', 'psg': 'paris saint germain', 'wolves': 'wolverhampton wanderers', 'spurs': 'tottenham hotspur', 'man utd': 'manchester united', 'man city': 'manchester city', 'nottm forest': 'nottingham forest', 'mk dons': 'milton keynes dons'}.get(x, x)
-def _same(a, b):
-    import difflib
-    a, b = _nm(a), _nm(b)
-    if not a or not b: return False
-    if a in b or b in a: return True
-    A, B = a.split(), b.split()
-    if A[0] == B[0] and len(A[0]) >= 4 and (len(A) == 1 or len(B) == 1 or A[1][:3] == B[1][:3]): return True
-    return difflib.SequenceMatcher(None, a, b).ratio() >= .82
+# ---------------- 해외축구 · K리그 (ESPN) ----------------
+# R840 (owner 11/8 02:06 "문자중계 자꾸 씽크가 안맞나 경기종료 된경기가 아직도 진행중") · R1395: whenever API-Football is not answering, not paid or
+# has no key, every soccer game Betman lists comes from ESPN's public boards — score, clock and the final whistle from the board (every pass), the
+# 문자중계 (goals, cards, substitutions, VAR, corners) and the numbers from the game page (soc_espn, read with the picture below).
+def es_clock(w):
+    return re.sub(r"'\+(\d+)'$", r"'+\1", str(w or ''))
+def es_team(ev):
+    cs = ((ev.get('competitions') or [{}])[0]).get('competitors') or []
+    return next((c for c in cs if c.get('homeAway') == 'home'), None), next((c for c in cs if c.get('homeAway') == 'away'), None)
+def soc_espn(g, sm):
+    """the 문자중계 written again from ESPN's own event list, in match order, each line with the time it happened"""
+    cs = (((sm.get('header') or {}).get('competitions') or [{}])[0]).get('competitors') or []
+    hc = next((c for c in cs if c.get('homeAway') == 'home'), None); ac = next((c for c in cs if c.get('homeAway') == 'away'), None)
+    if not hc or not ac: return
+    hid = str((hc.get('team') or {}).get('id') or hc.get('id')); hn = (hc.get('team') or {}).get('displayName')
+    P = {}
+    for p in [c.get('play') or {} for c in sm.get('commentary') or []] + list(sm.get('keyEvents') or []):  # the key events have the fuller record, so they win
+        if p.get('id') and (p.get('type') or {}).get('type'): P[str(p['id'])] = {**P.get(str(p['id']), {}), **p}
+    side = lambda p: 0 if str((p.get('team') or {}).get('id') or '') == hid or (p.get('team') or {}).get('displayName') == hn else 1
+    per = lambda p: int((p.get('period') or {}).get('number') or 0)
+    L, sc, cor, gl, seen, pk = [], {'h': [], 'a': []}, [0, 0], [0, 0], set(), [0, 0]
+    for p in sorted(P.values(), key=lambda p: (per(p), float((p.get('clock') or {}).get('value') or 0), _ms(p.get('wallclock')) or 0, int(p['id']) if str(p['id']).isdigit() else 0)):
+        t = p['type']['type']; m = es_clock((p.get('clock') or {}).get('displayValue')); i = side(p); tn = g['h'] if i == 0 else g['a']
+        who = [((x.get('athlete') or {}).get('displayName') or '') for x in p.get('participants') or []] + ['', '']; tx = str(p.get('text') or ''); ln = kd = None
+        shoot = bool(p.get('shootout')) or per(p) >= 5
+        if p.get('scoringPlay') and p.get('team') and ('goal' in t or t == 'penalty---scored' or 'scored' in t):
+            own = 'own' in t; pen = 'penalty' in t or 'penalty' in str((p.get('type') or {}).get('text') or '').lower()
+            if shoot:
+                pk[i] += 1; ln, kd = f'🥅 승부차기 성공 · {who[0]} ({tn})', 'goal'
+            else:
+                gl[i] += 1; sc['ha'[i]].append([m, who[0], 'PK' if pen else '자책' if own else ''])
+                ln, kd = f'{m} ⚽ 골! {who[0]}' + (' (페널티)' if pen else ' (자책골)' if own else '') + (f' · 도움 {who[1]}' if who[1] and not own and not pen else '') + f' ({tn}) · {gl[0]}:{gl[1]}', 'goal'
+        elif t.startswith('penalty') and ('miss' in t or 'saved' in t):
+            ln, kd = ('🥅 승부차기 실축 · ' if shoot else f'{m} ❌ 페널티 실축 · ') + f'{who[0]} ({tn})', 'miss'
+        elif 'red' in t and 'card' in t:
+            ln, kd = f'{m} 🟥 퇴장 {who[0]} ({tn})', 'red'
+        elif 'yellow' in t and 'card' in t:
+            ln, kd = f'{m} 🟨 경고 {who[0]} ({tn})', 'card'
+        elif t == 'substitution':
+            ln, kd = f'{m} 🔁 교체 {who[0]} ↔ {who[1]} ({tn})', 'sub'
+        elif t.startswith('var') or 'video' in t:
+            ln, kd = f'{m} 📺 VAR 판독' + (f' ({tn})' if p.get('team') else ''), 'var'
+        elif t == 'corner-awarded':
+            cor[i] += 1; ln, kd = f'{m} 🚩 코너킥 {tn} · 코너 누적 {cor[0]}:{cor[1]}', 'corner'
+        elif t == 'halftime':
+            ln, kd = f'⏸ 전반 종료 {gl[0]}:{gl[1]}', 'period'
+        elif t == 'start-2nd-half':
+            ln, kd = '▶ 후반 시작', 'period'
+        elif t.startswith('start-') and per(p) in (3, 4) and 'delay' not in t:
+            ln, kd = '▶ 연장 ' + ('전반' if per(p) == 3 else '후반') + ' 시작', 'period'
+        if not ln or ln in seen: continue
+        seen.add(ln); L.append({'at': _ms(p.get('wallclock')) or int(NOW * 1000), 'k': 'es' + str(p['id']), 'x': ln, 'kind': kd})
+    if L:
+        end = [x for x in g.get('feed') or [] if x.get('k') == 'FT']
+        g['feed'] = L[-59:] + end
+    if sc['h'] or sc['a']: g['sc'] = sc
+    ls = [[z.get('displayValue') for z in c.get('linescores') or []] for c in (hc, ac)]
+    if g.get('stx') not in ('전반',) and ls[0] and ls[1]:
+        try: g['per'] = [[int(ls[0][0]), int(ls[1][0])]]
+        except Exception: pass
+    T = {}
+    for tm in (sm.get('boxscore') or {}).get('teams') or []:
+        i = 0 if str((tm.get('team') or {}).get('id')) == hid else 1
+        for z in tm.get('statistics') or []:
+            try: T.setdefault(z.get('name'), [0, 0])[i] = float(z.get('displayValue') or 0)
+            except Exception: pass
+    if T:
+        v = lambda n: [int(x) for x in T.get(n, [0, 0])]; o = T.get('possessionPct')
+        g['stat'] = {'cor': v('wonCorners'), 'yc': v('yellowCards'), 'rc': v('redCards'), 'sot': v('shotsOnTarget'), 'sh': v('totalShots'), 'pos': [f'{round(x)}%' for x in o] if o and sum(o) > 0 else ['', '']}
+def soc_board(code, ev):
+    """one game of a scoreboard applied to the board: score, clock, half, final whistle"""
+    stt = (ev.get('status') or {}).get('type') or {}; hc, ac = es_team(ev); eid = str(ev.get('id') or '')
+    if not hc or not ac or not eid: return
+    t = int(dt.datetime.fromisoformat(ev['date'].replace('Z', '+00:00')).timestamp() * 1000); gid = 'es' + eid; hn, an = hc['team'].get('displayName'), ac['team'].get('displayName')
+    g = G.get(gid) or next((x for x in G.values() if x.get('sp') == '축구' and ((x.get('_es') or [0, ''])[1] == eid or (not x.get('_es') and abs(x.get('t', 0) - t) < 3 * 3600e3 and _same(x.get('h'), hn) and _same(x.get('a'), an)))), None)
+    if not AF_DOWN and not any(g is x for x in stale): return  # API-Football is fine: only the games it went quiet on
+    nm = str(stt.get('name') or '').upper()
+    if stt.get('state') == 'pre' or any(w in nm for w in ('POSTPON', 'CANCEL', 'ABANDON')):
+        if any(w in nm for w in ('POSTPON', 'CANCEL', 'ABANDON')):
+            if g and g.get('hs') is None: G.pop(g['id'], None)
+            elif g and g.get('live'): g.update({'live': False, 'fin': True, 'finAt': NOW, 'stx': '경기 중단', 'clock': '', 'st': 'ABD', 'via': 'espn'})
+            return
+        if g: g['preAt'] = int(NOW * 1000) if g.get('hs') is None else g.get('preAt')
+        else:
+            pre_espn(ev, 'es', '축구', ESPN_LG[code][1])
+            if gid in G: G[gid].update({'src': 'af', 'af': int(eid), 'via': 'espn', '_es': [code, eid]})
+        return
+    if not g:
+        if NOW * 1000 - t > 200 * 60000 or stt.get('completed'): return  # over before we looked: no card for it
+        g = {'id': gid, 'sp': '축구', 'src': 'af', 'af': int(eid), 't': t, 'lg': ESPN_LG[code][1], 'h': hn, 'a': an}
+    if g.get('fin'): return
+    g['_es'] = [code, eid]; hs, as_ = int(hc.get('score') or 0), int(ac.get('score') or 0); q = int((ev.get('status') or {}).get('period') or 0)
+    if g.get('hs') is not None and hs + as_ > (g.get('hs') or 0) + (g.get('as') or 0):  # shown at once; the full line (minute, scorer) takes its place a few seconds later
+        feed_add(g, f'⚽ 득점 {hs}:{as_}', 'goal', key=f'espn-{hs}-{as_}')
+    sc_espn(g, ev, hc)
+    g.update({'hs': hs, 'as': as_, 'up': int(NOW * 1000), 'via': 'espn'}); g.pop('preAt', None)
+    if stt.get('state') == 'post' or stt.get('completed'):
+        # st 'FT' = decided in 90 minutes; the site grades from it (R964), so extra time and penalties keep their own mark
+        g.update({'live': False, 'fin': True, 'finAt': NOW, 'stx': '경기 종료', 'clock': '', 'st': 'FT' if nm == 'STATUS_FULL_TIME' and q <= 2 else 'PEN' if 'PEN' in nm else 'AET'})
+        feed_add(g, f'🏁 경기 종료 {hs}:{as_}', 'end', key='FT')
+    else:
+        ht = nm == 'STATUS_HALFTIME'
+        g.update({'live': True, 'fin': False, 'st': 'HT' if ht else {1: '1H', 2: '2H', 5: 'P'}.get(q, 'ET'), 'clock': '' if ht or q >= 5 else es_clock((ev.get('status') or {}).get('displayClock')),
+                  'stx': '하프타임' if ht else '중단' if any(w in nm for w in ('DELAY', 'SUSPEND')) else {1: '전반', 2: '후반', 5: '승부차기'}.get(q, '연장' if q else '진행 중')})
+    G[g['id']] = g
 try:
-    # R840c: while API-Football is down (its fixture list is empty too), games that kick off are taken straight from ESPN's scoreboards
-    if globals().get('AF_DOWN'):
-        _code2lg = {}
-        for _lg, _cs in ESPN_SOC.items():
-            for _c in _cs: _code2lg.setdefault(_c, _lg)
-        for code in ('eng.1', 'eng.2', 'esp.1', 'esp.2', 'ger.1', 'ger.2', 'ita.1', 'ita.2', 'fra.1', 'fra.2', 'ned.1', 'por.1', 'bel.1', 'sco.1', 'tur.1', 'usa.1', 'jpn.1', 'aus.1', 'uefa.champions', 'uefa.europa'):
-            try:
-                evs = []
-                for d in sorted({dt.datetime.utcfromtimestamp(NOW - h * 3600).strftime('%Y%m%d') for h in (8, 0)}):
-                    evs += get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={d}').get('events', [])
-            except Exception as e:
-                log.append('espn seed ' + code + ' ' + str(e)[:50]); continue
-            for ev in evs:
-                stt = (ev.get('status') or {}).get('type') or {}
-                t = int(dt.datetime.fromisoformat(ev['date'].replace('Z', '+00:00')).timestamp() * 1000)
-                if stt.get('state') == 'pre' or NOW * 1000 - t > 170 * 60 * 1000:
-                    continue
-                cs = ((ev.get('competitions') or [{}])[0]).get('competitors') or []
-                hc = next((c for c in cs if c.get('homeAway') == 'home'), None); ac = next((c for c in cs if c.get('homeAway') == 'away'), None)
-                if not hc or not ac: continue
-                hn, an = hc['team'].get('displayName'), ac['team'].get('displayName')
-                if any(g.get('sp') == '축구' and g.get('id') != 'es' + str(ev['id']) and _same(g.get('h'), hn) and _same(g.get('a'), an) and abs(g.get('t', 0) - t) < 3 * 3600 * 1000 for g in G.values()):
-                    continue  # already followed (API-Football game)
-                gid = 'es' + str(ev['id']); g = G.get(gid) or {'id': gid, 'sp': '축구', 'src': 'af', 't': t, 'lg': _code2lg.get(code, code), 'h': hn, 'a': an}
-                hs, as_ = int(hc.get('score') or 0), int(ac.get('score') or 0)
-                if g.get('hs') is not None and (hs, as_) != (g.get('hs'), g.get('as')):
-                    feed_add(g, f"⚽ 득점 {hs}:{as_}", 'goal', key=f'espn-{hs}-{as_}')
-                sc_espn(g, ev, hc)
-                g.update({'hs': hs, 'as': as_, 'up': int(NOW * 1000), 'via': 'espn'})
-                if stt.get('state') == 'post' or stt.get('completed'):
-                    if not g.get('fin'):
-                        g.update({'live': False, 'fin': True, 'finAt': NOW, 'stx': '경기 종료', 'clock': ''}); feed_add(g, f"🏁 경기 종료 {hs}:{as_}", 'end', key='FT')
-                else:
-                    g.update({'live': True, 'fin': False, 'clock': (ev.get('status') or {}).get('displayClock') or '', 'stx': '하프타임' if str(stt.get('name')) == 'STATUS_HALFTIME' else ('후반' if (ev.get('status') or {}).get('period') == 2 else '전반')})
-                G[gid] = g
-    stale = [g for g in G.values() if g.get('src') == 'af' and g.get('live') and not g.get('fin') and NOW * 1000 - (g.get('up') or 0) > 4 * 60 * 1000]
-    if stale:
-        boards = {}
-        for code in sorted({c for g in stale for c in ESPN_SOC.get(g.get('lg'), [])}):
-            evs = []
-            for d in sorted({dt.datetime.utcfromtimestamp(NOW - h * 3600).strftime('%Y%m%d') for h in (8, 0)}):
-                try:
-                    evs += get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={d}').get('events', [])
-                except Exception as e:
-                    log.append('espn soc ' + code + ' ' + str(e)[:60])
-            boards[code] = evs
-        for g in stale:
-            hit = None
-            for code in ESPN_SOC.get(g.get('lg'), []):
-                for ev in boards.get(code, []):
-                    cs = ((ev.get('competitions') or [{}])[0]).get('competitors') or []
-                    hc = next((c for c in cs if c.get('homeAway') == 'home'), None); ac = next((c for c in cs if c.get('homeAway') == 'away'), None)
-                    if hc and ac and _same(hc['team'].get('displayName'), g['h']) and _same(ac['team'].get('displayName'), g['a']):
-                        hit = (ev, hc, ac); break
-                if hit: break
-            if not hit:
-                continue
-            ev, hc, ac = hit
-            stt = (ev.get('status') or {}).get('type') or {}
-            hs, as_ = int(hc.get('score') or 0), int(ac.get('score') or 0)
-            if hs != g.get('hs') or as_ != g.get('as'):
-                feed_add(g, f"⚽ 득점 반영 {hs}:{as_} (ESPN)", 'goal', key=f'espn-{hs}-{as_}')
-            sc_espn(g, ev, hc)
-            g.update({'hs': hs, 'as': as_, 'up': int(NOW * 1000), 'via': 'espn'})
-            if stt.get('state') == 'post' or stt.get('completed'):
-                g.update({'live': False, 'fin': True, 'finAt': NOW, 'stx': '경기 종료', 'clock': ''})
-                feed_add(g, f"🏁 경기 종료 {hs}:{as_}", 'end', key='FT')
-            elif stt.get('state') == 'in':
-                g.update({'clock': (ev.get('status') or {}).get('displayClock') or g.get('clock', ''), 'stx': '하프타임' if str(stt.get('name')) == 'STATUS_HALFTIME' else ('후반' if (ev.get('status') or {}).get('period') == 2 else '전반')})
+    stale = [g for g in G.values() if g.get('sp') == '축구' and g.get('live') and not g.get('fin') and NOW * 1000 - (g.get('up') or 0) > 4 * 60 * 1000]
+    if AF_DOWN or stale:
+        from concurrent.futures import ThreadPoolExecutor
+        codes = set()
+        for g in (G.values() if AF_DOWN else stale):
+            if g.get('sp') != '축구' or g.get('fin'): continue
+            c = (g.get('_es') or [None])[0] or LGID_ES.get((fx.get(g.get('af')) or {}).get('lgid'))
+            codes |= {c} if c else {k for k, v in ESPN_LG.items() if v[1] == g.get('lg')}
+        if AF_DOWN:
+            codes |= {LGID_ES.get(x.get('lgid')) for x in fx.values() if -300 <= NOW - x.get('t', 0) / 1000 <= 200 * 60}
+            # every board now and then, so a game missing from the fixture list is found too: every 10 min, every 2 min while that list is old or empty
+            try: old = NOW - dt.datetime.fromisoformat(str(af.get('at')).replace('Z', '+00:00')).timestamp() > 3 * 3600 or not fx
+            except Exception: old = True
+            if NOW - last.get('essweep', 0) >= (120 if old else 600):
+                last['essweep'] = NOW; codes |= set(ESPN_LG)
+        codes = sorted(c for c in codes if c in ESPN_LG)
+        ks = [(c, d) for c in codes for d in sorted({dt.datetime.utcfromtimestamp(NOW - h * 3600).strftime('%Y%m%d') for h in (8, 0)})]
+        def _bd1(a):
+            for _ in range(2):
+                try: return a[0], get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{a[0]}/scoreboard?dates={a[1]}', timeout=10).get('events') or []
+                except Exception as e: err = str(e)
+            log.append('espn soc ' + a[0] + ' ' + err[:40]); return a[0], []
+        if ks:
+            with ThreadPoolExecutor(10) as ex: got = list(ex.map(_bd1, ks))
+            done = set()
+            for code, evs in got:
+                for ev in evs:
+                    if ev.get('id') in done: continue
+                    done.add(ev.get('id'))
+                    try: soc_board(code, ev)
+                    except Exception as e: log.append('espn board ' + str(e)[:60])
+    for g in G.values():
+        if g.get('sp') != '축구' or not g.get('live'): continue
+        old = NOW * 1000 - (g.get('up') or 0)
+        # R1395: an old score is never shown as if it were now
+        if old > 5 * 60 * 1000: g.update({'stx': '새 점수 기다리는 중', 'clock': ''})
         # nothing at all for 40 min and well past full time → close it, saying the score could not be confirmed
-        for g in stale:
-            if g.get('live') and NOW * 1000 - (g.get('up') or 0) > 40 * 60 * 1000 and NOW * 1000 - g.get('t', 0) > 135 * 60 * 1000:
-                g.update({'live': False, 'fin': True, 'finAt': NOW, 'stx': '경기 종료 (최종 점수 확인 중)', 'clock': ''})
+        if old > 40 * 60 * 1000 and NOW * 1000 - g.get('t', 0) > 135 * 60 * 1000:
+            g.update({'live': False, 'fin': True, 'finAt': NOW, 'stx': '경기 종료 (최종 점수 확인 중)', 'clock': ''})
 except Exception as e:
     log.append('espn soc ' + str(e)[:120])
+
 
 # ---------------- R1319 그래픽 중계 (형님 12/26 07:50 "고퀄리티로 만들어봐" · "축구 농구 배구 하키 다 해봐") ----------------
 # g['gx'] = where things happened, taken from ESPN's public play lists. Home always attacks to the right on the site.
@@ -532,8 +629,8 @@ def _behind(g):
     return x.get('k') == 'soc' and g.get('hs') is not None and g.get('as') is not None and sum(1 for e in x.get('e') or [] if e[4] in 'GN') < int(g['hs']) + int(g['as']) and NOW - g.get('_bhAt', NOW) < 180
 try:
     from concurrent.futures import ThreadPoolExecutor
-    _want = [g for g in G.values() if g.get('sp') == '축구' and (g.get('live') or (g.get('fin') and g.get('gx') and not g.get('_gxFin'))) and GX_SOC.get(g.get('lg'))]
-    _need = [g for g in _want if not g.get('_es') and NOW - g.get('_esAt', 0) > 240]
+    _want = [g for g in G.values() if g.get('sp') == '축구' and (g.get('live') or (g.get('fin') and (g.get('gx') or g.get('via') == 'espn') and not g.get('_gxFin') and NOW - g.get('finAt', NOW) < 1800)) and (g.get('_es') or GX_SOC.get(g.get('lg')))]
+    _need = [g for g in _want if not g.get('_es') and GX_SOC.get(g.get('lg')) and NOW - g.get('_esAt', 0) > 240]
     def _brd(a):
         try: return a, get(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{a[0]}/scoreboard?dates={a[1]}', timeout=10).get('events', [])
         except Exception: return a, []
@@ -554,14 +651,19 @@ try:
     _few = 11 if len(_want) <= 6 else 26
     _go = sorted([g for g in _want if g.get('_es') and NOW - g.get('_gxAt', 0) >= (5 if _behind(g) else _few)], key=lambda g: (not _behind(g), g.get('_gxAt', 0)))[:16]
     def _sum(g):
-        try: return g, gx_soc(get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{g['_es'][0]}/summary?event={g['_es'][1]}", timeout=12))
+        try: sm = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{g['_es'][0]}/summary?event={g['_es'][1]}", timeout=12)
         except Exception as e: return g, None
+        if g.get('via') == 'espn':  # R1395: the same answer writes the 문자중계 while ESPN is the source
+            try: soc_espn(g, sm)
+            except Exception as e: log.append('espn feed ' + str(e)[:80])
+        try: return g, gx_soc(sm) or {}
+        except Exception as e: return g, {}
     if _go:
         with ThreadPoolExecutor(8) as ex:
             for g, r in ex.map(_sum, _go):
                 g['_gxAt'] = NOW
                 if r: g['gx'] = r
-                if g.get('fin') and r: g['_gxFin'] = 1
+                if g.get('fin') and r is not None and NOW - g.get('finAt', NOW) > 90: g['_gxFin'] = 1  # R1395: read once more after the end, for the last events
 except Exception as e:
     log.append('gx soc ' + str(e)[:80])
 
@@ -738,7 +840,7 @@ def dom_due(sport):
         return True
     ts = sch.get('t') or []
     on = any(t / 1000 - 10 * 60 <= NOW <= t / 1000 + 4 * 3600 for t in ts) and any(not G.get(i, {}).get('fin') for i in sch.get('ids', [])) if ts else False
-    left = (74 if sport == 'basketball' else 92) - calls.get(sport, 0)  # R861: basketball keeps ~22 calls a day for player records
+    left = {'basketball': 68, 'volleyball': 86}.get(sport, 92) - calls.get(sport, 0)  # R861: basketball keeps ~22 calls a day for player records
     if not on or left <= 0:
         return False
     span = (max(ts) / 1000 + (3.6 if sport == 'baseball' else 2.4) * 3600) - NOW  # until the last game should end
@@ -873,7 +975,7 @@ for sport in ('basketball', 'volleyball', 'baseball'):
                 log.append(sport + ' ' + str(j['errors'])[:80]); listed = False
                 sched[sport] = {**((prev.get('sched') or {}).get(sport) or {}), 'no': TODAY}
         for g0 in stale:
-            if calls.get(sport, 0) >= 98:
+            if calls.get(sport, 0) >= 92:
                 break
             g0['_chk'] = NOW
             try:
@@ -1002,13 +1104,14 @@ for sport in ('basketball', 'volleyball'):
             hlx.append({'at': int(NOW), 'g': f"{g['h']}-{g['a']}", 'hl': f'{cur[0]}-{cur[1]} {desc}'[:40], 'b': f'{before[0]}-{before[1]}', 'used': after != before or json.dumps(g.get('per')) != before_p})
     except Exception as e:
         log.append('hl ' + sport + ' ' + str(e)[:80])
+        if getattr(e, 'code', 0) in (401, 402, 403, 429): last['hl' + sport] = NOW + 1800  # R1395: the paid plan is over or used up — the free scores go on alone
 
 # R861 (owner 11/10 "공식사이트 안되면 타분석 사이트는 안되나?"): KBL·WKBL player records from the same licensed API
 # (API-Sports basketball /games/statistics/players) — every 10 min per live game, once more at the final, max 3 a pass
 if KEY:
     _bn = 0
     for gid, g in G.items():
-        if g.get('src') != 'as' or g.get('sp') != '농구' or not g.get('hid') or g.get('hs') is None or _bn >= 3 or calls.get('basketball', 0) >= 97:
+        if g.get('src') != 'as' or g.get('sp') != '농구' or not g.get('hid') or g.get('hs') is None or _bn >= 3 or calls.get('basketball', 0) >= 88:
             continue
         need = (g.get('live') and NOW - g.get('_bxAt', 0) >= 600) or (g.get('fin') and not g.get('_bxFin'))
         if not need:
