@@ -26,5 +26,5 @@ assert.ok(inPage('function r1205Html(st)'));assert.ok(inPage('<button id="tabNba
 assert.ok(inPage("if(v==='nba'&&!r1205On())v='marking';"));
 const a=src.indexOf('/* R1205 (owner 12/18 22:31 "기준을 58부터 하자"): the 🏀'),b=src.indexOf('/* R912: 🏀 NBA추천',a);const seg=src.slice(a,b);assert.ok(!/`|\$\{|\\/.test(seg),'no template-breaking characters');
 const p=vm.createContext({console});vm.runInContext('Date.now=()=>'+now+';'+seg,p);
-const h=vm.runInContext('r1205Html',p)({r1205:P});assert.ok(h.includes('🏀 NBA 추천픽'));assert.ok(h.includes('1</b>적중'));assert.ok(h.includes('-0.6만원'));assert.ok(h.includes('보스턴 승'));assert.ok(h.includes('올랜도 승'));
+const h=vm.runInContext('r1205Html',p)({r1205:P});assert.ok(h.includes('🏀 NBA 추천픽'));assert.ok(h.includes('1</b>적중'));assert.ok(!h.includes('만원'));assert.ok(h.includes('보스턴 승'));assert.ok(h.includes('올랜도 승'));
 console.log('r1205 ok');
