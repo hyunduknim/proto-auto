@@ -2,7 +2,7 @@
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require('path').join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(n){const i=s.lastIndexOf('function '+n+'(');let d=0;for(let k=s.indexOf('{',i);k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(i,k+1);}}}
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const S={};const names=['r1216Lab','r1228Lab','r1228Star','r1228Auto','r1228Ex','r1228HkEx','r1228Same','r1228Final','r1278Fill','r1228Say','r1228Fold','r1228Box','r1228Nhl'];
+const S={};const names=['r1216Lab','r1228Lab','r1228Star','r1228Auto','r1228Ex','r1228HkEx','r1228Same','r1381W','r1228Final','r1278Fill','r1228Say','r1228Fold','r1228Box','r1228Nhl'];
 const F=new Function('R1278','R1228','R1229','r983Esc','r560N','r1174Pick','r1184Wait','r1207Pick','r1219Pk','r1219Mk','r1219G','r1049Html',names.map(grab).join('')+';return {'+names.join(',')+'};')(
  {get on(){return !!S.fill}},{on:true},{on:true},esc,String,m=>S.star||null,m=>S.wait||0,m=>S.ex||{P:{none:'cut'},M:[]},m=>S.hk===null?null:S.hk||{},()=>S.X||[],()=>null,m=>S.nhlHtml||'');
 const base={home:'홈팀',away:'원정팀',gmTs:'1',no:'1'};
@@ -14,7 +14,7 @@ let b=F.r1228Box(m);assert(b.includes('👉 최종 픽')&&b.includes('🎯 자�
 assert(F.r1228Say(m,F.r1228Star(m)).includes('다름 (홈팀 승)'),'⭐ fold says 다름');
 assert(F.r1228Say(m,F.r1228Ex(m)).includes('같음'),'expert fold says 같음');
 // soccer, auto did not pick: ⭐ with low confidence
-m=Object.assign({sport:'축구',league:'EPL',market:'미선정'},base);b=F.r1228Box(m);assert(b.includes('⭐ 경기력 분석')&&b.includes('홈팀 승')&&b.includes('자신감 낮음')&&b.includes('🎯 자동마킹 고른 쪽 없음'),'soccer no auto: '+b);
+m=Object.assign({sport:'축구',league:'EPL',market:'미선정'},base);b=F.r1228Box(m);assert(b.includes('⭐ 경기력 분석')&&b.includes('홈팀 승')&&b.includes('합쳐 고른 픽')&&b.includes('🎯 자동마킹 고른 쪽 없음'),'soccer no auto: '+b);
 // soccer before 1h, nothing yet
 S.star=null;S.wait=1;b=F.r1228Box(m);assert(b.includes('픽 대기 중')&&b.includes('1시간 전'),'soccer waiting: '+b);S.wait=0;
 // NBA: ⭐ wins over auto
@@ -41,6 +41,6 @@ assert(s.includes("r1228Fold('⭐ 경기력 분석 픽'")&&s.includes("r1228Fold
 // R1278: every card gets a pick, weak ones marked; waiting stays
 S.fill=1;S.hk=null;S.X=[{f:'MONEYLINE',ln:null,ch:[{lab:'홈팀 승',o:1.9,p:.51,s:'h'},{lab:'원정팀 승',o:1.95,p:.49,s:'a'}]},{f:'TOTAL',ln:6.5,ch:[{lab:'오버 6.5',o:1.8,p:.54},{lab:'언더 6.5',o:2.1,p:.46}]}];
 const nh=fit=>F.r1228Box(Object.assign({_nhl:{fit},sport:'하키'},base));
-b=nh('원정팀 일반승 — 확신 낮음');assert(b.includes('약한 픽')&&b.includes('원정팀 승')&&b.includes('1.95배'),b);b=nh('오버 5.5 — 확신 낮음');assert(b.includes('오버 6.5')&&b.includes('1.80배'),b);b=nh('패스 — 반반');assert(b.includes('약한 픽')&&b.includes('🧠 배당전문가'),b);
-S.star=star('HANDICAP','승',3.5,'홈팀 +3.5 승',1.81);b=F.r1228Box(Object.assign({sport:'농구',league:'KBL',market:'미선정'},base));assert(b.includes('약한 픽')&&b.includes('홈팀 +3.5 승'),b);S.star=null;S.wait=1;b=F.r1228Box(Object.assign({sport:'축구',league:'EPL',market:'미선정'},base));assert(b.includes('픽 대기 중'),b);
+b=nh('원정팀 일반승 — 확신 낮음');assert(!b.includes('약한 픽')&&b.includes('원정팀 승')&&b.includes('1.95배'),b);b=nh('오버 5.5 — 확신 낮음');assert(b.includes('오버 6.5')&&b.includes('1.80배'),b);b=nh('패스 — 반반');assert(!b.includes('약한 픽')&&b.includes('🧠 배당전문가'),b);
+S.star=star('HANDICAP','승',3.5,'홈팀 +3.5 승',1.81);b=F.r1228Box(Object.assign({sport:'농구',league:'KBL',market:'미선정'},base));assert(!b.includes('약한 픽')&&b.includes('홈팀 +3.5 승'),b);S.star=null;S.wait=1;b=F.r1228Box(Object.assign({sport:'축구',league:'EPL',market:'미선정'},base));assert(b.includes('픽 대기 중'),b);
 console.log('r1228 ok');
