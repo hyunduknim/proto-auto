@@ -44,7 +44,7 @@ def soccer(e, slug):
 def hockey(e, slug):
     c = (e.get('competitions') or [{}])[0]; T = {x.get('homeAway'): x for x in c.get('competitors') or []}
     if 'home' not in T or 'away' not in T: return None
-    ty = (e.get('status') or {}).get('type') or {}; nm = lambda s: str(T[s]['team'].get('shortDisplayName') or T[s]['team'].get('displayName'))
+    ty = (e.get('status') or {}).get('type') or {}; nm = lambda s: str(T[s]['team'].get('displayName'))
     o = {'i': str(e['id']), 't': int(ts(e['date'])), 'l': slug, 'h': str(T['home']['team'].get('id')), 'a': str(T['away']['team'].get('id')), 'hn': nm('home'), 'an': nm('away'), 'x': str(ty.get('name') or ''), 'k': (e.get('season') or {}).get('type')}
     if ty.get('completed') and re.search('FINAL', o['x']):
         o['s'] = [num(T[s].get('score')) for s in ('home', 'away')]
