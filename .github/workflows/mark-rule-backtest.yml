@@ -1,16 +1,14 @@
-name: Mark rule backtest (R1125)
-# R1125 (owner 12/11 "자동마킹도 적중률 믿고 새로운 계산법 만들어봐서"): current auto-mark rule vs new 확률합의 auto-mark rule on
-# free football-data.co.uk results + Pinnacle / market-average prices. Read-only; prints a REPORT line.
+name: R1125 auto-mark rule backtest
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  bt:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: tools/claude-picks
-      - run: node tools/claude-picks/mark_rule_backtest.cjs
+      - run: node tools/odds-league.cjs
+      - uses: actions/upload-artifact@v4
+        with: {name: league-odds, path: /tmp/league-odds.json, retention-days: 3}
