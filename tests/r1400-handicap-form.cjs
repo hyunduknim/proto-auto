@@ -20,4 +20,7 @@ const a=s.indexOf('function r1251Hc('),b=s.indexOf('let r1251Sp='),c=s.indexOf('
 const C=new Function('state','r560N',s.slice(a,b)+s.slice(c,d)+';return {r1251Hc,r1234Fix,r1400Dom,r1400P,f:t=>r1400Dom(r1234Fix(t))}')({markingGames:[{home:'멜버른 빅토리',away:'웰링턴 피닉스'},{home:'지에스칼텍스 서울 킥스',away:'흥국생명 핑크스파이더스'}]},x=>x);
 assert.equal(C.r1251Hc('보스턴 셀틱스',-9.5),'보스턴 셀틱스 -9.5 마핸');assert.equal(C.r1251Hc('토론토',7.5),'토론토 +7.5 플핸');assert.equal(C.r1400P(-1,'패','번리','링컨 시티'),'링컨 시티 +1 플핸');assert.equal(C.r1400P(-1,'무'),'핸디 무 (홈 -1)');
 for(const [t,w] of [['정관장 -1.5 승','정관장 -1.5 마핸'],['애틀랜타 호크스 +1.5 플러스 핸디캡 · 승','애틀랜타 호크스 +1.5 플핸'],['뉴욕 마핸 -2.5 · 1.8','뉴욕 -2.5 마핸 · 1.8'],['[핸디 -1] 멜버른 빅토리 패','[핸디] 웰링턴 피닉스 +1 플핸'],['· 지에스칼텍스 -1.5세트','· 지에스칼텍스 -1.5 마핸'],['멜버른 빅토리 -1','멜버른 빅토리 -1 마핸'],['핸디 무 (멜버른 빅토리 -1)','핸디 무 (멜버른 빅토리 -1)'],['플핸 +2.3%p','플핸 +2.3%p'],['84-74 승','84-74 승']])assert.equal(C.f(t),w);
+{// ✅ 정산확인: pick and official result in the same form
+const i=s.indexOf('function pastResultPickLabel('),j=s.indexOf('\n',i),line=s.slice(i,j),P=new Function('r1400P','R1400',line+';return [pastResultPickLabel,pastOfficialResultLabel]')(C.r1400P,{on:true});const m={marketFamily:'HANDICAP',line:-9.5,home:'보스턴 셀틱스',away:'클리블랜드',pick:'승',result:'패',handicapEffectiveLine:-9.5};
+assert.equal(P[0](m),'보스턴 셀틱스 -9.5 마핸');assert.equal(P[1](m),'클리블랜드 +9.5 플핸');assert.equal(P[1]({...m,line:-1,result:'무'}),'핸디 무 (홈 -1)');}
 console.log('r1400 ok');

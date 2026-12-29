@@ -22,7 +22,7 @@ vm.runInContext(browser.slice(0,browser.indexOf("function bindActionButton")),ui
 const name=n=>vm.runInContext(n,ui);
 const handi={marketFamily:"HANDICAP",line:-2.5,pick:"패",result:"패",handicapEffectiveLine:2.5,home:"탬파베이 레이스",away:"클리블랜드 가디언스"};
 assert.match(name("pastResultPickLabel")(handi),/클리블랜드 가디언스 \+2\.5/);
-assert.match(name("pastOfficialResultLabel")(handi),/홈 탬파베이 레이스 -2\.5/);
+assert.match(name("pastOfficialResultLabel")(handi),/클리블랜드 가디언스 \+2\.5 플핸/);
 assert.match(name("pastResultPickLabel")({...handi,pick:"승",handicapEffectiveLine:-2.5}),/탬파베이 레이스 -2\.5/);
 const overlay=fn("r443ShowAppliedManual");
 const mstate={...state,manualReviewSelections:{["260121|"+fn("gameSeed")(auto)]:over}};
