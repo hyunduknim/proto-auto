@@ -1,0 +1,15 @@
+name: 맞대결 새 경기 시험
+on:
+  push: { branches: [claude/project-thread-5pxq66], paths: [".github/workflows/h2h-probe.yml", "tools/h2h/probe.cjs"] }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node tools/h2h/probe.cjs
+          ls -l probe; gzip -9 -f probe/*.json
+          git add -f probe && git -c user.name=bot -c user.email=noreply@github.com commit -qm "probe output [skip ci]"
+          git push -q origin HEAD:claude/project-thread-5pxq66
