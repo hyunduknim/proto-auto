@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          node tools/h2h/probe.cjs
-          ls -l probe; gzip -9 -f probe/*.json
+          mkdir -p probe; node tools/h2h/nhl.cjs /tmp/nhl.json > probe/log.txt 2>&1 || true; ls -l /tmp/nhl.json >> probe/log.txt 2>&1 || true
+          ls -l probe; true
           git add -f probe && git -c user.name=bot -c user.email=noreply@github.com commit -qm "probe output [skip ci]"
           git push -q origin HEAD:claude/project-thread-5pxq66
