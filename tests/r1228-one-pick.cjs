@@ -2,7 +2,7 @@
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require('path').join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(n){const i=s.lastIndexOf('function '+n+'(');let d=0;for(let k=s.indexOf('{',i);k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(i,k+1);}}}
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const S={};const names=['r1216Lab','r1228Lab','r1228Star','r1228Auto','r1228Ex','r1228HkEx','r1228Same','r1381W','r1228Final','r1278Fill','r1228Say','r1228Fold','r1228Box','r1228Nhl'];
+const S={};const names=['r1216Lab','r1228Lab','r1228Star','r1228Auto','r1228Ex','r1228HkEx','r1228Same','r1381W','r1228Final','r1278Fill','r1228Say','r1228Fold','r1228Box','r1228Box0','r1228Nhl'];
 const F=new Function('R1278','R1228','R1229','r983Esc','r560N','r1174Pick','r1184Wait','r1207Pick','r1219Pk','r1219Mk','r1219G','r1049Html',names.map(grab).join('')+';return {'+names.join(',')+'};')(
  {get on(){return !!S.fill}},{on:true},{on:true},esc,String,m=>S.star||null,m=>S.wait||0,m=>S.ex||{P:{none:'cut'},M:[]},m=>S.hk===null?null:S.hk||{},()=>S.X||[],()=>null,m=>S.nhlHtml||'');
 const base={home:'홈팀',away:'원정팀',gmTs:'1',no:'1'};
