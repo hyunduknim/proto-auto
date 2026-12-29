@@ -1,0 +1,20 @@
+espn miss kor.1/scoreboard?dates=202609&limit=400 HTTP Error 400: Bad Request
+espn miss kor.1/scoreboard?dates=202612&limit=400 HTTP Error 400: Bad Request
+espn miss kor.1/scoreboard?dates=202701&limit=400 HTTP Error 400: Bad Request
+espn miss kor.1/scoreboard?dates=202608&limit=400 HTTP Error 400: Bad Request
+espn miss kor.1/scoreboard?dates=202610&limit=400 HTTP Error 400: Bad Request
+espn miss kor.1/scoreboard?dates=202611&limit=400 HTTP Error 400: Bad Request
+soccer asked 360 missing 6
+nhl asked 3 missing 0
+fixtures 60 with corners 60 with weather 56 nhl 16
+
+real	0m50.088s
+user	0m2.081s
+sys	0m0.328s
+soccer asked 0 missing 0
+nhl asked 0 missing 0
+fixtures 60 with corners 60 with weather 56 nhl 16
+
+real	0m0.213s
+user	0m0.197s
+sys	0m0.016s
