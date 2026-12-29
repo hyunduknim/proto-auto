@@ -1,4 +1,0 @@
-Error: no name for Utah Utah Hockey Club / Carolina Hurricanes
-    at exports.pack (/home/runner/work/proto-auto/proto-auto/tools/h2h/nhl.cjs:9:64)
-    at /home/runner/work/proto-auto/proto-auto/tools/h2h/nhl.cjs:14:189
-ls: cannot access '/tmp/nhl.json': No such file or directory
