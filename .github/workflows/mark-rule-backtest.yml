@@ -2,7 +2,7 @@ name: R1125 auto-mark rule backtest
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -10,5 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tools/odds-league.cjs
-      - uses: actions/upload-artifact@v4
-        with: {name: league-odds, path: /tmp/league-odds.json, retention-days: 3}
+      - run: |
+          mkdir -p study && gzip -9 -c /tmp/league-odds.json > study/league-odds.json.gz && git add study
+          git -c user.name=bot -c user.email=noreply@github.com commit -qm "R1407 study data [skip ci]" && git push -q origin HEAD:claude/project-thread-rzhld2
