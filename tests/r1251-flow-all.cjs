@@ -10,14 +10,14 @@ let state=null;const doc={getElementById:()=>({}),createElement:()=>({}),head:{a
 const now=Date.now(),iso=t=>new Date(t).toISOString(),kd=t=>new Date(t+9*3600e3).toISOString();
 const M=new Function('document','r560N','r474FlowHtml','r983Games','r1219Pk','R1181b','r1181Ok','state',code.replace('let r1251Sp','var r1251Sp'))(doc,x=>x,()=>'',()=>state.markingGames,()=>null,{on:false},()=>true,null);
 // words
-assert.strictEqual(M.r1251Hc('토론토',1.5),'토론토 플핸 +1.5');assert.strictEqual(M.r1251Hc('워싱턴',-1.5),'워싱턴 마핸 -1.5');
-assert.strictEqual(M.r1251Lab('HANDICAP','승',-2.5,'클리블랜드','뉴욕'),'클리블랜드 마핸 -2.5');assert.strictEqual(M.r1251Lab('HANDICAP','패',-2.5,'클리블랜드','뉴욕'),'뉴욕 플핸 +2.5');
+assert.strictEqual(M.r1251Hc('토론토',1.5),'토론토 +1.5 플핸');assert.strictEqual(M.r1251Hc('워싱턴',-1.5),'워싱턴 -1.5 마핸');
+assert.strictEqual(M.r1251Lab('HANDICAP','승',-2.5,'클리블랜드','뉴욕'),'클리블랜드 -2.5 마핸');assert.strictEqual(M.r1251Lab('HANDICAP','패',-2.5,'클리블랜드','뉴욕'),'뉴욕 +2.5 플핸');
 assert.strictEqual(M.r1251Lab('MONEYLINE','승',null,'a','b'),'승');
 const em={tagName:'EM',textContent:'핸디 +1.5'},node={parentNode:{previousElementSibling:em}};
-assert.strictEqual(M.r1251Ctx(node,'샬럿 +1.5 — 예상 1점 차라 반반'),'샬럿 플핸 +1.5 — 예상 1점 차라 반반');
-assert.strictEqual(M.r1251Ctx(node,'워싱턴 -1.5 비추 — 2골 차 35% 정도'),'워싱턴 마핸 -1.5 비추 — 2골 차 35% 정도');
-assert.strictEqual(M.r1251Ctx(node,'마핸 -1 3.20은 두 골 차 필요해 비추'),'마핸 -1 3.20은 두 골 차 필요해 비추');
-assert.strictEqual(M.r1251Ctx(node,'⭐ 애스턴 빌라 플핸 +1 — 위 결론 쪽'),'⭐ 애스턴 빌라 플핸 +1 — 위 결론 쪽');
+assert.strictEqual(M.r1251Ctx(node,'샬럿 +1.5 — 예상 1점 차라 반반'),'샬럿 +1.5 플핸 — 예상 1점 차라 반반');
+assert.strictEqual(M.r1251Ctx(node,'워싱턴 -1.5 비추 — 2골 차 35% 정도'),'워싱턴 -1.5 마핸 비추 — 2골 차 35% 정도');
+assert.strictEqual(M.r1251Ctx(node,'-1 마핸 3.20은 두 골 차 필요해 비추'),'-1 마핸 3.20은 두 골 차 필요해 비추');
+assert.strictEqual(M.r1251Ctx(node,'⭐ 애스턴 빌라 +1 플핸 — 위 결론 쪽'),'⭐ 애스턴 빌라 +1 플핸 — 위 결론 쪽');
 assert.strictEqual(M.r1251Ctx({parentNode:{previousElementSibling:{tagName:'EM',textContent:'언오버 6.5'}}},'토론토 +1.5'),'토론토 +1.5');
 // menu: soccer + 국내농구 (no movement) + hockey
 const row=(no,f,ln,ch,hist)=>({no,gmTs:'g1',marketFamily:f,line:ln,choices:ch.map(([label,odds])=>({label,odds})),oddsFetchedAt:iso(now-60000),precision:{observedAt:iso(now-60000),history:hist||[]}});
@@ -28,18 +28,18 @@ const kbl={gmTs:'g1',no:'9',sport:'농구',league:'KBL',home:'정관장',away:'K
 const tH=now+5*3600e3;
 state={markingGames:[soc,kbl],r977:{},r1219:{games:{'토론토|워싱턴':{t:tH,h:[[Math.round((now-3600e3)/60000),2.2,1.69,1.5,1.52,2.5,6.5,1.95,1.9],[Math.round(now/60000),2.25,1.68,1.5,1.53,2.45,6.5,1.96,1.9]]}}},r1049:{}};
 M.setState(state);const el={innerHTML:''};M.r1251Render(el);let h=el.innerHTML;/* R1287: hockey sits on the 🌍 피나클 page */assert(!h.includes('🏒')&&!h.includes('<svg'));M.r1287Src('P');M.r1251Render(el);assert(!el.innerHTML.includes('정관장'));h+=el.innerHTML;
-assert(h.includes('애스턴 빌라 플핸 +1')&&h.includes('첼시 마핸 -1'),'soccer handicap words');
-assert(h.includes('★ 애스턴 빌라 플핸 +1'),'our pick starred');
+assert(h.includes('애스턴 빌라 +1 플핸')&&h.includes('첼시 -1 마핸'),'soccer handicap words');
+assert(h.includes('★ 애스턴 빌라 +1 플핸'),'our pick starred');
 assert(h.includes('일반승')&&h.includes('언오버 3.5')&&h.includes('핸디캡 -1 (홈 기준)'),'all three markets');
-assert(h.includes('정관장 플핸 +1.5')&&h.includes('KCC 마핸 -1.5')&&h.includes('아직 안 움직임'),'국내농구 shown without movement');
-assert(h.includes('토론토 플핸 +1.5')&&h.includes('워싱턴 마핸 -1.5')&&h.includes('오버 6.5'),'hockey from Pinnacle');
+assert(h.includes('정관장 +1.5 플핸')&&h.includes('KCC -1.5 마핸')&&h.includes('아직 안 움직임'),'국내농구 shown without movement');
+assert(h.includes('토론토 +1.5 플핸')&&h.includes('워싱턴 -1.5 마핸')&&h.includes('오버 6.5'),'hockey from Pinnacle');
 assert(h.includes('🔔 바뀐 베트맨 배당 1번')&&/1[.]69 → <b>1[.]73<.b><i class=.up.>▲/.test(h),'change list');
 assert(h.includes('🏒')&&h.includes('⚽')&&h.includes('🏀'),'sport buttons');
 assert(!/>승</.test(h.split('핸디캡 -1 (홈 기준)')[1].split('r1251N')[0]),'no bare 승 column under handicap');
 fs.writeFileSync('/tmp/r1251t/out.html','<meta charset=utf8><body style="background:#000;color:#eee">'+h);
 // 🏀 농구 menu and 🎯 자동마킹 line on cards
-{const f=new Function('r1251On','r1251Hc',fn('r1205Pk')+';return r1205Pk;')(()=>true,M.r1251Hc);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:-2.5,home:'클리블랜드',away:'뉴욕 닉스'}),['핸디','뉴욕 닉스 플핸 +2.5']);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:8.5,home:'클리퍼스',away:'덴버'}),['핸디','덴버 마핸 -8.5']);}
-{const f=new Function('r1251On','r1251Hc','r560N',fn('r1216Lab')+';return r1216Lab;')(()=>true,M.r1251Hc,x=>x);assert.strictEqual(f({marketFamily:'HANDICAP',pick:'승',line:1.5,home:'샬럿',away:'필라'}),'샬럿 플핸 +1.5');}
+{const f=new Function('r1251On','r1251Hc',fn('r1205Pk')+';return r1205Pk;')(()=>true,M.r1251Hc);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:-2.5,home:'클리블랜드',away:'뉴욕 닉스'}),['핸디','뉴욕 닉스 +2.5 플핸']);assert.deepStrictEqual(f({fam:'HANDICAP',pick:'패',line:8.5,home:'클리퍼스',away:'덴버'}),['핸디','덴버 -8.5 마핸']);}
+{const f=new Function('r1251On','r1251Hc','r560N',fn('r1216Lab')+';return r1216Lab;')(()=>true,M.r1251Hc,x=>x);assert.strictEqual(f({marketFamily:'HANDICAP',pick:'승',line:1.5,home:'샬럿',away:'필라'}),'샬럿 +1.5 플핸');}
 // the block sits outside r983FlowRender's body (R1251b)
 assert(js.indexOf('function r1251On()')>js.indexOf("하나씩 생깁니다</div>');}"),'block after r983FlowRender');
 // switch

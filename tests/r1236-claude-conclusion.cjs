@@ -20,5 +20,5 @@ else{assert(!c0.includes('테스트문장A')&&c0.includes('① 전력 비교: ')
 assert(src.includes('sum:S(v.sum,3200)'),'longer 결론 kept');
 console.log('r1236 ok');
 // R1236b: scores like '84-74 승' stay as scores
-{const i=src.indexOf('function r1234Fix');const j=src.indexOf('\n',i);const f=new Function(src.slice(i,j)+';return r1234Fix;')();
+{const i=src.indexOf('function r1234Fix');const j=src.indexOf('\n',i);const f=new Function('const R1400={on:false};'+src.slice(i,j)+';return r1234Fix;')();
 assert(f('KCC 원정 84-74 승')==='KCC 원정 84-74 승','score kept');assert(f('휴스턴 -7.5 승')==='휴스턴 마핸 -7.5','handicap still renamed');console.log('r1236b ok');}
