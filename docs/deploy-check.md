@@ -1,11 +1,11 @@
 # Is my push live?
 
-A push to `main` is put on the site by Cloudflare Workers Builds (check run "Workers Builds: protonumber").
+A push to `main` is put on the site by Cloudflare Workers Builds, about half a minute after the push.
 
-- `success`, with a "Version ID" in its summary: live about half a minute after the push.
-- `failure`, with no Version ID, after 15 to 19 seconds: NOT live, the site keeps the version before it. Seen on
-  c1722c8, b6c3ecd, 1dbb2cb, e000f8f (12/29 evening) and 8edb5a6 (12/29 22:14 KST). Each earlier one went live
-  only because the next push carried the same code and its build passed, so the code itself was fine.
-  The reason is in the Cloudflare build log, which these sessions can't open.
+The check run "Workers Builds: protonumber" can mislead. When the same commit is also pushed to a working branch,
+that branch gets its own build, which fails, and GitHub shows only the newest of the two. List both:
 
-Always look at the live page after a push. If the check failed, the next build carries the change.
+    gh api "repos/hyunduknim/proto-auto/commits/<sha>/check-runs?filter=all&check_name=Workers%20Builds:%20protonumber"
+
+The run with `success` and a "Version ID" in its summary is the one from `main`. Pushing only to `main` avoids the mix-up.
+Always look at the live page too, and reload it once the build has finished.
