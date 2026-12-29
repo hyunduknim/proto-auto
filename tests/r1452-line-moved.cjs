@@ -7,4 +7,7 @@ vm.runInContext("V={pk:{f:'TOTAL',l:'오버',ln:231.5}}",c);assert.equal(J('r127
 vm.runInContext("V={pk:{f:'TOTAL',l:'언더',ln:231.5},lu:{ch:true,pk:{f:'TOTAL',l:'오버',ln:231.5}}}",c);assert.equal(J('r1278Fill(m,F)').lab,'오버 233.5','a line-up change counts');
 vm.runInContext("V=null",c);assert.equal(J('r1278Fill(m,F)').lab,'애틀랜타 승','no analysis: as before');
 vm.runInContext("V={pk:{f:'TOTAL',l:'오버',ln:233.5}};ST={f:'TOTAL',l:'오버',ln:233.5,lab:'오버 233.5 ⭐',o:1.76}",c);assert.equal(J('r1278Fill(m,F)').lab,'오버 233.5 ⭐');
-vm.runInContext("ST=null;R1452.on=false",c);assert.equal(J('r1278Fill(m,F)').lab,'애틀랜타 승');console.log('r1452 ok');
+vm.runInContext("ST=null;R1452.on=false",c);assert.equal(J('r1278Fill(m,F)').lab,'애틀랜타 승');
+{const g=s.match(/function r1452Near[(][^]*?;}(?=\n)/)[0],h=s.match(/function r1228Same[(].*/)[0],N=new Function('R1452',h+'\n'+g+';return r1452Near')({on:true}),b={sport:'농구'},q={f:'TOTAL',l:'언더',ln:224.5};
+assert.equal(N(b,{f:'TOTAL',l:'언더',ln:223.5},q),true);assert.equal(N(b,{f:'TOTAL',l:'오버',ln:224.5},q),false);assert.equal(N(b,{f:'TOTAL',l:'언더',ln:219.5},q),false);assert.equal(N({sport:'축구'},{f:'TOTAL',l:'언더',ln:3.5},{f:'TOTAL',l:'언더',ln:2.5}),false);assert.ok(s.includes('!r1452Near(m,F,z7.pk))return r1308Lu(z7)'));}
+console.log('r1452 ok');
