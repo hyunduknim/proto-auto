@@ -1,4 +1,4 @@
-name: 맞대결 새 경기 시험
+name: 맞대결 새 경기 시험2
 on:
   push: { branches: [claude/project-thread-5pxq66], paths: [".github/workflows/h2h-probe.yml", "tools/h2h/probe.cjs"] }
 permissions: { contents: write }
