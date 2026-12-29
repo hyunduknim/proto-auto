@@ -6,10 +6,10 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
       - run: |
-          node tools/draw-fd.cjs /tmp/fd.json & node tools/draw-study.cjs 260001 260077 /tmp/d1.json & node tools/draw-study.cjs 260078 260154 /tmp/d2.json & wait
-          mkdir -p study && for f in fd d1 d2; do gzip -9 -c /tmp/$f.json > study/$f.json.gz; done; git add study
-          git -c user.name=bot -c user.email=noreply@github.com commit -qm "draw study data [skip ci]" && git push -q origin HEAD:claude/project-thread-rzhld2
+          put(){ mkdir -p study && gzip -9 -c /tmp/$1.json > study/$1.json.gz && git add study && git -c user.name=bot -c user.email=noreply@github.com commit -qm "draw study data [skip ci]" && git push -q origin HEAD:claude/project-thread-rzhld2; }
+          timeout 60 node tools/draw-fd.cjs /tmp/fd.json; [ -s /tmp/fd.json ] && put fd
+          node tools/draw-study.cjs 260001 260153 /tmp/d1.json; put d1
