@@ -31,9 +31,15 @@ Example (토트넘 vs 브라이턴, 언더 2.5):
 `"pf":{"h":"홈에서 안 내주는 팀과 원정에서 안 내주는 팀","why":[["홈","토트넘은 홈 최근 5경기에서 2골만 내줬습니다. 지지 않은 경기도 5번 모두입니다."],["수비","브라이턴은 원정 최근 5경기에서 3골만 내줬습니다. 쉽게 무너지지 않습니다."],["흐름","토트넘의 최근 10경기 가운데 9경기가 언더였습니다."]],"risk":"브라이턴은 최근 두 경기에서 8골을 넣었습니다. 이른 골이 나오면 경기가 열릴 수 있습니다."},`
 `"od":{"h":"해외와 비슷하게 주는 언더","why":[["가격","베트맨 언더 배당이 피나클과 큰 차이가 없습니다."],["다른 선택","승패는 양 팀이 팽팽해서 골 수를 골랐습니다."]]}`
 
+## R1441 짧게 쓰기 (owner 12/30 03:31 "잘만들긴 했는데 글이 너무길어 / 코너 경고는 팀비교에다가 넣고 / 결장 변수 날씨 이것만 따로 만들어줘")
+Wins over R1420 for length. The card now has a small 🚨 경기변수 box with only 결장 (your 🚑 row), 변수 (`pf.risk`) and 날씨 (by itself); 코너킥 and 경고 are rows of the two-team table.
+- `pf.why`: 3 or 4 lines, each ONE short sentence of about 45 characters with its number. The screen shows the first three and only their first sentence, so put the deciding fact first. No 결장 line (the box has it) and no 그림 line (the 예상 점수 has it) unless perf.sh needs a third.
+- `pf.risk`: one or two short sentences; it is the 변수 line of the box. `od.why`: 2 or 3 lines, one sentence each where it can be said in one.
+- 🚑 결장: names only, the few who matter ("번리 하타테·오바페미 등 4명 결장 · 링컨 맥그랜들스 결장").
+
 ## R1440 경기변수 · 코너킥 · 경고 (owner 12/30 02:36 "경기력분석에 경기변수,축구같은경우 경고 코너킥까지 만들어줘")
-Nothing to write: the site counts these by itself (first goal, last 15 minutes, corners, cards, sendings-off, weather, overtime, close games) and shows them in 🏟 경기력 분석. No new field, and an entry is never refused for it.
-Your 🚑 결장·선발, 🌍 외국인 선수 and 🗓 일정·체력 rows now stand first in that 경기변수 part, so keep them short. Do not write corner or card numbers in `pf`; they are on the card already. They do not choose a pick.
+Nothing to write: the site counts these by itself (first goal, last 15 minutes, corners, cards, sendings-off, weather, overtime, close games); the box and the two-team table use them (R1441). No new field, and an entry is never refused for it.
+Your 🚑 결장·선발 row stands first in the 경기변수 box, so keep it short. Do not write corner or card numbers in `pf`; they are on the card already. They do not choose a pick.
 
 ## R1389 📰 리그 분석 — NBA, NHL, EPL, 챔피언십 articles, renewed EVERY DAY at 15:09 KST (owner 12/29 06:05 "NBA면 보스턴이압승하는 이유와 리그분석 EPL 아스널 최근 부진한이유", 06:07 "NBA NHL EPL 챔피언쉽 이정도만", 18:37 "리그분석은 매일 업데이트 해주기 이것도 색깔입혀서 고퀄리티로 만들어주기")
 Only these four leagues. It is reading material: it never changes a pick or a 자동마킹 rule. No site deploy is needed, only step 5.
