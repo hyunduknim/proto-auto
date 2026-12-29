@@ -9,6 +9,7 @@ const m={sport:'축구',home:'가',away:'나',r1440:{l:'eng.1',H,A,L:[100,10,3.4
 let h=F.box(m,v,same);assert.equal((h.match(/<li>/g)||[]).length,3,'three lines only');for(const t of ['결장','홍길동 결장','변수','하나입니다. 둘입니다.','주전을 아낄','날씨','비 4.2mm · 3도 · 공이 미끄럽습니다'])assert(h.includes(t),t+h);assert(!/셋입니다|r14T|코너킥|먼저 넣은/.test(h));
 h=F.box(m,v,{same:false,oth:true});assert(!/하나입니다/.test(h)&&/선제골|먼저/.test(h),'a risk written for another pick is not shown');
 h=F.box({sport:'축구',home:'가',away:'나'},null,same);assert(/아직 들어온 소식이 없습니다/.test(h)&&!/날씨|변수<\/b>/.test(h));assert.equal(F.box({_nhl:true,home:'가',away:'나'},null,same),'');
+h=F.box({...m,r643:{done:true,home:{miss:5,names:['a','b','c','d']},away:{miss:0,names:[]}}},v,same);assert(/선발 명단 나옴 · 가 주전 5명 빠짐 \(a, b, c 외\) · 나 주전 그대로/.test(h)&&!/홍길동/.test(h),h);
 let r=F.rows(m);assert.deepEqual(r.map(x=>x[0]),['코너킥','내준 코너킥','경고','퇴장']);assert.deepEqual(r[2].slice(1),['1.2장','3.0장','h']);assert(/8~10경기 평균/.test(r.sub));assert.equal(F.rows({sport:'축구',home:'가',away:'나'}).length,0);assert.equal(F.rows({sport:'농구'}).length,0);
 let w=F.why([['홈','한 문장짜리 긴 까닭입니다. 덧붙입니다.'],['결장','누가 빠집니다.'],['가격','꽤 긴 첫 문장이 여기 있습니다. 다만 뒤집는 말이 있습니다.'],['수비','세 번째로 적은 까닭입니다.'],['그림','2-1을 봅니다.']],{ex:[2,1]},'누가 결장');
 assert.deepEqual(w,[['홈','한 문장짜리 긴 까닭입니다.'],['가격','꽤 긴 첫 문장이 여기 있습니다. 다만 뒤집는 말이 있습니다.'],['수비','세 번째로 적은 까닭입니다.']]);

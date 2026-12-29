@@ -14772,7 +14772,9 @@ function r1441On(){return R1441.on&&R1440C.on;}
 function r1441X(m){return m._nhl?((state&&state.r1440N)||{})[m.home+'|'+m.away]:m.r1440;}
 function r1441Sent(t,n){return r1420Split(t).slice(0,n).join(' ');}
 function r1441Risk(v,S){if(!v||!S.same||S.chg)return '';const p=v.pf&&v.pf.risk;return p?r1441Sent(r1357T(p),2):r1420Rows(v).get(/변수/);}
-function r1441Out(m,v,S){return S.chg?r1420Out(m):r1420Rows(v).get(/결장/)||r1420Out(m);}
+/* once the line-ups are out they are the 결장 row: 토트넘–브라이턴 04:30 said 소식이 없습니다 while the 선발 명단 box above it counted five regulars missing */
+function r1441Lu(m){if(m.sport!=='축구')return '';const e=m.r643&&m.r643.done?m.r643:null,l=m.r768&&m.r768.lu||null,[H,A]=r1420Nm(m),one=(n,x,a)=>{const z=x&&x.miss!=null?[Number(x.miss),x.names||[]]:a&&Array.isArray(a.miss)?[a.miss.length,a.miss]:null;return !z?'':n+(z[0]>0?' 주전 '+z[0]+'명 빠짐'+(z[1].length?' ('+z[1].slice(0,3).join(', ')+(z[0]>3?' 외':'')+')':''):' 주전 그대로');};const t=[one(H,e&&e.home,l&&l.h),one(A,e&&e.away,l&&l.a)].filter(Boolean);return t.length?'선발 명단 나옴 · '+t.join(' · '):'';}
+function r1441Out(m,v,S){const l=r1441Lu(m);if(l)return l;return S.chg?r1420Out(m):r1420Rows(v).get(/결장/)||r1420Out(m);}
 function r1441Rain(w){const [t,r,p,s,g]=w;return (s>=.5?'눈':r>=.5?'비 '+r+'mm':p>=60?'비 올 수 있음':'비 없음')+' · '+t+'도'+(g>=10?' · 바람 초속 '+g+'m':'')+(s>=1?' · 공이 잘 안 구릅니다':r>=2?' · 공이 미끄럽습니다':g>=10?' · 긴 패스가 흔들립니다':t>=30?' · 후반에 지칠 수 있습니다':'');}
 function r1441Box(m,v,S,G){try{const X=r1441X(m),soc=m.sport==='축구',T=[],N=[];if(soc){if(X)r1440Soc(m,X,T,N);}else if(m._nhl){if(X&&X.H&&X.A)r1440Nhl(m,X,T,N);}else r1440Ball(m,G,T,N);
 const L=[],inj=r1441Out(m,v,S),k=r1441Risk(v,S),cup=N.find(x=>x[0]==='일정'&&x[2].indexOf('주전을 아낄')>0),c=N.find(x=>x[0]!=='일정'&&x[0]!=='날씨')||N.find(x=>x[0]==='일정'&&x[2].indexOf('이틀 연속')>0);
