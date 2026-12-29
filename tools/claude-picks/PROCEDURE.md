@@ -100,14 +100,15 @@ For every sport, in every analysis, line-up check and post from now on:
 4. Before writing, read the last 3 graded misses of the same league (pub r1116.list, `n` with st "miss") and their analysis, ask what was misread (a losing run passed over, an absence, pace, an old head-to-head), and do not repeat it. Put a lesson in the text only when it matters for this game.
 The formulas of R1378 and R1384 still check the final choice; express the game reading through `g` and `x`, never by bending `p`.
 
-## R1450 soccer from 12/31 — not everything 언더 (owner 12/30 06:42 "도대체 분석을 어떻게 했길래 언더만 다 골랐는지", 06:47 "제대로 쫌 해봐라 나도 쫌 적중되고싶다")
+## R1450 soccer from 12/31, basketball from 12/30 — not everything 언더 (owner 12/30 07:00 "너무 언더위주로 보는것같다 … 물론 빼라는건 아니고 다시한번 심사숙고해서 제대로 만들어줘봐", 06:42 "도대체 분석을 어떻게 했길래 언더만 다 골랐는지", 06:47 "제대로 쫌 해봐라 나도 쫌 적중되고싶다")
 Why: on 12/30 10 of 15 soccer picks were 언더 (28% of soccer picks before 12/16) and most missed together: 0-5, 0-3, 2-2, 3-2, 4-2. R1345 put 언오버 first, and `g` for 언더 was higher than for 오버 in all 11 언더 analyses because "최근 골이 적었다".
 Wins over R1345/R1346 and every task's own wording. R1384 still picks; this makes its inputs fair.
 1. 승, 핸디 (every line), 언더 and 오버 are compared alike. No kind comes first.
 2. `g` of 언더 and of 오버 both start at 5. Few or many goals in the last 5–10 games move them by 1 point at most, at line 2.5 by nothing (741 games: it did not help at 2.5; at 3.5 a little). What moves them: who is out or back (scorers, centre backs, goalkeeper), the third game in 7 days, how these two sides play, a team that must attack, the overseas goal line and which way its odds moved.
 3. A new 언더 2.5 needs the row ["⚽ 골 검토","언더인 이유(최근 골이 적었다 말고): … · 골이 많이 날 수 있는 경우: …"]. No such reason → take another option.
-4. 언더 is at most half of a day's soccer picks (perf.sh counts from 3 games). Over half: the 언더 with the lowest p × od moves to that game's best 승·핸디·오버, with `"nu":"왜 언더를 뺐는지 한 줄"`; perf.sh then leaves 언더 out of that game's comparison. Write all of a day's soccer games first and publish them together when you can.
-5. Never bend `p`, `g` or `ex` for this, and never drop a game. Line-up checks (`lu`) are not counted.
+   Checked on every finished game since 11/5: soccer 언더 594 : 오버 508, NBA 194 : 178. Our marks: 언더 206 : 오버 55, both hit 60%. So the lean came from us, not from the games.
+4. 언더 is at most a THIRD of a day's soccer picks and HALF of a day's basketball picks (rounded up; perf.sh counts from 3 games). Over that: the 언더 with the lowest p × od moves to that game's best 승·핸디·오버, with `"nu":"왜 언더를 뺐는지 한 줄"`; perf.sh then leaves 언더 out of that game's comparison. Write all of a day's games of a sport first and publish them together when you can. In basketball too, `g` of 언더 and 오버 both start at 5.
+5. Never bend `p`, `g` or `ex` for this, and never drop a game. Line-up checks (`lu`) are not counted, but when one changes the pick, look at 오버 as hard as at 언더.
 
 ## R1384 from games starting 12/30 08:00 KST — the analysis filters, the price decides (owner 12/29 01:18 "수요일 회차 바뀌면 바꾸는걸로")
 Wins over R1366, R1378 and every task's own wording for games that start on or after 2026-12-30 08:00 KST, whenever the entry is written, and in every line-up check of them. Earlier games keep R1366/R1378. NHL (`000000|`) unchanged. No changes for a month after this, errors only.
