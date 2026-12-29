@@ -5,6 +5,32 @@ The owner (call him 형님, always 존댓말) asked for Claude's own daily analy
 automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` from the `claude-picks` branch every
 5 minutes, shows it on the 🤖 클로드추천 tab, and settles every pick automatically from the official score.
 
+## R1420 두 칸으로 쓰기 — 🏟 경기력 분석 (`pf`) 과 💰 배당 분석 (`od`) (owner 12/29 18:37 "경기력분석 배당분석 새롭게 제대로 디테일하게 다시 만들어주기")
+Every sport, every NEW entry of a game from 12/30, and every entry you rewrite. This is about how the reasons are WRITTEN; how the pick is chosen (R1384, R1366, R1390) does not change.
+Wins over R1306 for the shape of `sum`, and over every task prompt that says how to write `sum`: do not write `sum` any more, perf.sh builds it from the two parts. All other fields stay as before (d, rows, how, edge, fit, pk, fc, ex, mx, lu).
+**The two fields**
+- `"pf": {"h": "…", "why": [["말머리","…"], … 3~5], "risk": "…"}` — why this pick, from the GAME only. `"od": {"h": "…", "why": [["말머리","…"], … 2~4]}` — what the ODDS say, only odds.
+- `h` = the point in one line, 10~50 characters, readable alone ("브라이턴은 지키고 토트넘은 홈에서 안 내줍니다"). Not the pick's name again.
+- each `why` line = 말머리 (1~7 characters, no two the same) + one or two plain sentences, 15~120 characters. One line, one reason. Most important first.
+- `risk` = the one thing that could break this pick, said honestly. Leave it out only when there is none.
+**Order of thinking (R1390: the game first, the chance last).** Read before you write:
+1. `bash tools/claude-picks/game_facts.sh slate.json` (`snap.sh "slate&h=…" > slate.json`): both teams' last five real scores, averages, streak, home/away, record against Betman's lines and head-to-head, from Betman's official rounds. Free, no lookup. Use it over the site's own recent results for 국내 (that feed had wrong scores on 12/24). National cups abroad and hockey are not in it: use the slate and articles.
+2. Who scores and who concedes, and why the last games went that way. Who is out and what that changed. Rest and travel. Where it is played. How these two met.
+3. Then the expected score (`ex`), then the pick (R1384), then the odds.
+**What to put in `pf`** (pick the 3~5 that decide THIS game; at least two lines with real numbers): 공격 · 수비 · 흐름 · 홈 · 원정 · 결장 · 복귀 · 체력 · 맞대결 · 외국인 · 골리 · 스타일.
+Each line says what is so AND what it means for this pick: "포틀랜드는 최근 10경기 2승이고 경기당 104점에 그칩니다. 점수가 많이 나기 어렵습니다." A record alone is not a reason. When the numbers point against the pick, say it in `risk`, never hide it.
+**What to put in `od`**: 가격 (what Betman pays for the pick against 피나클·벳페어: 잘 줍니다 / 비슷합니다 / 덜 줍니다) · 해외 (which side overseas favours, and what it means if the pick is the other side) · 움직임 (which way the odds went and since when) · 다른 선택 (why the other bets of the game were left).
+국내 (KBL, WKBL, V-리그): no overseas talk; 가격 · 움직임 · 다른 선택 from Betman's own odds. Hockey: 피나클 only; before it is out, one line "피나클 배당은 아직 안 나왔습니다" and what line you would want.
+**The card shows these by itself — do not retell them as a list**: the expected score against the line and what must happen to win it, the two-team table (rank, last five, goals or points, shots, home/away, rest), the last five scores, every option with Betman and 피나클 odds and how well it pays, the side overseas favours, the odds moves, the record against Betman's lines. Use a number only when it carries a reason.
+- `how` = [일반승, 핸디, 언오버]: write "<option> — <까닭>"; the part after " — " is shown under that market as 고른 까닭 / 안 고른 까닭. `mx[].x` is shown under the option it belongs to. Both in plain words ("한 골 차 경기가 많아서"), no code words.
+**Words**: 존댓말, easy words, no 패스·쉬어 가기, no 본전·제값·짜다·후한·마진·커버·백투백, no % and no 확률 (R1357). Handicaps as "보스턴 -9.5 마핸" / "토론토 +7.5 플핸" (R1400). Never invent a number: no data → leave the line out.
+⚽ Handicap 1 in soccer has three results: "버밍엄 -1 마핸" needs a win by two, a one-goal win is 핸디 무승부 and LOSES both sides. "카디프 +1 플핸" wins only when Cardiff draws or wins. (12/29: two texts said the one-goal win also hits.)
+**Line-up change that changes the pick** (`lu.ch` true, R1307): rewrite `pf` and `od` for the new pick too, then the card shows the new text. If there is no time, `lu.why` alone is enough: the card then says why it changed and folds the old text.
+perf.sh checks all of this and says what to fix. Older entries without the two fields still show.
+Example (토트넘 vs 브라이턴, 언더 2.5):
+`"pf":{"h":"홈에서 안 내주는 팀과 원정에서 안 내주는 팀","why":[["홈","토트넘은 홈 최근 5경기에서 2골만 내줬습니다. 지지 않은 경기도 5번 모두입니다."],["수비","브라이턴은 원정 최근 5경기에서 3골만 내줬습니다. 쉽게 무너지지 않습니다."],["흐름","토트넘의 최근 10경기 가운데 9경기가 언더였습니다."]],"risk":"브라이턴은 최근 두 경기에서 8골을 넣었습니다. 이른 골이 나오면 경기가 열릴 수 있습니다."},`
+`"od":{"h":"해외와 비슷하게 주는 언더","why":[["가격","베트맨 언더 배당이 피나클과 큰 차이가 없습니다."],["다른 선택","승패는 양 팀이 팽팽해서 골 수를 골랐습니다."]]}`
+
 ## R1389 📰 리그 분석 — NBA, NHL, EPL, 챔피언십 articles, renewed EVERY DAY at 15:09 KST (owner 12/29 06:05 "NBA면 보스턴이압승하는 이유와 리그분석 EPL 아스널 최근 부진한이유", 06:07 "NBA NHL EPL 챔피언쉽 이정도만", 18:37 "리그분석은 매일 업데이트 해주기 이것도 색깔입혀서 고퀄리티로 만들어주기")
 Only these four leagues. It is reading material: it never changes a pick or a 자동마킹 rule. No site deploy is needed, only step 5.
 1. `bash tools/claude-picks/league_data.sh > /tmp/league.txt` (about 30 seconds; needs `gh`). It reads every finished game of the season, writes /tmp/league/tables.json and prints per league the table, last 10 (soccer 6) games,

@@ -1,0 +1,16 @@
+// R1420: the facts the written parts of a card rest on, from Betman's official finished rounds (odds-history branch, teams.json) — no web lookup.
+// usage: node game_facts.cjs teams.json slate.json   (slate.json = snap.sh "slate&h=…" or a list ["group|home|away", …])
+const fs=require('fs');const [,,tf,sf]=process.argv,T=JSON.parse(fs.readFileSync(tf,'utf8')),S=JSON.parse(fs.readFileSync(sf,'utf8'));
+const nm=x=>String(x||'').toLowerCase().replace(/[^0-9a-z가-힣]/g,''),same=(a,b)=>a===b||(Math.min(a.length,b.length)>=2&&(a.startsWith(b)||b.startsWith(a)));
+const N=t=>{const q=String(t).split(' ');return q.length>1&&/^(LA|맨체스터|뉴욕|서울|인천|안산|대전)$/.test(q[0])?q[0]+' '+q[1]:q[0];};
+const grp=(sp,lg)=>sp==='농구'?(lg.startsWith('WKBL')?'WKBL':lg.startsWith('KBL')?'KBL':lg.includes('NBA')?'NBA':'기타 농구'):sp;
+const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),G=T.g.filter(r=>r[6]!=null&&r[7]!=null).sort((a,b)=>(b[0]+b[1]).localeCompare(a[0]+a[1]));
+const L=(Array.isArray(S)?S.map(k=>String(k).split('|')).map(q=>({g:q[0],h:q[1],a:q[2],d:q[3]||'9999'})):(S.slate||[]).map(x=>({g:grp(String(x.sp),String(x.lg||'')),h:x.h,a:x.a,d:x.d||'9999',t:x.t})));
+const seen=new Set();for(const x of L){const id=x.g+x.h+x.a;if(seen.has(id))continue;seen.add(id);
+const of=t=>{const k=nm(t),o=[];for(const r of G){if(r[2]!==x.g&&!(x.g==='기타 농구'&&r[2]==='KBL'))continue;if(r[0]>=x.d)continue;const h=same(nm(r[4]),k),a=!h&&same(nm(r[5]),k);if(!h&&!a)continue;const w=z=>z==null?null:z===1?'무':(z===0)===h?'승':'패';o.push({d:r[0],lg:r[3],home:h,op:h?r[5]:r[4],f:h?r[6]:r[7],a:h?r[7]:r[6],w:w(r[8]),hc:r[9]?[h?r[9][0]:-r[9][0],w(r[9][1])]:null,ou:r[10]?[r[10][0],['언더','같음','오버'][r[10][1]]]:null});if(o.length>=60)break;}return o;};
+console.log('\n### '+x.g+' | '+x.h+' vs '+x.a+(x.t?' '+x.d+' '+x.t:''));const P=[x.h,x.a].map((t,i)=>{const o=of(t),c=(l,f)=>l.filter(f).length,av=(l,k)=>l.length?(l.reduce((s,z)=>s+z[k],0)/l.length).toFixed(x.g==='축구'||x.g==='배구'?2:1):'-',rec=l=>c(l,z=>z.w==='승')+'승'+(x.g==='축구'?c(l,z=>z.w==='무')+'무':'')+c(l,z=>z.w==='패')+'패';if(!o.length){console.log(t+': 공식 기록 없음');return o;}
+const l5=o.slice(0,5),l10=o.slice(0,10),v=o.filter(z=>z.home===(i===0)).slice(0,5);let st=1;while(st<o.length&&o[st].w===o[0].w)st++;
+console.log('- '+t+' 최근 5: '+l5.map(z=>z.d.slice(5)+(z.home?'홈 ':'원정 ')+N(z.op)+' '+z.f+':'+z.a+z.w).join(', '));
+console.log('  최근 5 '+rec(l5)+' 득점 '+av(l5,'f')+' 실점 '+av(l5,'a')+' 합계 '+(l5.reduce((s,z)=>s+z.f+z.a,0)/l5.length).toFixed(1)+' · 최근 10 '+rec(l10)+' 득점 '+av(l10,'f')+' 실점 '+av(l10,'a')+' · 지금 '+st+'연속 '+o[0].w+' · '+(i?'원정':'홈')+' 최근 '+v.length+' '+rec(v)+' 득점 '+av(v,'f')+' 실점 '+av(v,'a'));
+const h=l10.filter(z=>z.hc),u=l10.filter(z=>z.ou);console.log('  베트맨 기준 최근 10: 핸디 '+c(h,z=>z.hc[1]==='승')+'번 맞음 '+c(h,z=>z.hc[1]==='패')+'번 빠짐 · 언더 '+c(u,z=>z.ou[1]==='언더')+' 오버 '+c(u,z=>z.ou[1]==='오버')+' · 마지막 경기 뒤 '+(x.d<'9999'?Math.round((Date.parse(x.d)-Date.parse(o[0].d))/864e5)+'일째':''));return o;});
+const H=G.filter(r=>r[2]===x.g&&((same(nm(r[4]),nm(x.h))&&same(nm(r[5]),nm(x.a)))||(same(nm(r[4]),nm(x.a))&&same(nm(r[5]),nm(x.h))))&&r[0]<x.d).slice(0,5);console.log('- 맞대결: '+(H.length?H.map(r=>r[0]+' '+N(r[4])+' '+r[6]+':'+r[7]+' '+N(r[5])).join(', '):'모인 기록 없음 ('+T.from+'부터)'));}
