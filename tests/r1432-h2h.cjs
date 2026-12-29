@@ -19,13 +19,13 @@ const g=(time,sport,league,home,away,mr)=>({gmTs:'260154',no:1,date:'2026-12-29'
 w.OLD={f:'2023-05-24',t:'2026-04-13',L:['EPL','KBL','KOVO남'],T:['울버햄튼 원더러스','에버턴','안양정관장 레드부스터스','창원LG 세이커스','한국전력 빅스톰','OK저축은행 읏맨'],G:[[dy('2023-08-01'),0,0,1,2,0,-1,2.5],[dy('2024-08-01'),0,1,0,0,2,0.5,2.5],[dy('2025-01-01'),0,0,1,4,0,-1,3.5],[dy('2025-08-01'),0,1,0,0,1,1,2.5],[dy('2026-11-28'),2,5,4,3,1,1.5,185.5,190]],S:{w:[1000,580],h:[1000,500],u:[1000,500],o:[1000,480],n:45000}};
 w.DN=NOW;pr('Date.now=()=>DN');w.S={gmTs:'260154',r1049:{},markingGames:[g('20:00','축구','EPL','울버햄튼 원더러스','에버턴',[ln('HANDICAP',-1),ln('TOTAL',2.5)]),g('19:00','농구','KBL','안양정관장 레드부스터스','창원LG 세이커스'),g('19:00','배구','KOVO남','한국전력 빅스톰','OK저축은행 읏맨'),g('21:00','농구','남농EASL','타오위안 파일러츠','아브라 위버스')]};
 pr('state=S;setView("h2h")');await wait();const t=()=>txt().replace(/\s+/g,' ');let A=t();
-assert.match(A,/2023년 5월부터/);assert.match(A,/만남 6번 전부/);assert.match(A,/6번 만나 울버햄튼이 4번 이겼습니다 [(]무승부 1번[)]/);// 2:0 0:2 4:0 0:1 · 1:1 · 0:3
+assert.match(A,/2023년 5월부터/);assert.match(A,/최근 10번 · 만남 6번/);assert.match(A,/6번 만나 울버햄튼이 4번 이겼습니다 [(]무승부 1번[)]/);// 2:0 0:2 4:0 0:1 · 1:1 · 0:3
 assert.match(A,/울버햄튼 -1 마핸/);assert.match(A,/만난 게 1번뿐이라/);assert.match(A,/만난 기록이 없는 경기 1개/);assert.match(A,/타오위안 파일러츠/);assert.match(A,/합계 190/);assert.match(A,/아직 안 나왔습니다/);assert.ok(!/패스|쉬어|플핸 [+]|마핸 -/.test(A));
 // today's line -1 · 2.5 held against the six: 2:0 +, 2:0 +, 4:0 +, 1:0 even, 1:1 −, 0:3 −
 {const m=w.S.markingGames[0];w.m=m;const z=JSON.parse(pr("JSON.stringify(r1432Sum(r1432Meet('축구',m.home,m.away),-1,2.5))"));assert.deepEqual([z.w,z.H,z.T],[[4,1,1],[3,1,2],[4,0,2]]);}
 // every button changes what stands right under it
-{const top=()=>{const x=t();return x.slice(x.indexOf('👀'));},X=[];for(const [k,v] of [['w',0],['w',1],['w',2],['v',1]]){pr('r1432Set("'+k+'","'+v+'")');X.push(top());}assert.equal(new Set(X).size,4);assert.match(X[0],/최근 5번 만남에서/);assert.match(X[0],/만남 6번 중 5번/);assert.match(X[3],/울버햄튼 홈/);pr('r1432Set("v","0")');}
+{const top=()=>{const x=t();return x.slice(x.indexOf('👀'));},X=[];for(const [k,v] of [['w',0],['w',1],['w',2],['v',1]]){pr('r1432Set("'+k+'","'+v+'")');X.push(top());}assert.equal(new Set(X).size,4);assert.match(X[0],/최근 5번 만남에서/);assert.match(X[0],/만남 6번 중 5번/);assert.match(X[3],/울버햄튼 홈만/);pr('r1432Set("v","0")');}
 const id='g:2026-12-29울버햄튼 원더러스에버턴';w.ID=id;const n0=t().length;pr('r1432Set("x",ID)');A=t();assert.ok(A.length>n0+200);assert.match(A,/어디서 만났나 지금까지 만난 6번/);assert.match(A,/울버햄튼 홈 3번/);assert.match(A,/그 전 만남/);assert.match(A,/오늘 기준이면/);pr('r1432Set("x",ID)');assert.equal(t().length,n0);
 // the older file cannot be read: the recent ones still show, and it says so
-w.BAD=true;pr('r1432A={};r1432MC.clear();r1388Render()');await wait();A=t();assert.match(A,/옛 기록을 아직 못 불러와/);assert.match(A,/만남 2번 전부/);
+w.BAD=true;pr('r1432A={};r1432MC.clear();r1388Render()');await wait();A=t();assert.match(A,/옛 기록을 아직 못 불러와/);assert.match(A,/만남 2번 /);
 console.log('r1432 ok');process.exit(0);})().catch(e=>{console.error(e);process.exit(1);});
