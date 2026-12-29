@@ -1,15 +1,12 @@
-name: 맞대결 옛 자료 시험
-# R1432 probe: runs only from the working branch, keeps the raw rounds on diag-h2h. Never touches the site.
+name: 맞대결 점수 대조
+# R1432: public/h2h scores against ESPN; runs only from the working branch, writes nothing.
 on:
-  push: { branches: [claude/project-thread-5pxq66], paths: [".github/workflows/h2h-raw.yml"] }
-permissions: { contents: write }
+  push: { branches: [claude/project-thread-5pxq66], paths: ["tools/h2h/check.cjs", ".github/workflows/h2h-raw.yml"] }
+permissions: { contents: read }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { p: ["250001-250099", "240001-240160", "230060-230160", "260125-260155"] } }
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          node tools/h2h-raw.cjs /tmp/raw.ndjson ${{ matrix.p }} || true
-          I=$(echo "${{ matrix.p }}" | cut -c1-6); mkdir -p /tmp/o && test -s /tmp/raw.ndjson && gzip -9 -c /tmp/raw.ndjson > /tmp/o/raw-$I.gz && ls -l /tmp/o && cd /tmp/o && git init -q -b diag-h2h-$I && git add . && git -c user.name=bot -c user.email=noreply@github.com commit -qm raw && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-h2h-$I
+      - run: node tools/h2h/check.cjs
