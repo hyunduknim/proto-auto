@@ -164,4 +164,5 @@ if __name__ == '__main__':
     except Exception: C = {}
     J = build(C, time.time())
     json.dump(C, open(sys.argv[1], 'w'), separators=(',', ':'), ensure_ascii=False)
-    if J['fx'] or J['nhl']: json.dump(J, open(sys.argv[2], 'w'), separators=(',', ':'), ensure_ascii=False)
+    if J['fx'] or J['nhl']:
+        json.dump(J, open(sys.argv[2] + '.new', 'w'), separators=(',', ':'), ensure_ascii=False); os.replace(sys.argv[2] + '.new', sys.argv[2])
