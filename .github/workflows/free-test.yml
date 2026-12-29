@@ -2,7 +2,9 @@ name: free-feeds-test
 # R1395: runs the free-only path of the soccer/Korean collectors (the two paid keys left out) and keeps the result on the diag-free branch. Never touches the site.
 on:
   push: { branches: [api-free] }
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      only: { description: "var = only 경기변수 (tools/apifootball/game_var.py, R1440)", required: false, default: "" }
 permissions: { contents: write }
 jobs:
   t:
@@ -11,9 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "tools/apifootball\ntools/live\ntests" }
-      - env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", KR: "${{ secrets.API_FOOTBALL_KEY }}" }
+      - env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", KR: "${{ secrets.API_FOOTBALL_KEY }}", ONLY: "${{ github.event.inputs.only }}" }
         run: |
           mkdir -p out af prev res
+          ( time python3 tools/apifootball/game_var.py res/var_cache.json res/game_var.json ) 2>&1 | tee res/var.log
+          if [ "$ONLY" = var ]; then ( time python3 tools/apifootball/game_var.py res/var_cache.json res/game_var.json ) 2>&1 | tee -a res/var.log; cd res && git init -q -b diag-free && git config user.name diag-bot && git config user.email diag-bot@users.noreply.github.com && git add . && git commit -qm "var test ${{ github.sha }}" && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" diag-free; exit 0; fi
           ( time AF_OFF=1 AF_KEY="$KR" python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee res/af.log
           ( time AF_OFF=1 AF_KEY="$KR" python3 tools/apifootball/af_soccer.py c.json af/af_soccer.json ) 2>&1 | tee -a res/af.log
           HL_KEY= python3 tools/apifootball/hl_soccer.py h.json af/af_soccer.json 2>&1 | tee -a res/af.log
