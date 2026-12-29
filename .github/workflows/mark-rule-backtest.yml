@@ -1,16 +1,15 @@
-name: Mark rule backtest (R1125)
-# R1125 (owner 12/11 "자동마킹도 적중률 믿고 새로운 계산법 만들어봐서"): current auto-mark rule vs new 확률합의 auto-mark rule on
-# free football-data.co.uk results + Pinnacle / market-average prices. Read-only; prints a REPORT line.
+name: draw study
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
-  bt:
+  run:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: tools/claude-picks
-      - run: node tools/claude-picks/mark_rule_backtest.cjs
+      - run: |
+          node tools/draw-fd.cjs /tmp/fd.json & node tools/draw-study.cjs 260001 260077 /tmp/d1.json & node tools/draw-study.cjs 260078 260154 /tmp/d2.json & wait
+          mkdir -p study && for f in fd d1 d2; do gzip -9 -c /tmp/$f.json > study/$f.json.gz; done; git add study
+          git -c user.name=bot -c user.email=noreply@github.com commit -qm "draw study data [skip ci]" && git push -q origin HEAD:claude/project-thread-rzhld2
