@@ -4,9 +4,9 @@
 const fs=require('fs'),path=require('path');const {rows}=require('./parse.cjs');const [,,TJ,...R]=process.argv,cur=JSON.parse(fs.readFileSync(TJ,'utf8')).g;
 const Nm=x=>String(x||'').toLowerCase().replace(/[^0-9a-z가-힣]/g,'');
 // the same club under an older name (sport|old → today's name). SOOP took AI페퍼스 over in 2026
-const AL=JSON.parse(fs.readFileSync(path.join(__dirname,'names.json'),'utf8'));
+const now=new Map();const AL=JSON.parse(fs.readFileSync(path.join(__dirname,'names.json'),'utf8'));
 const FN={'축구':'soc','NBA':'nba','KBL':'kbl','WKBL':'wkbl','배구':'vb','야구':'bb','기타 농구':'bk'};
-const now=new Map();for(const v of cur)for(const i of [4,5])now.set(v[2]+'|'+Nm(v[i]),v[i]);
+for(const v of cur)for(const i of [4,5])now.set(v[2]+'|'+Nm(v[i]),v[i]);
 const {out,st}=rows(R);console.log('rows',out.length,JSON.stringify(st));const cut=cur.reduce((m,v)=>v[0]<m?v[0]:m,'9');const day=d=>Math.round((Date.parse(d)-Date.parse('2020-01-01'))/864e5),last=new Map();
 const name=(s,n)=>{const k=s+'|'+Nm(n),a=AL[k];if(a)return a;return now.get(k)||last.get(k)||n;};for(const x of out)for(const i of [4,5])last.set(x[2]+'|'+Nm(x[i]),x[i]);
 const F={},miss={};for(const x of out){const old=x[0]<cut;if(!old&&!(x[2]==='배구'&&x[10]!=null))continue;const f=F[x[2]]||(F[x[2]]={f:x[0],t:'',T:[],L:[],G:[],ti:new Map(),li:new Map()}),id=(L,m,v)=>{let i=m.get(v);if(i==null)m.set(v,i=L.push(v)-1);return i;};const h=name(x[2],x[4]),a=name(x[2],x[5]);
