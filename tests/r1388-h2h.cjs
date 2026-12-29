@@ -30,7 +30,7 @@ for(const s of h.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))vm.runInContext(
 const g=(time,sport,league,home,away)=>({gmTs:'260154',no:1,date:'2026-12-29',time,sport,league,home,away,choices:[],marketRows:[]});
 w.S=S0||{gmTs:'260154',r1049:{},markingGames:[g('09:00','농구','NBA','보스턴 셀틱스','덴버 너게츠'),g('19:00','농구','KBL','안양정관장 레드부스터스','창원LG 세이커스'),g('20:00','축구','EPL','에버턴','맨체스터 시티'),g('21:00','축구','EFL챔','렉섬','블랙번 로버스')]};w.DN=NOW;if(!S0)pr('Date.now=()=>DN');pr('state=S');
 const wait=async()=>{for(let i=0;i<8;i++)await new Promise(r=>setImmediate(r));};
-w.EMPTY=true;pr('setView("h2h")');await wait();assert.match(txt(),/아직 모으는 중/);w.EMPTY=false;pr('r1388D=null;r1388Render()');await wait();const A=txt();
+pr('R1432C.on=false');/* the old screen, kept for going back */w.EMPTY=true;pr('setView("h2h")');await wait();assert.match(txt(),/아직 모으는 중/);w.EMPTY=false;pr('r1388D=null;r1388Render()');await wait();const A=txt();
 if(S0){console.log(A);process.exit(0);}
 assert.deepEqual(body.g.map(x=>x[0]),['KBL','축구','축구']);// a started game is left out
 assert.match(A,/남은 3경기 중 2경기에 기록 있음/);assert.match(A,/4번 만남/);
