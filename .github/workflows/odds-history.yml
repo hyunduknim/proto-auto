@@ -30,9 +30,13 @@ jobs:
           node tools/odds-history.cjs /tmp/odds.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
           [ -n "$A" ] || node tools/team-history.cjs /tmp/teams.json "$((Y-1))0001" "$((Y-1))0199" || [ $? = 3 ] # last rounds of the old year
           node tools/team-history.cjs /tmp/teams.json "${A:-${Y}0001}" "${B:-${Y}0199}" || [ $? = 3 ]
+      - name: Hockey for 맞대결 기록 (R1445; the NHL's own schedule, the last file stays if it fails)
+        run: |
+          git show FETCH_HEAD:nhl.json > /tmp/nhl.json || rm -f /tmp/nhl.json
+          node tools/h2h/nhl.cjs /tmp/nhl.json || true
       - name: Save
         run: |
           [ -s /tmp/odds.json ] || exit 0
-          rm -rf /tmp/o && mkdir /tmp/o && cp /tmp/odds.json /tmp/o/ && { [ ! -s /tmp/teams.json ] || cp /tmp/teams.json /tmp/o/; } && cd /tmp/o && git init -q -b odds-history && git add .
+          rm -rf /tmp/o && mkdir /tmp/o && cp /tmp/odds.json /tmp/o/ && { [ ! -s /tmp/teams.json ] || cp /tmp/teams.json /tmp/o/; } && { [ ! -s /tmp/nhl.json ] || cp /tmp/nhl.json /tmp/o/; } && cd /tmp/o && git init -q -b odds-history && git add .
           git -c user.name=bot -c user.email=noreply@github.com commit -qm "배당 성적 자료"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" odds-history
