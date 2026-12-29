@@ -97,21 +97,32 @@ def build(cache, now=None):
                 fx[eid] = {'id': int(eid), 't': int(t * 1000), 'lg': name, 'lgid': lid, 'cc': cc, 'h': h, 'a': a, 'hid': hid, 'aid': aid, 'src': 'espn', 'slug': s,
                            'st': 'NS' if 'SCHED' in st else 'FT' if re.search('FULL|FINAL', st) else 'LIVE', 'inj': {'h': [], 'a': []}, 'injNA': True, 'lu': None}
     near = [g for g in fx.values() if now - 3 * 3600 < g['t'] / 1000 < now + 30 * 3600]
+    # starting XI from 75 minutes before kick-off, kept once both are out
+    LU = C.setdefault('lu', {}); due = [g for g in fx.values() if str(g['id']) not in LU and now - 2 * 3600 < g['t'] / 1000 < now + 75 * 60]
+    got = many([SITE + g['slug'] + '/summary?event=' + str(g['id']) for g in due])
+    for g in due:
+        lu = {}
+        for r in (got.get(SITE + g['slug'] + '/summary?event=' + str(g['id'])) or {}).get('rosters') or []:
+            xi = [p for p in r.get('roster') or [] if p.get('starter') is True and (p.get('athlete') or {}).get('id')]; tid = str((r.get('team') or {}).get('id'))
+            if len(xi) == 11 and tid in (g['hid'], g['aid']): lu['h' if tid == g['hid'] else 'a'] = {'f': r.get('formation'), 'xi': [p['athlete'].get('displayName') for p in xi], 'ids': [str(p['athlete']['id']) for p in xi]}
+        if len(lu) == 2: LU[str(g['id'])] = lu
     # who the regulars are (started 60% of the most-used player's games — the rule af_soccer.py uses) and goals per home/away game with the last five results
     R, S = C.setdefault('ros', {}), C.setdefault('sch', {}); q = {}
     for g in near:
         for tid in (g['hid'], g['aid']):
             k = g['slug'] + ':' + tid
-            if not fresh(R.get(k), 20): q[SITE + g['slug'] + '/teams/' + tid + '/roster'] = ('r', k)
+            # R1395c: ESPN counts a game in the season numbers while it is still being played (12/29 Melbourne Victory: 5 starts of 8 read as 5 of 9, so a missing
+            # regular was not called one). The numbers from before the line-ups are kept, and a first read after kick-off takes that game's XI back out.
+            if not fresh(R.get(k), 20 if now < g['t'] / 1000 - 75 * 60 else 72): q[SITE + g['slug'] + '/teams/' + tid + '/roster'] = ('r', k)
             if not fresh(S.get(k), 12): q[SITE + g['slug'] + '/teams/' + tid + '/schedule'] = ('s', k)
     got = many(list(q)[:240])
     for u, j in got.items():
         w, k = q[u]
         if j is None: continue
         if w == 'r':
-            P = {}
+            P = {}; tid = k.split(':')[1]; on = {i for g in near if g['t'] / 1000 <= now and tid in (g['hid'], g['aid']) for i in (LU.get(str(g['id'])) or {}).get('h' if tid == g['hid'] else 'a', {}).get('ids', [])}
             for a in j.get('athletes') or []:
-                z = stats_of(a); n = int(z.get('appearances', 0) - z.get('subIns', 0))
+                z = stats_of(a); n = int(z.get('appearances', 0) - z.get('subIns', 0)) - (str(a.get('id')) in on)
                 if n > 0: P[str(a.get('id'))] = [a.get('displayName'), n]
             mx = max([v[1] for v in P.values()] or [0]); R[k] = {'at': now, 'n': mx, 'key': {i: v for i, v in P.items() if v[1] >= .6 * mx} if mx else {}}
         else:
@@ -124,15 +135,6 @@ def build(cache, now=None):
                 if re.search('FULL|FINAL', st): L.append([e.get('date') or '', me.get('homeAway') == 'home', gf, ga])
             L.sort(); av = lambda H, i: (lambda v: round(sum(v) / len(v), 2) if v else 0)([x[i] for x in L if x[1] == H])
             S[k] = {'at': now, 'form': ''.join('W' if x[2] > x[3] else 'L' if x[2] < x[3] else 'D' for x in L[-5:]), 'gf': [av(True, 2), av(False, 2)], 'ga': [av(True, 3), av(False, 3)], 'pl': [sum(1 for x in L if x[1]), sum(1 for x in L if not x[1])]}
-    # starting XI from 75 minutes before kick-off, kept once both are out
-    LU = C.setdefault('lu', {}); due = [g for g in fx.values() if str(g['id']) not in LU and now - 2 * 3600 < g['t'] / 1000 < now + 75 * 60]
-    got = many([SITE + g['slug'] + '/summary?event=' + str(g['id']) for g in due])
-    for g in due:
-        lu = {}
-        for r in (got.get(SITE + g['slug'] + '/summary?event=' + str(g['id'])) or {}).get('rosters') or []:
-            xi = [p for p in r.get('roster') or [] if p.get('starter') is True and (p.get('athlete') or {}).get('id')]; tid = str((r.get('team') or {}).get('id'))
-            if len(xi) == 11 and tid in (g['hid'], g['aid']): lu['h' if tid == g['hid'] else 'a'] = {'f': r.get('formation'), 'xi': [p['athlete'].get('displayName') for p in xi], 'ids': [str(p['athlete']['id']) for p in xi]}
-        if len(lu) == 2: LU[str(g['id'])] = lu
     for g in near:
         for sd, tid in (('h', g['hid']), ('a', g['aid'])):
             r, s = R.get(g['slug'] + ':' + tid), S.get(g['slug'] + ':' + tid)

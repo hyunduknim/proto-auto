@@ -22,6 +22,10 @@ E.fetch = fetch; C = {}; o = E.build(C, NOW); g = next(x for x in o['fx'] if x['
 assert o['ok'] and g['lg'] == 'Primeira Liga' and g['injNA'] and g['lu']['h']['f'] == '4-3-3' and len(g['lu']['h']['xi']) == 11 and g['lu']['h']['miss'] == ['Missing Man'], g
 assert g['ts']['h'] == {'form': 'WWDL', 'gf': [2.0, 2.0], 'ga': [2.0, 1.0], 'pl': [2, 2]}, g['ts']
 assert not e['injNA'] and [r[0] for r in e['inj']['h']] == ['A', 'B'] and e['inj']['h'][1][2] == 'Suspended' and e['inj']['a'][0][1] == 'Questionable' and e['inj']['h'][0][4]['key'] == 1, e['inj']
+# R1395c: ESPN's season numbers already hold the game being played: 'Missing Man' 14 starts of 23 before it is a regular (60.9%), of 24 not
+r0 = ros; ros = lambda: (lambda j: ([p['statistics']['splits']['categories'][0]['stats'][0].update(value=25) for p in j['athletes'][:-1]], j)[1])(r0())
+o2 = E.build({}, NOW + 3600); z = next(x for x in o2['fx'] if x['id'] == 401885352); assert z['key']['h']['n'] == 23 and z['lu']['h']['miss'] == ['Missing Man'], (z['key'], z['lu']['h']['miss']); ros = r0
+C4 = json.loads(json.dumps(C)); C4['espn']['ros']['por.1:437']['at'] = NOW - 21 * 3600; k = len(seen); E.build(C4, NOW + 3600); assert not any('/437/roster' in u for u in seen[k:])  # numbers from before kick-off are kept while it is played
 k = len(seen); E.build(C, NOW + 60); assert len(seen) - k <= 3 and all("summary" in u for u in seen[k:]), seen[k:]  # within the minute only the line-ups still awaited are asked again
 dead.append(1); assert E.build(C, NOW + 13 * 3600)['ok'] is False                    # everything unreachable for half a day → the file is not replaced
 o = E.build(json.loads(json.dumps(C)), NOW + 3600); assert all(x['id'] != 9 or not x['injNA'] for x in o['fx'])
