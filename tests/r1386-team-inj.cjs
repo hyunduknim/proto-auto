@@ -25,7 +25,7 @@ const kst=ms=>new Date(Date.now()+ms+9*3600e3).toISOString(),g=(ms,sport,league,
 w.S=S0||{gmTs:'260154',markingGames:[],r1049:{}};pr('state=S');w.D={n:v.p.n,from:v.p.from,to:v.p.to,T:v.p.T,at:Date.now()};pr('D.M=new Map(D.T.map(t=>[t[0],t]));r1386D=D;activeView="team"');
 if(!S0){// keep the test clock inside one day so today's list is not cut at midnight
 w.DN=Date.parse('2026-12-29T01:00:00Z');pr('Date.now=()=>DN');const at=(t,...a)=>({...g(0,...a),date:'2026-12-29',time:t});w.S.markingGames=[at('11:00','농구','NBA','LA 레이커스','멤피스 그리즐리스',{r1173:{h:{o:['A B'],d:[],q:[]},a:{o:[],d:[],q:['C D']},hin:1,ain:1,rep:'08:30'}}),at('19:00','농구','KBL','안양정관장','창원LG'),at('20:00','축구','EPL','가','나',{r768:{inj:{h:[],a:[]},injNA:true}}),at('09:00','농구','NBA','보스턴 셀틱스','덴버 너게츠')];w.S.r1049={'260154|안양정관장|창원LG':{d:'2026-12-29',at:'2026-12-28T16:19:24Z',rows:[['🚑 결장·선발','정관장 이대헌 부상']]}};}
-pr('r1386Render()');const A=txt('r1386Panel');pr('activeView="inj";r1387Render()');const B=txt('r1387Panel');
+pr('R1410C.on=false;r1386Render()');/* the screen before R1410 */const A=txt('r1386Panel');pr('activeView="inj";r1387Render()');const B=txt('r1387Panel');
 if(S0){console.log(A.slice(0,3500));console.log('==========');console.log(B.slice(0,9000));}else{
 assert.match(A,/엘에이 레이커스[^\n]*홈 · 2경기[^\n]*2 승 0 패/);assert.match(A,/안양정관장[^\n]*지난 기록이 없습니다/);assert.ok(!/보스턴/.test(A));
 assert.match(B,/남은 3경기 · 소식 있음 2 · 확인 전 1/);assert.match(B,/결장 A B/);assert.match(B,/정관장 이대헌 부상/);assert.match(B,/결장이 없다는 뜻이 아닙니다/);assert.match(B,/이미 시작한 경기 1개/);}

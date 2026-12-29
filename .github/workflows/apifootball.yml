@@ -47,6 +47,9 @@ jobs:
             # R819: same for the live board
             n2=$(gh run list -R "$REPO" -w live.yml -L 5 --json status,createdAt --jq '[.[]|select(.status!="completed")|select(.status=="in_progress" or ((.createdAt|fromdateiso8601) > (now-1800)))]|length' 2>/dev/null || echo x)
             if [ "$n2" = "0" ]; then gh workflow run live.yml -R "$REPO" --ref main && echo "live restarted"; fi
+            # R1410: 📋 팀 성적표 results (odds-history.yml) — its own two daily crons fire late or not at all, so from 14:00 KST (NBA is over) this loop starts it when the last run is over 7 h old. Empty from/to = this year's rounds
+            if [ "$(TZ=Asia/Seoul date +%-H)" -ge 14 ]; then n3=$(gh run list -R "$REPO" -w odds-history.yml -L 3 --json createdAt --jq '[.[]|select((.createdAt|fromdateiso8601) > (now-25200))]|length' 2>/dev/null || echo x)
+              if [ "$n3" = "0" ]; then gh workflow run odds-history.yml -R "$REPO" --ref main -f from= -f to= && echo "team results started"; fi; fi
             [ $(( $(date +%s) + 15*60 )) -lt $end ] || break
             sleep 900
           done
