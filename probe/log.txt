@@ -1,4 +1,2 @@
-Error: no name for Utah Utah Hockey Club / Carolina Hurricanes
-    at exports.pack (/home/runner/work/proto-auto/proto-auto/tools/h2h/nhl.cjs:9:64)
-    at /home/runner/work/proto-auto/proto-auto/tools/h2h/nhl.cjs:14:189
-ls: cannot access '/tmp/nhl.json': No such file or directory
+NHL 5536 games, 4817 finished 33 teams
+-rw-r--r-- 1 runner runner 113076 Dec 29 20:45 /tmp/nhl.json
