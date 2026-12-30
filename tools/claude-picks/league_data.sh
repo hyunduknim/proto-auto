@@ -14,7 +14,8 @@ snap(){ # $1 = paths joined with |, $2 = folder. The diag branch is shared and o
 if [ "${1:-}" = recap ]; then O="$2"; shift 2; P=""; for x in "$@"; do l=${x%%:*}; case $l in nba) s=basketball;; nhl) s=hockey;; *) s=soccer;; esac; P="$P|site/v2/sports/$s/$l/summary?event=${x#*:}"; done
   snap "${P#|}" "$O/recap"; node "$H/league_data.cjs" recap "$O/recap" "$#"; exit 0; fi
 O="${1:-/tmp/league}"; mkdir -p "$O"; rm -f "$O"/g_*.json; Y=$(date -u +%Y); M=$((10#$(date -u +%m))); S=$Y; [ $M -lt 8 ] && S=$((Y-1))
-L=(); for z in "basketball/nba 10" "hockey/nhl 9" "soccer/eng.1 8" "soccer/eng.2 8"; do set -- $z; y=$S; m=$2; while [ $((y*12+m)) -le $((Y*12+M)) ]; do L+=("$1 $(printf '%d%02d' $y $m)"); m=$((m+1)); [ $m -gt 12 ] && { m=1; y=$((y+1)); }; done; done
+EY=$(date -u -d '+10 days' +%Y); EM=$((10#$(date -u -d '+10 days' +%m)))  # near the end of a month the next games are in the next one
+L=(); for z in "basketball/nba 10" "hockey/nhl 9" "soccer/eng.1 8" "soccer/eng.2 8"; do set -- $z; y=$S; m=$2; while [ $((y*12+m)) -le $((EY*12+EM)) ]; do L+=("$1 $(printf '%d%02d' $y $m)"); m=$((m+1)); [ $m -gt 12 ] && { m=1; y=$((y+1)); }; done; done
 for ((i=0;i<${#L[@]};i+=20)); do P=""; for x in "${L[@]:i:20}"; do P="$P|site/v2/sports/${x% *}/scoreboard?dates=${x#* }&limit=300"; done; snap "${P#|}" "$O/snap"
   j=0; for x in "${L[@]:i:20}"; do l=${x% *}; cp "$O/snap/espn_$j.json" "$O/g_${l#*/}_${x#* }.json"; j=$((j+1)); done; done
 node "$H/league_data.cjs" "$O"
