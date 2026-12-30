@@ -148,7 +148,7 @@ From round 260154 (12/28 08:00), every sport. Wins over "글에 픽 확률" and 
 - R1359 (his 20:44 "나머지 해외배당은 다 삭제"): every other bookmaker and every "해외 평균" is gone from the site and the slate. Never quote or search for another bookmaker's odds.
 - R1358 both overseas prices: slate `ovs` = 일반승 odds of Pinnacle `pn` and Betfair `bf` as [홈,무,원정], chances without the margin `pp`/`bp`, `gap` in %p. Read both for every game that has them. Same side and gap under 3 → "해외 두 곳 의견 같음". Gap 3+ → look for the reason (late injury, line-up news) with one search, mark 배당 ⚠ in the 🛡 row and do not take that 일반승 unless the reason backs it. Only one of them has the game → use that one and name it. Betfair has 일반승 only; for 핸디·언오버 use Pinnacle, with the two 일반승 prices as a check on which team is stronger. The 💹 배당 row names both when both exist.
 - `pk.p` is still filled in honestly; it is kept inside for the records and never shown. `alt` keeps its figure (not shown).
-- 조합 and the ⭐ 추천 list take only picks with "흐름 ✓" and "결장 ✓" in the 🛡 row, so write those marks exactly and honestly.
+- The ⭐ 추천 list takes only picks with "흐름 ✓" and "결장 ✓" in the 🛡 row, so write those marks exactly and honestly. (자동 조합 did too until 12/30; from games of 12/31 it pairs the final picks by the chance that both come in, R1458, and never waits for the ✓.)
 
 ## R1354 일반승 second look (owner 12/27 09:59 and 17:22 "일반승 자동마킹은 한번 더 검토해보고 가보는걸로 내가 일반승 갔다가 낙첨 겁나 많이 당해서 신중하게 본뒤에 만들어봐")
 From round 260154 (12/28 08:00), every sport but NHL, every new `pk` and changed `lu.pk`. The site's 🎯 mark is this pick (R1351), so a careless 일반승 here becomes the mark. Wins over every rule that prefers a 일반승.

@@ -9,7 +9,7 @@ const v=g=>({pk:{f:'TOTAL',l:'언더',ln:3.5,p:.52},rows:[['🛡 픽 점검',g]]
 assert.equal(A.r1357Ok({v:v('흐름 ✓ · 결장 ✓ · 배당 ⚠')},F,null,0),true);assert.equal(A.r1357Ok({v:v('흐름 ⚠ · 결장 ✓')},F,null,0),false);assert.equal(A.r1357Ok({v:v('흐름 ✓ · 결장 ✓')},F,{have:1},0),false,'배당이 짜면 빠짐');assert.equal(A.r1357Ok({v:v('흐름 ✓ · 결장 ✓')},{...F,l:'오버'},null,0),false);
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
-run(`R1355.from=0;R1357C.from=0;D=new Date(Date.now()+9*3600e3+86400e3).toISOString().slice(0,10);TT=h=>Date.parse(D+'T00:00:00+09:00')+h*3600e3;
+run(`R1458.on=false;R1355.from=0;R1357C.from=0;D=new Date(Date.now()+9*3600e3+86400e3).toISOString().slice(0,10);TT=h=>Date.parse(D+'T00:00:00+09:00')+h*3600e3;
 mk=(no,h,o)=>({gmTs:'260154',sourceRound:154,no,date:D,time:h,sport:'농구',league:'KBL',home:'H'+no,away:'A'+no,marketFamily:'MONEYLINE',line:null,choices:[{label:'승',odds:o},{label:'패',odds:2.4}]});
 P={};pf=(no,p,g)=>P['260154|H'+no+'|A'+no]={d:D,pk:{f:'MONEYLINE',l:'승',ln:null,p},rows:[['🛡 픽 점검',g]]};
 pf(1,.70,'흐름 ⚠ · 결장 ✓ · 배당 ✓');pf(2,.58,'흐름 ✓ · 결장 ✓ · 배당 ✓');pf(3,.56,'흐름 ✓ · 결장 ✓ · 배당 ⚠');pf(4,.50,'흐름 ✓ · 결장 ✓ · 배당 ✓');

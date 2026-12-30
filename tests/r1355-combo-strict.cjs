@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
 
-run(`R1355.from=0;R1357C.on=false;D=new Date(Date.now()+9*3600e3+86400e3).toISOString().slice(0,10);TT=h=>Date.parse(D+'T00:00:00+09:00')+h*3600e3;
+run(`R1458.on=false;R1355.from=0;R1357C.on=false;D=new Date(Date.now()+9*3600e3+86400e3).toISOString().slice(0,10);TT=h=>Date.parse(D+'T00:00:00+09:00')+h*3600e3;
 mk=(no,h,p,o)=>({gmTs:'260153',sourceRound:153,no,date:D,time:h,sport:'농구',league:'KBL',home:'H'+no,away:'A'+no,marketFamily:'MONEYLINE',line:null,choices:[{label:'승',odds:o},{label:'패',odds:2.4}],marked:true,representativeSelected:true,finalPick:'승',finalOdds:o,r554:{ps:p}});
 go=(M,h,P)=>{ST=createState();ST.round=153;ST.gmTs='260153';ST.markets=M;ST.r1049Perf=P||{};ST.r732Combos={list:[],tally:{hit:0,miss:0,void:0},slots:{},r995:1,r995b:1,r746:true,r963:2,r965:1,r1314:1};B=r732Step(ST,TT(h));return JSON.stringify(B.list);};`);
 const L=()=>JSON.parse(run('JSON.stringify(B.list)')),five="[mk(1,'14:00',.68,1.5),mk(2,'14:30',.65,1.5),mk(3,'16:00',.63,1.55),mk(4,'16:30',.62,1.55),mk(5,'17:00',.57,1.7)]";
