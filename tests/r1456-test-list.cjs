@@ -17,3 +17,5 @@ w.D.fl=[{d:'2026-12-29',t:'21:10',sp:'농구',h:'A',a:'B',fam:'TOTAL',ln:184.5,p
 // a tap on another column of the closed box opens it
 vm.runInContext('var r1406Render=()=>{seen=box.open},seen=null,r1456K="b",state={},box={open:false};'+fn('r1456Go'),w);let stop=0;w.ev={target:{closest:()=>w.box},preventDefault:()=>stop++};vm.runInContext("r1456Go(ev,'a')",w);assert.ok(w.seen===true&&stop===1&&w.r1456K==='a');
 console.log('r1456 ok');
+vm.runInContext("r1456K='b';r1456F='miss';r1456Go(ev,'b')",w);assert.equal(vm.runInContext('r1456F',w),'miss');vm.runInContext("r1456Go(ev,'c')",w);assert.equal(vm.runInContext('r1456F+r1456K',w),'c');
+console.log('r1456 filter reset ok');
