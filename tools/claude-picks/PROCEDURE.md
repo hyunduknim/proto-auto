@@ -376,6 +376,15 @@ The site labels it by itself (R1460, page): a game whose `lu` was written that m
 6. Look at the live site (🎯 list or 경기분석): each NBA game after 08:00 shows "✅ HH:MM 결장 확인". All fine → say nothing. Not confirmed by 08:00 → one line in the thread, no alert.
 Combos (R1458): a 2폴더 that pairs a dawn game with a morning NBA game is fixed 25 minutes before its first game, before this check. If the NBA pick changes afterwards the slip keeps the old leg and shows "⚠ 묶은 뒤에 픽이 바뀐 경기: 팀 : 팀"; it is graded on the leg it holds.
 
+## R1460b NBA 새벽 경기 (Fri, Sat, Sun nights about 23:47 KST; owner 12/31 01:56 "혹시나 토요일이나 일요일에 새벽경기나 있을수있으니 그전에 결장자체크해서 추천픽을 만들어주도록")
+Weekend NBA games can start before 08:00 KST (e.g. Sat 1/2 07:00 SAS-WAS; Sun 1/3 03:00 CLE-CHA, 07:00 NYK-DEN; Mon 1/4 07:00 DET-DEN, 07:30 CHA-MIL). Each needs a pick on the site and an absence check shortly before its start. A routine wakes this work on Fri, Sat and Sun nights at about 23:47 KST.
+1. `TZ=Asia/Seoul date`. `snap.sh "slate&h=9" > slate.json`; keep `lg` NBA games starting from now until 08:00 the next morning that have not started.
+2. Game with no perf entry yet: write the full entry now (the usual NBA rules, R1455 choice, 🛡 row, pf/od, lu with the real time). The dawn routine skips games with no entry, so this step is what puts them on the site.
+3. Game that already has an entry: re-check absences (newest official injury report first, then ESPN) and write a fresh `lu` with the real time. Change the pick only on a confirmed fact.
+4. Publish with perf.sh, earliest game first. Nothing to chat unless the picks could not be made (one line in the thread).
+5. Before each start the dawn runs (01:12 for about 01:20~03:20, the dawn routine 02:27/03:27/04:27/06:27 for games 8~95 minutes ahead) check again and write `lu` anew. Starts not covered by those windows (about 00:00~01:20 and 06:02~06:35) rely on the 23:47 check, so for those games make step 3 the last word.
+The site (R1460) shows a game at 08:00 or earlier as "✅ HH:MM 결장 확인" only when its `lu` was written in the 3 hours before the start; otherwise "⏳ 미리 본 픽 · 경기 전에 결장 확인". So a game from 03:00 on needs a dawn-run `lu`, not only the 23:47 one.
+
 ## NBA 결장 체크 (one run a day, about 06:52 KST)
 The owner asked for a daily NBA absence check posted on 클로드추천 ("매일해줘서 클로드추천에 넣어주면 좋겟는데"). After a week
 he saw no early-morning NBA games and moved the run to 07:00 ("NBA 새벽시간은 없는듯하다 8시에 시작되니 매일 오전7시로 변경").
