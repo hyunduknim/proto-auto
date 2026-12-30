@@ -10,7 +10,7 @@ let L=(put(),P.r1463List());assert.deepEqual(L.map(x=>x.m.home),['나','다','�
 G=G.slice(0,2).concat(G.slice(6));assert.equal((put(),P.r1463List()).length,2,'no filling up');
 /* hockey: overseas odds when the card has none */
 G=[g('보스턴','09:00',.6,0,{m:{_nhl:{},sport:'하키',league:'NHL'},F:{lab:'보스턴2 +1.5 플핸',k:'h'}})];L=(put(),P.r1463List());assert.equal(L[0].o,1.7);const h=P.r1463Row(L[0],0);assert.ok(h.includes('1.70배 (해외)')&&h.includes('60%')&&h.includes('보스턴2 +1.5 플핸'),h);
-G=[g('나','09:00',.62,1.4)];assert.ok(P.r1463Row((put(),P.r1463List())[0],0).includes('배당 낮음'));G=[];put();const el={};P.r1463Render(el);assert.ok(el.innerHTML.includes('남은 경기가 없습니다')&&!/패스|쉬어/.test(el.innerHTML));
+G=[g('나','09:00',.62,1.4)];assert.ok(P.r1463Row((put(),P.r1463List())[0],0).includes('배당 낮음'));G=[];put();const el={};P.r1463Render(el);assert.ok(el.innerHTML.includes('경기가 없습니다')&&!/패스|쉬어/.test(el.innerHTML));
 assert.ok(s.includes('if(R1463.on){r1463Render(el);return;}'));
 /* the 💡 menu: hidden, its old doors open 경기분석, the code and data stay */
 assert.ok(s.includes('<div class="r980Sec ana r1464">')&&s.includes('.r1464 #tabSteam{display:none!important}')&&s.includes('<button id="tabSteam"'));
