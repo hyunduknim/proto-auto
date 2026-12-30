@@ -104,12 +104,20 @@ From 12/31 R1455 makes the final choice; express the game reading through `g` an
 ## R1455 the pick is the option most likely to come in (owner 12/30 14:46 "그걸 내가 정하는게 아니고 안틀릴방법을 듀엣이 보고 찾아봐", 14:50 "뭘자꾸 막아? 방패도 아니고?", 14:55 "바꾸기")
 Games from 12/31, every Betman sport, first analysis and line-up checks. Wins over points 2 and 3 of R1384, the 6:4 total of R1366 and every task's own wording about choosing. Hockey (`000000|`) is unchanged.
 1. Nothing is banned (R1451 stays). Fill `mx` with EVERY option at 1.31+: 일반승, each 핸디 line, 언더, 오버. `p` as in R1366 (Pinnacle at Betman's line, else Betman without the margin), never bent.
-2. The pick is the option with the highest `p`. Options within .02 of it count as equal: the analysis score `g` decides between them.
+2. The pick is the option with the highest `p`. Options within .02 of it count as equal: the analysis score `g` decides between them. When a day leans to one kind, R1461 below settles near ties.
 3. `x` only when the expected score or a line-up fact rules the option out, with the reason in words. `g` under 5 alone no longer removes an option; put the worry in `pf.risk`.
    Never `x` for "기준 미달", "규칙", "원정팀 일반승", a low `g` or poor odds; perf.sh refuses it. In a line-up check the other team keeps its `x` (R1360 point 2: go to 언더/오버).
    `ex` starts from the overseas lines (Betman's where there are none): the margin the 핸디 line shows and the total of the 언오버 line, leaning to the side with the higher `p`. Then move it only by facts: who is out or back, tired legs, the last games. So it seldom speaks against the most likely option; when a fact really turns it, `x` that option and say which fact.
 4. The texts still give game reasons, no % (R1390, R1357). Row: ["⚖️ 이렇게 골랐습니다","네 가지 중 가장 맞기 쉬운 쪽 → …"].
 Why: Betman's own rounds since May 2023 (25,287 games, 5 sports): most likely option 58.8% at 1.53, best-paid option of the 50%+ ones 53.5% at 1.66, money back .895 and .883. Kept-aside games 10~12월 2026 (2,276): 58.0% and 52.8%, money back .88 and .87. Form, rest, head-to-head and Elo added nothing on the kept-aside games. It misses less often; it does not beat Betman's cut. Undo: R1455.on=false in perf.sh.
+
+## R1461 not all of one kind — mix where two options are nearly equal (owner 12/31 03:26 "새벽축구는 왜 죄다 플핸이야? 다른 픽은 없나? 어제는 언더만 다 내고 오늘은 플핸만 다 내고 … 너무 극단적인것 같은데?")
+Every NEW pick of soccer and NBA written from now on. R1455 still ranks the options; this only settles near ties. Picks already published stay as they are, and a line-up check never changes a pick for this.
+1. Write all games of a day of one sport first, each with its R1455 pick, and publish them together when you can.
+2. When one kind (일반승, 마핸, 플핸, 언더, 오버) is more than 40% of the day's soccer picks, or half of the NBA picks (rounded up, from 4 games), perf.sh names the games to move: the ones where another kind is within .03 of the top `p`, has `g` 4+, no `x`, and wins at your expected score.
+3. For such a game take the pick it names, write `pf`, `od`, `how`, `fit` for THAT pick, and add `"mv":"아스널 승과 풀럼 +2 플핸이 거의 같아서, 플핸이 많은 날이라 아스널 승으로"`. The ⚖️ row says the same in plain words.
+4. No option that close → the pick stays, also when the day leans to one kind. No bans, no dropped game, never bend `p`, `g` or `ex` to get around it or to reach it.
+Why: past rounds, nights of 4+ games in one league: soccer 59.82% → 59.86%, nights with over 60% of one kind 15% → 4%; NBA 55.46% → 55.24%. Kept-aside Oct~Dec 2026: soccer 58.82% → 58.66%, NBA 54.44% → 53.76%, inside the noise. Undo: R1461.on=false in perf.sh.
 
 ## R1451 no limits on kinds of picks — only 55% or less is left unmarked (owner 12/30 07:07 "자동마킹 55이하만 제한 나머진 무제한")
 Games from 12/30, every sport, first analysis and line-up checks. Wins over R1345, R1346, R1354, point 2 of R1384 (its 일반승 bans), every older cap or bar in this file and every task's own wording.
