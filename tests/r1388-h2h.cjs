@@ -39,6 +39,6 @@ assert.match(one,/승패 안양정관장[^승]* 2승 창원 엘지[^승]* 2승/)
 assert.match(one,/핸디 창원 엘지[^·]*-1.5 마핸 적중 · 오버 \(기준 160.5\)/);assert.match(one,/핸디 창원 엘지[^·]*\+2.5 플핸 적중 · 언더/);assert.match(one,/핸디 안양정관장[^·]*\+3.5 플핸 적중 · 기준과 같음/);
 assert.match(one,/두 팀이 최근 1년 동안 만난 결과/);assert.match(one,/그 전 1경기 더 보기/);assert.match(one,/승패 무승부 1 에버턴 0승 맨체스터 시티 0승/);assert.match(one,/만난 기록이 없는 경기 1개 .*렉섬 vs 블랙번/);assert.ok(!/패스|쉬어/.test(one));
 // no way left into the old menu
-for(const v of ['flow','pat']){pr('setView("'+v+'")');assert.equal(pr('activeView'),'steam');}
+for(const v of ['flow','pat']){pr('setView("'+v+'")');assert.equal(pr('activeView'),'ana');/* R1464: 💡 is off the menu, its doors open 경기분석 */}
 w.M={home:'가',away:'나',marketRows:[]};assert.equal(pr('r1207Flow(M,null)'),'');assert.equal(pr('r523DomesticWrap(M,{})'),'');
 console.log('r1388 ok');process.exit(0);})().catch(e=>{console.error(e);process.exit(1);});
