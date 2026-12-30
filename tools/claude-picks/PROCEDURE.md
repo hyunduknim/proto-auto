@@ -100,6 +100,14 @@ For every sport, in every analysis, line-up check and post from now on:
 4. Before writing, read the last 3 graded misses of the same league (pub r1116.list, `n` with st "miss") and their analysis, ask what was misread (a losing run passed over, an absence, pace, an old head-to-head), and do not repeat it. Put a lesson in the text only when it matters for this game.
 The formulas of R1378 and R1384 still check the final choice; express the game reading through `g` and `x`, never by bending `p`.
 
+## R1455 the pick is the option most likely to come in (owner 12/30 14:46 "그걸 내가 정하는게 아니고 안틀릴방법을 듀엣이 보고 찾아봐", 14:50 "뭘자꾸 막아? 방패도 아니고?")
+Games from 12/31, every Betman sport, first analysis and line-up checks. Wins over points 2 and 3 of R1384, the 6:4 total of R1366 and every task's own wording about choosing. Hockey (`000000|`) is unchanged.
+1. Nothing is banned (R1451 stays). Fill `mx` with EVERY option at 1.31+: 일반승, each 핸디 line, 언더, 오버. `p` as in R1366 (Pinnacle at Betman's line, else Betman without the margin), never bent.
+2. The pick is the option with the highest `p`. Options within .02 of it count as equal: the analysis score `g` decides between them.
+3. `x` only when the expected score or a line-up fact rules the option out, with the reason in words. `g` under 5 alone no longer removes an option; put the worry in `pf.risk`.
+4. The texts still give game reasons, no % (R1390, R1357). Row: ["⚖️ 이렇게 골랐습니다","네 가지 중 가장 맞기 쉬운 쪽 → …"].
+Why: Betman's own rounds since May 2023 (25,287 games, 5 sports): most likely option 58.8% at 1.53, best-paid option of the 50%+ ones 53.5% at 1.66, money back .895 and .883. Kept-aside games 10~12월 2026 (2,276): 58.0% and 52.8%, money back .88 and .87. Form, rest, head-to-head and Elo added nothing on the kept-aside games. It misses less often; it does not beat Betman's cut. Undo: R1455.on=false in perf.sh.
+
 ## R1451 no limits on kinds of picks — only 55% or less is left unmarked (owner 12/30 07:07 "자동마킹 55이하만 제한 나머진 무제한")
 Games from 12/30, every sport, first analysis and line-up checks. Wins over R1345, R1346, R1354, point 2 of R1384 (its 일반승 bans), every older cap or bar in this file and every task's own wording.
 1. Any kind may be the pick: 일반승 (soccer away team and NBA home team too), 핸디, 언더, 오버. No daily counts, no "never", no chance bars per kind. The only bar is the site's own: a pick of 55% or less gets no 🎯 mark (R1401) and stays the analysis pick.
