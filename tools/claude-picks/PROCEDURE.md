@@ -6,7 +6,7 @@ automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` fr
 5 minutes, shows it on the 🤖 클로드추천 tab, and settles every pick automatically from the official score.
 
 ## R1420 두 칸으로 쓰기 — 🏟 경기력 분석 (`pf`) 과 💰 배당 분석 (`od`) (owner 12/29 18:37 "경기력분석 배당분석 새롭게 제대로 디테일하게 다시 만들어주기")
-Every sport, every NEW entry of a game from 12/30, and every entry you rewrite. This is about how the reasons are WRITTEN; how the pick is chosen (R1384, R1366, R1390) does not change.
+Every sport, every NEW entry of a game from 12/30, and every entry you rewrite. This is about how the reasons are WRITTEN; how the pick is chosen is R1455 from 12/31 (before: R1384, R1366).
 Wins over R1306 for the shape of `sum`, and over every task prompt that says how to write `sum`: do not write `sum` any more, perf.sh builds it from the two parts. All other fields stay as before (d, rows, how, edge, fit, pk, fc, ex, mx, lu).
 **The two fields**
 - `"pf": {"h": "…", "why": [["말머리","…"], … 3~5], "risk": "…"}` — why this pick, from the GAME only. `"od": {"h": "…", "why": [["말머리","…"], … 2~4]}` — what the ODDS say, only odds.
@@ -16,7 +16,7 @@ Wins over R1306 for the shape of `sum`, and over every task prompt that says how
 **Order of thinking (R1390: the game first, the chance last).** Read before you write:
 1. `bash tools/claude-picks/game_facts.sh slate.json` (`snap.sh "slate&h=…" > slate.json`): both teams' last five real scores, averages, streak, home/away, record against Betman's lines and head-to-head, from Betman's official rounds. Free, no lookup. Use it over the site's own recent results for 국내 (that feed had wrong scores on 12/24). National cups abroad and hockey are not in it: use the slate and articles.
 2. Who scores and who concedes, and why the last games went that way. Who is out and what that changed. Rest and travel. Where it is played. How these two met.
-3. Then the expected score (`ex`), then the pick (R1384), then the odds.
+3. Then the expected score (`ex`), then the pick (R1455 from 12/31, R1384 before), then the odds.
 **What to put in `pf`** (pick the 3~5 that decide THIS game; at least two lines with real numbers): 공격 · 수비 · 흐름 · 홈 · 원정 · 결장 · 복귀 · 체력 · 맞대결 · 외국인 · 골리 · 스타일.
 Each line says what is so AND what it means for this pick: "포틀랜드는 최근 10경기 2승이고 경기당 104점에 그칩니다. 점수가 많이 나기 어렵습니다." A record alone is not a reason. When the numbers point against the pick, say it in `risk`, never hide it.
 **What to put in `od`**: 가격 (what Betman pays for the pick against 피나클·벳페어: 잘 줍니다 / 비슷합니다 / 덜 줍니다) · 해외 (which side overseas favours, and what it means if the pick is the other side) · 움직임 (which way the odds went and since when) · 다른 선택 (why the other bets of the game were left).
@@ -76,6 +76,7 @@ From round 260154, every sport on Betman. The site shows the review in 경기분
 5. A key absence does not mean 언더: NBA 언더 picks made because a scorer was out missed with 227~256 points. Look at pace and what both teams conceded lately.
 6. A risk you wrote yourself (home record, run of draws, bad last five) that speaks against the pick is a reason to change the pick, not a footnote (24 misses).
 
+(From 12/31 the choice is R1455. Of this section only how to fill `mx`, `p`, `od` and `g` still holds.)
 ## R1366 배당 6 : 경기력 4 — how the pick of a game is chosen (owner 12/28 03:07 "배당분석과 경기력분석 몇 대 몇으로 하는게 좋을까?" → 03:13 "4시부터 진행")
 From 12/28 04:00 KST, every Betman game (all sports; not the NHL-only `000000|` entries). This replaces the "analysis first, odds second" order of R1357 and R1348; their checks, R1345, R1353, R1354, R1360 and the 1.31 rule all stay.
 1. List the options Betman sells for the game at 1.31+: 일반승, 핸디 both sides, 언더, 오버 (soccer: each handicap line). At least 3 when that many exist.
@@ -98,24 +99,26 @@ For every sport, in every analysis, line-up check and post from now on:
 2. `sum`, `fit`, `how`, `why` and the ⚖️ row give reasons from the game and the price. Never write that a pick was made because its chance is high, and do not put a % in these texts. `p` and `mx` stay filled in honestly (they are needed to see whether Betman pays well).
 3. A gap of a few points between two options (53% and 55%) decides nothing: the game reasons do, then the price.
 4. Before writing, read the last 3 graded misses of the same league (pub r1116.list, `n` with st "miss") and their analysis, ask what was misread (a losing run passed over, an absence, pace, an old head-to-head), and do not repeat it. Put a lesson in the text only when it matters for this game.
-The formulas of R1378 and R1384 still check the final choice; express the game reading through `g` and `x`, never by bending `p`.
+From 12/31 R1455 makes the final choice; express the game reading through `g` and `x`, never by bending `p`.
 
-## R1455 the pick is the option most likely to come in (owner 12/30 14:46 "그걸 내가 정하는게 아니고 안틀릴방법을 듀엣이 보고 찾아봐", 14:50 "뭘자꾸 막아? 방패도 아니고?")
+## R1455 the pick is the option most likely to come in (owner 12/30 14:46 "그걸 내가 정하는게 아니고 안틀릴방법을 듀엣이 보고 찾아봐", 14:50 "뭘자꾸 막아? 방패도 아니고?", 14:55 "바꾸기")
 Games from 12/31, every Betman sport, first analysis and line-up checks. Wins over points 2 and 3 of R1384, the 6:4 total of R1366 and every task's own wording about choosing. Hockey (`000000|`) is unchanged.
 1. Nothing is banned (R1451 stays). Fill `mx` with EVERY option at 1.31+: 일반승, each 핸디 line, 언더, 오버. `p` as in R1366 (Pinnacle at Betman's line, else Betman without the margin), never bent.
 2. The pick is the option with the highest `p`. Options within .02 of it count as equal: the analysis score `g` decides between them.
 3. `x` only when the expected score or a line-up fact rules the option out, with the reason in words. `g` under 5 alone no longer removes an option; put the worry in `pf.risk`.
+   Never `x` for "기준 미달", "규칙", "원정팀 일반승", a low `g` or poor odds; perf.sh refuses it. In a line-up check the other team keeps its `x` (R1360 point 2: go to 언더/오버).
+   `ex` starts from the overseas lines (Betman's where there are none): the margin the 핸디 line shows and the total of the 언오버 line, leaning to the side with the higher `p`. Then move it only by facts: who is out or back, tired legs, the last games. So it seldom speaks against the most likely option; when a fact really turns it, `x` that option and say which fact.
 4. The texts still give game reasons, no % (R1390, R1357). Row: ["⚖️ 이렇게 골랐습니다","네 가지 중 가장 맞기 쉬운 쪽 → …"].
 Why: Betman's own rounds since May 2023 (25,287 games, 5 sports): most likely option 58.8% at 1.53, best-paid option of the 50%+ ones 53.5% at 1.66, money back .895 and .883. Kept-aside games 10~12월 2026 (2,276): 58.0% and 52.8%, money back .88 and .87. Form, rest, head-to-head and Elo added nothing on the kept-aside games. It misses less often; it does not beat Betman's cut. Undo: R1455.on=false in perf.sh.
 
 ## R1451 no limits on kinds of picks — only 55% or less is left unmarked (owner 12/30 07:07 "자동마킹 55이하만 제한 나머진 무제한")
 Games from 12/30, every sport, first analysis and line-up checks. Wins over R1345, R1346, R1354, point 2 of R1384 (its 일반승 bans), every older cap or bar in this file and every task's own wording.
 1. Any kind may be the pick: 일반승 (soccer away team and NBA home team too), 핸디, 언더, 오버. No daily counts, no "never", no chance bars per kind. The only bar is the site's own: a pick of 55% or less gets no 🎯 mark (R1401) and stays the analysis pick.
-2. The choice is still R1384: of the options with `g` 5+ and a 50%+ chance, the highest p × od. A 흐름 or 결장 ⚠ lowers `g`; it forbids nothing by itself. No `x` with a reason like "원정팀 일반승은 안 고름" or "기준 미달": `x` only when the expected score or a line-up fact rules the option out.
+2. Games of 12/30 only: the choice is R1384, of the options with `g` 5+ and a 50%+ chance the highest p × od. FROM 12/31 THE CHOICE IS R1455 ABOVE. A 흐름 or 결장 ⚠ lowers `g`; it forbids nothing by itself. No `x` with a reason like "원정팀 일반승은 안 고름" or "기준 미달": `x` only when the expected score or a line-up fact rules the option out.
 3. Do not lean to 언더 (owner 07:00 "너무 언더위주로 보는것같다 … 물론 빼라는건 아니고", 06:42 "언더만 다 골랐는지"). There is no count, so the inputs must be fair: `g` of 언더 and of 오버 both start at 5; few or many goals/points in the last 5–10 games move them by 1 at most, at soccer 2.5 not at all (741 games: no help there). What moves them: scorers, centre backs, goalkeeper or stars out or back, tired legs, how the two sides play, the overseas line and which way it moved. Finished games since 11/5: soccer 언더 594 : 오버 508, NBA 194 : 178; our marks were 언더 206 : 오버 55 with the same 60% hit rate, so the lean was ours. When most picks of a day come out 언더, go through their `g` again before publishing.
 4. Honest `p`, never raised to get over 55%. Every game keeps a pick. The 🛡 픽 점검 row stays; "🔍 일반승 검토" and `alt` are no longer required.
 
-## R1384 from games starting 12/30 08:00 KST — the analysis filters, the price decides (owner 12/29 01:18 "수요일 회차 바뀌면 바꾸는걸로")
+## R1384 — ONLY games of 12/30 from 08:00 KST; from 12/31 the choice is R1455 — old title: from games starting 12/30 08:00 KST — the analysis filters, the price decides (owner 12/29 01:18 "수요일 회차 바뀌면 바꾸는걸로")
 Wins over R1366, R1378 and every task's own wording for games that start on or after 2026-12-30 08:00 KST, whenever the entry is written, and in every line-up check of them. Earlier games keep R1366/R1378. NHL (`000000|`) unchanged. No changes for a month after this, errors only.
 Why: 544 marked picks — chance × Betman odds under .90 paid back .82, .90~.95 .91, .95+ .99; per-game analysis picks under .95 paid .79~.89, .95+ about 1.00. Weak in both halves: soccer away 일반승 17/42, NBA home 일반승.
 1. Fill `mx` as in R1366 (all options at 1.31+, `p` = Pinnacle at Betman's line, `od`, `g`). Entries of 2026-12-30 also carry `"t":"HH:MM"` (start time, KST).
@@ -139,7 +142,7 @@ Keep the 🥅 득실 row in the form "<홈> 경기당 2.50득점 3.83실점 · <
 
 ## R1357 no chance numbers in the text — analysis and odds decide (owner 12/27 20:36 "너무 적중확률 위주는 인제 안가는걸로 철저히 분석력 과 배당위주로 간다")
 From round 260154 (12/28 08:00), every sport. Wins over "글에 픽 확률" and "N번 맞아야" in R1306 and in every task prompt.
-- Choose the pick by R1366 above (배당 6 : 경기력 4). Never from the highest chance number alone. The bars in R1345·R1346·R1354 stay as a safety floor only.
+- From 12/31 the pick is chosen by R1455. (Games before that: R1366, 배당 6 : 경기력 4, never from the highest chance number alone.) The bars in R1345·R1346·R1354 stay as a safety floor only.
 - `rows`, `sum`, `how`, `fit`: no "확률 57%", no "100번 중", no "해외 57%". Say it in words: why this side, the expected score, and the odds as "배당이 알맞습니다 / 조금 짭니다 / 잘 줍니다". 🛡 row: "배당 ⚠ 조금 짬" instead of figures. The site hides sentences that still carry them.
 - Odds to read (owner 12/27 20:41 "배당은 해외 피나클 국내 젠토토 베트맨"): overseas = Pinnacle and Betfair together (his 20:44 "벳페어 피나클 둘 다 가야지 그럼"; see R1358 below), domestic = Betman's proto price and its move. No other bookmaker averages as a basis when one of the two has the game. Where both are missing (KBL, WKBL, V-리그, small leagues) use Betman's price and the analysis, and say "피나클 배당 없음". 젠토토 shows the same Betman proto prices, so Betman's own numbers are read directly; never open or scrape 젠토토 pages (site terms).
 - R1359 (his 20:44 "나머지 해외배당은 다 삭제"): every other bookmaker and every "해외 평균" is gone from the site and the slate. Never quote or search for another bookmaker's odds.
@@ -186,7 +189,7 @@ Record (counted after the results were known, small sample): ⭐ picks 12/22~12/
 This wins over "prefer the favoured side's 일반승" and "soccer prefers draw-proof lines" (R1161) in every task prompt, for new `pk` and for `lu.pk`.
 ⭐ 경기력 picks 12/16~12/27 (settled): 축구 언오버 19/31 (61%), 축구 핸디 16/36 (44% while saying 59%; +1 on the weaker side 9/23), 축구 홈 일반승 23/41 (56%), 축구 원정 일반승 4/12;
 NBA 언오버 12/18, NBA 핸디 16/30, NBA 홈 일반승 7/14, NBA 원정 일반승 7/10. Soccer picks under 55% hit 14/36.
-- Order of choice. 축구: 언더/오버 at 55%+ → 홈 일반승 at 60%+ → 핸디 at 62%+ (the chance at Betman's 3-way line, a one-goal loss counted right) → else the best left. NBA: 원정 일반승 as before; otherwise 언더/오버 at 52%+ → 핸디 at 57%+ → else the best left.
+- Order of choice (NOT from 12/31, see R1455). 축구: 언더/오버 at 55%+ → 홈 일반승 at 60%+ → 핸디 at 62%+ (the chance at Betman's 3-way line, a one-goal loss counted right) → else the best left. NBA: 원정 일반승 as before; otherwise 언더/오버 at 52%+ → 핸디 at 57%+ → else the best left.
 - Weak kinds (축구 원정 일반승, 축구 홈 일반승 under 60%, 축구 핸디 under 62%, NBA 홈 일반승, NBA 핸디 under 57%) need `"alt"`: one line with the 언오버 chance and why it was not taken. perf.sh refuses them without it. NBA home 일반승: write `p` 6%p lower than the price says.
 - 언더 and 오버 both count: choose the side the numbers point to, never 언더 by habit.
 - Never drop a game, never write 패스 or 쉬어가기 (owner 12/27 09:26 "내가 제일 싫어하는게 패스인데?"), and never raise `p` to get past a bar. A soccer pick under 55% of ANY kind also needs `alt`: compare all of 일반승·핸디·언오버 (every line Betman offers) with their chances and take the likeliest one over 1.31 that is not a weak kind; the card already says 약한 픽.
