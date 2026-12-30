@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updatedAt": "2026-12-30T19:21:58.399Z",
+ "updatedAt": "2026-12-30T19:29:56.838Z",
  "posts": [
   {
    "id": "2026-12-31-n-soccer",
@@ -1747,7 +1747,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 1.4 : 0.9 · 애스턴 빌라 +1 승 계산 76% · 베트맨 배당과 합쳐 64% (베트맨 기준 62%, +2%p) · 최근 5경기·xG 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.69,
+   "bt": 0.675,
    "btv": 3,
    "at": "2026-12-30T02:41:17.553Z"
   },
@@ -1830,7 +1830,7 @@
    "why": "가치 없음 · 숫자 계산: 예상 스코어 1.1 : 1.1 · 멜버른 시티 승 계산 35% · 베트맨 배당과 합쳐 55% (베트맨 기준 59%, -4%p) · 최근 5경기·xG 기준",
    "auto": 1,
    "v": 1076,
-   "bt": 0.559,
+   "bt": 0.589,
    "btv": 3,
    "at": "2026-12-30T02:41:17.628Z"
   },
@@ -2096,7 +2096,9 @@
    ],
    "b": 2,
    "why": "숫자 계산: 예상 스코어 1.4 : 0.9 (리버풀 핵심 결장 반영) · 3.5 언더 79% (배당 기준 51%, +28%p) · 빌라 +1 승 76% (배당 기준 58%) · 최근 5경기 30% 반영",
-   "at": "2026-12-30T19:21:58.399Z"
+   "at": "2026-12-30T19:21:58.399Z",
+   "bt": 0.675,
+   "btv": 3
   },
   "260155:666": {
    "nos": [
@@ -2134,44 +2136,46 @@
    ],
    "b": 1,
    "why": "숫자 계산: 예상 스코어 1.2 : 1.9 · 입스위치 +2 승 70% (배당 기준 62%, +8%p) · 2.5 오버 59% (배당 기준 55%) · 첼시 승 52%로 배당 기준 58%보다 낮음",
-   "at": "2026-12-30T19:21:58.399Z"
+   "at": "2026-12-30T19:21:58.399Z",
+   "bt": 0.525,
+   "btv": 3
   }
  },
  "nbaElo": {
-  "at": "2026-12-30T02:41:31.683Z",
-  "games": 3134,
+  "at": "2026-12-30T19:30:08.736Z",
+  "games": 3140,
   "hca": 100,
   "teams": {
    "Boston Celtics": 1717,
    "New York Knicks": 1576,
-   "Los Angeles Lakers": 1592,
+   "Los Angeles Lakers": 1605,
    "Minnesota Timberwolves": 1599,
    "Detroit Pistons": 1604,
    "Indiana Pacers": 1499,
    "Atlanta Hawks": 1568,
-   "Brooklyn Nets": 1392,
-   "Miami Heat": 1514,
+   "Brooklyn Nets": 1387,
+   "Miami Heat": 1505,
    "Orlando Magic": 1520,
-   "Philadelphia 76ers": 1533,
-   "Milwaukee Bucks": 1300,
+   "Philadelphia 76ers": 1548,
+   "Milwaukee Bucks": 1298,
    "Toronto Raptors": 1469,
    "Cleveland Cavaliers": 1516,
-   "Houston Rockets": 1639,
+   "Houston Rockets": 1626,
    "Charlotte Hornets": 1523,
    "New Orleans Pelicans": 1315,
    "Chicago Bulls": 1466,
    "Utah Jazz": 1377,
-   "Memphis Grizzlies": 1531,
+   "Memphis Grizzlies": 1520,
    "LA Clippers": 1355,
    "Phoenix Suns": 1498,
-   "Portland Trail Blazers": 1511,
+   "Portland Trail Blazers": 1516,
    "Golden State Warriors": 1459,
    "Washington Wizards": 1344,
-   "Dallas Mavericks": 1529,
-   "San Antonio Spurs": 1726,
+   "Dallas Mavericks": 1538,
+   "San Antonio Spurs": 1737,
    "Denver Nuggets": 1580,
-   "Oklahoma City Thunder": 1621,
-   "Sacramento Kings": 1277,
+   "Oklahoma City Thunder": 1623,
+   "Sacramento Kings": 1263,
    "Team Chuck": 1498,
    "Team Kenny": 1501,
    "Team Shaq": 1519,
