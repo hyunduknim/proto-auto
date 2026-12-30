@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const src=fs.readFileSync('자동마킹.js','utf8');
-assert.ok(src.includes('그날 첫 경기 1시간 15분 전쯤 피나클 배당으로 계산한'),'header text');
+assert.ok(src.includes('그날 첫 경기 1시간 15분 전쯤 피나클 배당과 경기력을 보고'),'header text');
 assert.ok(!src.includes('매일 오전 7시에 피나클 배당으로 계산한 59%'),'old header gone');
 const m=src.match(/function r1182Wait\(X\)\{[\s\S]*?\n/);assert.ok(m,'fn');
 const RealNow=Date.now;
