@@ -5,6 +5,16 @@ The owner (call him 형님, always 존댓말) asked for Claude's own daily analy
 automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` from the `claude-picks` branch every
 5 minutes, shows it on the 🤖 클로드추천 tab, and settles every pick automatically from the official score.
 
+## R1462 이번 명단은 어느 팀에 유리한가 — `lu.adv` (owner 12/31 06:00 "경기 선발명단 나오면 시험중성적 팝업처럼 어떤팀이 유리하다 하고 팝업창 만들어줘")
+Every sport, every line-up or absence check (`lu`) you write, first check and re-check. The site shows it in a popup with the game's final pick beside it, from the check until the start. perf.sh refuses a new `lu` without it.
+`"lu": {"at": …, "ch": …, "txt": …, "adv": {"s": "h", "why": "첼시 주포 주앙 페드루가 벤치에서 시작해 첼시 공격이 약해졌습니다"}}`
+- `s`: `h` = the home team gains from this line-up, `a` = the away team, `n` = neither.
+- How to judge: which team comes closer to its own usual best tonight. Count who is out, who is back and who starts on the bench, and weigh the player: first scorer, main guard or center, first goalkeeper or goalie, main setter, foreign player. It is NOT who is the stronger team and NOT what the odds say. A long absence the team has played without for weeks weighs little.
+- `n` is a full answer: both as expected, both hit about alike, or the key players are still undecided. Then `why` says that ("두 팀 모두 예상한 선발이 그대로 나왔습니다", "브라운 출전이 아직 안 정해져 어느 쪽이라고 말하기 이릅니다"). Never name a team just to fill the popup.
+- `why`: one plain sentence, 10~90 characters, player names and what it changes, only from the source you just checked. No odds, chance, handicap or pick words in it.
+- It is not the pick. A favoured team can stand beside the other team's 플핸: the popup explains that by itself. Never change `pk`/`lu.pk` to match `adv`, or `adv` to match the pick.
+- Re-check: look again and write it anew. The popup comes back only when `s` changes.
+
 ## R1420 두 칸으로 쓰기 — 🏟 경기력 분석 (`pf`) 과 💰 배당 분석 (`od`) (owner 12/29 18:37 "경기력분석 배당분석 새롭게 제대로 디테일하게 다시 만들어주기")
 Every sport, every NEW entry of a game from 12/30, and every entry you rewrite. This is about how the reasons are WRITTEN; how the pick is chosen is R1455 from 12/31 (before: R1384, R1366).
 Wins over R1306 for the shape of `sum`, and over every task prompt that says how to write `sum`: do not write `sum` any more, perf.sh builds it from the two parts. All other fields stay as before (d, rows, how, edge, fit, pk, fc, ex, mx, lu).
@@ -379,7 +389,7 @@ The site labels it by itself (R1460, page): a game whose `lu` was written that m
 1. `TZ=Asia/Seoul date` first. `snap.sh "slate&h=8" > slate.json`; keep `lg` NBA games with tip-off after 08:00 that have not started and are more than 5 minutes from the lock. Read claude-picks picks.json fresh (routines write there too).
 2. Take EVERY such game, earliest first, also the ones that already have a `lu` from the evening before (the 07:12 run skips those; 12/31 토론토-워싱턴, 피닉스-필라델피아, 골든스테이트-휴스턴 had a 21:42 lu).
 3. Absences: the newest NBA official injury report (slate `nbaOff` with its `rep` time, or the PDF of the "NBA 결장 체크" section), then the ESPN injuries page; the official report wins. Check trades and back-to-backs too (12/29 Davis trade). Rules of R1346 hold: a key player undecided and no newer report → `lu.unc` and `p` −.05 in `lu.pk`.
-4. Write `lu` = {"at": the real time now, "ch": false, "txt": who is out/undecided for both teams + the report time + "미리 분석 그대로"}. Change the pick (`ch` true, `lu.pk`, `lu.fit`, `lu.why`, the 🛡 픽 점검 row) ONLY when a confirmed fact changes the chance; the choice is still R1455. Keep `pk`, `pf`, `od` of the 미리 분석 as they are. Never a future time in `at`.
+4. Write `lu` = {"at": the real time now, "ch": false, "txt": who is out/undecided for both teams + the report time + "미리 분석 그대로", "adv": which team the absences favour (R1462)}. Change the pick (`ch` true, `lu.pk`, `lu.fit`, `lu.why`, the 🛡 픽 점검 row) ONLY when a confirmed fact changes the chance; the choice is still R1455. Keep `pk`, `pf`, `od` of the 미리 분석 as they are. Never a future time in `at`.
 5. Publish with perf.sh before 08:00 (if time is short, publish the earliest games first, then the rest). Leave started and locked games alone. The 08:12 and 10:47 checks run as before.
 6. Look at the live site (🎯 list or 경기분석): each NBA game after 08:00 shows "✅ HH:MM 결장 확인". All fine → say nothing. Not confirmed by 08:00 → one line in the thread, no alert.
 Combos (R1458): a 2폴더 that pairs a dawn game with a morning NBA game is fixed 25 minutes before its first game, before this check. If the NBA pick changes afterwards the slip keeps the old leg and shows "⚠ 묶은 뒤에 픽이 바뀐 경기: 팀 : 팀"; it is graded on the leg it holds.
