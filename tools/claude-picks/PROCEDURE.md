@@ -365,6 +365,17 @@ Pick independently; a game GPT also picked is fine (the site marks agreement wit
 8. Tell 형님 in one short message (SendUserMessage): the picks table (경기 · 픽 · 배당 · 한 줄 근거), cautions, and the
    record so far. Mention that it is on the 🤖 클로드추천 tab.
 
+## R1460 NBA 아침 확정 (about 07:27 KST, every morning; owner 12/31 01:13 "NBA농구 추천픽을 너무 일찍 주는거 아님?", 01:15 "8시에", 01:17 "여기말고 사이트로")
+By 08:00 KST the site must hold the FINAL NBA pick of every NBA game of that day that starts after 08:00, each checked for absences that morning. Nothing goes to chat: no post, no message, unless the picks could not be confirmed (then one line in the thread).
+The site labels it by itself (R1460, page): a game whose `lu` was written that morning (lu.at 06:30 or later and before the tip, entry written that day) shows "✅ HH:MM 결장 확인"; otherwise "⏳ 미리 본 픽 · 8시에 확정" before 08:00 and "⏳ 미리 본 픽 · 결장 확인 전" after. So the label is only true if you really write each game's `lu` this morning.
+1. `TZ=Asia/Seoul date` first. `snap.sh "slate&h=8" > slate.json`; keep `lg` NBA games with tip-off after 08:00 that have not started and are more than 5 minutes from the lock. Read claude-picks picks.json fresh (routines write there too).
+2. Take EVERY such game, earliest first, also the ones that already have a `lu` from the evening before (the 07:12 run skips those; 12/31 토론토-워싱턴, 피닉스-필라델피아, 골든스테이트-휴스턴 had a 21:42 lu).
+3. Absences: the newest NBA official injury report (slate `nbaOff` with its `rep` time, or the PDF of the "NBA 결장 체크" section), then the ESPN injuries page; the official report wins. Check trades and back-to-backs too (12/29 Davis trade). Rules of R1346 hold: a key player undecided and no newer report → `lu.unc` and `p` −.05 in `lu.pk`.
+4. Write `lu` = {"at": the real time now, "ch": false, "txt": who is out/undecided for both teams + the report time + "미리 분석 그대로"}. Change the pick (`ch` true, `lu.pk`, `lu.fit`, `lu.why`, the 🛡 픽 점검 row) ONLY when a confirmed fact changes the chance; the choice is still R1455. Keep `pk`, `pf`, `od` of the 미리 분석 as they are. Never a future time in `at`.
+5. Publish with perf.sh before 08:00 (if time is short, publish the earliest games first, then the rest). Leave started and locked games alone. The 08:12 and 10:47 checks run as before.
+6. Look at the live site (🎯 list or 경기분석): each NBA game after 08:00 shows "✅ HH:MM 결장 확인". All fine → say nothing. Not confirmed by 08:00 → one line in the thread, no alert.
+Combos (R1458): a 2폴더 that pairs a dawn game with a morning NBA game is fixed 25 minutes before its first game, before this check. If the NBA pick changes afterwards the slip keeps the old leg and shows "⚠ 묶은 뒤에 픽이 바뀐 경기: 팀 : 팀"; it is graded on the leg it holds.
+
 ## NBA 결장 체크 (one run a day, about 06:52 KST)
 The owner asked for a daily NBA absence check posted on 클로드추천 ("매일해줘서 클로드추천에 넣어주면 좋겟는데"). After a week
 he saw no early-morning NBA games and moved the run to 07:00 ("NBA 새벽시간은 없는듯하다 8시에 시작되니 매일 오전7시로 변경").
