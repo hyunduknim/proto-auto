@@ -27,5 +27,5 @@ assert.ok(l1.votes.some(v=>/베트맨/.test(v)));
 for(const k of box.list){for(const l of k.legs){l.status='hit';}}
 run("for(const k of ST.r732Combos.list)k.legs.forEach(l=>{l.status='hit'});r554LegStatus=(s,l)=>({status:l.status})");run('r732Step(ST,NOW)');
 assert.ok(c.ST.r732Combos.tallyN.hit>=1,'새 계산법 기록');
-const src=fs.readFileSync('자동마킹.js','utf8');assert.ok(src.includes('새 계산법 (12/11부터 · 2·3폴더 · 2.00배↑)')&&src.includes('해외·베트맨 배당 평균 · 클로드·사이트가 반대면 뺌'),'화면 문구');
+const src=fs.readFileSync('자동마킹.js','utf8');assert.ok(src.includes("'1회차':'12/11')+'부터 · 2·3폴더 · 2.00배↑)")&&src.includes('해외·베트맨 배당 평균 · 클로드·사이트가 반대면 뺌'),'화면 문구');
 console.log('r1114 ok',JSON.stringify(c.ST.r732Combos.tallyN));
