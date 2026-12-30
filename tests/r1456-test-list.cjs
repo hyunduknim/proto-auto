@@ -13,4 +13,5 @@ const w=vm.createContext({console,Date,JSON,Math});vm.runInContext("var R1456={o
 let h=vm.runInContext('r1456Html(D)',w);assert.ok(h.includes('⭕ 적중')&&h.includes('❌ 낙첨')&&h.includes('보스턴 셀틱스 -9.5 마핸')&&h.includes('134:120')&&h.includes('⏳ 결과 기다리는 경기 1')&&h.includes('취소된 경기'),h);assert.ok(!/undefined|null|NaN/.test(h));
 vm.runInContext("r1456F='miss'",w);h=vm.runInContext('r1456Html(D)',w);assert.ok(!h.includes('⭕ 적중')&&h.includes('❌ 낙첨'));
 vm.runInContext("r1456F='';r1456K='a'",w);h=vm.runInContext('r1456Html(D)',w);assert.ok(h.includes('아직 끝난 경기가 없습니다'));
+w.D.fl=[{d:'2026-12-29',t:'21:10',sp:'농구',h:'A',a:'B',fam:'TOTAL',ln:184.5,pk:'언더',o:1.75,st:'miss',sc:'188:0'}];vm.runInContext("r1456K='b'",w);h=vm.runInContext('r1456Html(D)',w);assert.ok(h.includes('합계 188')&&!h.includes('188:0'),'a total-only basketball result is not shown as a score');
 console.log('r1456 ok');
