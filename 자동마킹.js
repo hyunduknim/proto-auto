@@ -14665,7 +14665,7 @@ return '<summary><span class="r1406T">🧪 시험 중 성적'+(w?' <em>오늘 '+
 function r1406Render(st){const el=document.getElementById('r1406Box');if(!el)return;const D=st&&st.r1382;if(!R1406.on||!D){if(el.innerHTML)el.innerHTML='';el.r1406='';return;}const h=r1406Html(D)+(typeof R1456!=='undefined'&&R1456.on?r1456Html(D):r1382Html());if(el.r1406===h)return;const o=!!el.querySelector('details[open]');el.r1406=h;el.innerHTML='<details class="r1406"'+(o?' open':'')+'>'+h+'</details>';}
 /* R1456 client (형님 12/30 18:15 "시험중성적 이거 맞은거 틀린거 왜 안나와?"): the opened box lists every counted game with 적중/낙첨 and its score, for whichever of the three columns is tapped. R1456.on=false brings the old box back */
 const R1456={on:true};let r1456K='b',r1456F='';
-function r1456Go(ev,k){const d=ev.target.closest('details');r1456K=k;if(d&&d.open)ev.preventDefault();r1406Render(state);}
+function r1456Go(ev,k){const d=ev.target.closest('details');r1456K=k;/* the redraw replaces the box, so it is opened here, not by the tap itself */ev.preventDefault();if(d)d.open=true;r1406Render(state);}
 function r1456Set(f){r1456F=f;r1406Render(state);}
 function r1456Pk(x){return x.fam==='HANDICAP'&&x.ln!=null&&x.ln!==''?r1400P(x.ln,x.pk,x.h,x.a):r1131Lb(x,x);}
 function r1456Rows(D,k){return k==='a'?(D.list||[]):(D.fl||[]).filter(x=>k==='b'||x.g);}

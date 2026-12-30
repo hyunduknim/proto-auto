@@ -14,4 +14,6 @@ let h=vm.runInContext('r1456Html(D)',w);assert.ok(h.includes('⭕ 적중')&&h.in
 vm.runInContext("r1456F='miss'",w);h=vm.runInContext('r1456Html(D)',w);assert.ok(!h.includes('⭕ 적중')&&h.includes('❌ 낙첨'));
 vm.runInContext("r1456F='';r1456K='a'",w);h=vm.runInContext('r1456Html(D)',w);assert.ok(h.includes('아직 끝난 경기가 없습니다'));
 w.D.fl=[{d:'2026-12-29',t:'21:10',sp:'농구',h:'A',a:'B',fam:'TOTAL',ln:184.5,pk:'언더',o:1.75,st:'miss',sc:'188:0'}];vm.runInContext("r1456K='b'",w);h=vm.runInContext('r1456Html(D)',w);assert.ok(h.includes('합계 188')&&!h.includes('188:0'),'a total-only basketball result is not shown as a score');
+// a tap on another column of the closed box opens it
+vm.runInContext('var r1406Render=()=>{seen=box.open},seen=null,r1456K="b",state={},box={open:false};'+fn('r1456Go'),w);let stop=0;w.ev={target:{closest:()=>w.box},preventDefault:()=>stop++};vm.runInContext("r1456Go(ev,'a')",w);assert.ok(w.seen===true&&stop===1&&w.r1456K==='a');
 console.log('r1456 ok');
