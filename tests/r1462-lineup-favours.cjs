@@ -2,10 +2,11 @@
 const fs=require('fs'),cp=require('child_process'),os=require('os'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 /* perf.sh: a new line-up check needs adv; an unchanged one and older games do not */
 const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf('const av=[];if(process.env.R1462_OFF'),j=sh.indexOf('/* R1345 (형님');assert.ok(i>0&&j>i&&!sh.slice(i,j).includes("'"));
-const run=(a,old,off)=>{const f=os.tmpdir()+'/r1462-'+process.pid+'.js';fs.writeFileSync(f,'const a='+JSON.stringify(a)+',c={perf:'+JSON.stringify(old||{})+'};'+sh.slice(i,j)+';console.log("OK")');const r=cp.spawnSync('node',[f],{env:{...process.env,R1462_OFF:off?'1':''},encoding:'utf8'});return r.status===0?'OK':r.stderr;};
+const run=(a,old,off)=>{const f=os.tmpdir()+'/r1462-'+process.pid+'.js';fs.writeFileSync(f,'const KR=/KBL팀/,a='+JSON.stringify(a)+',c={perf:'+JSON.stringify(old||{})+'};'+sh.slice(i,j)+';console.log("OK")');const r=cp.spawnSync('node',[f],{env:{...process.env,R1462_OFF:off?'1':''},encoding:'utf8'});return r.status===0?'OK':r.stderr;};
 const K='260155|입스위치 타운|첼시',V=(adv,d='2026-12-31')=>({[K]:{d,lu:{at:'04:31',ch:false,txt:'선발 확인',...(adv?{adv}:{})}}}),W='첼시 주포 주앙 페드루가 벤치에서 시작합니다';
 assert.match(run(V()),/R1462/);assert.equal(run(V(),V()),'OK','같은 확인은 그대로');assert.equal(run(V(null,'2026-12-30')),'OK');assert.equal(run(V(),null,true),'OK','끄면 예전대로');
 assert.equal(run(V({s:'h',why:W})),'OK');assert.equal(run(V({s:'n',why:'두 팀 모두 예상한 선발이 그대로 나왔습니다'})),'OK');assert.match(run(V({s:'홈',why:W})),/adv\.s/);assert.match(run(V({s:'h',why:'짧다'})),/10~90자/);assert.match(run(V({s:'h',why:'첼시 배당이 올라 입스위치 쪽이 좋아졌습니다'})),/뺄 말: 배당/);
+{const N='260155|골든스테이트 워리어스|휴스턴 로케츠',q=t=>({[N]:{d:'2026-12-31',lu:{at:'08:08',txt:t,adv:{s:'n',why:'두 팀 모두 주전 둘이 빠졌습니다'}}}});assert.match(run(q('공식 명단 확인')),/ESPN/);assert.equal(run(q('공식 명단과 ESPN 확인')),'OK');}
 /* server keeps the field, junk is dropped */
 const cl=new Function(s.slice(s.indexOf('function r1049Clean('),s.indexOf('function r898Clean('))+';return r1049Clean;')();
 const C=adv=>cl({[K]:{d:'2026-12-31',rows:[['a','b']],lu:{at:'04:31',txt:'x',adv}}})[K].lu.adv;assert.deepEqual(C({s:'h',why:W,x:1}),{s:'h',why:W});assert.equal(C({s:'z',why:W}),undefined);assert.equal(C(undefined),undefined);
