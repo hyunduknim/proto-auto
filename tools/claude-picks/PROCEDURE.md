@@ -639,3 +639,10 @@ football-data.co.uk 17 leagues × 5 seasons (2021/22–2025/26), 27,000 games wi
 - NBA posts may still carry the 참고 (반반) group, but the site leaves those picks out of every Claude record
   (today's tally, all-time, 🏀 농구 record) and shows them as "기록 제외". They need no 🔁 복기.
 - Picks method is unchanged (Pinnacle + Claude + StatsHawk). KBL/WKBL 참고 follow R1111.
+
+## R1472 🏀🏒 피나클 + 벳페어 together — trial, NBA and NHL games from 2027-01-01 (owner 12/31 23:49 "내일부터 시험삼아 피나클 벳페어 두 배당합쳐서 분석해봐 NBA NHL 부터")
+- NBA 일반승: `p` = the slate's market chance, which is now Pinnacle 70% + Betfair 30% already mixed. Copy it as it is; never mix again. This replaces "Pinnacle first, Betfair next" of R1366 for this one market.
+- NBA 핸디·언오버: Betfair does not price them. `p` stays Pinnacle's chance at Betman's line. Say nothing of Betfair there.
+- `ovs` (R1358): name both prices in the 💹 배당 row and in `od`. `gap` 3+ → one search for the reason (late injury), ⚠ in the 🛡 row, as before.
+- An NBA entry written before this (270001, games of 1/1) gets its 일반승 `p` from the new slate at the next line-up check; `pk` follows by the usual rule.
+- NHL: the site mixes the two by itself (R1470, 7:3, the lower one when more than 5%p apart). In hockey texts "피나클 only" no longer holds: name Betfair too when its price is there.
