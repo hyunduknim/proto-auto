@@ -9,6 +9,7 @@ automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` fr
 - Until the end of February nobody changes how picks are made: no new bar, weight, ban, cap or order, in this file, perf.sh or 자동마킹.js, in any session or scheduled run. A losing day or week is not a reason. Weekly and mid-week checks report numbers and may note ideas; they do not apply them.
 - Frozen as of 1/1 00:54: 자동마킹·조합·BEST over 55% (56%+), hockey over 60% (61%+), odds 1.31+, one pick per game, NBA 일반승 and hockey = Pinnacle 70 + Betfair 30, NBA 추천픽 57/56/57, everything else as written below.
 - Still done as usual: each game's analysis, injuries and line-ups (a pick may change for that news), odds updates, grading, and repairs of real errors (wrong score, page broken, data missing). A repair restores the rule as written; it does not change it.
+- Lifted once by him, hockey only (1/1 07:40 "하루만 더 해보자 하키 이번엔 진짜 피나클 70 벳페어30으로"): R1487. Betfair had never reached a 1/1 hockey pick (it was asked on the EU exchange, the feed has NHL on the UK/AU one). From the 1/2 picks 일반승 is mixed 7:3 and 핸디 follows it; 언오버 stays Pinnacle (Betfair has none). After the 1/2 games: tell him how it did when he asks, and he decides whether it stays.
 - Only the owner's own new words lift this.
 
 ## R1462 이번 명단은 어느 팀에 유리한가 — `lu.adv` (owner 12/31 06:00 "경기 선발명단 나오면 시험중성적 팝업처럼 어떤팀이 유리하다 하고 팝업창 만들어줘")
