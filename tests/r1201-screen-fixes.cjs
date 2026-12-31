@@ -17,7 +17,7 @@ const m=s.match(/const R1201B=\{[^\n]*\};/);assert(m&&/late:4\*3600e3/.test(m[0]
 assert(s.indexOf('const R1201B=')<page,'server const');
 // 4) 🔄 record: pub tallies both picks
 const pub=s.match(/function r1201Pub\(state\)\{[\s\S]*?catch\(_\)\{return null;\}\}/);assert(pub,'pub');
-const r1201Pub=new Function(pub[0]+';return r1201Pub;')();
+const r1201Pub=new Function('const r1488New=()=>true;'+pub[0]+';return r1201Pub;')();
 const L={a:{date:'2026-12-18',time:'09:00',home:'H',away:'A',nw:{leg:{pick:'오버',marketFamily:'TOTAL',line:225.5,odds:1.8},st:'hit',sc:'120:110'},old:{leg:{pick:'언더',marketFamily:'TOTAL',line:225.5,odds:1.9},st:'miss'}},
  b:{date:'2026-12-18',time:'10:00',home:'H2',away:'A2',nw:{leg:{pick:'승',marketFamily:'MONEYLINE',line:null,odds:1.6},st:'miss'},old:null},
  c:{date:'2026-12-19',time:'10:00',home:'H3',away:'A3',nw:{leg:{pick:'패',marketFamily:'MONEYLINE',line:null,odds:2.1}},old:{leg:{pick:'승',marketFamily:'MONEYLINE',line:null,odds:1.7}}}};

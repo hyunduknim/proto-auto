@@ -9,5 +9,5 @@ assert.equal(run('r1370Step(S)'),1);c.S.markets[0].r507Overseas.probs['언더']=
 c.S.r1049Perf['260154|가|나'].lu={ch:true,at:'01:00',why:'주전이 빠져서 바꿨습니다',pk:{f:'HANDICAP',ln:2.5,l:'승'}};run('r1370Step(S)');z=Object.values(c.S.r1370.z)[0];assert.equal(z.ch.od.f,'TOTAL');assert.equal(z.p0,.55);
 delete c.S.r1049Perf['260154|가|나'].lu;run('r1370Step(S)');assert.ok(!Object.values(c.S.r1370.z)[0].ch,'처음 픽으로 돌아오면 바뀜 표시 없음');
 const L={};for(let i=0;i<10;i++)L['a'+i]={date:'2026-12-20',time:'10:0'+i%10,sport:'농구',league:'NBA',n:{st:i<3?'hit':'miss',leg:{marketFamily:'HANDICAP',line:-7.5,pick:'승',odds:1.8}},cv:[.5,i<5?.53:.48]};c.B={L};
-const X=JSON.parse(run('JSON.stringify(r1370Pub(S,B))'));console.log(JSON.stringify(X).slice(0,300));assert.deepEqual(X.mo.NBA,[10,3,5.4]);assert.deepEqual(X.wk['NBA 마핸'],[10,3]);assert.deepEqual(X.cv.u,[5,5,3]);assert.deepEqual(X.cv.d,[5,5,0]);
+run('R1488.on=false');const X=JSON.parse(run('JSON.stringify(r1370Pub(S,B))'));console.log(JSON.stringify(X).slice(0,300));assert.deepEqual(X.mo.NBA,[10,3,5.4]);assert.deepEqual(X.wk['NBA 마핸'],[10,3]);assert.deepEqual(X.cv.u,[5,5,3]);assert.deepEqual(X.cv.d,[5,5,0]);
 console.log('r1370 ok');
