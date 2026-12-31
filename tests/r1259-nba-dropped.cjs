@@ -8,4 +8,4 @@ c.st={gmTs:'260151',markets:[m],r1205:{L:{}}};const step=()=>run('r1259Step(st,D
 step();assert.equal(pub().length,0);m.line=8.5;m.r507Overseas.probs={'승':.497,'패':.503};step();let P=pub();assert.equal(P.length,1);assert.equal(P[0].w.code,'line');assert.equal(P[0].w.ln2,8.5);assert.equal(P[0].w.p2,.503);assert.equal(P[0].old.line,6.5);
 m.line=6.5;m.r507Overseas.probs={'승':.44,'패':.56};step();assert.equal(pub().length,0,'back in the list');m.r507Overseas.probs={'승':.48,'패':.52};step();assert.equal(pub()[0].w.code,'p');
 const i=src.indexOf('/* R1259 client'),j=src.indexOf('function r1205Html(st){',i),b=src.slice(i,j);assert.ok(i>0&&!b.includes('\\')&&!b.includes('`'));
-const f=new Function('r1205Pk',b+';return r1259Html;')(x=>['핸디',x.away+' '+(-x.line)]);const h=f({drop:P},x=>x);assert.ok(h.includes('-6.5 → -8.5로 바뀌어 빠짐')&&h.includes('56% → 50.3% (기준 54%)'),h);console.log('r1259 ok');
+const f=new Function('r1205Pk',b+';return r1259Html;')(x=>['핸디',x.away+' '+(-x.line)]);const h=f({drop:P},x=>x);assert.ok(h.includes('-6.5 → -8.5로 바뀌어 빠짐')&&h.includes('56% → 50.3% (기준 56%)'),h);console.log('r1259 ok');

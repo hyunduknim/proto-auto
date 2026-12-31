@@ -15,5 +15,5 @@ const now=Date.parse('2026-12-19T08:30:00+09:00');run('Date.now=()=>'+now);
 const P=run('r1205Pub(ST,'+now+')');
 assert.equal(P.next.map(x=>x.home+x.fam).join(','),'CHANDICAP,ETOTAL');assert.equal(P.pass,1,'A-B 패스');
 assert.equal(P.minP,.58);assert.equal(P.hP,.55);assert.equal(P.ouP,.58);
-assert.ok(src.includes('일반승·언오버는 57% 이상, 핸디는 54% 이상'))/* R1240 */;
+assert.ok(src.includes('일반승·언오버는 57% 이상, 핸디는 56% 이상'))/* R1240 */;
 console.log('r1206/r1223 ok');

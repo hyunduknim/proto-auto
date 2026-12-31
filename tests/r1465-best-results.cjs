@@ -2,6 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c),J=x=>JSON.parse(run('JSON.stringify('+x+')'));
+run('R1476.on=false');/* the order and the five places are checked with every chance in; the 55% cut has its own test (r1476) */
 run(`CH={};r1401P=(s,ms,y,l)=>CH[y.home]??null;
 mk=(no,d,h,sp,lg,home,f,ln,l,o)=>({gmTs:'260155',sourceRound:155,no,date:d,time:h,sport:sp,league:lg,home,away:'상대'+no,marketFamily:f,line:ln,choices:f==='TOTAL'?[{label:'언더',odds:l==='언더'?o:2.1},{label:'오버',odds:l==='오버'?o:2.1}]:sp==='축구'?[{label:'승',odds:l==='승'?o:4.5},{label:'무',odds:4.2},{label:'패',odds:l==='패'?o:4.5}]:[{label:'승',odds:l==='승'?o:2.5},{label:'패',odds:l==='패'?o:2.5}]});
 KT=(d,h)=>Date.parse(d+'T00:00:00+09:00')+h*3600e3;NOW=0;started=m=>gameTimeMs(m)<=NOW;
