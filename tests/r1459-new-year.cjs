@@ -12,11 +12,13 @@ S.r1255={k:{t:Date.parse('2026-12-30T01:00:00Z'),st:'hit',o:1.4}};S.r1188={hit:2
 S.r557Calib={seen:[],prob:{},grade:{일반:{n:100,hits:60,sumP:60}},family:{},voids:0,roiBack:1,oldBack:{n:0},lgBack:1};
 const view=t=>{c.NOW=Date.parse(t);run('Date.now=()=>NOW');run('r1459Step(S)');const p=run('JSON.stringify(publicState(S))');return JSON.parse(p);};
 const rec=p=>({calib:p.r557Calibration.total.n,led:p.r691.n,past:p.pastGames.length,una:p.r903.all.n,hkUna:p.r903.hk&&p.r903.hk.n||0,pin:p.r760.all.n,ana:p.r1117.sum.n,pend:p.r1117.pend,perf:p.r1116.sum.n.n,nba:p.r1205.sum.n,nhl:p.r841.all.n,btts:p.r1188.hit,combo:p.r732Combos.tally.hit+p.r732Combos.tally.miss,cl:p.r732Combos.list.length});
-const raw=JSON.stringify(S.settlementLedger),a=rec(view('2027-01-01T07:59:00+09:00')),b=rec(view('2027-01-01T08:00:30+09:00'));console.log(a,b);
+const raw=JSON.stringify(S.settlementLedger),a=rec(view('2026-12-31T18:59:00+09:00')),b=rec(view('2026-12-31T19:20:30+09:00'));console.log(a,b);
 assert.equal(a.calib,100);assert.equal(a.nhl,1);assert.equal(a.combo,10);assert.ok(a.led>=3&&a.una===1&&a.pin===1&&a.btts===22);
-for(const [k,v] of Object.entries(b))if(k!=='pend')assert.equal(v,0,k);assert.equal(b.pend,1);run('R1459.ana=false');S.updatedAt='b';{const q=rec(view('2027-01-01T08:01:00+09:00'));assert.equal(q.ana,1,'되살리기');assert.equal(q.perf,1);}run('R1459.ana=true');S.updatedAt='c';
+for(const [k,v] of Object.entries(b))if(k!=='pend')assert.equal(v,0,k);assert.equal(b.pend,1);run('R1459.ana=false');S.updatedAt='b';{const q=rec(view('2026-12-31T19:21:00+09:00'));assert.equal(q.ana,1,'되살리기');assert.equal(q.perf,1);}run('R1459.ana=true');S.updatedAt='c';
 assert.equal(JSON.stringify(S.settlementLedger),raw,'nothing is deleted');assert.equal(S.r557Calib.grade.일반.n,100);
 S.gmTs='270001';S.round=1;S.settlementLedger.push(row('270001',5,'2027-01-01',true));S.r834K.u['270001:5:언더']={o:1.7,sp:'축구'};S.r1117.L.n=leg('270001',5,'2027-01-01','hit');S.r841Posts.unshift({...S.r841Posts[0],id:'nhl-2027-01-01',day:'2027-01-01'});S.r732Combos.list.push({id:'n',status:'miss',counted:1,type:'x2',legs:[{gmTs:'270001',date:'2027-01-01'}]});
 const d=rec(view('2027-01-01T20:00:00+09:00'));console.log(d);assert.equal(d.led,1);assert.equal(d.una,1);assert.equal(d.ana,1);assert.equal(d.nhl,1);assert.equal(d.combo,1);
 run('R1459.on=false');const z=rec(view('2027-01-01T20:01:00+09:00'));assert.equal(z.calib,100);assert.equal(z.nhl,2);console.log('ok r1459');
 if(process.env.OUT){run('R1459.on=true');S.gmTs='260155';S.settlementLedger.pop();delete S.r834K.u['270001:5:언더'];delete S.r1117.L.n;S.r841Posts.shift();S.r732Combos.list.pop();delete S.r732Combos.y27;fs.writeFileSync(process.env.OUT,JSON.stringify(view('2027-01-01T08:02:00+09:00')));}
+// tonight's 1회차 game counts, a 155회차 game does not
+run('R1459.on=true');c.NOW=Date.parse('2026-12-31T23:59:00+09:00');assert.equal(run("r1459New({gmTs:'270001',date:'2026-12-31',time:'21:30'})"),true);assert.equal(run("r1459New({gmTs:'260155',date:'2026-12-31',time:'21:30'})"),false);
