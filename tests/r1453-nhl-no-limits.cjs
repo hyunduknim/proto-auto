@@ -1,4 +1,4 @@
-// R1453 (형님 12/30 "자동마킹 55이하만 제한 나머진 무제한"): 하키 추천도 12/31부터 55% 이하만 막음
+// R1453 (형님 12/30 "자동마킹 55이하만 제한 나머진 무제한"): 하키 추천도 12/31부터 55% 이하만 막음 · R1474 (1/1 "하키는 60이하는 제한"): 하키는 60% 넘어야
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const mk=()=>{const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);return c;};
@@ -8,4 +8,4 @@ c.EV=T.map((h,i)=>{const fav=i>=6;return{id:'e'+i,home_team:h,away_team:U[i],com
 c.ALT={bookmakers:[{key:'pinnacle',markets:[{key:'alternate_totals',outcomes:[{name:'Over',point:5,price:1.42},{name:'Under',point:5,price:2.9},{name:'Over',point:7.5,price:3.1},{name:'Under',point:7.5,price:1.4}]}]}]};
 run("r507Get=async(k,p)=>({data:/events$/.test(p)?EV:/events/.test(p)?ALT:EV,usage:{remaining:9999}});r841Settle=async()=>0;r507Opts=()=>({key:'x'});var S={}");await run('r841Refresh(S,{})');return run('S').r841Posts[0].picks;};
 (async()=>{const a=await go('2026-12-30'),b=await go('2026-12-31'),sh=L=>L.map(x=>x.pick+' '+(x.line??'')+' '+x.p).join(' | ');console.log('12/30',a.length,sh(a));console.log('12/31',b.length,sh(b));
-assert.equal(a.length,5);assert(!a.some(x=>x.fam==='MONEYLINE'));assert.equal(b.length,8);assert(b.some(x=>x.fam==='MONEYLINE'),'일반승이 다시 나옴');assert(b.every(x=>x.p>=.555&&x.odds>=1.31));assert.equal(new Set(b.map(x=>x.eid)).size,8);console.log('ok r1453');})().catch(e=>{console.error(e);process.exit(1);});
+assert.equal(a.length,5);assert(!a.some(x=>x.fam==='MONEYLINE'));assert.equal(b.length,8);assert(b.some(x=>x.fam==='MONEYLINE'),'일반승이 다시 나옴');assert(b.every(x=>x.p>=.605&&x.odds>=1.31));assert.equal(new Set(b.map(x=>x.eid)).size,8);console.log('ok r1453');})().catch(e=>{console.error(e);process.exit(1);});
