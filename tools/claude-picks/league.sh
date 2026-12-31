@@ -1,6 +1,6 @@
 #!/bin/bash
 # R1389 📰 리그 분석 (형님 12/29 06:05 "리그별 분석 … NBA NHL EPL 챔피언쉽 이정도만"). usage: league.sh <articles.json> [tables.json=/tmp/league/tables.json]
-# articles.json = {"nba"|"nhl"|"epl"|"ch": {"h":"한 줄 제목","nw":["지난 글 뒤에 새로 생긴 일",…2~4],"flow":["문단",…1~3],"up":[["팀 이름","이유"],…2~4],"dn":[…2~4],"tip":["조심할 점",…3~5],"src":["출처 이름",…3+],"brk":"휴식기면 한 줄 (선택)"}}
+# articles.json = {"nba"|"nhl"|"epl"|"ch"|"laliga"|"ligue1": {"h":"한 줄 제목","nw":["지난 글 뒤에 새로 생긴 일",…2~4],"flow":["문단",…1~3],"up":[["팀 이름","이유"],…2~4],"dn":[…2~4],"tip":["조심할 점",…3~5],"src":["출처 이름",…3+],"brk":"휴식기면 한 줄 (선택)"}}
 # A league with no finished game since its last article: {"epl":"keep"} keeps the words and renews the table, next games and check time.
 # The record, last games and streak beside each team, the table and the league numbers come from tables.json (league_data.sh), never by hand.
 # Only the leagues in the file are replaced. Written to league.json on the claude-picks branch (its own file, so picks.json is never touched).
