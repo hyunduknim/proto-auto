@@ -48,6 +48,7 @@ X #markMenu.markMenu{background:var(--k1)!important;border:1px solid var(--ln)!i
 X #markMenu.markMenu button{background:none!important;border:0!important;border-radius:10px!important;box-shadow:none!important;min-height:40px!important;padding:0 2px!important;font-size:14.5px!important;font-weight:700!important;text-shadow:none!important}
 X #markMenu.markMenu button.on{background:var(--k3)!important;box-shadow:inset 0 0 0 1px var(--ln2)!important}
 
+X #markMenu.markMenu.idle button.on{background:none!important;box-shadow:none!important}
 /* game card = a slip: match on top, pick stub under a perforation */
 X #list.list{padding:0 14px 18px!important;gap:14px!important}
 X #list.list>.nCard.c5{margin:0!important}
