@@ -212,19 +212,19 @@ X .navCard.r980 .r980Sec,X .navCard.r980 .r980Sec.reco,X .navCard.r980 .r980Sec.
 X .navCard.r980 .r980Sec .r980H,X .navCard.r980 .r980Sec.reco .r980H,X .navCard.r980 .r980Sec.ana .r980H{margin-bottom:2px!important}
 X .hero{padding:10px 4px 10px!important}X .viewTabs.r554Tabs{top:76px;padding-bottom:6px!important}
 }
-/* R1484 (형님 1/1 04:49 "메뉴를 가나다 순으로 해줘"): one list in 가나다 order, no groups, on the phone and the wide screen; NHL (Latin) last */
-X .navCard.r980 .r980Sec .r980G button#tabInj{order:1}
-X .navCard.r980 .r980Sec .r980G button#tabAna{order:2}
-X .navCard.r980 .r980Sec .r980G button#tabCombo{order:3}
-X .navCard.r980 .r980Sec .r980G button#tabNba{order:4}
-X .navCard.r980 .r980Sec .r980G button#tabLg{order:5}
-X .navCard.r980 .r980Sec .r980G button#tabH2h{order:6}
-X .navCard.r980 .r980Sec .r980G button#tabReview{order:7}
-X .navCard.r980 .r980Sec .r980G button#tabLive{order:8}
-X .navCard.r980 .r980Sec .r980G button#tabBtts{order:9}
-X .navCard.r980 .r980Sec .r980G button#tabBest3{order:10}
-X .navCard.r980 .r980Sec .r980G button#tabMarking{order:11}
-X .navCard.r980 .r980Sec .r980G button#tabPast{order:12}
+/* R1484 (형님 1/1 04:49 "메뉴를 가나다 순으로 해줘"): one list in 가나다 order, no groups, on the phone and the wide screen; NHL (Latin) last. 06:09 "자동마킹 정산확인 메뉴를 맨위에두고 나머지는 가나다 순으로": those two first */
+X .navCard.r980 .r980Sec .r980G button#tabInj{order:3}
+X .navCard.r980 .r980Sec .r980G button#tabAna{order:4}
+X .navCard.r980 .r980Sec .r980G button#tabCombo{order:5}
+X .navCard.r980 .r980Sec .r980G button#tabNba{order:6}
+X .navCard.r980 .r980Sec .r980G button#tabLg{order:7}
+X .navCard.r980 .r980Sec .r980G button#tabH2h{order:8}
+X .navCard.r980 .r980Sec .r980G button#tabReview{order:9}
+X .navCard.r980 .r980Sec .r980G button#tabLive{order:10}
+X .navCard.r980 .r980Sec .r980G button#tabBtts{order:11}
+X .navCard.r980 .r980Sec .r980G button#tabBest3{order:12}
+X .navCard.r980 .r980Sec .r980G button#tabMarking{order:1}
+X .navCard.r980 .r980Sec .r980G button#tabPast{order:2}
 X .navCard.r980 .r980Sec .r980G button#tabPerf{order:13}
 X .navCard.r980 .r980Sec .r980G button#tabTeam{order:14}
 X .navCard.r980 .r980Sec .r980G button#tabValue{order:15}
