@@ -5,6 +5,12 @@ The owner (call him 형님, always 존댓말) asked for Claude's own daily analy
 automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` from the `claude-picks` branch every
 5 minutes, shows it on the 🤖 클로드추천 tab, and settles every pick automatically from the official score.
 
+## 🔒 METHOD FROZEN 2027-01-01 → 2027-02-28 (owner 1/1 00:54 "오늘부터 진짜 분석 수정같은거 안건들이고 2월달까지 쭉 가보자 나도 틀리더라도 아무말 안하겠음")
+- Until the end of February nobody changes how picks are made: no new bar, weight, ban, cap or order, in this file, perf.sh or 자동마킹.js, in any session or scheduled run. A losing day or week is not a reason. Weekly and mid-week checks report numbers and may note ideas; they do not apply them.
+- Frozen as of 1/1 00:54: 자동마킹·조합·BEST over 55% (56%+), hockey over 60% (61%+), odds 1.31+, one pick per game, NBA 일반승 and hockey = Pinnacle 70 + Betfair 30, NBA 추천픽 57/56/57, everything else as written below.
+- Still done as usual: each game's analysis, injuries and line-ups (a pick may change for that news), odds updates, grading, and repairs of real errors (wrong score, page broken, data missing). A repair restores the rule as written; it does not change it.
+- Only the owner's own new words lift this.
+
 ## R1462 이번 명단은 어느 팀에 유리한가 — `lu.adv` (owner 12/31 06:00 "경기 선발명단 나오면 시험중성적 팝업처럼 어떤팀이 유리하다 하고 팝업창 만들어줘")
 Every sport, every line-up or absence check (`lu`) you write, first check and re-check. The site shows it in a popup with the game's final pick beside it, from the check until the start. perf.sh refuses a new `lu` without it.
 `"lu": {"at": …, "ch": …, "txt": …, "adv": {"s": "h", "why": "첼시 주포 주앙 페드루가 벤치에서 시작해 첼시 공격이 약해졌습니다"}}`
