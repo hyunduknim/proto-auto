@@ -136,6 +136,18 @@ X .r653T button{border-radius:10px!important}
 X .r653T button.on{background:linear-gradient(160deg,#f3dfb2,#cda968)!important;border-color:transparent!important;color:#1a1408!important}
 X details.r765D{border-radius:13px!important;margin:0 0 8px!important;padding-top:4px!important;padding-bottom:4px!important}
 
+/* 팀 성적표, 맞대결 기록 and 실시간 중계: the chosen button is gold like everywhere else */
+X .q4T .q4B.on,X .q4T.s .q4B.on,X .q4T:not(.s) .q4B.on,X .q4W .q4B.on{background:linear-gradient(160deg,#f3dfb2,#cda968)!important;border-color:transparent!important;color:#1a1408!important}
+X .q4T,X .q4T.s,X .q4W .q4B{background:#14171e!important}
+X .r804Fl button.on,X .r822M button.p.on,X .r822M button.l.on,X .r822M button.f.on{background:linear-gradient(160deg,#f3dfb2,#cda968)!important;border-color:transparent!important;color:#1a1408!important;box-shadow:none!important}
+X .r804Fl button.on b,X .r822M button.on b{color:#1a1408!important}
+X .r822M button b{font-family:var(--num)!important;font-weight:700!important;font-size:21px!important}
+X .r804R{background:var(--k2)!important;border:1px solid var(--ln2)!important;color:#efe6d2!important;box-shadow:none!important}
+X .r804R small{color:#c9c2b2!important;opacity:1!important}
+X .r804C{background:linear-gradient(180deg,#171b23,#101318)!important;border:1px solid var(--ln)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.055)!important}
+X .r804C.live{border-color:rgba(227,198,143,.45)!important}
+X .r804L{background:#c8313f!important;letter-spacing:.5px!important}
+
 /* pop-ups and the line that opens them */
 Y #r1462Pop,Y #r1402Pop{background:linear-gradient(180deg,#1b1f28,#0f1217)!important;border:1px solid rgba(227,198,143,.55)!important;border-radius:20px!important;box-shadow:0 0 0 100vmax rgba(4,5,8,.62)!important}
 Y #r1462Pop .h{background:#1b1f28!important;border-radius:20px 20px 0 0}
