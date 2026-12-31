@@ -176,7 +176,7 @@ X .navCard.r980 .r980Sec .r980G button,X .navCard.r980 .r980Sec.reco.r1468 .r980
 X .navCard.r980 .r980Sec .r980G button>i,X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabPerf>i,X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabBest3>i{width:22px!important;height:22px!important}
 X .navCard.r980 .r980Sec .r980G button>span,X .navCard.r980 .r1464 .r980G button#tabLg>span{font-size:13.5px!important;white-space:nowrap}
 X .navCard.r980 .r980Sec .r980G button#tabPerf>span,X .navCard.r980 .r980Sec .r980G button#tabBest3>span{font-size:0!important}
-X .navCard.r980 .r980Sec .r980G button#tabBest3>span::after{content:"BEST";font-size:13.5px}
+X .navCard.r980 .r980Sec .r980G button#tabBest3>span::after{content:"오늘 BEST";font-size:13.5px}
 X .navCard.r980 .r980Sec .r980G button#tabPerf>span::after{content:"조합";font-size:13.5px}
 }
 /* wide screen: header and menu stand in a left column, the rest reads beside it */
@@ -212,4 +212,52 @@ X .navCard.r980 .r980Sec,X .navCard.r980 .r980Sec.reco,X .navCard.r980 .r980Sec.
 X .navCard.r980 .r980Sec .r980H,X .navCard.r980 .r980Sec.reco .r980H,X .navCard.r980 .r980Sec.ana .r980H{margin-bottom:2px!important}
 X .hero{padding:10px 4px 10px!important}X .viewTabs.r554Tabs{top:76px;padding-bottom:6px!important}
 }
-
+/* R1484 (형님 1/1 04:49 "메뉴를 가나다 순으로 해줘"): one list in 가나다 order, no groups, on the phone and the wide screen; NHL (Latin) last */
+X .navCard.r980 .r980Sec .r980G button#tabInj{order:1}
+X .navCard.r980 .r980Sec .r980G button#tabAna{order:2}
+X .navCard.r980 .r980Sec .r980G button#tabCombo{order:3}
+X .navCard.r980 .r980Sec .r980G button#tabNba{order:4}
+X .navCard.r980 .r980Sec .r980G button#tabLg{order:5}
+X .navCard.r980 .r980Sec .r980G button#tabH2h{order:6}
+X .navCard.r980 .r980Sec .r980G button#tabReview{order:7}
+X .navCard.r980 .r980Sec .r980G button#tabLive{order:8}
+X .navCard.r980 .r980Sec .r980G button#tabBtts{order:9}
+X .navCard.r980 .r980Sec .r980G button#tabBest3{order:10}
+X .navCard.r980 .r980Sec .r980G button#tabMarking{order:11}
+X .navCard.r980 .r980Sec .r980G button#tabPast{order:12}
+X .navCard.r980 .r980Sec .r980G button#tabPerf{order:13}
+X .navCard.r980 .r980Sec .r980G button#tabTeam{order:14}
+X .navCard.r980 .r980Sec .r980G button#tabValue{order:15}
+X .navCard.r980 .r980Sec .r980G button#tabNhl{order:16}
+@media(min-width:1100px){
+X .navCard.r980{display:flex!important;flex-direction:column!important;gap:3px!important}
+X .navCard.r980 .r980Sec,X .navCard.r980 .r980Sec .r980G{display:contents!important}
+X .navCard.r980 .r980Sec .r980H{display:none!important}
+X .navCard.r980 .r980Sec .r980G button{flex:none!important;width:100%!important}
+}
+/* R1485 (형님 1/1 04:49 "그리고 색깔도 입혀줘"): every menu has its own colour (picture, tint, edge); the chosen one is filled with it */
+X .navCard.r980 .r980Sec .r980G button#tabInj{--mc:255,112,128}
+X .navCard.r980 .r980Sec .r980G button#tabAna{--mc:96,190,255}
+X .navCard.r980 .r980Sec .r980G button#tabCombo{--mc:255,138,170}
+X .navCard.r980 .r980Sec .r980G button#tabNba{--mc:255,152,66}
+X .navCard.r980 .r980Sec .r980G button#tabLg{--mc:182,150,255}
+X .navCard.r980 .r980Sec .r980G button#tabH2h{--mc:255,126,205}
+X .navCard.r980 .r980Sec .r980G button#tabReview{--mc:84,222,206}
+X .navCard.r980 .r980Sec .r980G button#tabLive{--mc:255,84,84}
+X .navCard.r980 .r980Sec .r980G button#tabBtts{--mc:186,226,90}
+X .navCard.r980 .r980Sec .r980G button#tabBest3{--mc:255,210,64}
+X .navCard.r980 .r980Sec .r980G button#tabMarking{--mc:66,226,158}
+X .navCard.r980 .r980Sec .r980G button#tabPast{--mc:86,214,240}
+X .navCard.r980 .r980Sec .r980G button#tabPerf{--mc:208,132,255}
+X .navCard.r980 .r980Sec .r980G button#tabTeam{--mc:122,158,255}
+X .navCard.r980 .r980Sec .r980G button#tabValue{--mc:98,222,110}
+X .navCard.r980 .r980Sec .r980G button#tabNhl{--mc:150,226,255}
+X .navCard.r980 .r980Sec .r980G button:not(.on)>i{background:rgb(var(--mc))!important}
+X .navCard.r980 .r980Sec .r980G button.on,X .navCard.r980 .r980Sec .r980G button#tabPerf.on,X .navCard.r980 .r980Sec .r980G button#tabLive.on,X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabPerf.on,X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabBest3.on,X .navCard.r980 .r980Sec.r1464 .r980G button#tabLg.on{background:rgb(var(--mc))!important;border-color:rgb(var(--mc))!important;box-shadow:0 8px 22px -10px rgba(var(--mc),.75),inset 0 1px 0 rgba(255,255,255,.45)!important}
+@media(max-width:1099px){
+X .navCard.r980 .r980Sec .r980G button:not(.on){background:linear-gradient(180deg,rgba(var(--mc),.2),rgba(var(--mc),.06)),#12151b!important;border-color:rgba(var(--mc),.38)!important}
+}
+@media(min-width:1100px){
+X .navCard.r980 .r980Sec .r980G button:not(.on),X .navCard.r980 .r980Sec .r980G button#tabLive:not(.on),X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabPerf:not(.on),X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabBest3:not(.on),X .navCard.r980 .r980Sec.r1464 .r980G button#tabLg:not(.on){background:linear-gradient(90deg,rgba(var(--mc),.15),rgba(var(--mc),.03))!important}
+X .navCard.r980 .r980Sec .r980G button:not(.on):hover{background:rgba(var(--mc),.24)!important}
+}
