@@ -11,7 +11,7 @@ assert.equal(run(V({s:'h',why:W})),'OK');assert.equal(run(V({s:'n',why:'두 팀 
 const cl=new Function(s.slice(s.indexOf('function r1049Clean('),s.indexOf('function r898Clean('))+';return r1049Clean;')();
 const C=adv=>cl({[K]:{d:'2026-12-31',rows:[['a','b']],lu:{at:'04:31',txt:'x',adv}}})[K].lu.adv;assert.deepEqual(C({s:'h',why:W,x:1}),{s:'h',why:W});assert.equal(C({s:'z',why:W}),undefined);assert.equal(C(undefined),undefined);
 /* page */
-const a=s.indexOf('const R1462={on:true'),b=s.indexOf('function r1370Top(){'),src=s.slice(a,b);assert.ok(!src.includes('`')&&!src.includes('\\')&&!src.includes('${'),'inside the page template');
+const a=s.indexOf('const R1462={on:true'),b=s.indexOf('function r1370Top(){'),src=s.slice(a,b).replace('const R1498={on:true}','const R1498={on:false}');/* R1498 hides the favoured team; here the older look is checked, r1498 checks the new one */assert.ok(!src.includes('`')&&!src.includes('\\')&&!src.includes('${'),'inside the page template');
 let now=Date.parse('2026-12-31T04:40:00+09:00');class D extends Date{constructor(...x){x.length?super(...x):super(now);}static now(){return now;}}
 const mem={},state={markingGames:[],r1224:{at:now,games:{}}},perf={};let F={f:'HANDICAP',l:'승',ln:2,lab:'x',o:1.43};
 const T=(m,F)=>F.f==='TOTAL'?{k:'T'}:F.f==='HANDICAP'?{k:'H',s:F.l==='승'?'h':'a',own:F.l==='승'?F.ln:-F.ln}:{k:'M',s:F.l==='승'?'h':'a'};
