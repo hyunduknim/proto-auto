@@ -1,0 +1,4 @@
+// R1497: the 2026 games of 야구 · K리그 · MLS before teams.json begins, taken out of public/h2h in the row form of teams.json. Made once: node tools/h2h/spring.cjs
+const fs=require('fs'),path=require('path');const D=n=>new Date(Date.UTC(2020,0,1)+n*864e5).toISOString().slice(0,10),sg=d=>d>1e-9?0:d<-1e-9?2:1,out=[];
+for(const [f,s] of [['bb','야구'],['soc','축구']]){const J=JSON.parse(fs.readFileSync(path.join(__dirname,'..','..','public','h2h',f+'.json')));for(const g of J.G){const d=D(g[0]),l=J.L[g[1]];if(d<'2026-01-01'||!/^(MLB|KBO|NPB|K리그1|K리그2|MLS)$/.test(l))continue;out.push([d,'',s,l,J.T[g[2]],J.T[g[3]],g[4],g[5],sg(g[4]-g[5]),g[6]==null?null:[g[6],sg(g[4]+g[6]-g[5])],g[7]==null?null:[g[7],sg(g[7]-g[4]-g[5])]]);}}
+out.sort((a,b)=>b[0].localeCompare(a[0]));fs.writeFileSync(path.join(__dirname,'spring26.json'),JSON.stringify(out));console.log(out.length);

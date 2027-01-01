@@ -34,6 +34,7 @@ jobs:
         run: |
           git show FETCH_HEAD:nhl.json > /tmp/nhl.json || rm -f /tmp/nhl.json
           node tools/h2h/nhl.cjs /tmp/nhl.json || true
+          node tools/h2h/nhl_lines.cjs /tmp/nhl.json || true # R1497: closing lines for hockey in 📋 팀 성적표
       - name: Save
         run: |
           [ -s /tmp/odds.json ] || exit 0

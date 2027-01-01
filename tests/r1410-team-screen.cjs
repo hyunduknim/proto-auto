@@ -8,7 +8,7 @@ const day=i=>'2026-12-'+String(i).padStart(2,'0');c.R=[];for(let i=1;i<=12;i++)c
 c.R.push(['2026-12-05','19:00','KBL','KBL','부산KCC 이지스','창원LG 세이커스',80,90,2,[-1.5,2],[160.5,2]],['2026-12-06','19:00','축구','EPL','헐 시티','리즈 유나이티드',1,1,1,[1,0],[2.5,0]]);
 const P=J('r1410Pub(r1386Build(R),{l:"NBA|NBA"})'),K=J('r1410Pub(r1386Build(R),{k:["KBL|부산kcc이지스","축구|헐시티","없는|팀"]})');
 assert.equal(P.T.length,13);const bos=P.T.find(t=>t[2]==='보스턴 셀틱스');assert.equal(bos[3],12);assert.deepEqual([bos[4][0].slice(0,2),P.N[bos[4][0][2]],bos[4][0].slice(3)],[['2026-12-12',0],'팀12',[99,100,-1,-3.5,-1,220.5,0]]);
-assert.deepEqual(K.T.map(t=>t[2]),['부산KCC 이지스','헐 시티']);assert.deepEqual(K.X[0],['NBA','NBA',13,24,'2026-12-12']);
+assert.deepEqual(K.T.map(t=>t[2]),['부산KCC 이지스','헐 시티']);assert.deepEqual(K.X[0],['NBA','NBA',13,24,'2026-12-12',1]);
 // 10 handicap wins then an 11th win, then a loss: counted twice, once kept going; ten 언더 kept going twice
 assert.deepEqual(P.V,{hw:[2,1],hl:[0,0],u:[2,2],o:[0,0]});
 // the page
