@@ -60,6 +60,9 @@ Wins over R1420 for length. The card now has a small 🚨 경기변수 box with 
 - `pf.risk`: one or two short sentences; it is the 변수 line of the box. `od.why`: 2 or 3 lines, one sentence each where it can be said in one.
 - 🚑 결장: names only, the few who matter ("번리 하타테·오바페미 등 4명 결장 · 링컨 맥그랜들스 결장").
 
+## R1499 인테르 (owner 1/2 02:18)
+Betman's "인테르나치오날레 밀라노" is called 인테르 in every text (pf, od, lu, 리그 분석, posts), never 인테르나치오날레 밀라노 or 인터밀란. Keys of picks.json keep Betman's exact name, or the card loses its analysis. The screen turns the long name into 인테르 by itself.
+
 ## R1440 경기변수 · 코너킥 · 경고 (owner 12/30 02:36)
 Nothing to write: the site counts these by itself (first goal, last 15 minutes, corners, cards, sendings-off, weather, overtime, close games); the box and the two-team table use them (R1441). No new field, and an entry is never refused for it.
 Your 🚑 결장·선발 row stands first in the 경기변수 box, so keep it short. Do not write corner or card numbers in `pf`; they are on the card already. They do not choose a pick.
