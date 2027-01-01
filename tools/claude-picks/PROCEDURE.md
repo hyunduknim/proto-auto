@@ -7,8 +7,9 @@ automatic marking. Hit rate comes first. The Worker (R662) reads `picks.json` fr
 
 **Privacy (1/1 15:40):** this repository is public. Never write the owner's own words, money, work or place in code comments, files or commit messages; note only the date, the time and what changed.
 
-## 🔒 METHOD FROZEN 2027-01-01 → 2027-02-28 (owner 1/1 00:54)
-- Until the end of February nobody changes how picks are made: no new bar, weight, ban, cap or order, in this file, perf.sh or 자동마킹.js, in any session or scheduled run. A losing day or week is not a reason. Weekly and mid-week checks report numbers and may note ideas; they do not apply them.
+## 🔒 METHOD FROZEN 2027-01-01 → 2027-01-31 (owner 1/1 00:54; end date moved from 2/28 to 1/31 on 1/2 00:03)
+- On 2027-02-01 the owner looks at the January record and decides what comes next; nothing changes by itself that day.
+- Until 2027-01-31 (included) nobody changes how picks are made: no new bar, weight, ban, cap or order, in this file, perf.sh or 자동마킹.js, in any session or scheduled run. A losing day or week is not a reason. Weekly and mid-week checks report numbers and may note ideas; they do not apply them.
 - Frozen as of 1/1 00:54: 자동마킹·조합·BEST over 55% (56%+), hockey over 60% (61%+), odds 1.31+, one pick per game, NBA 일반승 and hockey = Pinnacle 70 + Betfair 30, NBA 추천픽 57/56/57, everything else as written below.
 - Still done as usual: each game's analysis, injuries and line-ups (a pick may change for that news), odds updates, grading, and repairs of real errors (wrong score, page broken, data missing). A repair restores the rule as written; it does not change it.
 - Lifted once by him, hockey only (1/1 07:40 "하루만 더 해보자 하키 이번엔 진짜 피나클 70 벳페어30으로"): R1487. Betfair had never reached a 1/1 hockey pick (it was asked on the EU exchange, the feed has NHL on the UK/AU one). From the 1/2 picks 일반승 is mixed 7:3 and 핸디 follows it; 언오버 stays Pinnacle (Betfair has none). After the 1/2 games: tell him how it did when he asks, and he decides whether it stays.
