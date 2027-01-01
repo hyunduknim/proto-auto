@@ -1,4 +1,4 @@
-// R1465 (형님 12/31 07:41 "경기종료후 적중 낙첨표시 하고") · R1466 ("내일부터 아침경기 저녁경기 새벽경기 다 만들어줘")
+// R1465 (owner 12/31 07:41) · R1466 ("내일부터 아침경기 저녁경기 새벽경기 다 만들어줘")
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c),J=x=>JSON.parse(run('JSON.stringify('+x+')'));
@@ -29,7 +29,7 @@ run(`R1465.on=false`);assert.equal(run('r1465Pub(ST,NOW)'),null);
 /* page: which parts, in which order */
 const a=src.indexOf('const R1465C={on:true}'),b=src.indexOf('function r1463Go(k){'),pg=new Function('state','location','R1463',src.slice(a,b)+';return {r1465Parts,r1463List,r1465Slot,R1466C,R1467C,set:f=>{r1463All=f;}};');const st={r1465:null},X=pg(st,{hash:''},{n:5}),T=(d,h)=>Date.parse(d+'T00:00:00+09:00')+h*3600e3,ids=(d,h)=>X.r1465Parts(T(d,h)).map(x=>x[0].slice(5));
 assert.deepEqual(ids('2026-12-31',8),['12-31|d']);assert.deepEqual(ids('2026-12-31',18.1),['12-31|d','01-01|n']);assert.deepEqual(ids('2027-01-01',3),['01-01|n','01-01|m','01-01|e','12-31|d']);assert.deepEqual(ids('2027-01-01',12),['01-01|n','01-01|m','01-01|e']);assert.deepEqual(ids('2027-01-05',19),['01-05|n','01-05|m','01-05|e','01-06|n']);assert.deepEqual(ids('2027-01-06',2),['01-06|n','01-06|m','01-06|e','01-05|e']);
-/* R1467 (형님 12/31 07:54): Saturday and Sunday have 국내 낮경기 and 저녁 해외축구 in place of 낮·저녁; weekdays do not */
+/* R1467 (owner 12/31 07:54): Saturday and Sunday have 국내 낮경기 and 저녁 해외축구 in place of 낮·저녁; weekdays do not */
 assert.deepEqual(ids('2027-01-02',19),['01-02|n','01-02|m','01-02|k','01-02|s','01-03|n']);assert.deepEqual(ids('2027-01-03',2),['01-03|n','01-03|m','01-03|k','01-03|s','01-02|k','01-02|s']);assert.deepEqual(ids('2027-01-04',2),['01-04|n','01-04|m','01-04|e','01-03|k','01-03|s']);
 for(const f of [(...x)=>run('r1465Slot('+x.map(z=>JSON.stringify(z)).join()+')'),X.r1465Slot]){const q=(d,h,l,s)=>f(T(d,h),l,s).slice(-1),w='2027-01-02';assert.deepEqual([q(w,14,'KBL','농구'),q(w,19,'KOVO여','배구'),q(w,16,'A리그','축구'),q(w,21.5,'EPL','축구'),q(w,16,'남농EASL','농구'),q(w,20,'남농EASL','농구'),q(w,12,'KBL','농구'),q(w,3,'EPL','축구'),q('2027-01-03',14,'WKBL','농구'),q('2027-01-04',19,'KBL','농구'),q('2027-01-01',21,'EPL','축구')],['k','k','s','s','k','s','m','n','k','e','e']);}
 X.R1467C.on=false;assert.deepEqual(ids('2027-01-02',12),['01-02|n','01-02|m','01-02|e']);X.R1467C.on=true;run('R1467.on=false');assert.equal(run("r1465Slot(KT('2027-01-02',14),'KBL','농구')"),'2027-01-02|e');run('R1467.on=true');

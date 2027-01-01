@@ -1,4 +1,4 @@
-// R952 (owner 11/20 21:29 "경기분석에는 자동마킹 없는경기엔 클로드자체분석 전부 다 넣어줘")
+// R952 (owner 11/20 21:29)
 // usage: node fill_ana.cjs <slate.json> <picks.json>
 // Fills picks.json "ana" (🤖 클로드 분석 · 숫자 계산) for EVERY upcoming game the site passes on (no site pick or under its bar)
 // that has no Claude pick and no analysis yet, using the numbers-only method in PROCEDURE.md (expected score → Poisson /
@@ -40,7 +40,7 @@ function soccerModel(x) {
     bt: 0.52 + 0.7 * (P((i, j) => i > 0 && j > 0) - 0.52) // R1002: 양팀득점 (both teams score), pulled 30% toward the usual 52% — form-based goal rates run hot
   };
 }
-// R1010 (owner 11/25 21:44 "양팀득점도 하키처럼 피나클 확률로만들어줘"): 양팀득점 from Pinnacle only — find the expected goals
+// R1010 (owner 11/25 21:44): 양팀득점 from Pinnacle only — find the expected goals
 // (home, away) whose Dixon-Coles score grid matches Pinnacle's 1X2 chances and its over/under chance, then read off
 // P(both teams score). No Pinnacle 1X2 → no 양팀득점 number.
 function pinBtts(x) {
@@ -107,9 +107,9 @@ for (const x of S.slate || []) {
   if (!x.mk || !x.mk.length) continue;
   if (kst(x.d, x.t) <= nowMs + 5 * 60000) continue;
   const site = x.site; const bar = /NBA/.test(x.lg) ? 0.55 : 0.58;
-  // R984 (owner 11/23 "경기분석 전 종목 다 클로드자체분석"): games with a site pick get Claude's own analysis too
+  // R984 (owner 11/23): games with a site pick get Claude's own analysis too
   const nos = x.mk.map(m => Number(m[0]));
-  // R1002 (owner 11/25 10:01 "오늘 새벽 양팀득점 안나왔는데?"): every soccer game gets a 양팀득점 chance, even ones already analysed
+  // R1002 (owner 11/25 10:01): every soccer game gets a 양팀득점 chance, even ones already analysed
   // R1010: refreshed every run until kick-off from Pinnacle only (btv 3); entries without a Pinnacle 1X2 lose their 양팀득점 number
   if (x.sp === '축구') { try { const Pb = pinBtts(x); for (const n of nos) { const v = ana[gm + ':' + n]; if (!v) continue; if (Pb) { const nb = Math.round(Pb.bt * 1000) / 1000; if (v.bt !== nb || v.btv !== 3) { v.bt = nb; v.btv = 3; fixed++; } } else if (v.bt != null) { delete v.bt; v.btv = 3; fixed++; } } } catch (_) {} }
   if (nos.some(n => picked.has(gm + ':' + n))) continue; // Claude already picked this game
@@ -147,7 +147,7 @@ for (const x of S.slate || []) {
   const m = [];
   for (const f of ['MONEYLINE', 'HANDICAP', 'TOTAL']) {
     const L = fams[f]; if (!L.length) continue;
-    // R1076 (owner 12/5 15:05 "숫자계산에 가끔씩 이상한 픽 결과가 나오는데 (3마핸 이런거?)"): the "value" tag used to win inside a
+    // R1076 (owner 12/5 15:05): the "value" tag used to win inside a
     // market, so a long shot Betman shades hard (미들즈브러 -3.5 승 4.31배 18%, 무승부 15%) beat the likely side (-1 승 60%).
     // Each market now shows its most likely side; options under 25% are never shown when anything else is pickable.
     const LL = L.filter(v => v.p >= 0.25); if (!LL.length) continue; // only long shots left (the likely side is 1.31 or less) → no line for this market
@@ -155,7 +155,7 @@ for (const x of S.slate || []) {
     m.push(LL[0]);
   }
   if (!m.length) { skipped.push(x.h + ' (1.31 이상 없음)'); continue; }
-  // R994 (owner 11/24 02:32 "클로드숫자분석은 언더 플핸쪽이 많고 나머지5곳은 정배쪽 … 이게 맞음?"): picking the highest raw chance
+  // R994 (owner 11/24 02:32): picking the highest raw chance
   // always landed on the safest-looking line (플핸·언더 sit at 60-70% but pay 1.3-1.6), and the small-sample model leans to the
   // underdog. Now: a "value" pick needs +3%p over Betman AND the overseas (Pinnacle) price behind it; otherwise the card shows
   // who is more likely to win (일반승), the same question the other five sources answer.

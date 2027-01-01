@@ -1,4 +1,4 @@
-// R1213 (owner 12/19 07:25 "양팀득점이 3군데나 계산해있네? 하나로 합쳐줘"): one 양팀득점 list, one number (Pinnacle), one record
+// R1213 (owner 12/19 07:25): one 양팀득점 list, one number (Pinnacle), one record
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const src=s.match(/function r1009Render\(\)\{[\s\S]*?el\.innerHTML=h;\}/)[0];
 const now=Date.parse('2026-12-18T22:30:00Z'),H=3600e3;class D extends Date{static now(){return now;}}const el={innerHTML:''};

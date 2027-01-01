@@ -1,4 +1,4 @@
-// R1373 (형님 12/28 08:13 "자동마킹 0개 맞음?"): 회차가 바뀌어도 같은 경기 분석 픽을 찾아 마킹
+// R1373 (owner 12/28 08:13): 회차가 바뀌어도 같은 경기 분석 픽을 찾아 마킹
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);

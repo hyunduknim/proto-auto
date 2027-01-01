@@ -1,4 +1,4 @@
-// R1361 (형님 12/28 "코번트리 2플핸 낙첨아님?"): 잘못 채점된 기록을 실제 점수로 다시 채점
+// R1361 (owner 12/28): 잘못 채점된 기록을 실제 점수로 다시 채점
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

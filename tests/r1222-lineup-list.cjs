@@ -1,4 +1,4 @@
-// R1222 (owner 12/19 22:21 "경기분석에 선발명단후 변경 거기에다가 추가해줘"): the 🔄 선발 확인 후 바뀐 경기 list also shows at the top of 🔎 경기분석
+// R1222 (owner 12/19 22:21): the 🔄 선발 확인 후 바뀐 경기 list also shows at the top of 🔎 경기분석
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(name){const i=src.indexOf('function '+name+'(');assert(i>=0,name);let d=0,j=src.indexOf('{',i);for(let k=j;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)return src.slice(i,k+1);}}}

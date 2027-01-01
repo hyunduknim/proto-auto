@@ -1,4 +1,4 @@
-// R1363 (형님 12/28 01:19 "진행"): 154회차가 열리고 8:30이 지나면 젠토토를 전혀 안 읽음 · R1364: 새해 1회차로 넘어가기
+// R1363 (owner 12/28 01:19): 154회차가 열리고 8:30이 지나면 젠토토를 전혀 안 읽음 · R1364: 새해 1회차로 넘어가기
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 let hit=[];const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto,fetch:async u=>{hit.push(String(u));throw Error('net');}});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

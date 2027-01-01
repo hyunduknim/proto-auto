@@ -1,4 +1,4 @@
-// R1152 (owner 12/14 21:41 "배당분석 1.31배 이하 저배당은 핸디캡 언오버로 변경해달라"): on the 배당분석 screen a game left
+// R1152 (owner 12/14 21:41): on the 배당분석 screen a game left
 // without a pick because its likeliest side pays under 1.31x shows the best 핸디·언오버 side instead. Display only.
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', '자동마킹.js'), 'utf8');

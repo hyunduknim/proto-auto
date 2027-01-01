@@ -1,4 +1,4 @@
-// R1453 (형님 12/30 "자동마킹 55이하만 제한 나머진 무제한"): 하키 추천도 12/31부터 55% 이하만 막음 · R1474 (1/1 "하키는 60이하는 제한"): 하키는 60% 넘어야
+// R1453 (owner 12/30): 하키 추천도 12/31부터 55% 이하만 막음 · R1474 (1/1): 하키는 60% 넘어야
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const mk=()=>{const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);return c;};

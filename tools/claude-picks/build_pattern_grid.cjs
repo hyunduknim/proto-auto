@@ -1,4 +1,4 @@
-// R1127 (owner 12/11 23:14 "배당패턴에 과거경기 많이 채워줘 100경기이상"): builds the soccer past-game grid for the 📉 배당패턴 tab from
+// R1127 (owner 12/11 23:14): builds the soccer past-game grid for the 📉 배당패턴 tab from
 // football-data.co.uk (2021-26, 19 leagues). Betman-like prices are simulated from the market average with the Betman-sized cut (same as R992/R1116).
 // Output: pattern-grid.json = { ml: {"h20,a20": [gd -5..+5 (11), goals 0..8+ (9)]}, ou: {"u20": [goals 0..8+ (9)]}, n }
 const fs=require('fs');

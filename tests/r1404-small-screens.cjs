@@ -1,4 +1,4 @@
-// R1404 지난 조합 after midnight · R1405 수동 vs 자동 비교 off · R1406 시험 중 성적 above the menus (형님 12/29 18:37)
+// R1404 지난 조합 after midnight · R1405 수동 vs 자동 비교 off · R1406 시험 중 성적 above the menus (owner 12/29 18:37)
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const fn=n=>{const i=src.indexOf('function '+n+'(');assert.ok(i>0,n);let d=0,j=src.indexOf('{',i);for(let k=j;;k++){if(src[k]==='{')d++;else if(src[k]==='}'&&!--d)return src.slice(i,k+1);}};
 const c=vm.createContext({console,Date,Math,JSON});vm.runInContext("var R1404={on:true},R1405={on:true},R1406={on:true};function r1457Off(){return false}function r1383On(){return true}function r1382Html(){return '<div>games</div>'}"+['r1404Day','r1404Ok','r1406Html','r1406Render'].map(fn).join('\n'),c);

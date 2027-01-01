@@ -1,4 +1,4 @@
-// R1365 (형님 12/28 "배당분석이 잘 되고있는지 의심이된다"): 축구 2.25·2.75 기준점도 읽고, 농구 핸디는 피나클 핸디 기준으로
+// R1365 (owner 12/28): 축구 2.25·2.75 기준점도 읽고, 농구 핸디는 피나클 핸디 기준으로
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

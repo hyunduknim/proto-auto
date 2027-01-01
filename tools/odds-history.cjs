@@ -1,4 +1,4 @@
-// R1371 (형님 12/28 "1.6배당이면 과거에 몇번 틀리고 몇번 적중"): Betman's official finished rounds (odds + result), read slowly, summed per sport·kind·odds.
+// R1371 (owner 12/28): Betman's official finished rounds (odds + result), read slowly, summed per sport·kind·odds.
 // usage: node tools/odds-history.cjs <odds.json> <from gmTs> <to gmTs> — adds only finished rounds that are not in the file yet. Result code: 0 승/언더 · 1 무 · 2 패/오버 · 4 취소.
 const fs=require('fs');const [,,file,a,b]=process.argv;const zz=ms=>new Promise(r=>setTimeout(r,ms));
 const H=ts=>({"content-type":"application/json; charset=UTF-8",accept:"application/json, text/javascript, */*; q=0.01","x-requested-with":"XMLHttpRequest",origin:"https://www.betman.co.kr",referer:"https://www.betman.co.kr/main/mainPage/gamebuy/winrstDetl.do?gmId=G101&gmTs="+ts,"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36"});

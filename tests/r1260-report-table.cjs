@@ -1,6 +1,6 @@
-// R1260 (형님 12/22 08:02): 경기력 리포트 = 예전 차트 모양을 글로 · 우세는 빨간색
+// R1260 (owner 12/22 08:02): 경기력 리포트 = 예전 차트 모양을 글로 · 우세는 빨간색
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
-const i=s.indexOf('/* R1256 (형님'),j=s.indexOf('/* R1242 (owner',i),b=s.slice(i,j);assert.ok(i>0&&b.includes('const R1260={on:true}')&&!b.includes('\\')&&!b.includes('`')&&!b.includes('$'+'{'));
+const i=s.indexOf('/* R1256 (owner'),j=s.indexOf('/* R1242 (owner',i),b=s.slice(i,j);assert.ok(i>0&&b.includes('const R1260={on:true}')&&!b.includes('\\')&&!b.includes('`')&&!b.includes('$'+'{'));
 assert.ok(s.includes('b.r1256{color:#ff5c5c!important')&&!s.includes('초록 글씨 = 앞서는'));
 const f=new Function('r560N','r983Esc','r1187Perf',b+';return {r1256Html,r1260Html};')(x=>x,x=>x,()=>null);const m={home:'클리블랜드 캐벌리어스',away:'뉴욕 닉스'};
 const R=[['📊 시즌 순위','클리블랜드 동부 11위 12승 17패 · 뉴욕 동부 6위 15승 13패'],['🏟 홈·원정','클리블랜드 홈 8승8패 · 뉴욕 원정 8승7패'],['🚑 결장','뉴욕 브런슨 결장'],['🗓 일정·체력','클리블랜드 백투백 둘째 날(전날 유타전) · 뉴욕 이틀 쉼'],['⚔️ 매치업','미첼 vs 타운스'],['🚨 변수','뉴욕 원정 3연전 마지막'],['🔢 예상 점수','클리블랜드 113 : 108 뉴욕 · 합계 약 221점']];

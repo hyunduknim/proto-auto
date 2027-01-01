@@ -1,4 +1,4 @@
-// R1205 (owner 12/18 22:31 "기준을 58부터 하자"): 🏀 농구 menu back with NBA picks at Pinnacle 58%+, fixed 1h before tip, settled, own record
+// R1205 (owner 12/18 22:31): 🏀 농구 menu back with NBA picks at Pinnacle 58%+, fixed 1h before tip, settled, own record
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
@@ -24,7 +24,7 @@ assert.equal(P.sum.hit,1);assert.equal(P.sum.miss,1);assert.equal(P.sum.pl,-0.6)
 const page=src.indexOf('const INDEX=`'),end=src.indexOf('`',page+14);const inPage=t=>{const i=src.indexOf(t);return i>page&&i<end;};
 assert.ok(inPage('function r1205Html(st)'));assert.ok(inPage('<button id="tabNba" type="button" onclick="setView(\'nba\')">'),'menu button visible');
 assert.ok(inPage("if(v==='nba'&&!r1205On())v='marking';"));
-const a=src.indexOf('/* R1205 (owner 12/18 22:31 "기준을 58부터 하자"): the 🏀'),b=src.indexOf('/* R912: 🏀 NBA추천',a);const seg=src.slice(a,b);assert.ok(!/`|\$\{|\\/.test(seg),'no template-breaking characters');
+const a=src.indexOf('/* R1205 (owner 12/18 22:31): the 🏀'),b=src.indexOf('/* R912: 🏀 NBA추천',a);const seg=src.slice(a,b);assert.ok(!/`|\$\{|\\/.test(seg),'no template-breaking characters');
 const p=vm.createContext({console});vm.runInContext('Date.now=()=>'+now+';'+seg,p);
 const h=vm.runInContext('r1205Html',p)({r1205:P});assert.ok(h.includes('🏀 NBA 추천픽'));assert.ok(h.includes('1</b>적중'));assert.ok(!h.includes('만원'));assert.ok(h.includes('보스턴 승'));assert.ok(h.includes('올랜도 승'));
 console.log('r1205 ok');

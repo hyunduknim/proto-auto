@@ -1,6 +1,6 @@
 name: Fill 클로드 분석 for passed games
 
-# R952 (owner 11/20 21:29 "경기분석에는 자동마킹 없는경기엔 클로드자체분석 전부 다 넣어줘"):
+# R952 (owner 11/20 21:29):
 # every 2 hours, every upcoming game the site passes on (and Claude has not picked or analysed) gets the numbers-only
 # 🤖 클로드 분석 (tools/claude-picks/fill_ana.cjs) written to picks.json "ana" on the claude-picks branch. Never touches main.
 on:

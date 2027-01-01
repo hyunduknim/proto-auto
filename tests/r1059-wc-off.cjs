@@ -1,4 +1,4 @@
-// R1059 (owner 12/2 11:18 "농구월드컵은 인제 모두 다 삭제"): World Cup qualifiers off the site (hidden, not deleted); R1049c conclusion found after a round change
+// R1059 (owner 12/2 11:18): World Cup qualifiers off the site (hidden, not deleted); R1049c conclusion found after a round change
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const SRC=fs.readFileSync('자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});

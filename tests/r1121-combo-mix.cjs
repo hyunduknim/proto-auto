@@ -1,4 +1,4 @@
-// R1121 (owner 12/11 16:27 "2폴더 3폴더 섞어서 만들어줘 그리고 너무 일반승 위주로는 하지말고 배당은 2.00배이상 만들어줘")
+// R1121 (owner 12/11 16:27)
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);vm.runInContext('R1314.on=false',c);const run=x=>vm.runInContext(x,c);
@@ -22,7 +22,7 @@ console.log('r1121',box.list.map(k=>k.type+' '+k.odds+' '+k.legs.map(l=>l.home+'
 const n2=box.list.find(k=>k.type==='nba'),n3=box.list.find(k=>k.type==='am3');assert.ok(n2&&n3,'2폴더·3폴더 섞어서');assert.equal(n3.legs.length,3);
 for(const k of box.list){assert.ok(k.odds>=2,'2.00배 이상 '+k.odds);assert.ok(k.legs.filter(l=>l.marketFamily==='MONEYLINE').length<=1,'일반승 1개까지');assert.equal(k.r1121,1);}
 console.log('r1121 ok');
-// R1121b (owner 12/11 18:58 "조합 만들어난건 없네?"): a thin evening (one leg at 58%+) still makes its 전종목 combos from 55%+ legs
+// R1121b (owner 12/11 18:58): a thin evening (one leg at 58%+) still makes its 전종목 combos from 55%+ legs
 {c.NOW=Date.parse('2026-12-11T18:58:00+09:00');const mk=[];let no=1;const add=(sport,league,time,tag,fam,ch,pr,line)=>{mk.push({gmTs:'260149',sport,league,date:'2026-12-11',time,home:tag+'H',away:tag+'A',no:no++,marketFamily:fam,...(line!=null?{line}:{}),choices:ch,r507Overseas:{probs:pr}});};
 add('축구','EPL','21:00','BOL','HANDICAP',[{label:'승',odds:2.15},{label:'패',odds:1.43}],{승:.36,패:.64},1.5);
 add('축구','EPL','22:00','AUK','HANDICAP',[{label:'승',odds:2.05},{label:'패',odds:1.47}],{승:.39,패:.61},1.5);

@@ -1,4 +1,4 @@
-// R1432 (형님 12/30 "맞대결기록도 고퀄리티 하고 디테일하게"): 🆚 맞대결 기록 — the meetings from before teams.json begins (2026-04-21), read once from Betman's own finished rounds and kept as small files the page reads itself.
+// R1432 (owner 12/30): 🆚 맞대결 기록 — the meetings from before teams.json begins (2026-04-21), read once from Betman's own finished rounds and kept as small files the page reads itself.
 // usage: node tools/h2h/build.cjs <teams.json> <raw.ndjson> [<raw.ndjson> …] (raw files come from tools/h2h/raw.cjs) → public/h2h/<sport>.json
 // file: {f from, t to, T [team names], L [leagues], G [[days since 2020-01-01, league, home, away, home score, away score, home 핸디 line, 언오버 line, volleyball points]…] oldest first, S: how often a lean between the same two teams came again}
 const fs=require('fs'),path=require('path');const {rows}=require('./parse.cjs');const [,,TJ,...R]=process.argv,cur=JSON.parse(fs.readFileSync(TJ,'utf8')).g;

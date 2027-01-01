@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
-const i=s.indexOf('/* R1256 (형님'),j=s.indexOf('/* R1242 (owner',i);assert.ok(i>0&&j>i);const b=s.slice(i,j);assert.ok(!b.includes('\\')&&!b.includes('`')&&!b.includes('$'+'{'),'template safe');
+const i=s.indexOf('/* R1256 (owner'),j=s.indexOf('/* R1242 (owner',i);assert.ok(i>0&&j>i);const b=s.slice(i,j);assert.ok(!b.includes('\\')&&!b.includes('`')&&!b.includes('$'+'{'),'template safe');
 const f=new Function('r560N','r983Esc',b+';return {r1256Read,r1256Html};')(x=>x,x=>x);const N=x=>x.replace(/ /g,'');
 const t=(l,x,h,a)=>{const r=f.r1256Read(l,x,N(h),N(a));return r?r.k+':'+r.t:null;};
 const C='클리블랜드 캐벌리어스',K='뉴욕 닉스',P='필라델피아 76s',Q='샬럿 호네츠',W='밀워키 벅스',S='샌안토니오 스퍼스';

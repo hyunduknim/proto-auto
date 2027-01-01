@@ -1,5 +1,5 @@
-// R1189 (owner 12/17 23:09 "양팀득점 최대 5개까지만 나오게 해줘 확률 높은순으로 그리고 어제했던건 24시간뒤 초기화상태로 만들어줘")
-// R1198 (owner 12/18 "맨밑에하지말고 옆에다가 점수결과후 적중낙첨표시"): finished games stay in 📋 with score then 적중 · R1193: finished games go to ✅ 끝난 경기 · R1194 (owner 12/18 03:35 "양팀득점 60이하는 안나오게"): rows showing 60% or less are left out · R1195 (owner 12/18 03:40 "아니오는 빼줘 예만 나오게 해줘"): 예 rows only
+// R1189 (owner 12/17 23:09)
+// R1198 (owner 12/18): finished games stay in 📋 with score then 적중 · R1193: finished games go to ✅ 끝난 경기 · R1194 (owner 12/18 03:35): rows showing 60% or less are left out · R1195 (owner 12/18 03:40): 예 rows only
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const src=s.match(/function r1009Render\(\)\{[\s\S]*?el\.innerHTML=h;\}/)[0].replace('const R1213={on:true}','const R1213={on:false}');/* R1213 merged the boxes; this checks the old layout's rules */
 const now=Date.parse('2026-12-17T18:51:00Z'),H=3600e3;class D extends Date{static now(){return now;}}/* 12/18 03:51 KST */const el={innerHTML:''};

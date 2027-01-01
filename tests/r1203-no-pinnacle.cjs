@@ -1,4 +1,4 @@
-// R1203 (owner 12/18 22:19 "경기분석 피나클배당은 빼줘"): Pinnacle lines leave the 경기분석 cards; picks unchanged.
+// R1203 (owner 12/18 22:19): Pinnacle lines leave the 경기분석 cards; picks unchanged.
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const page=s.indexOf('const INDEX=`'),end=s.indexOf('`',page+14);
 const inPage=t=>{const i=s.indexOf(t);return i>page&&i<end;};

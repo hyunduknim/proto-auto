@@ -1,4 +1,4 @@
-// R1255 (형님 12/22 07:27): 오늘의 BEST·만장일치 전 종목 + 하키
+// R1255 (owner 12/22 07:27): 오늘의 BEST·만장일치 전 종목 + 하키
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

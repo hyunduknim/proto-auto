@@ -1,4 +1,4 @@
-// R1199 (owner 12/18 03:51 "날짜 바뀌면 빼줘"): 양팀득점 drops games from an earlier KST date at midnight, not 24h after kick-off
+// R1199 (owner 12/18 03:51): 양팀득점 drops games from an earlier KST date at midnight, not 24h after kick-off
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const src=s.match(/function r1009Render\(\)\{[\s\S]*?el\.innerHTML=h;\}/)[0];const H=3600e3;
 function run(nowIso,games){const now=Date.parse(nowIso);class D extends Date{static now(){return now;}}const el={innerHTML:''};const state={r1009:{},r1188:{},r662:{posts:[]}};

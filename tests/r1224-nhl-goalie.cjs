@@ -1,4 +1,4 @@
-// R1224 (owner 12/20 02:57 "2시 넘었는데도 선발이 안나오는경우도 있네 이런일 없게"): the Worker reads ESPN's NHL starting goalies by itself and the hockey 🔄 칸 shows them
+// R1224 (owner 12/20 02:57): the Worker reads ESPN's NHL starting goalies by itself and the hockey 🔄 칸 shows them
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(name){const i=src.indexOf('function '+name+'(');assert(i>=0,name);let d=0,j=src.indexOf('{',i);for(let k=j;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)return src.slice(i,k+1);}}}

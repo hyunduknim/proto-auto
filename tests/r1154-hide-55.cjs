@@ -1,4 +1,4 @@
-// R1154 (owner 12/14 22:10 "배당분석에 55 이하는 배당경기에서 제외시켜줘"): 배당분석 list drops games whose shown chance is 55% or less.
+// R1154 (owner 12/14 22:10): 배당분석 list drops games whose shown chance is 55% or less.
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', '자동마킹.js'), 'utf8');
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };

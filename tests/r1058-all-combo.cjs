@@ -1,4 +1,4 @@
-// R1058 (owner 12/2 11:12 "모든종목 자동조합도 만들어줘 · 2조합 3조합으로"): 🌐 전종목 2폴더·3폴더 — sports mixed, no hockey
+// R1058 (owner 12/2 11:12): 🌐 전종목 2폴더·3폴더 — sports mixed, no hockey
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);vm.runInContext('R1314.on=false',c);const run=x=>vm.runInContext(x,c);
@@ -29,4 +29,4 @@ console.log('r1058 ok');
 // R1060: an NBA slot of two 일반승 favourites still makes its 2폴더 (the 일반승 cap is soccer only)
 {const mk2=[];let n2=1;for(let i=0;i<2;i++){const g={gmTs:'260143',sport:'농구',league:'NBA',date:'2026-12-02',time:'1'+(2+i)+':00',home:'N'+i,away:'M'+i};mk2.push({...g,no:n2++,marketFamily:'MONEYLINE',choices:[{label:'승',odds:1.42},{label:'패',odds:2.6}],r507Overseas:{probs:{승:.64,패:.36}},marked:true,representativeSelected:true,finalPick:'승',r771:{p:.63}});}
 c.ST3={r732Combos:{list:[],tally:{hit:0,miss:0,void:0},slots:{},r995:1,r995b:1,r995Slots:[],r746:true},gmTs:'260143',markets:mk2,r662Posts:[]};c.NOW=Date.parse('2026-12-02T11:50:00+09:00');run('r732Step(ST3,NOW)');
-const nb=c.ST3.r732Combos.list.find(k=>k.type==='nba');/* R1121 (owner 12/11 "너무 일반승 위주로는 하지말고"): a combo of two 일반승 is no longer made */assert.ok(!nb,'일반승 2개 조합 안 만듦');console.log('r1060/r1121 ok');}
+const nb=c.ST3.r732Combos.list.find(k=>k.type==='nba');/* R1121 (owner 12/11): a combo of two 일반승 is no longer made */assert.ok(!nb,'일반승 2개 조합 안 만듦');console.log('r1060/r1121 ok');}

@@ -1,4 +1,4 @@
-// R1360 (형님 12/27 21:20 "경기분석 낙첨복기 … 색깔 입혀서"): 낙첨 복기 + 예상 점수·반대 팀 검사
+// R1360 (owner 12/27 21:20): 낙첨 복기 + 예상 점수·반대 팀 검사
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),vm=require('node:vm'),{spawnSync}=require('node:child_process'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

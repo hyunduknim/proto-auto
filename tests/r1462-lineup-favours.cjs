@@ -1,7 +1,7 @@
-// R1462 (형님 12/31 06:00 "경기 선발명단 나오면 시험중성적 팝업처럼 어떤팀이 유리하다 하고 팝업창 만들어줘")
+// R1462 (owner 12/31 06:00)
 const fs=require('fs'),cp=require('child_process'),os=require('os'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 /* perf.sh: a new line-up check needs adv; an unchanged one and older games do not */
-const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf('const av=[];if(process.env.R1462_OFF'),j=sh.indexOf('/* R1345 (형님');assert.ok(i>0&&j>i&&!sh.slice(i,j).includes("'"));
+const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf('const av=[];if(process.env.R1462_OFF'),j=sh.indexOf('/* R1345 (owner');assert.ok(i>0&&j>i&&!sh.slice(i,j).includes("'"));
 const run=(a,old,off)=>{const f=os.tmpdir()+'/r1462-'+process.pid+'.js';fs.writeFileSync(f,'const KR=/KBL팀/,a='+JSON.stringify(a)+',c={perf:'+JSON.stringify(old||{})+'};'+sh.slice(i,j)+';console.log("OK")');const r=cp.spawnSync('node',[f],{env:{...process.env,R1462_OFF:off?'1':''},encoding:'utf8'});return r.status===0?'OK':r.stderr;};
 const K='260155|입스위치 타운|첼시',V=(adv,d='2026-12-31')=>({[K]:{d,lu:{at:'04:31',ch:false,txt:'선발 확인',...(adv?{adv}:{})}}}),W='첼시 주포 주앙 페드루가 벤치에서 시작합니다';
 assert.match(run(V()),/R1462/);assert.equal(run(V(),V()),'OK','같은 확인은 그대로');assert.equal(run(V(null,'2026-12-30')),'OK');assert.equal(run(V(),null,true),'OK','끄면 예전대로');

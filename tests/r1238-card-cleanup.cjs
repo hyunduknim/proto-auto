@@ -1,4 +1,4 @@
-// R1238 (형님 12/21 16:50 "경기력배당분석에 오류는없는지 그것도 검토해주고 필요없는건 삭제해줘"): 경기분석 card clean-up
+// R1238 (owner 12/21 16:50): 경기분석 card clean-up
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 const G="(typeof R1238!=='undefined'&&R1238.on)";

@@ -1,4 +1,4 @@
-// R1469 (형님 12/31 "기록까지 지우기"): only the Pinnacle/Betfair comparison log goes — rows, picks, hit/miss and every other record stay byte for byte
+// R1469 (owner 12/31): only the Pinnacle/Betfair comparison log goes — rows, picks, hit/miss and every other record stay byte for byte
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 const i=src.indexOf('function r1469Wipe('),j=src.indexOf('\n/*',i);assert(i>0&&j>i);

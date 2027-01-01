@@ -1,4 +1,4 @@
-# Highlightly odds probe (owner 12/5 00:31 "진행해보고 전체적으로 검토"): what /odds returns for Korean basketball/volleyball games.
+# Highlightly odds probe (owner 12/5 00:31): what /odds returns for Korean basketball/volleyball games.
 # Never prints the key. About 12 calls.
 import os, json, sys, datetime, urllib.request, urllib.parse, urllib.error
 K = os.environ.get('K', '').strip()

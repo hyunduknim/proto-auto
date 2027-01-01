@@ -1,4 +1,4 @@
-// R1228 (형님 "유력한쪽 클로드결론 배당전문가판단 서로 전부 다 달라서 너무 헷깔린다" → "1,2번 합쳐줘 대신 픽은 하나로통일"): one 👉 최종 픽 per card, the rest folded as 참고
+// R1228 (owner): one 👉 최종 픽 per card, the rest folded as 참고
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require('path').join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(n){const i=s.lastIndexOf('function '+n+'(');let d=0;for(let k=s.indexOf('{',i);k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(i,k+1);}}}
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

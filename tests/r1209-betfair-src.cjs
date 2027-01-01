@@ -1,4 +1,4 @@
-// R1209 (owner 12/19 00:51 "다른사이트에 벳페어배당추가해줘"): the 🌐 다른 사이트 자료 box lists Betfair's 일반승 odds; display only (no vote change)
+// R1209 (owner 12/19 00:51): the 🌐 다른 사이트 자료 box lists Betfair's 일반승 odds; display only (no vote change)
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(name){const i=src.lastIndexOf('function '+name+'(');assert(i>=0,name);let d=0,j=src.indexOf('{',i);for(let k=j;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)return src.slice(i,k+1);}}}

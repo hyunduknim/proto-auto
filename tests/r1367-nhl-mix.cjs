@@ -1,4 +1,4 @@
-// R1367 (형님 12/28 "하키도 쫌 잘해봐"): 하키 추천은 배당 6 : 경기력 4 로 순서를 정함
+// R1367 (owner 12/28): 하키 추천은 배당 6 : 경기력 4 로 순서를 정함
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

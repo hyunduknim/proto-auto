@@ -1,4 +1,4 @@
-// R1314 (형님 12/26 05:35 "조합 다시 살려야겠다 …"): 새 자동 조합 — 최종 픽만, 2폴더·3폴더, 25분 전 확정, 예전 조합 삭제
+// R1314 (owner 12/26 05:35): 새 자동 조합 — 최종 픽만, 2폴더·3폴더, 25분 전 확정, 예전 조합 삭제
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

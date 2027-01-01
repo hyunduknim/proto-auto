@@ -1,4 +1,4 @@
-# R1020 (owner 11/27 05:16 "진행"): Korean basketball (KBL, WKBL), FIBA World Cup qualifiers and Korean volleyball (V-League)
+# R1020 (owner 11/27 05:16): Korean basketball (KBL, WKBL), FIBA World Cup qualifiers and Korean volleyball (V-League)
 # from api-sports (same key as API-Football; the free plan only answers today and the two days before).
 # Called by the apifootball loop every 15 min; it calls the API at most every 30 min per sport (≈50 calls a day per sport,
 # under the 100 a day free limit), and once an hour from 00:00 to 03:00 KST it also re-reads yesterday for late finishes.
@@ -93,7 +93,7 @@ if KEY:
             except Exception as e:
                 print(sp, 'fail', str(e)[:120])
             C['last'][key] = now
-# R1065 (owner 12/3 16:15 "진행" — Highlightly paid plan): KBL, WKBL and V-League (men/women) results from Highlightly too,
+# R1065 (owner 12/3 16:15 — Highlightly paid plan): KBL, WKBL and V-League (men/women) results from Highlightly too,
 # every loop (15 min) for today, and for yesterday until 03:00 KST. Same record shape, src 'hl'; the site prefers these.
 HL = (os.environ.get('HL_KEY') or '').strip().strip('"').strip("'")
 def hl_call(sp, day):
@@ -149,7 +149,7 @@ def hl_get(path, params):
         raise Exception('HTTP %s %s' % (e.code, e.read().decode('utf-8', 'replace')[:160]))
 
 
-# R1074 (owner 12/5 00:31 "진행해보고 전체적으로 검토"): Highlightly prematch odds for KBL, WKBL and V-League (men/women).
+# R1074 (owner 12/5 00:31): Highlightly prematch odds for KBL, WKBL and V-League (men/women).
 # Korean games have no Pinnacle line in our feeds, so the site uses the average of these bookmakers (margin removed per
 # bookmaker) as the market chance. Every 30 min for today and tomorrow; ~8 calls a run.
 HL_LG = {'bb': ['KBL', 'WKBL Women'], 'vb': ['Volleyball League', 'Volleyball League Women']}
@@ -236,7 +236,7 @@ if HL:
                 except Exception as e:
                     print('hl odds', sp, 'fail', str(e)[:120])
                 C['last'][k] = now
-# R1111 (owner 12/11 08:11 "그렇게 해줘"): KBL and WKBL team context from Highlightly for the games of today and tomorrow,
+# R1111 (owner 12/11 08:11): KBL and WKBL team context from Highlightly for the games of today and tomorrow,
 # so the 국내농구 pick run reads real numbers instead of week-old news: league table, season record (total/home/away,
 # points for/against), each team's last five games and the last meetings between the two. Cached; about 60-120 calls a day.
 C.setdefault('ctx', {})

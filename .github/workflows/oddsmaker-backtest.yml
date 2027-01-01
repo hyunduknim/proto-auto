@@ -1,5 +1,5 @@
 name: Odds-maker backtest (read-only)
-# 12/11 형님 "오즈메이커 분석": does the side home-market books price tighter than Pinnacle win more? REPORT line only.
+# 12/11 owner: does the side home-market books price tighter than Pinnacle win more? REPORT line only.
 on:
   workflow_dispatch: {}
 permissions:

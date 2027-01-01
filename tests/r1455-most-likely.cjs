@@ -1,6 +1,6 @@
-// R1455 (형님 12/30 "안틀릴방법을 듀엣이 보고 찾아봐"): from 12/31 the pick is the most likely option, nothing banned
+// R1455 (owner 12/30): from 12/31 the pick is the most likely option, nothing banned
 const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict'),os=require('os');
-const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf('/* R1366'),j=sh.indexOf('/* R1354 (형님');assert.ok(i>0&&j>i&&!sh.slice(i,j).includes("'"));
+const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf('/* R1366'),j=sh.indexOf('/* R1354 (owner');assert.ok(i>0&&j>i&&!sh.slice(i,j).includes("'"));
 const run=(a,off)=>{const f=os.tmpdir()+'/r1455-'+process.pid+'.js';fs.writeFileSync(f,'const a='+JSON.stringify(a)+',c={perf:{}};'+sh.slice(i,j).replace(/\\x27/g,"'")+';console.log("OK")');const r=cp.spawnSync('node',[f],{env:{...process.env,R1366_NOW:String(Date.UTC(2026,11,30,12)),R1455_OFF:off?'1':''},encoding:'utf8'});return r.status===0?'OK':r.stderr;};
 const o=(f,ln,l,p,od,g,x)=>({f,ln,l,p,od,g,...(x?{x}:{})}),K='260155|댈러스 매버릭스|시카고 불스',E=(pk,m,d)=>({[K]:{d:d||'2026-12-31',pk,mx:m,rows:[]}});
 const W={f:'MONEYLINE',ln:null,l:'승'},U={f:'TOTAL',ln:225.5,l:'언더'},H={f:'HANDICAP',ln:-3.5,l:'패'};

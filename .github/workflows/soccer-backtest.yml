@@ -1,5 +1,5 @@
 name: Soccer backtest (R992)
-# R992 (owner 11/24 "클로드가 알아서 최적화로 만들어줘"): free football-data.co.uk results + Pinnacle closing odds →
+# R992 (owner 11/24): free football-data.co.uk results + Pinnacle closing odds →
 # Dixon-Coles rho and hit rate by chance bucket. Read-only; prints a REPORT line.
 on:
   workflow_dispatch: {}

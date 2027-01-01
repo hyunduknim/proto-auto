@@ -1,4 +1,4 @@
-// R1219 (형님 12/19 "전종목에 넣어달라는데 왜 안넣어줘? 하키는 왜 빠졌음?"): hockey 경기분석 cards get Pinnacle % box, 배당급변, 배당흐름, 배당전문가;
+// R1219 (owner 12/19): hockey 경기분석 cards get Pinnacle % box, 배당급변, 배당흐름, 배당전문가;
 // Betman games without Pinnacle get a Betman-only 배당급변
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');

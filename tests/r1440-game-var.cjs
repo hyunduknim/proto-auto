@@ -1,4 +1,4 @@
-// R1440 (형님 12/30 02:36 "경기력분석에 경기변수,축구같은경우 경고 코너킥까지 만들어줘"): counted numbers only, matched to the right game, shown in 🏟 경기력 분석
+// R1440 (owner 12/30 02:36): counted numbers only, matched to the right game, shown in 🏟 경기력 분석
 const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process'),assert=require('assert/strict');const R=path.join(__dirname,'..'),s=fs.readFileSync(R+'/자동마킹.js','utf8');
 // 1. the collector: box scores, cards, goal minutes, too few games, a page of zeros
 const py=`

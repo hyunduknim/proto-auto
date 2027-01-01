@@ -1,4 +1,4 @@
-// R1460 (형님 12/31 "NBA농구 추천픽을 너무 일찍 주는거 아님?", "8시에", "여기말고 사이트로"): NBA pick label, early look vs 08:00 absence check
+// R1460 (owner 12/31): NBA pick label, early look vs 08:00 absence check
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('const R1460={'),j=s.indexOf('function r1228Box(m)',i);const code=s.slice(i,j);
 let NOW=0,PV=null;const g=new Function('r1187Perf','Date0',code.replace(/Date\.now\(\)/g,'Date0()')+';return {R1460,r1460Tag};');const G=g(()=>PV,()=>NOW);

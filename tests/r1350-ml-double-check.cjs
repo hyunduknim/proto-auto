@@ -1,4 +1,4 @@
-// R1350 (형님 12/27 09:59 "내일 아침 회차부터 일반승 자동마킹은 한번 더 검토 … 신중하게"): 일반승은 클로드 분석이 같은 팀이고 🛡 흐름·결장 경고가 없을 때만
+// R1350 (owner 12/27 09:59): 일반승은 클로드 분석이 같은 팀이고 🛡 흐름·결장 경고가 없을 때만
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);

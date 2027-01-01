@@ -1,4 +1,4 @@
-// R1061 (owner 12/2 22:35 "텔레그램 알람 과 클로드픽알람을 따로하지말고 전부 통합해서 결과발표해줘"): one 1-hour message and one result message for site + Claude + 조합
+// R1061 (owner 12/2 22:35): one 1-hour message and one result message for site + Claude + 조합
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(fs.readFileSync('자동마킹.js','utf8').replace('const R1227={on:true};','const R1227={on:false};').replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

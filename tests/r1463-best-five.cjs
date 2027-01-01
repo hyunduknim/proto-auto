@@ -1,4 +1,4 @@
-// R1463 (형님 12/31 07:32 "그렇게 바꾸기"): 🏆 오늘의 BEST = the five final picks of the day with the highest chance · R1464: 💡 경기 팁 off the menu
+// R1463 (owner 12/31 07:32): 🏆 오늘의 BEST = the five final picks of the day with the highest chance · R1464: 💡 경기 팁 off the menu
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const a=s.indexOf('const R1463={on:true'),b=s.indexOf('function r1108Render(){',a),src=s.slice(a,b);assert.ok(a>0&&b>a&&!src.includes('`')&&!src.includes('\\')&&!src.includes('${'),'inside the page template');
 const now=Date.parse('2026-12-31T07:40:00+09:00');class D extends Date{constructor(...x){x.length?super(...x):super(now);}static now(){return now;}}

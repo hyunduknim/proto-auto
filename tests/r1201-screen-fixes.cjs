@@ -1,4 +1,4 @@
-// R1201 (owner 12/18 "1번"): screen fixes only — 배당분석 keeps every game with a pick, the 경기분석 warning only when another side is really rated higher, late 배당급변 legs graded from ESPN, and the 🔄 바뀐 추천 record.
+// R1201 (owner 12/18): screen fixes only — 배당분석 keeps every game with a pick, the 경기분석 warning only when another side is really rated higher, late 배당급변 legs graded from ESPN, and the 🔄 바뀐 추천 record.
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const page=s.indexOf('const INDEX=`');
 // 1) 배당분석: a game with a pick is never hidden by the 55% rule

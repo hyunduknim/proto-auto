@@ -1,4 +1,4 @@
-// R1309 (형님 12/25 04:47): 최종 픽 확률이 어디서 나온 숫자인지 표시
+// R1309 (owner 12/25 04:47): 최종 픽 확률이 어디서 나온 숫자인지 표시
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('const R1309={on:true};'),j=s.indexOf('function r1228Box(m){',i),b=s.slice(i,j);assert.ok(i>0&&!b.includes('`')&&!b.includes('\\'));
 const mk=(f,src,sc)=>new Function('r1279P','r1085Rows','r704Of','r560N','r983Esc','state',b+';return {r1309Of,r1309Html};')((m,F)=>F.p,()=>({M:[{f:'MONEYLINE',ch:[{l:'패',f,fsrc:src}]}]}),()=>({cx:{score:sc}}),x=>x,x=>x,{});

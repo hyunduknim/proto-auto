@@ -1,4 +1,4 @@
-// R1370 (형님 12/28 "5번까지 추가"): 마감 배당 · 만 원 성적 · 바뀐 픽 줄 · 확정 표시 · 안 맞는 종류
+// R1370 (owner 12/28): 마감 배당 · 만 원 성적 · 바뀐 픽 줄 · 확정 표시 · 안 맞는 종류
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

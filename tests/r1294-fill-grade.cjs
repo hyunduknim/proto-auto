@@ -1,4 +1,4 @@
-// R1294 (형님 12/24 05:23 "만들어줘 가장추천 추천"): 62% 넘는 픽이 없는 날 마킹된 픽 중에서 가장추천 1·추천 2 채우기
+// R1294 (owner 12/24 05:23): 62% 넘는 픽이 없는 날 마킹된 픽 중에서 가장추천 1·추천 2 채우기
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);

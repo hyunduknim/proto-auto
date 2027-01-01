@@ -1,4 +1,4 @@
-// R1133 (owner 12/12 "핸디전환있는데 언오버전환도 만들어줘"): past test for the new 🔁 언오버 전환 tab in 오늘의 BEST.
+// R1133 (owner 12/12): past test for the new 🔁 언오버 전환 tab in 오늘의 BEST.
 // Same start as 🔁 핸디 전환: a side at 70%+ (Pinnacle, margin removed) whose 일반승 pays under 1.5 on Betman. Then pick 언더 or 오버
 // (2.5 line) when its Betman odds sit in a range and its Pinnacle chance is high enough. Free football-data.co.uk soccer files
 // (results, Pinnacle, market average); Betman prices simulated from the market average with a Betman-sized cut, as R1125 did.

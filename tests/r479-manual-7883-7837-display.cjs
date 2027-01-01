@@ -24,5 +24,5 @@ const lab=vm.runInContext("pastResultPickLabel",browser),resultLab=vm.runInConte
 const handicap={gmTs:"260121",no:7837,home:"탬파베이 레이스",away:"클리블랜드 가디언스",marketFamily:"HANDICAP",line:-2.5,handicapEffectiveLine:2.5,pick:"패",result:"패"};
 assert.match(lab(handicap),/클리블랜드/);
 assert.match(lab(handicap),/\+2\.5/);
-/* R1400c (형님 12/29): the side that came in, "팀 +n 플핸" */assert.equal(resultLab(handicap),"클리블랜드 가디언스 +2.5 플핸");
+/* R1400c (owner 12/29): the side that came in */assert.equal(resultLab(handicap),"클리블랜드 가디언스 +2.5 플핸");
 console.log("R479 PASS: manual 7883 Over = hit; Under = miss; 7837 Cleveland +2.5 shown explicitly; no rewritten picks");

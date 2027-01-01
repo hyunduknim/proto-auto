@@ -1,8 +1,8 @@
-// R992 (owner 11/24 "클로드가 알아서 최적화로 만들어줘"): checks our soccer rules on free historical data
+// R992 (owner 11/24): checks our soccer rules on free historical data
 // (football-data.co.uk results + Pinnacle closing odds, published for free download) and fits the Dixon-Coles
 // low-score correction (rho) used by fill_ana.cjs. Prints a JSON report; writes nothing.
 // usage: node soccer_backtest.cjs
-// R1056 (owner 12/2 "진행"): more leagues and seasons (same free football-data.co.uk files the MIT Club-Football-Match-Data set is built from)
+// R1056 (owner 12/2): more leagues and seasons (same free football-data.co.uk files the MIT Club-Football-Match-Data set is built from)
 const LEAGUES = ['E0', 'E1', 'E2', 'SP1', 'SP2', 'I1', 'I2', 'D1', 'D2', 'F1', 'F2', 'N1', 'P1', 'B1', 'T1', 'G1', 'SC0'];
 const SEASONS = ['2122', '2223', '2324', '2425', '2526'];
 const fact = [1]; for (let i = 1; i < 15; i++) fact[i] = fact[i - 1] * i;
@@ -61,7 +61,7 @@ function fitLam(pH, pO) { // find (lh, la) whose plain-Poisson grid matches Pinn
       const d = m.hg - m.ag + m.ahl; const hh = d > 0; const side = m.pah >= 0.5; add('핸디(반점)', side ? m.pah : 1 - m.pah, side ? hh : !hh);
     }
   }
-  // R1011 (owner 11/26 06:09 "클로드가 알아서 최적값으로"): which way of removing the bookmaker margin fits real results best?
+  // R1011 (owner 11/26 06:09): which way of removing the bookmaker margin fits real results best?
   // proportional (1/odds ÷ sum, what the site used), power, Shin (MIT mberk/shin method; 2-way = additive). Log-loss, lower = better.
   const shin = o => { const q = o.map(x => 1 / x), B = q.reduce((a, b) => a + b, 0); if (q.length === 2) { const d = (B - 1) / 2; return q.map(x => Math.min(.999, Math.max(.001, x - d))); }
     let lo = 0, hi = 0.4; const P = z => q.map(x => (Math.sqrt(z * z + 4 * (1 - z) * x * x / B) - z) / (2 * (1 - z)));

@@ -1,4 +1,4 @@
-// R1456: 🧪 시험 중 성적 lists the hit and missed games behind each total (형님 12/30 18:15) — display only
+// R1456: 🧪 시험 중 성적 lists the hit and missed games behind each total (owner 12/30 18:15) — display only
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const J=x=>JSON.parse(vm.runInContext('JSON.stringify('+x+')??"null"',c));

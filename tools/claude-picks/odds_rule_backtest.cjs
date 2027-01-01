@@ -1,4 +1,4 @@
-// R1116 (owner 12/11 16:04 "배당전문가 방식 저거 믿을수있는지? 조건도 너무 까다롭다 새로 다른방식으로 적중률높은 계산추천방식으로"):
+// R1116 (owner 12/11 16:04):
 // compares the 배당분석 card's old 배당전문가 pick (R1086 추천 + R1104 판정) with the new 🎯 확률합의 pick on free historical soccer data
 // (football-data.co.uk: results, Pinnacle prices and the market average, the same files R992 uses). Betman's prices are simulated
 // from the market average with a Betman-sized cut. Read-only; prints one REPORT line. usage: node odds_rule_backtest.cjs [csv files...]

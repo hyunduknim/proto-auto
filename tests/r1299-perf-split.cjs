@@ -1,4 +1,4 @@
-// R1299 (형님 12/24 06:06 "진행"): 경기분석 — 60%+ 추천 / 참고용 접기, 명단 확인 뒤 자동 이동
+// R1299 (owner 12/24 06:06): 경기분석 — 60%+ 추천 / 참고용 접기, 명단 확인 뒤 자동 이동
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const a=s.indexOf('const R1299={on:true,p:60}'),b=s.indexOf('function r1299Go(',a),c=s.indexOf('function r1299Top(',b),d=s.indexOf('function r1299Css(',c);assert.ok(a>0&&b>a&&c>b&&d>c);
 const B=s.slice(a,b)+s.slice(c,d);assert.ok(!B.includes('`')&&!B.includes('${'));

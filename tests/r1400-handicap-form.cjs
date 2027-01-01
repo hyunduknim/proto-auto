@@ -1,4 +1,4 @@
-// R1400 (형님 12/29 18:37 "마핸을 -(배당)마핸 / 플핸을 +(배당) 플핸 표시해주기"): one form everywhere — "<고른 팀> -9.5 마핸" / "+7.5 플핸"
+// R1400 (owner 12/29 18:37): one form everywhere — "<고른 팀> -9.5 마핸" / "+7.5 플핸"
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 // written analyses (server)
 const i=s.indexOf("const R1400={on:true};const R1400_STOP"),j=s.indexOf('function r957FixAll');const S=new Function(s.slice(i,j)+';return {r1400T,r1400Pub}')();

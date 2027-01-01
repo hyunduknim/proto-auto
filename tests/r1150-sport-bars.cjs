@@ -1,4 +1,4 @@
-// R1150 (owner 12/14 17:23 "1번"): soccer per-game picks 60% (3-way 64%), NBA 56%, other sports 62%, Betman-only 66%.
+// R1150 (owner 12/14 17:23): soccer per-game picks 60% (3-way 64%), NBA 56%, other sports 62%, Betman-only 66%.
 // (R1149 base:) per-game picks (🎯 r1116Core, ⭐ r1117Core, server + page copies) need 62%+ (soccer 3-way 일반승 66%+); a chance from
 // Betman's own odds only needs 66%+. Records locked under it carry rv 1149 and the page shows a 🆕 새 방식 성적 box.
 const fs = require('fs'), path = require('path');

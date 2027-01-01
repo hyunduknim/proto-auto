@@ -1,4 +1,4 @@
-// R1114 (owner 12/11 "조합도 낙첨이 너무많다 … 되도록 낙첨안되는 새로운계산법"): 2폴더 only, overseas number required, no 배구,
+// R1114 (owner 12/11): 2폴더 only, overseas number required, no 배구,
 // chance = 해외 + 베트맨 평균, Claude·site only drop a leg when they pick the other side, Betman odds 1.32~1.70
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});

@@ -1,6 +1,6 @@
-// R1445 (형님 12/30 05:29 "맞대결기록을 오늘경기 포함 전종목으로 늘려줘 12월31일 경기까지"): hockey for 🆚 맞대결 기록. Betman sells no hockey, so the games come from the NHL's own schedule (regular season and play-offs since October 2023).
+// R1445 (owner 12/30 05:29): hockey for 🆚 맞대결 기록. Betman sells no hockey, so the games come from the NHL's own schedule (regular season and play-offs since October 2023).
 // usage: node tools/h2h/nhl.cjs <nhl.json> [all] — "all" reads every season; without it only this season is read again, the older ones stay as they are.
-// file: {at, T [team names as on the site], G [[start in minutes since 1970, home, away, home goals, away goals, x]…]} oldest first. Goals are those of the 60 minutes (형님 12/28 "하키 축구는 연장 미포함"): a game that went on is level;
+// file: {at, T [team names as on the site], G [[start in minutes since 1970, home, away, home goals, away goals, x]…]} oldest first. Goals are those of the 60 minutes (owner 12/28): a game that went on is level;
 // x = 1 · -1 when the home · away team then won in overtime, 2 · -2 on penalty shots. Games still to come have no goals.
 const fs=require('fs'),path=require('path');const [,,file,mode]=process.argv,zz=ms=>new Promise(r=>setTimeout(r,ms));
 const src=fs.readFileSync(path.join(__dirname,'..','..','자동마킹.js'),'utf8'),KR=Function('return '+/const R841KR=(\{[^}]*\})/.exec(src)[1])();KR['Arizona Coyotes']='애리조나';

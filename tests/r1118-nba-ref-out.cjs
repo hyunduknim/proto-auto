@@ -1,4 +1,4 @@
-// R1118 (owner 12/11 "기록에서 빼기"): NBA 참고 (반반) picks are left out of every Claude record; KBL 참고 and NBA 메인 stay in
+// R1118 (owner 12/11): NBA 참고 (반반) picks are left out of every Claude record; KBL 참고 and NBA 메인 stay in
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 const SRC=fs.readFileSync('자동마킹.js','utf8');

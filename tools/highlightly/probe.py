@@ -1,4 +1,4 @@
-# Highlightly free-plan probe (owner 12/3 00:39 "api-football 보다 더 싸고 데이터도 많은 유료API"):
+# Highlightly free-plan probe (owner 12/3 00:39):
 # checks which of our leagues Highlightly lists and what data a match carries. At most ~45 calls (free plan: 100/day).
 # Never prints the key.
 import os, json, sys, datetime, urllib.request, urllib.parse, urllib.error, collections

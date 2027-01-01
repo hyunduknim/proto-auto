@@ -1,4 +1,4 @@
-// R1346 (형님 12/27 "알아서 제대로 고쳐"): perf.sh 가 약한 종류 픽을 언오버 비교 없이 못 올리게 하고, 카드에 쉬어가세요·출전 확인 안 됨 표시
+// R1346 (owner 12/27): perf.sh 가 약한 종류 픽을 언오버 비교 없이 못 올리게 하고, 카드에 쉬어가세요·출전 확인 안 됨 표시
 const fs=require('fs'),os=require('os'),path=require('path'),{spawnSync}=require('child_process'),assert=require('assert/strict');
 const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf("node -e '"),j=sh.indexOf('picks.json"',i);const gate=sh.slice(i,j+11);
 const W=fs.mkdtempSync(path.join(os.tmpdir(),'g'));fs.mkdirSync(W+'/b');

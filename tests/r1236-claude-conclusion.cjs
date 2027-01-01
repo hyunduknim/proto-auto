@@ -1,4 +1,4 @@
-// R1236 (형님 12/21 13:31 "NBA NHL 국내경기 위주로 빡시게 분석"): non-soccer cards show Claude's written 경기력 분석 as the ✅ 클로드 결론 body
+// R1236 (owner 12/21 13:31): non-soccer cards show Claude's written 경기력 분석 as the ✅ 클로드 결론 body
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(name,last){const i=last?src.lastIndexOf('function '+name+'('):src.indexOf('function '+name+'(');assert(i>=0,name);let d=0,j=src.indexOf('{',i);for(let k=j;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)return src.slice(i,k+1);}}}

@@ -1,4 +1,4 @@
-// R1457 (형님 12/30 20:07 "시험중성적 빼자"): the 시험 중 성적 box is off every screen, its data is kept
+// R1457 (owner 12/30 20:07): the 시험 중 성적 box is off every screen, its data is kept
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 const fn=n=>{const i=src.indexOf('function '+n+'(');assert.ok(i>=0,n);const e=src.indexOf('\nfunction ',i+5),f=src.indexOf('\n/*',i+5),g=src.indexOf('\nconst ',i+5);return src.slice(i,Math.min(...[e,f,g].filter(x=>x>0)));};

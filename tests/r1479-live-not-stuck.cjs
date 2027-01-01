@@ -1,4 +1,4 @@
-// R1479 (형님 1/1 03:51): 실시간 중계가 굳지 않고, 멈춘 이유가 나온다
+// R1479 (owner 1/1 03:51): 실시간 중계가 굳지 않고, 멈춘 이유가 나온다
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const L=s.split('\n'),i=L.findIndex(x=>x.startsWith('const R1479='));assert(i>0);const seg=L.slice(i,i+4).join('\n');assert(!/[`\\]/.test(seg));
 const c=vm.createContext({R1335:{max:{rv:270e3}},e:x=>x,r560N:x=>x,r1335Read:g=>({st:g.st||null})});vm.runInContext(seg+';var stop=r1479Stop,clk=r1479Clk',c);const n=Date.now();

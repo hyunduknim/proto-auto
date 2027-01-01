@@ -1,4 +1,4 @@
-// R1251 (형님 12/22 01:35 "마이너스 핸디캡이면 마핸 플러스 핸디캡이면 플핸 … 전 종목 배당흐름 … 일반승 핸디캡 언오버 전부 다"): handicap words + all-sport 📈 배당흐름
+// R1251 (owner 12/22 01:35): handicap words + all-sport 📈 배당흐름
 const fs=require('fs'),path=require('path'),assert=require('assert'),cp=require('child_process');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 const a=src.indexOf('const INDEX=`');let i=a+13;while(true){const c=src[i];if(c==='\\'){i+=2;continue}if(c==='`')break;i++}

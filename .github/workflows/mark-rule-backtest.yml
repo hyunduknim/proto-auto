@@ -1,5 +1,5 @@
 name: Mark rule backtest (R1125)
-# R1125 (owner 12/11 "자동마킹도 적중률 믿고 새로운 계산법 만들어봐서"): current auto-mark rule vs new 확률합의 auto-mark rule on
+# R1125 (owner 12/11): current auto-mark rule vs new 확률합의 auto-mark rule on
 # free football-data.co.uk results + Pinnacle / market-average prices. Read-only; prints a REPORT line.
 on:
   workflow_dispatch: {}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R1440 (형님 12/30 02:36 "경기력분석에 경기변수,축구같은경우 경고 코너킥까지 만들어줘"): what can swing a game, from free public pages only (no key, so it goes on after the paid plan ends).
+"""R1440 (owner 12/30 02:36): what can swing a game, from free public pages only (no key, so it goes on after the paid plan ends).
   축구  ESPN month boards: corners, cards, fouls and goal minutes of each team's last 10 finished games in any competition ESPN lists, the games around this one, and the league's own averages
         Open-Meteo: the forecast at kick-off for the town of the ground (ESPN names the town)
   하키  ESPN month boards: overtime, one-goal games, third period, days in a row

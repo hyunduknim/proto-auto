@@ -1,4 +1,4 @@
-// R1311 (형님 12/25 15:20 "진행 사이트에도"): NBA 새벽 경기 결장 확인 시간 표시
+// R1311 (owner 12/25 15:20): NBA 새벽 경기 결장 확인 시간 표시
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('const R1311='),j=s.indexOf('function r1220Lu(m)',i),b=s.slice(i,j);assert.ok(i>0&&!b.includes('`')&&!b.includes('\\'));
 let now=Date.parse('2026-12-25T20:00:00+09:00');const D=class extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return now}};

@@ -166,7 +166,7 @@ X .settleFilters button.on{background:linear-gradient(160deg,#f3dfb2,#cda968)!im
 @media(max-width:400px){
 X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabPerf,X .navCard.r980 .r980Sec.reco.r1468 .r980G button#tabBest3{flex-direction:column!important;gap:6px!important;padding:9px 2px!important}
 }
-/* R1481 (형님 1/1 04:27 "해바" to: phone menu too tall, small yellow text tiring, colour emoji beside line icons) */
+/* R1481 (owner 1/1 04:27 to: phone menu too tall, small yellow text tiring, colour emoji beside line icons) */
 html[data-pt=lux] body,X button:not(.x),X input,X summary,X .nCard.c5 .r1110I,X .nCard.c5 .r758,X .nCard.c5 .r1110N,X .scoreWrap .scoreTitle span,X .r617Panel .r617Hd>b{font-family:ProtoLine,'Pretendard Variable',Pretendard,'Noto Sans KR',Arial,sans-serif!important}
 @media(max-width:1099px){
 X .navCard.r980{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
@@ -212,7 +212,7 @@ X .navCard.r980 .r980Sec,X .navCard.r980 .r980Sec.reco,X .navCard.r980 .r980Sec.
 X .navCard.r980 .r980Sec .r980H,X .navCard.r980 .r980Sec.reco .r980H,X .navCard.r980 .r980Sec.ana .r980H{margin-bottom:2px!important}
 X .hero{padding:10px 4px 10px!important}X .viewTabs.r554Tabs{top:76px;padding-bottom:6px!important}
 }
-/* R1484 (형님 1/1 04:49 "메뉴를 가나다 순으로 해줘"): one list in 가나다 order, no groups, on the phone and the wide screen; NHL (Latin) last. 06:09 "자동마킹 정산확인 메뉴를 맨위에두고 나머지는 가나다 순으로": those two first */
+/* R1484 (owner 1/1 04:49): one list in 가나다 order, no groups, on the phone and the wide screen; NHL (Latin) last. 06:09: those two first */
 X .navCard.r980 .r980Sec .r980G button#tabInj{order:3}
 X .navCard.r980 .r980Sec .r980G button#tabAna{order:4}
 X .navCard.r980 .r980Sec .r980G button#tabCombo{order:5}
@@ -235,7 +235,7 @@ X .navCard.r980 .r980Sec,X .navCard.r980 .r980Sec .r980G{display:contents!import
 X .navCard.r980 .r980Sec .r980H{display:none!important}
 X .navCard.r980 .r980Sec .r980G button{flex:none!important;width:100%!important}
 }
-/* R1485 (형님 1/1 04:49 "그리고 색깔도 입혀줘"): every menu has its own colour (picture, tint, edge); the chosen one is filled with it */
+/* R1485 (owner 1/1 04:49): every menu has its own colour (picture, tint, edge); the chosen one is filled with it */
 X .navCard.r980 .r980Sec .r980G button#tabInj{--mc:255,112,128}
 X .navCard.r980 .r980Sec .r980G button#tabAna{--mc:96,190,255}
 X .navCard.r980 .r980Sec .r980G button#tabCombo{--mc:255,138,170}

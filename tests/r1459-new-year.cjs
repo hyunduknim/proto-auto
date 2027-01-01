@@ -1,4 +1,4 @@
-// R1459 (형님 12/31 00:18 "내일 24시부터 모든기록만 전체초기화" → 00:25 "1월1일 08시 1회차 시작되는 날부터")
+// R1459 (owner 12/31 00:18)
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);
@@ -20,5 +20,5 @@ S.gmTs='270001';S.round=1;S.settlementLedger.push(row('270001',5,'2027-01-01',tr
 const d=rec(view('2027-01-01T20:00:00+09:00'));console.log(d);assert.equal(d.led,1);assert.equal(d.una,1);assert.equal(d.ana,1);assert.equal(d.nhl,1);assert.equal(d.combo,1);
 run('R1459.on=false');const z=rec(view('2027-01-01T20:01:00+09:00'));assert.equal(z.calib,100);assert.equal(z.nhl,2);console.log('ok r1459');
 if(process.env.OUT){run('R1459.on=true');S.gmTs='260155';S.settlementLedger.pop();delete S.r834K.u['270001:5:언더'];delete S.r1117.L.n;S.r841Posts.shift();S.r732Combos.list.pop();delete S.r732Combos.y27;fs.writeFileSync(process.env.OUT,JSON.stringify(view('2027-01-01T08:02:00+09:00')));}
-// 형님 12/31 20:46: tonight's domestic game and 155회차 games stay out, NBA from 03:00 counts
+// owner 12/31 20:46: tonight's domestic game and 155회차 games stay out, NBA from 03:00 counts
 run('R1459.on=true');c.NOW=Date.parse('2026-12-31T23:59:00+09:00');assert.equal(run("r1459New({gmTs:'270001',no:713,date:'2026-12-31',time:'21:30'})"),false,'오늘 국내경기는 제외');assert.equal(run("r1459New({gmTs:'270001',no:715,date:'2027-01-01',time:'03:00'})"),true);assert.equal(run("JSON.stringify(r1459Key({'270001:713:언더':1,'270001:717:언더':1,'260155:717:언더':1}))"),'{"270001:717:언더":1}');assert.equal(run("r1459Combo({legs:[{gmTs:'270001',no:710},{gmTs:'270001',no:715}]})"),false);assert.equal(run("r1459New({gmTs:'260155',date:'2026-12-31',time:'21:30'})"),false);

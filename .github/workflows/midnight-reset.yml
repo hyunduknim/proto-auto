@@ -1,5 +1,5 @@
 name: midnight-reset
-# R770 (owner: "매일 자정이후로는 클로드추천 과 피나클추천 초기화"): every day at 00:00 KST the 🤖 클로드추천 / 🧠 GPT추천
+# R770 (owner): every day at 00:00 KST the 🤖 클로드추천 / 🧠 GPT추천
 # posts are cleared (reviews kept); the scheduled runs then post fresh ones. 📌 피나클추천 is cleared by the Worker itself (R770).
 on:
   schedule:

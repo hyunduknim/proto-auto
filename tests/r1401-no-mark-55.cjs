@@ -1,4 +1,4 @@
-// R1401 (형님 12/29 18:37 "확률 55이하는 자동마킹 삭제"): 55% or less on the card = no 🎯 mark, the analysis pick stays
+// R1401 (owner 12/29 18:37): 55% or less on the card = no 🎯 mark, the analysis pick stays
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 // the number the server uses is worked out by the same code as the number on the card
 const copy=src.slice(src.indexOf('/*R1401-COPY*/')+14,src.indexOf('/*R1401-COPY-END*/')).trim(),page=src.slice(src.indexOf('<script'));for(const f of copy.split('\n'))if(f.trim())assert.ok(src.split(f).length-1>=2,'page and server differ: '+f.slice(0,60));

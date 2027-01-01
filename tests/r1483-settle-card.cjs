@@ -1,4 +1,4 @@
-// R1483 (형님 1/1 04:42): 정산확인 — 수동 변경 없음, 적용픽 크게, 적중확률은 카드와 같게
+// R1483 (owner 1/1 04:42): 정산확인 — 수동 변경 없음, 적용픽 크게, 적중확률은 카드와 같게
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('function r1483Pub('),c=vm.createContext({});vm.runInContext(s.slice(i,s.indexOf('\n',i)),c);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(r1483Pub({r1401:{d:{'270001|A|B':{sg:'717|언더',p:.585,t:1},'270001|C|D':{sg:'1|승',p:null}}}}))",c)),{'270001|717|언더':.585});

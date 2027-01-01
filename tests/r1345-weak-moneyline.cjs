@@ -1,4 +1,4 @@
-// R1345 (형님 12/27 "진행"): 축구 원정팀 일반승은 마킹 안 함, NBA 홈팀 일반승은 52%+ 핸디·언오버가 있으면 그쪽, 없으면 -6%p로 남김
+// R1345 (owner 12/27): 축구 원정팀 일반승은 마킹 안 함, NBA 홈팀 일반승은 52%+ 핸디·언오버가 있으면 그쪽, 없으면 -6%p로 남김
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

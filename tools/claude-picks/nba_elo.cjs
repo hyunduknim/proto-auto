@@ -1,4 +1,4 @@
-// R992 (owner 11/24 00:34-00:35 "깃허브 오픈소스에 분석해 쓸만한거 없나" → "클로드가 알아서 최적화로 만들어줘"):
+// R992 (owner 11/24 00:34-00:35):
 // NBA Elo with the published FiveThirtyEight method (K=20, home +100, margin-of-victory multiplier, 25% pull to 1505
 // between seasons), built only from ESPN's public NBA scoreboard (no scraping of restricted sites).
 // usage: node nba_elo.cjs <picks.json>   → writes picks.json "nbaElo" {at, games, teams:{ESPN displayName: elo}}

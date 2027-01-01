@@ -1,4 +1,4 @@
-// R1237 (형님 12/21 13:59 "일반승 핸디캡 언오버 전부 다 자동마킹 57이상이면 나오게 만들어줘"): every 자동마킹 bar above 57% for 일반승·핸디·언오버 is 57%; lower bars and the blocks stay
+// R1237 (owner 12/21 13:59): every 자동마킹 bar above 57% for 일반승·핸디·언오버 is 57%; lower bars and the blocks stay
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 assert(s.includes('const R1237={on:true,p:.57};'),'R1237 on');
 const fn=n=>{const m=s.match(new RegExp('function '+n+'\\(c\\)\\{[^\\n]*?\\n'));assert(m,n);return m[0];};
@@ -28,7 +28,7 @@ assert(N.r782Ok(c('KBL','농구','MONEYLINE',.574,null)));assert(!O.r782Ok(c('KB
 assert(N.r782Ok(c('EPL','축구','HANDICAP',.57,.57,{kind:'플핸'})));assert(!O.r782Ok(c('EPL','축구','HANDICAP',.60,.60,{kind:'플핸'})));
 // marking cut and pre-kick-off cut use 57%
 const Q=x=>"(typeof R1237!=='undefined'&&R1237.on?Math.min(R1237.p,"+x+"):"+x+")";
-assert(s.includes("NBA'?keep45?.40:.55/* R892 (owner 11/13 07:59 \"55미만은 안나오게 해야지\") */:"+Q('.58')+";"));
+assert(s.includes("NBA'?keep45?.40:.55/* R892 (owner 11/13 07:59) */:"+Q('.58')+";"));
 assert(s.includes("?.55:r1134Ou(m,m.finalPick)?"+Q('R1134.ou')+":"+Q('.58')+";"));
 assert(s.includes("why:'적중확률 57% 미만 · 분석만'"));
 // blocks kept

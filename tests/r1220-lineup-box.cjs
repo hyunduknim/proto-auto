@@ -1,4 +1,4 @@
-// R1220b (형님 "전에 있었던 선발명단 후 변경은 어디갔지?"): 🔄 칸 sits under 🔥 on every card, for every game not started
+// R1220b (owner): 🔄 칸 sits under 🔥 on every card, for every game not started
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require('path').join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(n){const i=s.lastIndexOf('function '+n+'(');let d=0;for(let k=s.indexOf('{',i);k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(i,k+1);}}}
 const t=Date.now()+10*3600e3,d=new Date(t+9*3600e3).toISOString();

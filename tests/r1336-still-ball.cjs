@@ -1,4 +1,4 @@
-// R1336 (형님 12/26 15:23, 15:26): between two scores the ball lies still; volleyball = one ball down in the court of the side that lost the point; basketball = only 2 and 3 point shots that went in
+// R1336 (owner 12/26 15:23, 15:26): between two scores the ball lies still; volleyball = one ball down in the court of the side that lost the point; basketball = only 2 and 3 point shots that went in
 const fs=require('fs'),A=require('assert'),path=require('path');const s=fs.readFileSync(path.join(__dirname,'../자동마킹.js'),'utf8');
 for(const x of ['r1335Dr','r1333Rally'])A(!s.includes(x),x+' is gone');
 const line=n=>{const m=new RegExp('^(?:function|const) '+n+'[^\\n]+','m').exec(s);A(m,n);return m[0];};

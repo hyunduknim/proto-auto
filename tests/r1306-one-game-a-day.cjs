@@ -1,4 +1,4 @@
-// R1306 (형님 12/25 03:15 "팩트체크하고"): 하루 한 경기, 같은 경기가 두 번 들어가지 않음
+// R1306 (owner 12/25 03:15): 하루 한 경기, 같은 경기가 두 번 들어가지 않음
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const a=s.indexOf('const R871={'),b=s.indexOf('function r482TeamData(',a);const kst=ms=>new Date(ms+9*3600e3).toISOString().slice(0,10);
 const f=new Function('perfTeamKey','kstDateFromMs','norm',s.slice(a,b)+';return r871Season;')(()=>'x',kst,x=>String(x).replace(/ /g,''));const k=Date.parse('2026-12-25T16:30:00+09:00');

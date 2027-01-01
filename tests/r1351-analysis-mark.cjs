@@ -1,4 +1,4 @@
-// R1351·R1352 (형님 12/27 "확률따라가지말고 분석해서 마킹해줘", "다음회차부터 적중확률 없애고 동그라미표시도 삭제 경기력과 배당분석위주로 간다 피나클배당도 포함해서")
+// R1351·R1352 (owner 12/27)
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);
@@ -13,7 +13,7 @@ assert.ok(src.includes("if(typeof r1352On==='function'&&r1352On())return '';"),'
 assert.equal(src.split("function r1352On(){").length-1,2,'server and page');
 vm.runInContext('R1351.on=false',c);assert.equal(pk('A','B',T),null,'undo');
 console.log('r1351 ok');
-// R1356 (형님 "전부 보이게 하기"): every marked pick shows once the numbers are off, weak ones say ⚠ 약한 픽
+// R1356 (owner): every marked pick shows once the numbers are off, weak ones say ⚠ 약한 픽
 assert.ok(src.includes("if(r1356On())return true;"),'list shows all marks');assert.ok(!src.includes('<em class="r648 bad">⚠ 약한 픽'),'R1381: no weak label');
 {const m=src.match(/const R1356=\{on:true\};function r1356On\(\)\{[^}]*\}/);assert.ok(m);const f=new Function('r1352On',m[0]+';return {R1356,r1356On};');let g=f(()=>true);assert.equal(g.r1356On(),true);g.R1356.on=false;assert.equal(g.r1356On(),false,'undo');assert.equal(f(()=>false).r1356On(),false,'before 12/28 08:00');}
 console.log('r1356 ok');

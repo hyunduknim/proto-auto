@@ -1,4 +1,4 @@
-// R1420 (형님 12/29 18:37 "경기력분석 배당분석 새롭게 제대로 디테일하게 다시 만들어주기"): 🏟 경기력 분석 + 💰 배당 분석, new on the card and in the written entries
+// R1420 (owner 12/29 18:37): 🏟 경기력 분석 + 💰 배당 분석, new on the card and in the written entries
 const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process'),assert=require('assert/strict');const R=path.join(__dirname,'..'),s=fs.readFileSync(R+'/자동마킹.js','utf8');
 // 1. official last games for a list of teams
 const i=s.indexOf('function r1420Pub('),j=s.indexOf('\n/* R1389',i);assert(i>0&&j>i);

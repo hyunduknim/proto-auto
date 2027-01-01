@@ -1,4 +1,4 @@
-// R1230 (형님 12/21 "배당급변이 쫌 이상한데?"): each 🔥 pick on its own line with its own odds, "움직였다" only when Pinnacle really moved, same/opposite side vs 👉 최종 픽
+// R1230 (owner 12/21): each 🔥 pick on its own line with its own odds, "움직였다" only when Pinnacle really moved, same/opposite side vs 👉 최종 픽
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require('path').join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(n){const i=s.lastIndexOf('function '+n+'(');let d=0;for(let k=s.indexOf('{',i);k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(i,k+1);}}}
 const mk=fin=>new Function('r983Esc','r560N','r1228Final',grab('r1178Lab')+grab('r1230Badge')+';return r1230Badge;')(String,String,()=>fin);

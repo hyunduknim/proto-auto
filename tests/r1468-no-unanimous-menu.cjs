@@ -1,4 +1,4 @@
-// R1468 (형님 12/31 08:18 "만장일치 빼기"): the 🤝 만장일치 menu is hidden and its door opens 🏆 오늘의 BEST; voting, grading and record keep running
+// R1468 (owner 12/31 08:18): the 🤝 만장일치 menu is hidden and its door opens 🏆 오늘의 BEST; voting, grading and record keep running
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('const R1464={on:true}'),j=s.indexOf('/* R1126 (owner 12/11',i);assert.ok(i>0&&j>i);
 for(const on of [true,false]){const gone=[];const c=vm.createContext({document:{querySelector:q=>({classList:{remove:x=>gone.push(x)}})},activeView:'marking',R1227C:{on:true},R1314C:{on:true},R1386C:{on:true},R1388C:{on:true},R1202:{on:true},r1205On:()=>true,applyView(){}});

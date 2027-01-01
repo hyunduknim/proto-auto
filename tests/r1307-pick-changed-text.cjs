@@ -1,4 +1,4 @@
-// R1307 (형님 12/25 03:27 "선발명단바뀐뒤 추천픽이바뀌면 바꼈다고 글로 만들어줘")
+// R1307 (owner 12/25 03:27)
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('const R1307={on:true};'),j=s.indexOf('const R1302={on:true',i),b=s.slice(i,j);assert.ok(i>0&&!b.includes('\\')&&!b.includes('`'));
 const F=new Function('r1187Perf','r983Esc','r1201Lab','r1228Same','r1452Near',b+';return {r1307Of,r1307Txt,r1307Hd,r1258Lu};')(m=>m.v,x=>String(x),q=>q.f+q.l+(q.ln??''),(a,b)=>a.f===b.f&&a.l===b.l&&(a.ln??null)===(b.ln??null),(m,a,b)=>a.f===b.f&&a.l===b.l&&(a.ln??null)===(b.ln??null));

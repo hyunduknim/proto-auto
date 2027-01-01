@@ -1,4 +1,4 @@
-// R1386 (형님 12/29 "1번 2번 둘 다"): 📋 팀 성적표 — one line per finished Betman game with both teams, read from the official finished rounds (same source and pace as odds-history.cjs).
+// R1386 (owner 12/29): 📋 팀 성적표 — one line per finished Betman game with both teams, read from the official finished rounds (same source and pace as odds-history.cjs).
 // usage: node tools/team-history.cjs <teams.json> <from gmTs> <to gmTs> — reads rounds that are not fully finished in the file yet; a round still being sold gives its finished games and is read again next time.
 // row: [date, time, sport, league, home, away, home score, away score, 승무패 (0 홈승 · 1 무 · 2 원정승), 핸디 [home line, 0 홈 쪽 · 1 무 · 2 원정 쪽], 언오버 [line, 0 언더 · 1 같음 · 2 오버], volleyball only: points of both teams together (R1432)]
 // A game sold with several lines keeps the one whose two prices are closest to each other (the main line).

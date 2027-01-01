@@ -1,4 +1,4 @@
-// R1357 (형님 12/27 "너무 적중확률 위주는 인제 안가는걸로 철저히 분석력 과 배당위주로"): 12/28 08:00부터 확률 숫자 없이, 추천·조합은 흐름·결장·배당으로
+// R1357 (owner 12/27): 12/28 08:00부터 확률 숫자 없이, 추천·조합은 흐름·결장·배당으로
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=src.indexOf('const R1357={on:true}'),j=src.indexOf('function r1279Html(m,F){',i),B=src.slice(i,j);assert.ok(i>0&&!B.includes('`')&&!B.includes('${')&&!B.includes('\\'));
 const mk=on=>new Function('r1352On','state','r1303Perf',B+';return {r1357Ok,r1357T};')(()=>on,{r1049:{}},(P,m)=>m.v);

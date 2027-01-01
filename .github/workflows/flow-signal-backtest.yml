@@ -1,5 +1,5 @@
 name: Flow signal backtest (read-only)
-# 12/11 형님 "배당흐름이 배당패턴보다 좋은건가?": 배당흐름 signal vs 확률합의 chance on past soccer data. Prints a REPORT line.
+# 12/11 owner: 배당흐름 signal vs 확률합의 chance on past soccer data. Prints a REPORT line.
 on:
   workflow_dispatch: {}
 permissions:

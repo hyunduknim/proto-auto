@@ -1,6 +1,6 @@
-// R1461 (형님 12/31 03:26 "너무 극단적인것 같은데?"): near ties go to another kind when a day leans to one kind
+// R1461 (owner 12/31 03:26): near ties go to another kind when a day leans to one kind
 const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict'),os=require('os');
-const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf('const R1461={'),j=sh.indexOf('/* R1354 (형님');assert.ok(i>0&&j>i&&!sh.slice(i,j).includes("'"));
+const sh=fs.readFileSync(__dirname+'/../tools/claude-picks/perf.sh','utf8'),i=sh.indexOf('const R1461={'),j=sh.indexOf('/* R1354 (owner');assert.ok(i>0&&j>i&&!sh.slice(i,j).includes("'"));
 const run=(a,old,off)=>{const f=os.tmpdir()+'/r1461-'+process.pid+'.js';fs.writeFileSync(f,'const a='+JSON.stringify(a)+',c={perf:'+JSON.stringify(old||{})+'};'+sh.slice(i,j).replace(/\\x27/g,"'")+';console.log("OK")');const r=cp.spawnSync('node',[f],{env:{...process.env,R1366_NOW:String(Date.UTC(2026,11,31)),R1461_OFF:off?'1':''},encoding:'utf8'});return r.status===0?'OK':r.stderr;};
 const o=(f,ln,l,p,od,g,x)=>({f,ln,l,p,od,g,...(x?{x}:{})}),pk=q=>({f:q.f,ln:q.ln,l:q.l}),D='2027-01-02',R=[['순위','5승 3무 2패']];
 const G=(mx,ex,n=0,more)=>({d:D,t:'04:30',rows:R,ex,pk:pk(mx[n]),mx,...more});

@@ -1,4 +1,4 @@
-// R1441 (형님 12/30 03:31 "글이 너무길어 / 코너 경고는 팀비교에다가 넣고 / 결장 변수 날씨 이것만 따로 만들어줘")
+// R1441 (owner 12/30 03:31)
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');const s=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 const cut=(a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>0&&j>i,a);return s.slice(i,j);};
 const page=cut('const R1440C={on:true}','function r1420Perf(');assert(!/`|\$\{|\\/.test(page),'page code sits in a template');

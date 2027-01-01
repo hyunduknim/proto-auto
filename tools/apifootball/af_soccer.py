@@ -32,7 +32,7 @@ def get(path, **q):
     bad.add(path)
     return {'response': []}
 
-# R1395 (형님 12/29 08:13 "연장 안함 인제 유료 API는 한개로만 하는걸로"): the paid plan ends about 1/3. From then on (or whenever API-Football refuses or does
+# R1395 (owner 12/29 08:13): the paid plan ends about 1/3. From then on (or whenever API-Football refuses or does
 # not answer) the same file is written from free sources — tools/apifootball/espn_soccer.py. Checked every run, so nothing has to be switched by hand.
 def paid():
     """False = free plan (100 calls a day: too few for this file, and no current season), None = could not tell. /status is not counted."""
@@ -44,7 +44,7 @@ def paid():
     except Exception as e:
         print('status', type(e).__name__); return None
 
-# R1395b (형님 12/29 08:17 "사이트검색이나 깃허브 이런데에 자료가 있지않나?"): API-Football's own guide says the free plan opens every endpoint, 100 calls a day. So its
+# R1395b (owner 12/29 08:17): API-Football's own guide says the free plan opens every endpoint, 100 calls a day. So its
 # 결장 list by date is still asked for the leagues without another free list: today and tomorrow every 2 hours (2~6 calls), 75 calls a day at most. If the free plan refuses
 # it, nothing breaks: those leagues keep saying 정보 없음 and it is asked again 2 hours later.
 def _tk(n):
@@ -126,7 +126,7 @@ def main():
                                       'season': lg.get('season')}
     if not fx and '/fixtures' in bad:
         return free(cache, 'API-Football refused or silent')
-    # R888 (owner 11/13 "해외축구 결장자가 있는걸로 아는데 왜 사이트엔 없다고 나오는지"): API-Football does not publish injury
+    # R888 (owner 11/13): API-Football does not publish injury
     # lists for every competition (Nations League, friendlies, Segunda, J2 … have coverage.injuries = false). Those fixtures
     # are marked injNA so the site says "결장 정보 없음" instead of "결장 없음". Coverage is cached for 7 days per league/season.
     cov = cache.get('cov', {})
@@ -163,7 +163,7 @@ def main():
     if '/injuries' in bad:
         for g in fx.values():
             if not g['inj']['h'] and not g['inj']['a']: g['injNA'] = True
-    # R832 (owner 11/7: "주전결장있는데 왜 없다고 나오는지? 유료 API 결장자 소식 안나오나?"): API-Football fills a fixture's
+    # R832 (owner 11/7): API-Football fills a fixture's
     # injury list only close to kick-off, so until then a team with an empty list takes the absentees of its latest
     # listed game this season (injuries/illness/suspensions; not a one-off coach's decision), marked as carried over.
     tinj = cache.get('tinj', {})
@@ -249,7 +249,7 @@ def main():
             num = lambda v: float(str(v or '0').rstrip('%') or 0) / 100
             prd[kp] = {'at': now, 'h': num(pc.get('home')), 'd': num(pc.get('draw')), 'a': num(pc.get('away')), 'uo': (r0.get('predictions') or {}).get('under_over')}
         g['pred'] = {kk: vv for kk, vv in prd[kp].items() if kk != 'at'}
-    # R1106 (owner 12/10 23:50 "축구에 이런 데이터자료 다 넣어달라고" — 슈팅·유효슈팅·허용 슈팅·점유율·코너킥 on every soccer card):
+    # R1106 (owner 12/10 23:50 — 슈팅·유효슈팅·허용 슈팅·점유율·코너킥 on every soccer card):
     # each team's last 5 finished games (list cached 12 h per team) and their match statistics (cached for good per fixture),
     # averaged into g['st5'][side]. At most 160 new calls per run so the daily plan is never strained.
     tl = cache.setdefault('tl', {}); fst = cache.setdefault('fst', {}); budget = [160]

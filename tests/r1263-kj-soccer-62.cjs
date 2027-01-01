@@ -1,4 +1,4 @@
-// R1263 (형님 12/22 11:42): 한국·일본 축구 자동마킹은 62% 이상만 · R1265: perf.sh 외국인 선수 확인
+// R1263 (owner 12/22 11:42): 한국·일본 축구 자동마킹은 62% 이상만 · R1265: perf.sh 외국인 선수 확인
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);

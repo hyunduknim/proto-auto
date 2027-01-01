@@ -1,4 +1,4 @@
-// R1136 (owner 12/13 "핸디전환을 마핸뿐만 아니라 플핸도 추가 1.31배이상이면 플핸추가 · 언오버전환도 배당좋으면 추가"):
+// R1136 (owner 12/13):
 // past test for the two 🔁 전환 tabs in 오늘의 BEST. Start = a side at 70%+ (Pinnacle, margin removed) whose 일반승 pays under 1.5.
 // 플핸: Betman soccer handicap is 3-way with whole-goal lines (favourite -1 or -2). The other team's +k 승 wins when the favourite's
 // winning margin is under k. Chance from a score model fitted to Pinnacle 일반승 + 언오버 2.5 (as the site does when no overseas

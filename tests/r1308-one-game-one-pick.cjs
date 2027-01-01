@@ -1,4 +1,4 @@
-// R1308 (형님 12/25 04:36 "추천픽은 가스공사승 클로드는 LG플핸인데 이런 이상한 픽말고 제대로 만들어줘")
+// R1308 (owner 12/25 04:36)
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('const R1308={on:true};'),j=s.indexOf('if(m._nhl){const X=r1219Mk',i),b=s.slice(i,j);assert.ok(i>0&&!b.includes('`')&&!b.includes('\\'));
 const gas={f:'MONEYLINE',l:'패',ln:null,lab:'가스공사 승',o:1.37,p:.68},lg={f:'HANDICAP',l:'승',ln:4.5,lab:'LG +4.5',o:1.82,p:.49};

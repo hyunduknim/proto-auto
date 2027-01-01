@@ -1,4 +1,4 @@
-// R1239 (형님 12/21 17:08 "1번 2번"): soccer 일반승, weak leagues and 언더 3.5+/플핸 +2 keep their old bars under R1237; the home counter counts every marked pick
+// R1239 (owner 12/21 17:08): soccer 일반승, weak leagues and 언더 3.5+/플핸 +2 keep their old bars under R1237; the home counter counts every marked pick
 const fs=require('fs'),path=require('path'),assert=require('assert'),os=require('os');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 assert(src.includes('const R1239={on:true};function r1239K(c)'),'server switch');

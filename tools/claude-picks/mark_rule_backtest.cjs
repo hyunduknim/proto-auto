@@ -1,4 +1,4 @@
-// R1125 (owner 12/11 "자동마킹도 적중률 믿고 새로운 계산법 만들어봐서 잘 맞추는방법으로"): compares the site's current auto-mark rule
+// R1125 (owner 12/11): compares the site's current auto-mark rule
 // (R771: best chance per game, odds 1.31+, chance 58%+, never 무) with the new 확률합의 auto-mark rule on free historical soccer data
 // (football-data.co.uk: results, Pinnacle prices and the market average, same files R992/R1116 use). Betman prices are simulated from
 // the market average with a Betman-sized cut. Soccer only, 일반승 and 2.5 언오버 only (no handicap in the files). Read-only; prints one

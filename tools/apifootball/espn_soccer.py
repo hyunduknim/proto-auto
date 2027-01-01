@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R1395 (형님 12/29 08:13 "연장 안함 인제 유료 API는 한개로만 하는걸로"): the soccer summary from free sources, written in the same shape af_soccer.py uses,
+"""R1395 (owner 12/29 08:13): the soccer summary from free sources, written in the same shape af_soccer.py uses,
 so the site keeps reading one file. Used by af_soccer.py whenever API-Football's paid plan is over, refuses or does not answer.
   fixtures, starting XI with formation, regulars missing, goals home/away, form   ESPN's public pages (no key)
   결장·징계                                                                         EPL only: the league's own fantasy game list (no key)

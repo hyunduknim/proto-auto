@@ -1,4 +1,4 @@
-// R1290 (형님 12/23 21:14 "후보 넣기"): 국내 농구 일반승이 베트맨 배당만 있을 때 클로드 경기 분석이 반대편이면 마킹 안 함
+// R1290 (owner 12/23 21:14): 국내 농구 일반승이 베트맨 배당만 있을 때 클로드 경기 분석이 반대편이면 마킹 안 함
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);

@@ -1,4 +1,4 @@
-// R1197 (owner 12/18 03:42 "배당분석에 끝난결과 삭제"): the ✅ 끝난 경기 결과 cards under the 배당분석 list are gone; the 📋 record box is untouched
+// R1197 (owner 12/18 03:42): the ✅ 끝난 경기 결과 cards under the 배당분석 list are gone; the 📋 record box is untouched
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const flag=s.match(/const R1197=\{on:true\};/);assert(flag,'R1197 flag on');
 const src=s.match(/function r1116Done\(st\)\{[\s\S]*?(?=\nfunction r1129Left)/)[0];

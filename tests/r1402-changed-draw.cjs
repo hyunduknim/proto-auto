@@ -1,4 +1,4 @@
-// R1402·R1403 (형님 12/29 18:37 "바뀐추천 있을경우 상단팝업 … 위에 표시", "핸디캡 무승부 일반 무승부 30프로 이상일경우 눈에띄게")
+// R1402·R1403 (owner 12/29 18:37)
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const i=s.indexOf('const R1402={on:true}'),j=s.indexOf('function r1370Top(){');let now=Date.parse('2026-12-29T18:42:00+09:00');class D extends Date{constructor(...a){a.length?super(...a):super(now);}static now(){return now;}}
 const mem={};const X={ch:[{d:'2026-12-29',t:'19:00',h:'A',a:'B',od:{f:'TOTAL',ln:158.5,l:'언더'},nw:{f:'TOTAL',ln:157.5,l:'오버'},at:now-6e5,why:'이유'}]};const st={r771Draws:[{gmTs:'1',no:7,p:.312}]};

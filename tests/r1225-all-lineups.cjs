@@ -1,4 +1,4 @@
-// R1225 (형님 "모든 종목에 한시간전 선발명단 다 나오게 만들어줘 더 이상 안물어보게 해줘"): 🔄 칸 shows the site's own line-up / absence news for every sport
+// R1225 (owner): 🔄 칸 shows the site's own line-up / absence news for every sport
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require('path').join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(n){const i=s.lastIndexOf('function '+n+'(');let d=0;for(let k=s.indexOf('{',i);k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){d--;if(!d)return s.slice(i,k+1);}}}
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

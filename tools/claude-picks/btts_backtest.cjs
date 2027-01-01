@@ -1,4 +1,4 @@
-// R1188 (owner 12/17 21:45 "전에 양팀득점 확률 나왔던데 없어졋네? 확률 높은걸로 만들어줘"): how often does the site's
+// R1188 (owner 12/17 21:45): how often does the site's
 // 양팀득점 number (fill_ana.cjs pinBtts: Dixon-Coles grid fitted to Pinnacle 1X2 + over/under 2.5) come true, by chance band?
 // Free football-data.co.uk results + Pinnacle odds (same files as soccer_backtest.cjs). Prints a REPORT line; writes nothing.
 const LEAGUES = ['E0', 'E1', 'E2', 'SP1', 'SP2', 'I1', 'I2', 'D1', 'D2', 'F1', 'F2', 'N1', 'P1', 'B1', 'T1', 'G1', 'SC0'];

@@ -1,5 +1,5 @@
 #!/bin/bash
-# R1095 (owner 12/9 21:41 "클로드가 사이트에 경기전점검에 나중에 만들어줘") — 💡 클로드 경기 전 팁 on the site's ⚠️ 경기 전 점검.
+# R1095 (owner 12/9 21:41) — 💡 클로드 경기 전 팁 on the site's ⚠️ 경기 전 점검.
 # usage: tips.sh <tips.json>   merges into picks.json "tips" on the claude-picks branch (entries older than yesterday dropped).
 # tips.json = {"<gmTs>|<home>|<away>": {"d":"YYYY-MM-DD","t":"HH:MM","lg":"UCL","h":"<home>","a":"<away>",
 #   "tip":"도르트문트 -1 패","o":1.48,"p":0.64,"lv":"강추|추천|소액|패스","why":"한두 문장 (결장·흐름·확률)","chk":"경기 전 확인할 것 (선택)"}}

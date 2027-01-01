@@ -1,4 +1,4 @@
-// R1458 (형님 12/30 21:44 "자동조합도 만들어줘"): 자동 조합은 그 경기의 최종 픽끼리, 둘 다 맞을 확률이 높은 순, 2폴더만
+// R1458 (owner 12/30 21:44): 자동 조합은 그 경기의 최종 픽끼리, 둘 다 맞을 확률이 높은 순, 2폴더만
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);const run=x=>vm.runInContext(x,c);

@@ -1,4 +1,4 @@
-// R1227 (owner 12/20 06:10 "조합만든거 전부 다 삭제"): no combos are made or shown; old records stay stored
+// R1227 (owner 12/20 06:10): no combos are made or shown; old records stay stored
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync('자동마킹.js','utf8');
 const c=vm.createContext({URL,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});

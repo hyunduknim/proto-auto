@@ -1,4 +1,4 @@
-// R1202 (owner 12/18 22:12 "하나로 하자 그게 나을듯 기록도 한개만 나오게 배당분석은 삭제"): 배당분석 menu removed, only the ⭐ 경기분석 record shows.
+// R1202 (owner 12/18 22:12): 배당분석 menu removed, only the ⭐ 경기분석 record shows.
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const page=s.indexOf('const INDEX=`'),end=s.indexOf('`',page+14);
 const inPage=t=>{const i=s.indexOf(t);return i>page&&i<end;};

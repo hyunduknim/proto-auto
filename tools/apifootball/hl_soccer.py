@@ -1,8 +1,8 @@
-# R1088 (owner 12/9 11:10 "진행" — use the paid Highlightly plan more): adds Highlightly's own soccer prediction (home/draw/away %),
+# R1088 (owner 12/9 11:10 — use the paid Highlightly plan more): adds Highlightly's own soccer prediction (home/draw/away %),
 # confirmed line-ups (formation + XI, from ~100 min before kick-off) and news headlines to every fixture in af_soccer.json.
 # Matching: same kick-off (±20 min) and team-name overlap; youth/women/reserve sides never match a senior side.
 # Calls are cached (match list per date 3 h, prediction/news 6 h, line-ups until 11 names arrive), at most 80 per run.
-# R1092 (owner 12/9 18:43 "진행"): leagues with no Pinnacle anywhere (일본FA컵 = Emperor's Cup) also get Highlightly's bookmaker average
+# R1092 (owner 12/9 18:43): leagues with no Pinnacle anywhere (일본FA컵 = Emperor's Cup) also get Highlightly's bookmaker average
 # (일반승 3-way and 언오버 lines, margin removed per bookmaker) in af_soccer.json "hlx"; refreshed every 30 min.
 # usage: python3 hl_soccer.py <cache.json> <af_soccer.json>   (rewrites af_soccer.json in place; never prints the key)
 import os, sys, json, re, time, datetime, urllib.request, urllib.parse, urllib.error

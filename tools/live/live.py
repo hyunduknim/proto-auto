@@ -46,7 +46,7 @@ def keep(g):
     if g.get('fin'):
         if fin_at < RESET or NOW - fin_at > 3 * 86400:
             return False
-        # R1328 (owner 12/26 09:40 "국내농구는 어제꺼 아님? 어제꺼는 삭제"): on weekends too, yesterday's games go — at 06:00, so a night's results can still be read
+        # R1328 (owner 12/26 09:40): on weekends too, yesterday's games go — at 06:00, so a night's results can still be read
         if fin_at < DAY0 and (not WEEKEND or NOW >= DAY0 + 6 * 3600):
             return False
         return True
@@ -61,7 +61,7 @@ def keep(g):
         return False  # R1332: nothing heard about a game that had not begun
     return NOW - g.get('t', NOW) / 1000 < 10 * 3600
 
-# R1332 (형님 12/26 12:45 "곳 시작 카드 남기기"): a game past its time that the source still calls "not started" stays on the board, marked with
+# R1332 (owner 12/26 12:45): a game past its time that the source still calls "not started" stays on the board, marked with
 # preAt = when the source last said so. The page shows it as 곧 시작 and drops it when the source goes quiet.
 def pre_espn(ev, pfx, sp, lg):
     gid = f"{pfx}{ev['id']}"; g = G.get(gid); c = ev['competitions'][0]
@@ -105,7 +105,7 @@ def _same(a, b):
 # ---------------- 해외축구 · K리그 (API-Football) ----------------
 af = load('af/af_soccer.json', {})
 fx = {int(x['id']): x for x in af.get('fx', []) if x.get('id')}
-# R811 (owner 11/7 "이시간이후 프로토 전경기 문자중계"): every live game in the leagues Betman lists, not only the ones in af_soccer.json
+# R811 (owner 11/7): every live game in the leagues Betman lists, not only the ones in af_soccer.json
 try:
     import ast as _ast
     _src = open('tools/apifootball/af_soccer.py', encoding='utf-8').read()
@@ -113,7 +113,7 @@ try:
 except Exception:
     LEAGUES = set()
 LEAGUES |= {int(x.get('lgid')) for x in fx.values() if x.get('lgid')}
-# R1395 (형님 12/29 08:13 "연장 안함 인제 유료 API는 한개로만 하는걸로"): API-Football's paid plan ends about 1/3. ESPN's public boards then carry the soccer
+# R1395 (owner 12/29 08:13): API-Football's paid plan ends about 1/3. ESPN's public boards then carry the soccer
 # 문자중계 by themselves: goals, cards, substitutions, VAR, corners, shots, possession. The switch is automatic (af_ok below) and goes back if the plan does.
 # ESPN board -> [API-Football league id, the name API-Football gives it, country]; tools/apifootball/espn_soccer.py reads this table too.
 ESPN_LG = {'eng.1': [39, 'Premier League', 'England'], 'eng.2': [40, 'Championship', 'England'], 'eng.3': [41, 'League One', 'England'], 'eng.4': [42, 'League Two', 'England'],
@@ -156,7 +156,7 @@ def ev_line(e, g):
     if t == 'Var':
         return mm + f' 📺 VAR · {d} ({tn})', 'var'
     return None, None
-# R860 (owner 11/10 "모든 종목 다 선수별로 득점나오게"): soccer goal scorers per team, from API-Football events or ESPN details
+# R860 (owner 11/10): soccer goal scorers per team, from API-Football events or ESPN details
 def sc_af(g, evs):
     sc = {'h': [], 'a': []}
     for e in evs or []:
@@ -181,7 +181,7 @@ def sc_espn(g, ev, hc):
         if sc['h'] or sc['a']: g['sc'] = sc
     except Exception as e:
         log.append('espn sc ' + str(e)[:50])
-# R1120 (owner 12/11 16:19 "실시간문자중계 딜레이가 너무 느린것같다 … 바로바로 나오게"): the loop now runs every 15 s. ESPN (NBA, NHL)
+# R1120 (owner 12/11 16:19): the loop now runs every 15 s. ESPN (NBA, NHL)
 # is read every pass. API-Football's live list is read every 15 s while a soccer game is on (30 s or 60 s when the day's
 # quota is tighter; 60 s when nothing is on). The quota comes from /status, which API-Football does not count.
 AF_DOWN = bool(prev.get('afdown'))
@@ -260,7 +260,7 @@ if win and KEY and AF_PAID and NOW - last.get('fb', 0) >= (600 if AF_DOWN else a
             except Exception as e:
                 log.append('fb pre ' + str(e)[:80])
         stat_n = 0
-        # corners / cards / shots every 3 min (owner: "옐로카드 레드카드 · 코너킥 표시")
+        # corners / cards / shots every 3 min (owner)
         for gid, g in G.items():
             if g.get('sp') != '축구' or not g.get('live') or not str(gid).startswith('fb') or g.get('af') not in live_ids or NOW - g.get('_statAt', 0) < 290:  # R840: every 5 min (daily API limit)
                 continue
@@ -316,7 +316,7 @@ if win and KEY and AF_PAID and NOW - last.get('fb', 0) >= (600 if AF_DOWN else a
         if last['fbbad'] >= 3: AF_DOWN = True
 
 # ---------------- 해외축구 · K리그 (ESPN) ----------------
-# R840 (owner 11/8 02:06 "문자중계 자꾸 씽크가 안맞나 경기종료 된경기가 아직도 진행중") · R1395: whenever API-Football is not answering, not paid or
+# R840 (owner 11/8 02:06) · R1395: whenever API-Football is not answering, not paid or
 # has no key, every soccer game Betman lists comes from ESPN's public boards — score, clock and the final whistle from the board (every pass), the
 # 문자중계 (goals, cards, substitutions, VAR, corners) and the numbers from the game page (soc_espn, read with the picture below).
 def es_clock(w):
@@ -464,10 +464,10 @@ except Exception as e:
     log.append('espn soc ' + str(e)[:120])
 
 
-# ---------------- R1319 그래픽 중계 (형님 12/26 07:50 "고퀄리티로 만들어봐" · "축구 농구 배구 하키 다 해봐") ----------------
+# ---------------- R1319 그래픽 중계 (owner 12/26 07:50) ----------------
 # g['gx'] = where things happened, taken from ESPN's public play lists. Home always attacks to the right on the site.
 def core_plays(lg, eid, sm):
-    # R1324 (형님 12/26 08:48 "그래픽이 점수보다 딜레이가 조금 늦네"): ESPN's core list gets a play some 15-30 s before the summary does,
+    # R1324 (owner 12/26 08:48): ESPN's core list gets a play some 15-30 s before the summary does,
     # together with the scoreboard. Measured 12/26 08:53: board 79:74, summary 79:72, core 79:74.
     old = sm.get('plays') or []
     try:
@@ -485,7 +485,7 @@ def core_plays(lg, eid, sm):
         return it
     except Exception as e:
         log.append('core ' + str(e)[:50]); return old
-# R1333 (형님 12/26 12:51 "쿼터 점수가 늦다"): ESPN's quarter scores (linescores) change later than the score in the same answer. Quarters that are over
+# R1333 (owner 12/26 12:51): ESPN's quarter scores (linescores) change later than the score in the same answer. Quarters that are over
 # are taken from the play list, and the quarter being played is always the total minus the quarters before it.
 def per_plays(plays, q, per):
     top = {}
@@ -563,7 +563,7 @@ def gx_nhl(sm, hid):
         s.append([x, y, side(p), k, q, el, _nid(nm, who)])
         last = {'id': str(p.get('id')), 's': side(p), 'k': k, 'n': who, 'q': q, 'c': c, 'x': x, 'y': y}
     return {'k': 'nhl', 's': s, 'nm': nm, 'l': last, 'ct': ct, 'dir': {str(q): (1 if v >= 0 else -1) for q, v in dirn.items()}} if s else None
-# R1335 (형님 12/26 14:22 "작전타임 이런것도 넣어주지 / 계속 공만 보게되네"): the last plays as they are, so the page can show a time-out, a break, a review,
+# R1335 (owner 12/26 14:22): the last plays as they are, so the page can show a time-out, a break, a review,
 # a substitution, a foul or a penalty, and see when play goes on: [id, type, side (0 home, 1 away, -1 none), text, period, clock, time]
 def _ms(w):
     try: return int(dt.datetime.fromisoformat(str(w).replace('Z', '+00:00')).timestamp() * 1000)
@@ -623,7 +623,7 @@ def gx_flow(g):
     except Exception as e: log.append('gf ' + str(e)[:50])
 # ---------------- R1319 end ----------------
 # R1319: positions for live soccer games, several games at once: every 30 s, every 12 s while few are on, and every pass while the score
-# is ahead of the goals in the picture (R1330, 형님 12/26 12:00 "싱크도 맞게 해주고 딜레이도 없게만들어줘")
+# is ahead of the goals in the picture (R1330, owner 12/26 12:00)
 def _behind(g):
     x = g.get('gx') or {}
     return x.get('k') == 'soc' and g.get('hs') is not None and g.get('as') is not None and sum(1 for e in x.get('e') or [] if e[4] in 'GN') < int(g['hs']) + int(g['as']) and NOW - g.get('_bhAt', NOW) < 180
@@ -716,7 +716,7 @@ try:
                 g['finAt'] = NOW; g['stx'] = '경기 종료'
             try:
                 sm = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={ev['id']}")
-                # R859 (owner 11/10 "NBA 선수별로 득점나오게 할수없나?"): top scorers of each team from the box score
+                # R859 (owner 11/10): top scorers of each team from the box score
                 try:
                     bx = {}
                     for tm in ((sm.get('boxscore') or {}).get('players') or []):
@@ -760,7 +760,7 @@ try:
             G[gid] = g
 except Exception as e:
     log.append('nba ' + str(e)[:120])
-# R922 (owner 11/16 "NHL도 문자중계 해줘"): NHL from ESPN's public scoreboard + summary (goals and period ends as the 문자중계)
+# R922 (owner 11/16): NHL from ESPN's public scoreboard + summary (goals and period ends as the 문자중계)
 try:
     for d in sorted({dt.datetime.utcfromtimestamp(NOW - h * 3600).strftime('%Y%m%d') for h in (14, 6, 0)}):
         sb = get(f'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={d}')
@@ -809,7 +809,7 @@ try:
             G[gid] = g
 except Exception as e:
     log.append('nhl ' + str(e)[:120])
-# R828 (owner: "문자중계 종료된경기가 아직도 진행 나오는게 있네"): an NBA game ESPN stopped reporting while 'live' is closed after 25 min without an update
+# R828 (owner): an NBA game ESPN stopped reporting while 'live' is closed after 25 min without an update
 for g in G.values():
     if g.get('src') == 'espn' and g.get('live') and not g.get('fin') and NOW * 1000 - (g.get('up') or 0) > 25 * 60 * 1000:
         g.update({'live': False, 'fin': True, 'finAt': NOW, 'stx': '경기 종료'})
@@ -844,7 +844,7 @@ def dom_due(sport):
     if not on or left <= 0:
         return False
     span = (max(ts) / 1000 + (3.6 if sport == 'baseball' else 2.4) * 3600) - NOW  # until the last game should end
-    # R883 (owner 11/12 "배구중계 뭐지? 끝난지가 언젠데"): a five-set match ran past the expected end, the day's calls ran out at
+    # R883 (owner 11/12): a five-set match ran past the expected end, the day's calls ran out at
     # 5세트 12:10 and the card stayed "live" for hours. Ten calls are now held back for games that run long (one every 4 min).
     gap = min(300, max(60, span / max(1, left - 10))) if span > 0 else 240
     return NOW - last.get(sport, 0) >= gap - 5
@@ -997,7 +997,7 @@ for sport in ('basketball', 'volleyball', 'baseball'):
     except Exception as e:
         log.append(sport + ' ' + str(e)[:120])
 
-# R1120 (owner 12/11 16:19 "실시간문자중계 딜레이가 너무 느린것같다 … 바로바로 나오게"): api-sports' free plan allows only ~100
+# R1120 (owner 12/11 16:19): api-sports' free plan allows only ~100
 # calls a day per sport, so Korean games were refreshed every 2-5 min. While a KBL/WKBL/V리그 game is on, the paid Highlightly
 # plan is asked too (one call per sport covers all Korean games), about every 30 s; whichever source is further along wins.
 # Capped at 2500 calls a day here (was 700: used up at 17:19 on 12/26 with 6,261 of the paid calls left, and two games froze on the board), and it stops when Highlightly says fewer than 2,000 calls are left today.
@@ -1106,7 +1106,7 @@ for sport in ('basketball', 'volleyball'):
         log.append('hl ' + sport + ' ' + str(e)[:80])
         if getattr(e, 'code', 0) in (401, 402, 403, 429): last['hl' + sport] = NOW + 1800  # R1395: the paid plan is over or used up — the free scores go on alone
 
-# R861 (owner 11/10 "공식사이트 안되면 타분석 사이트는 안되나?"): KBL·WKBL player records from the same licensed API
+# R861 (owner 11/10): KBL·WKBL player records from the same licensed API
 # (API-Sports basketball /games/statistics/players) — every 10 min per live game, once more at the final, max 3 a pass
 if KEY:
     _bn = 0

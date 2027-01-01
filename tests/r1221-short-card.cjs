@@ -1,4 +1,4 @@
-// R1221 (owner 12/19 22:15 "경기분석 카드 글이 너무 길다 핵심만 줄여서"): open 결론 is 3 lines, the rest folds; 📈 is one folded line; 🧠 ⚠️ and market rows fold
+// R1221 (owner 12/19 22:15): open 결론 is 3 lines, the rest folds; 📈 is one folded line; 🧠 ⚠️ and market rows fold
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const src=fs.readFileSync(path.join(__dirname,'..','자동마킹.js'),'utf8');
 function grab(name,last){const i=last?src.lastIndexOf('function '+name+'('):src.indexOf('function '+name+'(');assert(i>=0,name);let d=0,j=src.indexOf('{',i);for(let k=j;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)return src.slice(i,k+1);}}}

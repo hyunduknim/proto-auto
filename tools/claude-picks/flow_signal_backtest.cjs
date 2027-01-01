@@ -1,4 +1,4 @@
-// Read-only study (12/11, 형님 "배당흐름이 배당패턴보다 좋은건가?"): does the 📈 배당흐름 signal (our pick's price going down before kick-off)
+// Read-only study (12/11, owner): does the 📈 배당흐름 signal (our pick's price going down before kick-off)
 // pick winners better than the 🎯 확률합의 chance shown in 📉 배당패턴? Uses football-data.co.uk: Pinnacle early price (PSH..) vs closing (PSCH..).
 // Betman price simulated from the market average with a Betman-sized cut. Prints one REPORT line. Changes nothing on the site.
 const LEAGUES = ['E0','E1','E2','E3','SP1','SP2','I1','I2','D1','D2','F1','F2','N1','P1','B1','T1','G1','SC0','SC1'];

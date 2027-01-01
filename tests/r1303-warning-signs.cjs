@@ -1,4 +1,4 @@
-// R1303 (형님 12/24 13:37): 🚨 이상한 낌새, 전 종목
+// R1303 (owner 12/24 13:37): 🚨 이상한 낌새, 전 종목
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const cut=a=>s.slice(a,s.indexOf('return null;}\n',s.indexOf('function r1303Perf(',a))+14),a=s.indexOf('const R1303={on:true}'),b=s.indexOf('const R1303={on:true}',a+10);assert.ok(a>0&&b>a);assert.equal(cut(a),cut(b),'server and page use the same core');
 const F=new Function(cut(a)+';return {r1303Flags,r1303Rec};')(),c=o=>F.r1303Flags(o).map(x=>x[0]).join('');

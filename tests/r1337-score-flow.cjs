@@ -1,6 +1,6 @@
-// R1337 (형님 12/26 15:35): basketball score flow: whole game with a scale + one quarter score by score; the chart of quarter points is gone
+// R1337 (owner 12/26 15:35): basketball score flow: whole game with a scale + one quarter score by score; the chart of quarter points is gone
 const fs=require('fs'),A=require('assert'),path=require('path');const s=fs.readFileSync(path.join(__dirname,'../자동마킹.js'),'utf8');A(!s.includes('쿼터별 득점</div>'));
-const i=s.indexOf('let r1337Z={}'),j=s.indexOf('/* R1322 (형님 12/26 08:18',i),c=s.slice(i,j);A(i>0&&j>i&&!/[`\\]/.test(c)&&!c.includes('$'+'{'));
+const i=s.indexOf('let r1337Z={}'),j=s.indexOf('/* R1322 (owner 12/26 08:18',i),c=s.slice(i,j);A(i>0&&j>i&&!/[`\\]/.test(c)&&!c.includes('$'+'{'));
 const M=new Function("const e=v=>String(v).replace(/</g,'&lt;'),r1319C=['#ff7070','#33d6ff'],r804Render=()=>{};"+c+';return {r1337Q,r1337F,r1337Flow,Z:r1337Z};')();const fl=new Function(/function r1335Fl[^\n]+/.exec(s)[0]+';return r1335Fl;')();
 /* Korean: quarters from the quarter scores, minutes from the feed, a quarter nobody saw has no steps */
 const g={id:'ba1',live:true,sp:'농구',stx:'2쿼터',clock:'5분',per:[[23,14],[11,9]],gf:[[2,23,14,1],[2,23,16,2],[2,28,18,3],[2,28,21,4],[2,34,23,5]],feed:[{k:'s23-16',x:'🏀 2쿼터 2분 · DB 23:16'},{k:'q0',x:'⏸ 1쿼터 종료'}]};

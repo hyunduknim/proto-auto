@@ -1,4 +1,4 @@
-// R1338 (형님 12/26 15:56 "디비 대 정관장경기 이상한듯"): minute counts up, "방금" only for a fresh score, a long stretch without a score says so, no invented slope
+// R1338 (owner 12/26 15:56): minute counts up, "방금" only for a fresh score, a long stretch without a score says so, no invented slope
 const fs=require('fs'),A=require('assert'),path=require('path');const s=fs.readFileSync(path.join(__dirname,'../자동마킹.js'),'utf8');
 const i=s.indexOf('function r1338C(g)'),j=s.indexOf('function r1319Kbl(',i),c=s.slice(i,j);A(i>0&&j>i&&!/[`\\]/.test(c)&&!c.includes('$'+'{'));
 const M=new Function("const r804Kt=t=>'T'+Math.round((Date.now()-t)/1000);"+c+/function r1338Y[^\n]+/.exec(s)[0]+';return {C:r1338C,W:r1338W,S:r1338S,Y:r1338Y};')();const n=Date.now(),z=a=>[4,1,1,(n-a*1000)/1000];

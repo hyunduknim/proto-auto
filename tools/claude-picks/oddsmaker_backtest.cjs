@@ -1,4 +1,4 @@
-// Read-only study (12/11, 형님 "자동마킹에 오즈메이커 분석 만들어 줄수 있나?"): does the side a home-market bookmaker prices tighter
+// Read-only study (12/11, owner): does the side a home-market bookmaker prices tighter
 // (짜게) than Pinnacle win more often? Market average (AvgH..) stands in for Betman-like books; football-data.co.uk 2021-26. REPORT line only.
 const LEAGUES=['E0','E1','E2','E3','SP1','SP2','I1','I2','D1','D2','F1','F2','N1','P1','B1','T1','G1','SC0','SC1'],SEASONS=['2122','2223','2324','2425','2526'];
 const CUT=.86,bet=o=>Math.floor((1+(o-1)*CUT)*100)/100;

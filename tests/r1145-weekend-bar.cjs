@@ -1,4 +1,4 @@
-// R1145 (owner 12/14 "1번"): weekend foreign soccer 일반승 needs 62% and 오버 60% (like weekdays); 언더 57% and 핸디 weekend bars unchanged
+// R1145 (owner 12/14): weekend foreign soccer 일반승 needs 62% and 오버 60% (like weekdays); 언더 57% and 핸디 weekend bars unchanged
 const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const m=s.match(/const R1125=\{[^\n]*?\};[^\n]*?function r1125Ok\(c\)\{[^\n]*?\n/);assert(m,'R1125 block');
 const {R1145,r1125Ok}=new Function(m[0]+';return {R1145,r1125Ok};')();assert(R1145.on);

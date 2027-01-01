@@ -1,4 +1,4 @@
-// R1348 (형님 12/27 "너무 적중확률 위주로 나가는 픽은 인제그만하자", "자동마킹도 바꾸기"): 자동마킹 일반승·핸디가 클로드 분석과 반대 팀이면 마킹하지 않고 같은 경기 다른 픽으로
+// R1348 (owner 12/27): 자동마킹 일반승·핸디가 클로드 분석과 반대 팀이면 마킹하지 않고 같은 경기 다른 픽으로
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const src=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const c=vm.createContext({URL,URLSearchParams,Request,Response,Headers,TextEncoder,TextDecoder,AbortController,console,setTimeout,clearTimeout,structuredClone,crypto:globalThis.crypto});
 vm.runInContext(src.replace('export class ProtoStateDO','class ProtoStateDO').replace('export class R958Cache','class R958Cache').replace('export default {','const W={'),c);

@@ -1,4 +1,4 @@
-// R1117 (owner 12/11 16:18 "경기력분석도 비슷하게 적중률 올리는방법으로 추천픽은 하나만 방식으로 고퀄리티하게 만들어줘"):
+// R1117 (owner 12/11 16:18):
 // plays the site's 경기력 model (R704 soccer: recency-weighted goals, home/away split, shots on target, rest, Elo -> Dixon-Coles grid)
 // back on free historical soccer data (football-data.co.uk: results, shots, Pinnacle + market-average prices — the same files R992/R1116 use)
 // and compares the old 경기력 picks (경기력 예상 = best model chance at 1.31+, 경기력 베스트 = model 60%+) with one-pick-a-game rules where

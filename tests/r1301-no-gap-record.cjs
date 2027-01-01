@@ -1,4 +1,4 @@
-// R1301 (형님 12/24 13:27): a missed last-5-minutes refresh must not drop a game from the ⭐/🎯 record
+// R1301 (owner 12/24 13:27): a missed last-5-minutes refresh must not drop a game from the ⭐/🎯 record
 const fs=require('fs'),assert=require('assert/strict');const s=fs.readFileSync(__dirname+'/../자동마킹.js','utf8');
 const a=s.indexOf('const R1301={'),b=s.indexOf('\nconst R1144=',a);const F=new Function('r1284Old',s.slice(a,b)+';return {r1301Up,r1301Fill};')(()=>null);
 const t=Date.parse('2026-12-25T09:00:00+09:00'),x=h=>({date:'2026-12-25',time:'09:00',home:h}),B={L:{done:{n:1}},W:{a:x('a'),done:x('d')}};
