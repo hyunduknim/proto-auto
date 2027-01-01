@@ -1,0 +1,10 @@
+// R1493: the soccer menu = the game's final pick at 58% (일반승·핸디) / 57% (언오버), about an hour before the start.
+const fs=require('fs'),assert=require('assert');const src=fs.readFileSync(require('path').join(__dirname,'..','자동마킹.js'),'utf8');
+const a=src.indexOf('const R1493={on:true'),b=src.indexOf('function r760Update(',a);const T=Date.parse('2027-01-02T02:30:00+09:00');
+const PR={};const F=new Function('R760','groupMarkets','currentRoundMarket','gameTimeMs','r1401P','r760Cands','r662Key','r662Settle','r3',src.slice(a,b)+';return {step:r1493Step,ok:r1493Ok};')({minOdds:1.31,keep:14},L=>{const m=new Map();for(const x of L){const k=x.home;(m.get(k)||m.set(k,[]).get(k)).push(x);}return m;},()=>true,()=>T,(s,ms,y,l)=>PR[y.home+l],(s)=>s.markets.map(m=>({gmTs:m.gmTs,no:m.no,pick:m.finalPick,home:m.home,away:m.away,date:m.date,time:m.time,fam:m.marketFamily,why:'맞을 확률 약 50%',seed:1,t:1,ev:1})),(g,n,p)=>g+':'+n+':'+p,()=>{},v=>Math.round(v*1000)/1000);
+const m=(no,home,f,pick,p,x={})=>{PR[home+pick]=p;return {gmTs:'270002',no,home,away:'z',date:'2027-01-02',time:'02:30',sport:'축구',league:'EFL챔',marketFamily:f,finalPick:pick,finalOdds:1.6,marked:true,representativeSelected:true,...x};};
+assert(F.ok('TOTAL',.566)&&!F.ok('MONEYLINE',.574)&&F.ok('HANDICAP',.576)&&!F.ok('TOTAL',.562));
+const S={r834K:{p:{}},markets:[m(1,'a','MONEYLINE','승',.58),m(2,'b','MONEYLINE','승',.57),m(3,'c','TOTAL','언더',.57),m(4,'d','HANDICAP','패',.6,{league:'K리그1'}),m(5,'e','HANDICAP','패',.7,{marked:false})]};
+const L=()=>(S.r760Posts||[]).flatMap(p=>p.groups.flatMap(g=>g.picks.map(x=>x.no))).sort().join();
+F.step(S,T-90*60e3);assert.strictEqual(L(),'');F.step(S,T-60*60e3);assert.strictEqual(L(),'1,3');assert(/58%/.test(S.r760Posts[0].groups[0].picks[0].why));
+S.r834K.p['270002:1:승']=1.6;PR['a승']=.55;F.step(S,T-30*60e3);assert.strictEqual(L(),'3');assert(!S.r834K.p['270002:1:승']);PR['c언더']=.5;F.step(S,T-2*60e3);assert.strictEqual(L(),'3','locked');F.step(S,T+60e3);assert.strictEqual(L(),'3');F.step(S,Date.parse('2027-01-03T00:05:00+09:00'));assert.strictEqual(L(),'');console.log('r1493 ok');
