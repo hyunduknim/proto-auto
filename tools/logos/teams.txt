@@ -561,7 +561,8 @@ qkd9sv1593415101=서울SK 나이츠|~SK|~에스케이
 
 [wkbl] WKBL (Highlightly picture host, team id)
 947096=BNK 썸|~BNK|~비엔케이
-# 하나은행: only the old 하나원큐 badge was found (checked 2026-12-29), so none
+# R1503 하나은행: the other host still has the old 하나원큐 badge. This is the badge in use since the 2024-25 season (English Wikipedia's picture, same as the club's announcement of 2024-08-13)
+u:https://upload.wikimedia.org/wikipedia/en/0/08/Bucheon_KEB-HanaBank.png=하나은행|~하나
 947947=KB스타즈|~KB|~케이비|~KB Stars
 949649=신한은행 에스버드|~신한은행
 950500=삼성생명 블루밍스|~삼성생명
