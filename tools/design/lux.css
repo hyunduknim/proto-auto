@@ -178,6 +178,8 @@ X .navCard.r980 .r980Sec .r980G button>span,X .navCard.r980 .r1464 .r980G button
 X .navCard.r980 .r980Sec .r980G button#tabPerf>span,X .navCard.r980 .r980Sec .r980G button#tabBest3>span{font-size:0!important}
 X .navCard.r980 .r980Sec .r980G button#tabBest3>span::after{content:"오늘 BEST";font-size:13.5px}
 X .navCard.r980 .r980Sec .r980G button#tabPerf>span::after{content:"조합";font-size:13.5px}
+/* R1508 (owner 1/2 19:48): 복기 is off the menu; the last tile takes its place, so the four columns have no hole */
+X .navCard.r980.r1508 .r980Sec .r980G button#tabNhl{grid-column:span 2!important}
 }
 /* wide screen: header and menu stand in a left column, the rest reads beside it */
 @media(min-width:1100px){
